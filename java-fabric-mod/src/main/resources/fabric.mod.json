@@ -5,11 +5,11 @@
   "name": "Minecraft Mod",
   "description": "An example mod for Minecraft using Fabric.",
   "authors": [
-    "jeff87654"
+    "jeff8765"
   ],
   "license": "MIT",
   "contact": {
-    "sources": "https://github.com/jeff87654/Minecraft"
+    "sources": "https://github.com/jeff8765/Minecraft"
   },
   "environment": "*",
   "entrypoints": {

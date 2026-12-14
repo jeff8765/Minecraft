@@ -1,0 +1,28 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "endx:endurn_helmet"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "endx:endurn_ingot"
+      }
+    ],
+    "pattern": [
+      "III",
+      "I I"
+    ],
+    "key": {
+      "I": {
+        "item": "endx:endurn_ingot"
+      }
+    },
+    "result": {
+      "item": "endx:endurn_helmet"
+    }
+  }
+}

@@ -1,0 +1,234 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.ocean.old_boat.row": {
+      "loop": true,
+      "bones": {
+        "oar_l": {
+          "rotation": [
+            0,
+            "-20 + v.row * math.sin(q.life_time * 300) * 30",
+            "16 - v.row * math.cos(q.life_time * 300) * 10"
+          ]
+        },
+        "oar_r": {
+          "rotation": [
+            0,
+            "20 - v.row * math.sin(q.life_time * 300) * 30",
+            "-16 + v.row * math.cos(q.life_time * 300) * 10"
+          ]
+        }
+      }
+    },
+    "animation.ocean.old_boat.sway": {
+      "loop": true,
+      "bones": {
+        "lantern": {
+          "rotation": [
+            "math.sin(q.life_time * 110) * 9",
+            0,
+            "math.cos(q.life_time * 80) * 6"
+          ]
+        },
+        "hull": {
+          "rotation": [
+            0,
+            0,
+            "math.sin(q.life_time * 50) * 1.5"
+          ]
+        }
+      }
+    },
+    "animation.ocean.old_boat.props": {
+      "loop": true,
+      "bones": {
+        "prop_rust": {
+          "rotation": [
+            0,
+            0,
+            "q.life_time * 1800 * v.run"
+          ]
+        },
+        "prop_clean": {
+          "rotation": [
+            0,
+            0,
+            "q.life_time * 1800 * v.run"
+          ]
+        },
+        "prop_l": {
+          "rotation": [
+            0,
+            0,
+            "q.life_time * 1800 * v.run"
+          ]
+        },
+        "prop_r": {
+          "rotation": [
+            0,
+            0,
+            "q.life_time * 1800 * v.run"
+          ]
+        }
+      }
+    },
+    "animation.ocean.old_boat.dunk": {
+      "loop": true,
+      "bones": {
+        "net": {
+          "position": [
+            0,
+            "-6 * (0.5 - 0.5 * math.cos(q.life_time * 90))",
+            0
+          ],
+          "rotation": [
+            "math.sin(q.life_time * 60) * 3",
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.ocean.raft.bob": {
+      "loop": true,
+      "bones": {
+        "hull": {
+          "rotation": [
+            "math.sin(q.life_time * 40) * 0.6",
+            0,
+            "math.cos(q.life_time * 33) * 0.6"
+          ]
+        }
+      }
+    },
+    "animation.ocean.old_canoe.paddle": {
+      "loop": true,
+      "bones": {
+        "paddle": {
+          "rotation": [
+            "-10 + v.row * math.sin(q.life_time * 260) * 35",
+            0,
+            "12 + v.row * math.cos(q.life_time * 260) * 6"
+          ]
+        },
+        "hull": {
+          "rotation": [
+            0,
+            0,
+            "math.sin(q.life_time * 50) * 1.5"
+          ]
+        }
+      }
+    },
+    "animation.ocean.rescue_raft.ring": {
+      "loop": true,
+      "bones": {
+        "ring": {
+          "rotation": [
+            "math.sin(q.life_time * 70) * 5",
+            0,
+            "math.cos(q.life_time * 55) * 4"
+          ]
+        },
+        "hull": {
+          "rotation": [
+            "math.sin(q.life_time * 40) * 0.6",
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.ocean.new_canoe.paddle": {
+      "loop": true,
+      "bones": {
+        "paddle_f": {
+          "rotation": [
+            "-10 + v.row * math.sin(q.life_time * 400) * 35",
+            0,
+            "12"
+          ]
+        },
+        "paddle_b": {
+          "rotation": [
+            "-10 - v.row * math.sin(q.life_time * 400) * 35",
+            0,
+            "-12"
+          ]
+        },
+        "hull": {
+          "rotation": [
+            0,
+            0,
+            "math.sin(q.life_time * 50) * 1.5"
+          ]
+        }
+      }
+    },
+    "animation.ocean.motor_raft.motor": {
+      "loop": true,
+      "bones": {
+        "prop": {
+          "rotation": [
+            0,
+            0,
+            "q.life_time * 1800 * v.run"
+          ]
+        },
+        "motor": {
+          "position": [
+            0,
+            "math.sin(q.life_time * 3000) * 0.15 * v.run",
+            0
+          ]
+        }
+      }
+    },
+    "animation.ocean.old_fishing_boat.net": {
+      "loop": true,
+      "bones": {
+        "net": {
+          "rotation": [
+            "math.sin(q.life_time * 60) * 4 - v.row * 10",
+            0,
+            "math.cos(q.life_time * 45) * 3 + v.row * 8"
+          ]
+        },
+        "hull": {
+          "rotation": [
+            0,
+            0,
+            "math.sin(q.life_time * 50) * 1.5"
+          ]
+        }
+      }
+    },
+    "animation.ocean.new_fishing_boat.lights": {
+      "loop": true,
+      "bones": {
+        "top_light": {
+          "scale": "math.mod(q.life_time, 1.2) < 0.6 ? 1 : 0"
+        }
+      }
+    },
+    "animation.ocean.new_fishing_boat.net": {
+      "loop": true,
+      "bones": {
+        "net": {
+          "rotation": [
+            "math.sin(q.life_time * 60) * 4 - v.row * 10",
+            0,
+            "math.cos(q.life_time * 45) * 3 + v.row * 8"
+          ]
+        },
+        "hull": {
+          "rotation": [
+            0,
+            0,
+            "math.sin(q.life_time * 50) * 1.5"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:weighted_random_feature": {
+    "description": {
+      "identifier": "endx:end_village_pick_d0_link_a"
+    },
+    "features": [
+      [
+        "endx:end_village_street_link_south",
+        1
+      ]
+    ]
+  }
+}

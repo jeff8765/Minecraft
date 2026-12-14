@@ -1,0 +1,32 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ocean:octopus",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/ocean/entity/octopus"
+      },
+      "geometry": {
+        "default": "geometry.ocean.octopus"
+      },
+      "render_controllers": [
+        "controller.render.ocean.swimmer"
+      ],
+      "animations": {
+        "swim": "animation.ocean.octopus.swim"
+      },
+      "scripts": {
+        "animate": [
+          "swim"
+        ]
+      },
+      "spawn_egg": {
+        "base_color": "#d2563c",
+        "overlay_color": "#9c3626"
+      }
+    }
+  }
+}

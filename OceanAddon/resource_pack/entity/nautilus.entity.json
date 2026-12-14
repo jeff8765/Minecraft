@@ -1,0 +1,32 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ocean:nautilus",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/ocean/entity/nautilus"
+      },
+      "geometry": {
+        "default": "geometry.ocean.nautilus"
+      },
+      "render_controllers": [
+        "controller.render.ocean.swimmer"
+      ],
+      "animations": {
+        "swim": "animation.ocean.nautilus.swim"
+      },
+      "scripts": {
+        "animate": [
+          "swim"
+        ]
+      },
+      "spawn_egg": {
+        "base_color": "#f4ece0",
+        "overlay_color": "#6a3a1a"
+      }
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "endx:end_cave_room"
+    },
+    "places_feature": "endx:end_cave_hollow",
+    "distribution": {
+      "iterations": 6,
+      "x": {
+        "distribution": "uniform",
+        "extent": [
+          -3,
+          3
+        ]
+      },
+      "y": {
+        "distribution": "uniform",
+        "extent": [
+          -1,
+          2
+        ]
+      },
+      "z": {
+        "distribution": "uniform",
+        "extent": [
+          -3,
+          3
+        ]
+      }
+    }
+  }
+}

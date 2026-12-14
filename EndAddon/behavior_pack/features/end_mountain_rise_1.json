@@ -1,0 +1,22 @@
+{
+  "format_version": "1.21.10",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "endx:end_mountain_rise_1"
+    },
+    "places_feature": "endx:end_mountain_stone",
+    "distribution": {
+      "iterations": "math.clamp(v.endx_mountain - 6, 0, 10)",
+      "x": 0,
+      "z": 0,
+      "y": {
+        "distribution": "fixed_grid",
+        "extent": [
+          6,
+          105
+        ],
+        "step_size": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "endx:end_cave_entrance"
+    },
+    "places_feature": "endx:end_cave_hollow",
+    "distribution": {
+      "iterations": 4,
+      "x": 5,
+      "y": {
+        "distribution": "fixed_grid",
+        "extent": [
+          0,
+          9
+        ],
+        "step_size": 3
+      },
+      "z": 5,
+      "scatter_chance": {
+        "numerator": 1,
+        "denominator": 2
+      }
+    }
+  }
+}

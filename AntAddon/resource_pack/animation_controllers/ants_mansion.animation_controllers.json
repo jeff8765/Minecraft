@@ -1,0 +1,35 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.ants.rich_guy": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "animations": [
+            "idle",
+            {
+              "walk": "q.modified_move_speed"
+            }
+          ],
+          "transitions": [
+            {
+              "swing": "q.is_delayed_attacking"
+            }
+          ],
+          "blend_transition": 0.1
+        },
+        "swing": {
+          "animations": [
+            "swing"
+          ],
+          "transitions": [
+            {
+              "default": "!q.is_delayed_attacking"
+            }
+          ],
+          "blend_transition": 0.1
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "endx:end_village_d3_street_b_up"
+    },
+    "places_feature": "endx:end_village_street_east_level",
+    "distribution": {
+      "iterations": 1,
+      "x": 0,
+      "y": 1,
+      "z": 0
+    }
+  }
+}

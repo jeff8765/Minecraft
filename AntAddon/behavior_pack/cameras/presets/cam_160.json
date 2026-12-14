@@ -1,0 +1,17 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:camera_preset": {
+    "identifier": "ants:cam_160",
+    "inherit_from": "minecraft:follow_orbit",
+    "radius": 1.6,
+    "view_offset": [
+      0.0,
+      0.0
+    ],
+    "entity_offset": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  }
+}

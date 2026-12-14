@@ -1,0 +1,24 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:aggregate_feature": {
+    "description": {
+      "identifier": "endx:end_village_district3_rest"
+    },
+    "features": [
+      "endx:end_village_slot_d3_street_a",
+      "endx:end_village_slot_d3_link_a",
+      "endx:end_village_slot_d3_link_b",
+      "endx:end_village_slot_d3_green",
+      "endx:end_village_slot_d3_end",
+      "endx:end_village_slot_d3_house_a",
+      "endx:end_village_slot_d3_house_b",
+      "endx:end_village_slot_d3_house_c",
+      "endx:end_village_slot_d3_house_d",
+      "endx:end_village_slot_d3_decor_a",
+      "endx:end_village_slot_d3_decor_b",
+      "endx:end_village_slot_d3_decor_c",
+      "endx:end_village_slot_d3_decor_d"
+    ],
+    "early_out": "none"
+  }
+}

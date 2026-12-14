@@ -1,0 +1,19 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ants:lump_of_coal",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:display_name": {
+        "value": "Lump of Coal"
+      },
+      "minecraft:icon": "ants_lump_of_coal",
+      "minecraft:max_stack_size": 64,
+      "minecraft:can_destroy_in_creative": false
+    }
+  }
+}

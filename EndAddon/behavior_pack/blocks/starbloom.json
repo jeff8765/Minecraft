@@ -1,0 +1,31 @@
+{
+  "format_version": "1.21.100",
+  "minecraft:block": {
+    "description": {
+      "identifier": "endx:starbloom",
+      "menu_category": { "category": "nature", "group": "minecraft:itemGroup.name.flower" }
+    },
+    "components": {
+      "minecraft:geometry": "minecraft:geometry.cross",
+      "minecraft:material_instances": {
+        "*": { "texture": "endx_starbloom", "render_method": "alpha_test", "ambient_occlusion": false, "face_dimming": false }
+      },
+      "minecraft:collision_box": false,
+      "minecraft:selection_box": { "origin": [-4, 0, -4], "size": [8, 11, 8] },
+      "minecraft:random_offset": {
+        "x": { "range": { "min": -3, "max": 3 }, "steps": 0 },
+        "z": { "range": { "min": -3, "max": 3 }, "steps": 0 }
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:light_emission": 6,
+      "minecraft:destructible_by_mining": { "seconds_to_destroy": 0 },
+      "minecraft:destructible_by_explosion": { "explosion_resistance": 0 },
+      "minecraft:placement_filter": {
+        "conditions": [
+          { "allowed_faces": ["up"], "block_filter": ["endx:end_grass", "minecraft:end_stone"] }
+        ]
+      },
+      "minecraft:map_color": "#54dcc6"
+    }
+  }
+}

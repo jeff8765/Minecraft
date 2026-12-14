@@ -1,0 +1,32 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "endx:enderite_pickaxe"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "endx:enderite_ingot"
+      }
+    ],
+    "pattern": [
+      "EEE",
+      " R ",
+      " R "
+    ],
+    "key": {
+      "E": {
+        "item": "endx:enderite_ingot"
+      },
+      "R": {
+        "item": "minecraft:end_rod"
+      }
+    },
+    "result": {
+      "item": "endx:enderite_pickaxe"
+    }
+  }
+}

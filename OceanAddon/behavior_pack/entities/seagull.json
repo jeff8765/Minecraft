@@ -1,0 +1,214 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "ocean:seagull",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "properties": {
+        "ocean:friend": {
+          "type": "bool",
+          "default": false,
+          "client_sync": false
+        }
+      }
+    },
+    "component_groups": {
+      "ocean:scared": {
+        "minecraft:behavior.avoid_mob_type": {
+          "priority": 1,
+          "entity_types": [
+            {
+              "filters": {
+                "test": "is_family",
+                "subject": "other",
+                "value": "player"
+              },
+              "max_dist": 10,
+              "walk_speed_multiplier": 1.4,
+              "sprint_speed_multiplier": 1.6
+            }
+          ]
+        },
+        "minecraft:timer": {
+          "time": 5,
+          "looping": false,
+          "time_down_event": {
+            "event": "ocean:calm"
+          }
+        }
+      },
+      "ocean:befriended": {
+        "minecraft:persistent": {}
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "ocean_friend",
+          "ocean_seagull",
+          "mob"
+        ]
+      },
+      "minecraft:collision_box": {
+        "width": 0.5,
+        "height": 0.6
+      },
+      "minecraft:health": {
+        "value": 10,
+        "max": 10
+      },
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "cause": "void",
+            "deals_damage": "yes"
+          },
+          {
+            "cause": "all",
+            "deals_damage": "no",
+            "on_damage": {
+              "event": "ocean:scared",
+              "target": "self"
+            }
+          }
+        ]
+      },
+      "minecraft:breathable": {
+        "breathes_air": true,
+        "breathes_water": true,
+        "suffocate_time": 0,
+        "total_supply": 15
+      },
+      "minecraft:nameable": {},
+      "minecraft:loot": {
+        "table": "loot_tables/empty.json"
+      },
+      "minecraft:pushable": {
+        "is_pushable": true,
+        "is_pushable_by_piston": true
+      },
+      "minecraft:despawn": {
+        "filters": {
+          "all_of": [
+            {
+              "test": "is_persistent",
+              "value": false
+            },
+            {
+              "test": "distance_to_nearest_player",
+              "operator": ">",
+              "value": 54
+            }
+          ]
+        }
+      },
+      "minecraft:conditional_bandwidth_optimization": {},
+      "minecraft:behavior.look_at_player": {
+        "priority": 8,
+        "look_distance": 8,
+        "probability": 0.05
+      },
+      "minecraft:interact": {
+        "interactions": [
+          {
+            "on_interact": {
+              "filters": {
+                "test": "is_family",
+                "subject": "other",
+                "value": "player"
+              },
+              "event": "ocean:friend_tapped",
+              "target": "self"
+            },
+            "interact_text": "action.ocean.feed",
+            "swing": true
+          }
+        ]
+      },
+      "minecraft:movement": {
+        "value": 0.35
+      },
+      "minecraft:flying_speed": {
+        "value": 0.2
+      },
+      "minecraft:can_fly": {},
+      "minecraft:movement.hover": {},
+      "minecraft:navigation.hover": {
+        "avoid_damage_blocks": true,
+        "can_path_from_air": true,
+        "avoid_water": false,
+        "can_path_over_water": true,
+        "can_sink": false
+      },
+      "minecraft:physics": {},
+      "minecraft:behavior.float": {
+        "priority": 0
+      },
+      "minecraft:behavior.random_hover": {
+        "priority": 4,
+        "xz_dist": 14,
+        "y_dist": 6,
+        "y_offset": -1,
+        "interval": 1,
+        "hover_height": [
+          2,
+          7
+        ]
+      },
+      "minecraft:behavior.move_to_block": {
+        "priority": 3,
+        "tick_interval": 20,
+        "start_chance": 0.1,
+        "search_range": 16,
+        "search_height": 6,
+        "goal_radius": 0.8,
+        "stay_duration": 15,
+        "target_offset": [
+          0,
+          1,
+          0
+        ],
+        "target_selection_method": "random",
+        "target_blocks": [
+          "minecraft:spruce_fence",
+          "minecraft:oak_fence",
+          "minecraft:birch_fence",
+          "minecraft:jungle_fence",
+          "minecraft:acacia_fence",
+          "minecraft:dark_oak_fence",
+          "minecraft:mangrove_fence",
+          "minecraft:cherry_fence",
+          "minecraft:bamboo_fence"
+        ]
+      }
+    },
+    "events": {
+      "ocean:friend_tapped": {},
+      "ocean:befriended": {
+        "add": {
+          "component_groups": [
+            "ocean:befriended"
+          ]
+        },
+        "set_property": {
+          "ocean:friend": true
+        }
+      },
+      "ocean:scared": {
+        "add": {
+          "component_groups": [
+            "ocean:scared"
+          ]
+        }
+      },
+      "ocean:calm": {
+        "remove": {
+          "component_groups": [
+            "ocean:scared"
+          ]
+        }
+      }
+    }
+  }
+}

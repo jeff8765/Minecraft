@@ -1,0 +1,45 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:aggregate_feature": {
+    "description": {
+      "identifier": "endx:end_village_houses"
+    },
+    "features": [
+      "endx:end_village_slot_street0",
+      "endx:end_village_slot_street1",
+      "endx:end_village_slot_street2",
+      "endx:end_village_slot_street3",
+      "endx:end_village_slot_gap_a0",
+      "endx:end_village_slot_gap_b0",
+      "endx:end_village_slot_gap_a1",
+      "endx:end_village_slot_gap_b1",
+      "endx:end_village_slot_d1_link_a",
+      "endx:end_village_slot_gap_a2",
+      "endx:end_village_slot_gap_b2",
+      "endx:end_village_slot_d2_link_a",
+      "endx:end_village_slot_gap_a3",
+      "endx:end_village_slot_gap_b3",
+      "endx:end_village_slot_corner0",
+      "endx:end_village_slot_corner1",
+      "endx:end_village_slot_corner2",
+      "endx:end_village_slot_corner3",
+      "endx:end_village_slot_house_a0",
+      "endx:end_village_slot_house_b0",
+      "endx:end_village_slot_house_a1",
+      "endx:end_village_slot_house_b1",
+      "endx:end_village_slot_house_a2",
+      "endx:end_village_slot_house_b2",
+      "endx:end_village_slot_house_a3",
+      "endx:end_village_slot_house_b3",
+      "endx:end_village_slot_decor_a0",
+      "endx:end_village_slot_decor_b0",
+      "endx:end_village_slot_decor_a1",
+      "endx:end_village_slot_decor_b1",
+      "endx:end_village_slot_decor_a2",
+      "endx:end_village_slot_decor_b2",
+      "endx:end_village_slot_decor_a3",
+      "endx:end_village_slot_decor_b3"
+    ],
+    "early_out": "none"
+  }
+}

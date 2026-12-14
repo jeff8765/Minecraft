@@ -1,0 +1,198 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "ocean:worker",
+      "spawn_category": "creature",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "properties": {
+        "ocean:look": {
+          "type": "int",
+          "range": [
+            0,
+            7
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "ocean:mode": {
+          "type": "int",
+          "range": [
+            0,
+            4
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "ocean:tool": {
+          "type": "int",
+          "range": [
+            0,
+            2
+          ],
+          "default": 0,
+          "client_sync": true
+        }
+      }
+    },
+    "component_groups": {
+      "ocean:work": {
+        "minecraft:behavior.random_look_around": {
+          "priority": 9,
+          "look_time": [
+            2,
+            4
+          ]
+        }
+      },
+      "ocean:follow": {
+        "minecraft:behavior.follow_owner": {
+          "priority": 4,
+          "can_teleport": true,
+          "start_distance": 4,
+          "stop_distance": 2,
+          "speed_multiplier": 1.2
+        },
+        "minecraft:behavior.look_at_player": {
+          "priority": 7,
+          "look_distance": 8.0,
+          "probability": 0.03
+        },
+        "minecraft:behavior.random_look_around": {
+          "priority": 8
+        }
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "ocean_worker",
+          "fisher",
+          "mob"
+        ]
+      },
+      "minecraft:collision_box": {
+        "width": 0.6,
+        "height": 1.9
+      },
+      "minecraft:health": {
+        "value": 20,
+        "max": 20
+      },
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "cause": "void",
+            "deals_damage": "yes"
+          },
+          {
+            "cause": "all",
+            "deals_damage": "no"
+          }
+        ]
+      },
+      "minecraft:fire_immune": {},
+      "minecraft:knockback_resistance": {
+        "value": 1.0
+      },
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": false
+      },
+      "minecraft:physics": {},
+      "minecraft:movement": {
+        "value": 0.3
+      },
+      "minecraft:movement.basic": {},
+      "minecraft:jump.static": {},
+      "minecraft:navigation.walk": {
+        "can_path_over_water": false,
+        "avoid_water": true,
+        "avoid_damage_blocks": true,
+        "can_open_doors": true,
+        "can_pass_doors": true
+      },
+      "minecraft:breathable": {
+        "total_supply": 15,
+        "suffocate_time": 0,
+        "breathes_water": true
+      },
+      "minecraft:nameable": {
+        "always_show": true,
+        "allow_name_tag_renaming": false
+      },
+      "minecraft:persistent": {},
+      "minecraft:tameable": {
+        "probability": 1.0
+      },
+      "minecraft:interact": {
+        "interactions": [
+          {
+            "on_interact": {
+              "filters": {
+                "test": "is_family",
+                "subject": "other",
+                "value": "player"
+              },
+              "event": "ocean:worker_tapped",
+              "target": "self"
+            },
+            "interact_text": "action.ocean.worker",
+            "swing": true
+          }
+        ]
+      },
+      "minecraft:behavior.float": {
+        "priority": 0
+      },
+      "minecraft:conditional_bandwidth_optimization": {}
+    },
+    "events": {
+      "minecraft:entity_spawned": {
+        "add": {
+          "component_groups": [
+            "ocean:work"
+          ]
+        }
+      },
+      "ocean:work": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "ocean:follow"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "ocean:work"
+              ]
+            }
+          }
+        ]
+      },
+      "ocean:follow": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "ocean:work"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "ocean:follow"
+              ]
+            }
+          }
+        ]
+      },
+      "ocean:worker_tapped": {}
+    }
+  }
+}

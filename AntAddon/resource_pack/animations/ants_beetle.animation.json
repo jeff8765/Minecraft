@@ -1,0 +1,200 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.ants.beetle.walk": {
+      "loop": true,
+      "anim_time_update": "q.modified_distance_moved * 1.5",
+      "bones": {
+        "leg_r1": {
+          "rotation": [
+            0,
+            "1 * math.sin(q.anim_time * 75.0) * 20",
+            "math.max(0, math.sin(q.anim_time * 75.0) * 20) * 0.5"
+          ]
+        },
+        "leg_l1": {
+          "rotation": [
+            0,
+            "-1 * math.sin(q.anim_time * 75.0) * 20",
+            "math.max(0, -math.sin(q.anim_time * 75.0) * 20) * -0.5"
+          ]
+        },
+        "leg_r2": {
+          "rotation": [
+            0,
+            "-1 * math.sin(q.anim_time * 75.0) * 20",
+            "math.max(0, -math.sin(q.anim_time * 75.0) * 20) * 0.5"
+          ]
+        },
+        "leg_l2": {
+          "rotation": [
+            0,
+            "1 * math.sin(q.anim_time * 75.0) * 20",
+            "math.max(0, math.sin(q.anim_time * 75.0) * 20) * -0.5"
+          ]
+        },
+        "leg_r3": {
+          "rotation": [
+            0,
+            "1 * math.sin(q.anim_time * 75.0) * 20",
+            "math.max(0, math.sin(q.anim_time * 75.0) * 20) * 0.5"
+          ]
+        },
+        "leg_l3": {
+          "rotation": [
+            0,
+            "-1 * math.sin(q.anim_time * 75.0) * 20",
+            "math.max(0, -math.sin(q.anim_time * 75.0) * 20) * -0.5"
+          ]
+        },
+        "body": {
+          "rotation": [
+            0,
+            0,
+            "math.sin(q.anim_time * 75.0) * 2.5"
+          ],
+          "position": [
+            0,
+            "math.abs(math.sin(q.anim_time * 75.0)) * 0.3",
+            0
+          ]
+        }
+      }
+    },
+    "animation.ants.beetle.idle": {
+      "loop": true,
+      "bones": {
+        "feeler_r": {
+          "rotation": [
+            0,
+            "math.sin(q.life_time * 300) * 10",
+            0
+          ]
+        },
+        "feeler_l": {
+          "rotation": [
+            0,
+            "-(math.sin(q.life_time * 300) * 10)",
+            0
+          ]
+        },
+        "front": {
+          "rotation": [
+            "math.sin(q.life_time * 60) * 2",
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.ants.beetle.look": {
+      "loop": true,
+      "bones": {
+        "head": {
+          "rotation": [
+            0,
+            "math.clamp(q.target_y_rotation, -20, 20)",
+            0
+          ]
+        }
+      }
+    },
+    "animation.ants.beetle.ready": {
+      "loop": true,
+      "bones": {
+        "front": {
+          "rotation": [
+            10,
+            0,
+            0
+          ]
+        },
+        "horn": {
+          "rotation": [
+            "12 + math.sin(q.life_time * 500) * 3",
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.ants.beetle.toss": {
+      "loop": false,
+      "animation_length": 0.5,
+      "bones": {
+        "front": {
+          "rotation": {
+            "0.0": [
+              14,
+              0,
+              0
+            ],
+            "0.125": [
+              -38,
+              0,
+              0
+            ],
+            "0.275": [
+              -38,
+              0,
+              0
+            ],
+            "0.5": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "horn": {
+          "rotation": {
+            "0.0": [
+              10,
+              0,
+              0
+            ],
+            "0.125": [
+              -22,
+              0,
+              0
+            ],
+            "0.275": [
+              -22,
+              0,
+              0
+            ],
+            "0.5": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "body": {
+          "rotation": {
+            "0.0": [
+              3,
+              0,
+              0
+            ],
+            "0.125": [
+              -10,
+              0,
+              0
+            ],
+            "0.275": [
+              -10,
+              0,
+              0
+            ],
+            "0.5": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    }
+  }
+}

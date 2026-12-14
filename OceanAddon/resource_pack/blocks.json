@@ -1,0 +1,198 @@
+{
+  "format_version": "1.21.40",
+  "ocean:tool_stand": {
+    "sound": "wood"
+  },
+  "ocean:fish_crate": {
+    "sound": "wood"
+  },
+  "ocean:shack_desk": {
+    "sound": "wood"
+  },
+  "ocean:crab_trap": {
+    "sound": "wood"
+  },
+  "ocean:boat_port": {
+    "sound": "wood"
+  },
+  "ocean:kitchen_rack": {
+    "sound": "wood"
+  },
+  "ocean:cutting_board": {
+    "sound": "stone"
+  },
+  "ocean:fish_grill": {
+    "sound": "stone"
+  },
+  "ocean:sandwich_board": {
+    "sound": "stone"
+  },
+  "ocean:soup_pot": {
+    "sound": "stone"
+  },
+  "ocean:open_sign": {
+    "sound": "wood"
+  },
+  "ocean:crop_seaweed": {
+    "sound": "grass"
+  },
+  "ocean:crop_sea_lettuce": {
+    "sound": "grass"
+  },
+  "ocean:crop_sea_grapes": {
+    "sound": "grass"
+  },
+  "ocean:crop_nori": {
+    "sound": "grass"
+  },
+  "ocean:crop_giant_kelp": {
+    "sound": "grass"
+  },
+  "ocean:giant_kelp_stalk": {
+    "sound": "grass"
+  },
+  "ocean:crop_wakame": {
+    "sound": "grass"
+  },
+  "ocean:crop_dulse": {
+    "sound": "grass"
+  },
+  "ocean:crop_mermaids_wineglass": {
+    "sound": "grass"
+  },
+  "ocean:crop_sea_beans": {
+    "sound": "grass"
+  },
+  "ocean:aquarium_desk": {
+    "sound": "wood"
+  },
+  "ocean:slide_s1": {
+    "sound": "stone"
+  },
+  "ocean:slide_s2": {
+    "sound": "stone"
+  },
+  "ocean:slide_s3": {
+    "sound": "stone"
+  },
+  "ocean:slide_s4": {
+    "sound": "stone"
+  },
+  "ocean:slide_s5": {
+    "sound": "stone"
+  },
+  "ocean:slide_s6": {
+    "sound": "stone"
+  },
+  "ocean:slide_g1": {
+    "sound": "stone"
+  },
+  "ocean:slide_g2": {
+    "sound": "stone"
+  },
+  "ocean:slide_g3": {
+    "sound": "stone"
+  },
+  "ocean:slide_g4": {
+    "sound": "stone"
+  },
+  "ocean:slide_g5": {
+    "sound": "stone"
+  },
+  "ocean:slide_g6": {
+    "sound": "stone"
+  },
+  "ocean:slide_g7": {
+    "sound": "stone"
+  },
+  "ocean:slide_g8": {
+    "sound": "stone"
+  },
+  "ocean:slide_g9": {
+    "sound": "stone"
+  },
+  "ocean:slide_g10": {
+    "sound": "stone"
+  },
+  "ocean:slide_g11": {
+    "sound": "stone"
+  },
+  "ocean:slide_g12": {
+    "sound": "stone"
+  },
+  "ocean:slide_g13": {
+    "sound": "stone"
+  },
+  "ocean:slide_g14": {
+    "sound": "stone"
+  },
+  "ocean:slide_g15": {
+    "sound": "stone"
+  },
+  "ocean:slide_g16": {
+    "sound": "stone"
+  },
+  "ocean:slide_g17": {
+    "sound": "stone"
+  },
+  "ocean:slide_g18": {
+    "sound": "stone"
+  },
+  "ocean:slide_g19": {
+    "sound": "stone"
+  },
+  "ocean:slide_g20": {
+    "sound": "stone"
+  },
+  "ocean:slide_g21": {
+    "sound": "stone"
+  },
+  "ocean:slide_g22": {
+    "sound": "stone"
+  },
+  "ocean:slide_g23": {
+    "sound": "stone"
+  },
+  "ocean:slide_g24": {
+    "sound": "stone"
+  },
+  "ocean:slide_g25": {
+    "sound": "stone"
+  },
+  "ocean:slide_g26": {
+    "sound": "stone"
+  },
+  "ocean:slide_g27": {
+    "sound": "stone"
+  },
+  "ocean:slide_g28": {
+    "sound": "stone"
+  },
+  "ocean:slide_g29": {
+    "sound": "stone"
+  },
+  "ocean:slide_g30": {
+    "sound": "stone"
+  },
+  "ocean:slide_g31": {
+    "sound": "stone"
+  },
+  "ocean:jelly_pad": {
+    "sound": "slime"
+  },
+  "ocean:carousel_pole": {
+    "sound": "metal"
+  },
+  "ocean:cosy_stove": {
+    "sound": "metal"
+  },
+  "ocean:telescope": {
+    "sound": "wood"
+  },
+  "ocean:fog_horn": {
+    "sound": "metal"
+  },
+  "ocean:ice_cream_cart": {
+    "sound": "wood"
+  }
+}

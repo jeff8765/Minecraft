@@ -1,0 +1,32 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ocean:lobster",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/ocean/entity/lobster"
+      },
+      "geometry": {
+        "default": "geometry.ocean.lobster"
+      },
+      "render_controllers": [
+        "controller.render.ocean.swimmer"
+      ],
+      "animations": {
+        "swim": "animation.ocean.lobster.swim"
+      },
+      "scripts": {
+        "animate": [
+          "swim"
+        ]
+      },
+      "spawn_egg": {
+        "base_color": "#cf3a22",
+        "overlay_color": "#8e2214"
+      }
+    }
+  }
+}

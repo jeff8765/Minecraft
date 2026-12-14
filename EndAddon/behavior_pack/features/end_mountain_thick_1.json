@@ -1,0 +1,14 @@
+{
+  "format_version": "1.21.10",
+  "minecraft:aggregate_feature": {
+    "description": {
+      "identifier": "endx:end_mountain_thick_1"
+    },
+    "features": [
+      "endx:end_mountain_solid_10_down",
+      "endx:end_mountain_solid_12_down",
+      "endx:end_mountain_solid_14_down"
+    ],
+    "early_out": "first_success"
+  }
+}

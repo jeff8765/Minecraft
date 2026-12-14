@@ -1,0 +1,22 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:weighted_random_feature": {
+    "description": {
+      "identifier": "endx:end_village_pick_d2_end"
+    },
+    "features": [
+      [
+        "endx:end_village_voidwood_manor_east",
+        3
+      ],
+      [
+        "endx:end_village_endurn_hall_east",
+        2
+      ],
+      [
+        "endx:end_village_chorus_garden_east",
+        1
+      ]
+    ]
+  }
+}

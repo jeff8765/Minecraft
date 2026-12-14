@@ -1,0 +1,32 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ocean:blue_tang",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/ocean/entity/blue_tang"
+      },
+      "geometry": {
+        "default": "geometry.ocean.blue_tang"
+      },
+      "render_controllers": [
+        "controller.render.ocean.swimmer"
+      ],
+      "animations": {
+        "swim": "animation.ocean.blue_tang.swim"
+      },
+      "scripts": {
+        "animate": [
+          "swim"
+        ]
+      },
+      "spawn_egg": {
+        "base_color": "#2556cc",
+        "overlay_color": "#None"
+      }
+    }
+  }
+}

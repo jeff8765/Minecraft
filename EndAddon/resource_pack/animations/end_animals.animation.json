@@ -1,0 +1,109 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.endx_animal.look_at_target": {
+      "loop": true,
+      "bones": {
+        "head": {
+          "rotation": [
+            "query.target_x_rotation",
+            "query.target_y_rotation",
+            0.0
+          ]
+        }
+      }
+    },
+    "animation.endx_void_boar.walk": {
+      "loop": true,
+      "bones": {
+        "leg0": {
+          "rotation": [
+            "math.cos(query.modified_distance_moved * 38.17) * 80.0 * query.modified_move_speed",
+            0.0,
+            0.0
+          ]
+        },
+        "leg1": {
+          "rotation": [
+            "math.cos(query.modified_distance_moved * 38.17) * -80.0 * query.modified_move_speed",
+            0.0,
+            0.0
+          ]
+        },
+        "leg2": {
+          "rotation": [
+            "math.cos(query.modified_distance_moved * 38.17) * -80.0 * query.modified_move_speed",
+            0.0,
+            0.0
+          ]
+        },
+        "leg3": {
+          "rotation": [
+            "math.cos(query.modified_distance_moved * 38.17) * 80.0 * query.modified_move_speed",
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "animation.endx_void_boar.baby_head": {
+      "loop": true,
+      "bones": {
+        "head": {
+          "position": [
+            0.0,
+            2.0,
+            2.0
+          ],
+          "scale": 1.5
+        }
+      }
+    },
+    "animation.endx_chorus_hen.walk": {
+      "loop": true,
+      "bones": {
+        "leg0": {
+          "rotation": [
+            "math.cos(query.modified_distance_moved * 38.17) * 80.0 * query.modified_move_speed",
+            0.0,
+            0.0
+          ]
+        },
+        "leg1": {
+          "rotation": [
+            "math.cos(query.modified_distance_moved * 38.17) * -80.0 * query.modified_move_speed",
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "animation.endx_chorus_hen.flap": {
+      "loop": true,
+      "bones": {
+        "wing0": {
+          "rotation": [
+            0.0,
+            0.0,
+            "variable.wing_flap"
+          ]
+        },
+        "wing1": {
+          "rotation": [
+            0.0,
+            0.0,
+            "-variable.wing_flap"
+          ]
+        }
+      }
+    },
+    "animation.endx_chorus_hen.baby_head": {
+      "loop": true,
+      "bones": {
+        "head": {
+          "scale": 1.5
+        }
+      }
+    }
+  }
+}

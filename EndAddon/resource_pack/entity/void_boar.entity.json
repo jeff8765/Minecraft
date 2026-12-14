@@ -1,0 +1,39 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "endx:void_boar",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/void_boar"
+      },
+      "geometry": {
+        "default": "geometry.endx_void_boar"
+      },
+      "animations": {
+        "look_at_target": "animation.endx_animal.look_at_target",
+        "walk": "animation.endx_void_boar.walk",
+        "baby_head": "animation.endx_void_boar.baby_head"
+      },
+      "scripts": {
+        "scale": "query.is_baby ? 0.5 : 1.0",
+        "animate": [
+          "look_at_target",
+          "walk",
+          {
+            "baby_head": "query.is_baby"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.endx_void_boar"
+      ],
+      "spawn_egg": {
+        "base_color": "#7b3fb0",
+        "overlay_color": "#3fe0c8"
+      }
+    }
+  }
+}

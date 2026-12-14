@@ -1,0 +1,32 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ocean:butterflyfish",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/ocean/entity/butterflyfish"
+      },
+      "geometry": {
+        "default": "geometry.ocean.butterflyfish"
+      },
+      "render_controllers": [
+        "controller.render.ocean.swimmer"
+      ],
+      "animations": {
+        "swim": "animation.ocean.butterflyfish.swim"
+      },
+      "scripts": {
+        "animate": [
+          "swim"
+        ]
+      },
+      "spawn_egg": {
+        "base_color": "#f5d23a",
+        "overlay_color": "#f4f1e6"
+      }
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ants:rich_guy",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/ants/rich_guy"
+      },
+      "geometry": {
+        "default": "geometry.ants.rich_guy"
+      },
+      "animations": {
+        "walk": "animation.ants.mansion.walk",
+        "look": "animation.ants.mansion.look",
+        "idle": "animation.ants.mansion.rich_idle",
+        "swing": "animation.ants.mansion.rich_swing",
+        "moves": "controller.animation.ants.rich_guy"
+      },
+      "scripts": {
+        "animate": [
+          "look",
+          "moves"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.ants.rich_guy"
+      ]
+    }
+  }
+}

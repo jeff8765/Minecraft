@@ -1,0 +1,41 @@
+{
+  "format_version": "1.21.10",
+  "minecraft:tree_feature": {
+    "description": { "identifier": "endx:voidwood_giant_tree" },
+    "base_block": ["endx:end_moss"],
+    "may_grow_on": ["endx:end_moss", "minecraft:end_stone"],
+    "may_replace": ["minecraft:air", "endx:voidwood_leaves", "endx:void_vine"],
+    "may_grow_through": ["endx:end_moss", "endx:voidwood_leaves", "endx:void_vine"],
+    "mega_trunk": {
+      "trunk_width": 2,
+      "trunk_height": { "base": 14, "intervals": [6, 12] },
+      "trunk_block": "endx:voidwood_log",
+      "trunk_decoration": {
+        "decoration_chance": { "numerator": 1, "denominator": 3 },
+        "decoration_block": "endx:void_vine",
+        "num_steps": 3,
+        "step_direction": "down"
+      },
+      "branches": {
+        "branch_length": 5,
+        "branch_slope": 0.4,
+        "branch_interval": { "range_min": 3, "range_max": 5 },
+        "branch_altitude_factor": { "min": 0.45, "max": 0.9 },
+        "branch_canopy": {
+          "mega_canopy": {
+            "canopy_height": 2,
+            "base_radius": 2,
+            "simplify_canopy": true,
+            "leaf_block": "endx:voidwood_leaves"
+          }
+        }
+      }
+    },
+    "mega_canopy": {
+      "canopy_height": 4,
+      "base_radius": 3,
+      "core_width": 2,
+      "leaf_block": "endx:voidwood_leaves"
+    }
+  }
+}

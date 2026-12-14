@@ -1,0 +1,54 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ocean:customer",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "look0": "textures/ocean/entity/customer_0",
+        "look1": "textures/ocean/entity/customer_1",
+        "look2": "textures/ocean/entity/customer_2",
+        "look3": "textures/ocean/entity/customer_3",
+        "look4": "textures/ocean/entity/customer_4",
+        "look5": "textures/ocean/entity/customer_5",
+        "look6": "textures/ocean/entity/customer_6",
+        "look7": "textures/ocean/entity/customer_7",
+        "look8": "textures/ocean/entity/customer_8",
+        "look9": "textures/ocean/entity/customer_9",
+        "look10": "textures/ocean/entity/customer_10",
+        "look11": "textures/ocean/entity/customer_11"
+      },
+      "geometry": {
+        "default": "geometry.ocean.customer"
+      },
+      "render_controllers": [
+        "controller.render.ocean.customer"
+      ],
+      "animations": {
+        "grow": "animation.ocean.customer.grow",
+        "propeller": "animation.ocean.customer.propeller",
+        "stand": "animation.ocean.customer.stand",
+        "walk": "animation.ocean.customer.walk",
+        "seated": "animation.ocean.customer.seated",
+        "sit": "animation.ocean.customer.sit",
+        "eat": "animation.ocean.customer.eat",
+        "happy": "animation.ocean.customer.happy",
+        "sad": "animation.ocean.customer.sad",
+        "moves": "controller.animation.ocean.customer"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.size = (q.property('ocean:look') == 8 || q.property('ocean:look') == 10) ? 0.72 : 1.0;",
+          "v.lift = (q.property('ocean:look') == 8 || q.property('ocean:look') == 10) ? 3.4 : 0.0;"
+        ],
+        "animate": [
+          "grow",
+          "propeller",
+          "moves"
+        ]
+      }
+    }
+  }
+}

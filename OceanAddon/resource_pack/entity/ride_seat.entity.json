@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ocean:ride_seat",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/ocean/entity/rocking_whale"
+      },
+      "geometry": {
+        "default": "geometry.ocean.ride_seat"
+      },
+      "render_controllers": [
+        "controller.render.ocean.ride"
+      ]
+    }
+  }
+}

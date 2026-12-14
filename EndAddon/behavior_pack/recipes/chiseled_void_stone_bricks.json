@@ -1,0 +1,11 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": { "identifier": "endx:chiseled_void_stone_bricks" },
+    "tags": ["crafting_table"],
+    "unlock": [{ "item": "endx:void_stone_bricks" }],
+    "pattern": ["#", "#"],
+    "key": { "#": { "item": "endx:void_stone_bricks" } },
+    "result": { "item": "endx:chiseled_void_stone_bricks", "count": 1 }
+  }
+}

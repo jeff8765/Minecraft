@@ -1,0 +1,65 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "ocean:harpoon_bolt",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "runtime_identifier": "minecraft:snowball"
+    },
+    "component_groups": {
+      "ocean:gone": {
+        "minecraft:instant_despawn": {}
+      }
+    },
+    "components": {
+      "minecraft:collision_box": {
+        "width": 0.25,
+        "height": 0.25
+      },
+      "minecraft:physics": {},
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": false
+      },
+      "minecraft:dimension_bound": {},
+      "minecraft:projectile": {
+        "anchor": 1,
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "power": 2.2,
+        "gravity": 0.02,
+        "inertia": 0.995,
+        "liquid_inertia": 0.97,
+        "uncertainty_base": 0,
+        "uncertainty_multiplier": 0,
+        "should_bounce": false,
+        "multiple_targets": false,
+        "hit_sound": "item.trident.hit",
+        "hit_ground_sound": "item.trident.hit_ground",
+        "on_hit": {
+          "remove_on_hit": {}
+        }
+      },
+      "minecraft:timer": {
+        "time": 5.0,
+        "looping": false,
+        "time_down_event": {
+          "event": "ocean:gone"
+        }
+      }
+    },
+    "events": {
+      "ocean:gone": {
+        "add": {
+          "component_groups": [
+            "ocean:gone"
+          ]
+        }
+      }
+    }
+  }
+}

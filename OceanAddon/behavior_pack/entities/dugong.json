@@ -1,0 +1,190 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "ocean:dugong",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "properties": {
+        "ocean:friend": {
+          "type": "bool",
+          "default": false,
+          "client_sync": false
+        }
+      }
+    },
+    "component_groups": {
+      "ocean:scared": {
+        "minecraft:behavior.avoid_mob_type": {
+          "priority": 1,
+          "entity_types": [
+            {
+              "filters": {
+                "test": "is_family",
+                "subject": "other",
+                "value": "player"
+              },
+              "max_dist": 10,
+              "walk_speed_multiplier": 1.4,
+              "sprint_speed_multiplier": 1.6
+            }
+          ]
+        },
+        "minecraft:timer": {
+          "time": 5,
+          "looping": false,
+          "time_down_event": {
+            "event": "ocean:calm"
+          }
+        }
+      },
+      "ocean:befriended": {
+        "minecraft:persistent": {}
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "ocean_friend",
+          "ocean_dugong",
+          "mob"
+        ]
+      },
+      "minecraft:collision_box": {
+        "width": 1.1,
+        "height": 0.7
+      },
+      "minecraft:health": {
+        "value": 10,
+        "max": 10
+      },
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "cause": "void",
+            "deals_damage": "yes"
+          },
+          {
+            "cause": "all",
+            "deals_damage": "no",
+            "on_damage": {
+              "event": "ocean:scared",
+              "target": "self"
+            }
+          }
+        ]
+      },
+      "minecraft:breathable": {
+        "breathes_air": true,
+        "breathes_water": true,
+        "suffocate_time": 0,
+        "total_supply": 15
+      },
+      "minecraft:nameable": {},
+      "minecraft:loot": {
+        "table": "loot_tables/empty.json"
+      },
+      "minecraft:pushable": {
+        "is_pushable": true,
+        "is_pushable_by_piston": true
+      },
+      "minecraft:despawn": {
+        "filters": {
+          "all_of": [
+            {
+              "test": "is_persistent",
+              "value": false
+            },
+            {
+              "test": "distance_to_nearest_player",
+              "operator": ">",
+              "value": 54
+            }
+          ]
+        }
+      },
+      "minecraft:conditional_bandwidth_optimization": {},
+      "minecraft:behavior.look_at_player": {
+        "priority": 8,
+        "look_distance": 8,
+        "probability": 0.05
+      },
+      "minecraft:interact": {
+        "interactions": [
+          {
+            "on_interact": {
+              "filters": {
+                "test": "is_family",
+                "subject": "other",
+                "value": "player"
+              },
+              "event": "ocean:friend_tapped",
+              "target": "self"
+            },
+            "interact_text": "action.ocean.feed",
+            "swing": true
+          }
+        ]
+      },
+      "minecraft:movement": {
+        "value": 0.1
+      },
+      "minecraft:underwater_movement": {
+        "value": 0.05
+      },
+      "minecraft:navigation.generic": {
+        "can_breach": true,
+        "can_walk": false,
+        "can_path_over_water": false,
+        "can_sink": false,
+        "can_swim": true,
+        "is_amphibious": false
+      },
+      "minecraft:movement.sway": {
+        "sway_amplitude": 0
+      },
+      "minecraft:physics": {
+        "has_gravity": false
+      },
+      "minecraft:behavior.random_swim": {
+        "priority": 3,
+        "speed_multiplier": 1.0,
+        "xz_dist": 10,
+        "y_dist": 3,
+        "interval": 20
+      },
+      "minecraft:behavior.swim_idle": {
+        "priority": 5,
+        "idle_time": 8,
+        "success_rate": 0.2
+      }
+    },
+    "events": {
+      "ocean:friend_tapped": {},
+      "ocean:befriended": {
+        "add": {
+          "component_groups": [
+            "ocean:befriended"
+          ]
+        },
+        "set_property": {
+          "ocean:friend": true
+        }
+      },
+      "ocean:scared": {
+        "add": {
+          "component_groups": [
+            "ocean:scared"
+          ]
+        }
+      },
+      "ocean:calm": {
+        "remove": {
+          "component_groups": [
+            "ocean:scared"
+          ]
+        }
+      }
+    }
+  }
+}

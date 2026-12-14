@@ -1,0 +1,33 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "endx:shield_from_voidwood"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "endx:voidwood_planks"
+      }
+    ],
+    "pattern": [
+      "#I#",
+      "###",
+      " # "
+    ],
+    "key": {
+      "#": {
+        "item": "endx:voidwood_planks"
+      },
+      "I": {
+        "item": "minecraft:iron_ingot"
+      }
+    },
+    "result": {
+      "item": "minecraft:shield",
+      "count": 1
+    }
+  }
+}

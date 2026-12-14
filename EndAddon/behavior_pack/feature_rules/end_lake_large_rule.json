@@ -1,0 +1,42 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:feature_rules": {
+    "description": {
+      "identifier": "endx:end_lake_large_rule",
+      "places_feature": "endx:end_lake_large"
+    },
+    "conditions": {
+      "placement_pass": "after_surface_pass",
+      "minecraft:biome_filter": [
+        {
+          "test": "has_biome_tag",
+          "operator": "==",
+          "value": "the_end"
+        }
+      ]
+    },
+    "distribution": {
+      "iterations": 1,
+      "scatter_chance": {
+        "numerator": 1,
+        "denominator": 4
+      },
+      "coordinate_eval_order": "xzy",
+      "x": {
+        "distribution": "uniform",
+        "extent": [
+          0,
+          16
+        ]
+      },
+      "z": {
+        "distribution": "uniform",
+        "extent": [
+          0,
+          16
+        ]
+      },
+      "y": "t.ci = math.floor((variable.worldx - 72) / 320); t.cj = math.floor((variable.worldz - 72) / 320); t.a = math.mod(math.mod(t.ci, 512) + 512, 512); t.b = math.mod(math.mod(t.cj, 512) + 512, 512); t.h1 = math.mod(t.a * 193 + t.b * 389 + 94, 509); t.h2 = math.mod(t.h1 * t.h1 + t.a * 53 + t.b * 29, 499); t.h3 = math.mod(t.h2 * t.h2 + t.h1 * 11 + 5, 487); t.h4 = math.mod(t.h3 * t.h3 + t.h2 * 3 + 7, 479); t.lng = math.mod(t.h2, 81) - 40; t.sht = math.mod(t.h4, 17) - 8; t.odd = math.mod(t.h1, 2); t.mx = t.ci * 320 + 232 + (t.odd ? t.lng : t.sht); t.mz = t.cj * 320 + 232 + (t.odd ? t.sht : t.lng); t.here = (t.h3 < 365 && (math.abs(t.mx) > 760 || math.abs(t.mz) > 760)); t.endx_no_mountain = (t.here == 0 || math.pow(variable.worldx - t.mx, 2) + math.pow(variable.worldz - t.mz, 2) > 8464); return (t.endx_no_mountain && (math.abs(variable.worldx) > 600 || math.abs(variable.worldz) > 600) && math.abs(query.heightmap(variable.worldx + 11, variable.worldz + 0) - query.heightmap(variable.worldx, variable.worldz)) <= 1 && math.abs(query.heightmap(variable.worldx + -11, variable.worldz + 0) - query.heightmap(variable.worldx, variable.worldz)) <= 1 && math.abs(query.heightmap(variable.worldx + 0, variable.worldz + 11) - query.heightmap(variable.worldx, variable.worldz)) <= 1 && math.abs(query.heightmap(variable.worldx + 0, variable.worldz + -11) - query.heightmap(variable.worldx, variable.worldz)) <= 1 && math.abs(query.heightmap(variable.worldx + 8, variable.worldz + 8) - query.heightmap(variable.worldx, variable.worldz)) <= 1 && math.abs(query.heightmap(variable.worldx + 8, variable.worldz + -8) - query.heightmap(variable.worldx, variable.worldz)) <= 1 && math.abs(query.heightmap(variable.worldx + -8, variable.worldz + 8) - query.heightmap(variable.worldx, variable.worldz)) <= 1 && math.abs(query.heightmap(variable.worldx + -8, variable.worldz + -8) - query.heightmap(variable.worldx, variable.worldz)) <= 1 && math.abs(query.heightmap(variable.worldx + 6, variable.worldz + 0) - query.heightmap(variable.worldx, variable.worldz)) <= 1 && math.abs(query.heightmap(variable.worldx + -6, variable.worldz + 0) - query.heightmap(variable.worldx, variable.worldz)) <= 1 && math.abs(query.heightmap(variable.worldx + 0, variable.worldz + 6) - query.heightmap(variable.worldx, variable.worldz)) <= 1 && math.abs(query.heightmap(variable.worldx + 0, variable.worldz + -6) - query.heightmap(variable.worldx, variable.worldz)) <= 1) ? query.heightmap(variable.worldx, variable.worldz) - 7 : 250;"
+    }
+  }
+}

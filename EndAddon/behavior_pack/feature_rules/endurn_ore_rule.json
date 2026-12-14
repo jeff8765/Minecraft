@@ -1,0 +1,23 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:feature_rules": {
+    "description": {
+      "identifier": "endx:endurn_ore_rule",
+      "places_feature": "endx:endurn_ore_scatter"
+    },
+    "conditions": {
+      "placement_pass": "underground_pass",
+      "minecraft:biome_filter": [
+        { "test": "has_biome_tag", "operator": "==", "value": "the_end" }
+      ]
+    },
+    "distribution": {
+      "iterations": 1,
+      "scatter_chance": { "numerator": 1, "denominator": 2 },
+      "coordinate_eval_order": "xzy",
+      "x": { "distribution": "uniform", "extent": [2, 14] },
+      "z": { "distribution": "uniform", "extent": [2, 14] },
+      "y": "(math.abs(variable.worldx) > 600 || math.abs(variable.worldz) > 600) ? query.heightmap(variable.worldx, variable.worldz) : 250"
+    }
+  }
+}

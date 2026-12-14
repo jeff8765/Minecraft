@@ -1,0 +1,12 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:snap_to_surface_feature": {
+    "description": {
+      "identifier": "endx:end_village_snap_house_a0"
+    },
+    "feature_to_snap": "endx:end_village_pick_house_a0",
+    "vertical_search_range": 14,
+    "surface": "floor",
+    "embed_in_surface": true
+  }
+}

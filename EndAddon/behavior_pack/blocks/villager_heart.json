@@ -1,0 +1,20 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:block": {
+    "description": {
+      "identifier": "endx:villager_heart",
+      "menu_category": { "category": "none" }
+    },
+    "components": {
+      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:material_instances": { "*": { "texture": "endx_endurn_bricks" } },
+      "minecraft:destructible_by_mining": { "seconds_to_destroy": 2.5 },
+      "minecraft:loot": "loot_tables/blocks/endurn_bricks.json",
+      "minecraft:map_color": "#286eeb",
+      "minecraft:tick": { "interval_range": [20, 40], "looping": true },
+      "endx:village_heart": {},
+      "tag:stone": {},
+      "tag:minecraft:is_pickaxe_item_destructible": {}
+    }
+  }
+}

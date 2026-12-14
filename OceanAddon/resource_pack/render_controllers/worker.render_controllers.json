@@ -1,0 +1,89 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.ocean.worker": {
+      "arrays": {
+        "textures": {
+          "Array.skins": [
+            "Texture.look0",
+            "Texture.look1",
+            "Texture.look2",
+            "Texture.look3",
+            "Texture.look4",
+            "Texture.look5",
+            "Texture.look6",
+            "Texture.look7"
+          ]
+        }
+      },
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.skins[q.property('ocean:look')]"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "hat_souwester": "q.property('ocean:look') == 0 || q.property('ocean:look') == 5"
+        },
+        {
+          "hat_captain": "q.property('ocean:look') == 2 || q.property('ocean:look') == 7"
+        },
+        {
+          "hat_beanie": "q.property('ocean:look') == 3 || q.property('ocean:look') == 4"
+        },
+        {
+          "hat_sailor": "q.property('ocean:look') == 1"
+        },
+        {
+          "hat_straw": "q.property('ocean:look') == 6"
+        },
+        {
+          "beard": "q.property('ocean:look') == 2 || q.property('ocean:look') == 4"
+        },
+        {
+          "ponytail": "q.property('ocean:look') == 5 || q.property('ocean:look') == 6 || q.property('ocean:look') == 7"
+        },
+        {
+          "coat_skirt": "q.property('ocean:look') == 0 || q.property('ocean:look') == 2 || q.property('ocean:look') == 5 || q.property('ocean:look') == 7"
+        },
+        {
+          "rod": "q.property('ocean:tool') == 0"
+        },
+        {
+          "line": "q.property('ocean:tool') == 0 && q.property('ocean:mode') == 1"
+        },
+        {
+          "bobber": "q.property('ocean:tool') == 0 && q.property('ocean:mode') == 1"
+        },
+        {
+          "fish": "q.property('ocean:tool') == 0 && q.property('ocean:mode') == 2"
+        },
+        {
+          "harpoon": "q.property('ocean:tool') == 1"
+        },
+        {
+          "speared": "q.property('ocean:tool') == 1 && q.property('ocean:mode') == 2"
+        },
+        {
+          "rope": "q.property('ocean:tool') == 2 && (q.property('ocean:mode') == 1 || q.property('ocean:mode') == 2)"
+        },
+        {
+          "buoy": "q.property('ocean:tool') == 2 && q.property('ocean:mode') == 1"
+        },
+        {
+          "pot": "q.property('ocean:tool') == 2 && q.property('ocean:mode') == 2"
+        },
+        {
+          "pot_carry": "q.property('ocean:tool') == 2 && !(q.property('ocean:mode') == 1) && !(q.property('ocean:mode') == 2)"
+        }
+      ]
+    }
+  }
+}

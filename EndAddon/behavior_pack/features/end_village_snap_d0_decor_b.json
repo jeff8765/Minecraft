@@ -1,0 +1,12 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:snap_to_surface_feature": {
+    "description": {
+      "identifier": "endx:end_village_snap_d0_decor_b"
+    },
+    "feature_to_snap": "endx:end_village_pick_d0_decor_b",
+    "vertical_search_range": 14,
+    "surface": "floor",
+    "embed_in_surface": true
+  }
+}

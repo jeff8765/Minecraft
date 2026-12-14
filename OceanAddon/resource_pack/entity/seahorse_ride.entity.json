@@ -1,0 +1,31 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ocean:seahorse_ride",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "c0": "textures/ocean/entity/seahorse_ride_0",
+        "c1": "textures/ocean/entity/seahorse_ride_1",
+        "c2": "textures/ocean/entity/seahorse_ride_2",
+        "c3": "textures/ocean/entity/seahorse_ride_3"
+      },
+      "geometry": {
+        "default": "geometry.ocean.seahorse_ride"
+      },
+      "render_controllers": [
+        "controller.render.ocean.seahorse_ride"
+      ],
+      "animations": {
+        "alive": "animation.ocean.seahorse_ride.alive"
+      },
+      "scripts": {
+        "animate": [
+          "alive"
+        ]
+      }
+    }
+  }
+}

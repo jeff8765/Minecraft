@@ -1,0 +1,37 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ants:bedbug",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/ants/bedbug"
+      },
+      "geometry": {
+        "default": "geometry.ants.bedbug"
+      },
+      "spawn_egg": {
+        "base_color": "#8a3b22",
+        "overlay_color": "#e8c39e"
+      },
+      "scripts": {
+        "animate": [
+          "look",
+          "moves"
+        ]
+      },
+      "animations": {
+        "idle": "animation.ants.bedbug.idle",
+        "walk": "animation.ants.bedbug.walk",
+        "look": "animation.ants.bedbug.look",
+        "bite": "animation.ants.bedbug.bite",
+        "moves": "controller.animation.ants.bedbug"
+      },
+      "render_controllers": [
+        "controller.render.ants.bedbug"
+      ]
+    }
+  }
+}

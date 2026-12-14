@@ -1,0 +1,85 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.ocean.boat": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ]
+    },
+    "controller.render.ocean.old_boat": {
+      "geometry": "Geometry.default",
+      "arrays": {
+        "textures": {
+          "Array.skins": [
+            "Texture.default",
+            "Texture.clean"
+          ]
+        }
+      },
+      "textures": [
+        "Array.skins[q.property('ocean:level') >= 5 ? 1 : 0]"
+      ],
+      "materials": [
+        {
+          "*": "Material.default"
+        },
+        {
+          "lamp_on": "Material.glow"
+        }
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "lantern": "q.property('ocean:level') <= 2"
+        },
+        {
+          "lamp": "q.property('ocean:level') >= 3"
+        },
+        {
+          "lamp_off": "q.property('ocean:level') >= 3 && !q.property('ocean:lamp')"
+        },
+        {
+          "lamp_on": "q.property('ocean:level') >= 3 && q.property('ocean:lamp')"
+        },
+        {
+          "motor_rust": "q.property('ocean:level') >= 2 && q.property('ocean:level') <= 3"
+        },
+        {
+          "prop_rust": "q.property('ocean:level') >= 2 && q.property('ocean:level') <= 3"
+        },
+        {
+          "motor_clean": "q.property('ocean:level') >= 4 && q.property('ocean:level') <= 5"
+        },
+        {
+          "prop_clean": "q.property('ocean:level') >= 4 && q.property('ocean:level') <= 5"
+        },
+        {
+          "motor_l": "q.property('ocean:level') >= 6"
+        },
+        {
+          "prop_l": "q.property('ocean:level') >= 6"
+        },
+        {
+          "motor_r": "q.property('ocean:level') >= 6"
+        },
+        {
+          "prop_r": "q.property('ocean:level') >= 6"
+        },
+        {
+          "boom": "q.property('ocean:level') >= 6"
+        },
+        {
+          "net": "q.property('ocean:level') >= 6"
+        }
+      ]
+    }
+  }
+}

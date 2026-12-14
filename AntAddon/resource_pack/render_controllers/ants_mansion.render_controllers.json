@@ -1,0 +1,49 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.ants.rich_guy": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ]
+    },
+    "controller.render.ants.butler": {
+      "arrays": {
+        "textures": {
+          "Array.skins": [
+            "Texture.butler",
+            "Texture.guard"
+          ]
+        }
+      },
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.skins[q.variant]"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "tray": "q.variant == 0"
+        },
+        {
+          "torch": "q.variant == 1"
+        },
+        {
+          "cap": "q.variant == 1"
+        }
+      ]
+    }
+  }
+}

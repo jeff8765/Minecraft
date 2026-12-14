@@ -1,0 +1,15 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "End Adventures WATER TEST helper (server tests only)",
+    "description": "Looks at End lakes for tools/test_water.py. Don't add this to a real world.",
+    "uuid": "76de3197-8a02-4485-b5db-f9c8aba9a8c3",
+    "version": [1, 0, 0],
+    "min_engine_version": [1, 21, 90]
+  },
+  "modules": [
+    { "type": "script", "language": "javascript", "uuid": "53217c35-de14-48aa-990e-8f8bbc076c97",
+      "version": [1, 0, 0], "entry": "scripts/water_test.js" }
+  ],
+  "dependencies": [ { "module_name": "@minecraft/server", "version": "2.0.0" } ]
+}

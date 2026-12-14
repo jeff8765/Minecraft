@@ -1,0 +1,32 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ocean:sea_urchin",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/ocean/entity/sea_urchin"
+      },
+      "geometry": {
+        "default": "geometry.ocean.sea_urchin"
+      },
+      "render_controllers": [
+        "controller.render.ocean.swimmer"
+      ],
+      "animations": {
+        "wiggle": "animation.ocean.sea_urchin.wiggle"
+      },
+      "scripts": {
+        "animate": [
+          "wiggle"
+        ]
+      },
+      "spawn_egg": {
+        "base_color": "#5a2a6a",
+        "overlay_color": "#None"
+      }
+    }
+  }
+}

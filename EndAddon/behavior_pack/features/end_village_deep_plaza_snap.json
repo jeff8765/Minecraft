@@ -1,0 +1,12 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:snap_to_surface_feature": {
+    "description": {
+      "identifier": "endx:end_village_deep_plaza_snap"
+    },
+    "feature_to_snap": "endx:end_village_deep_plaza",
+    "vertical_search_range": 8,
+    "surface": "floor",
+    "embed_in_surface": true
+  }
+}

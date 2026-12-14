@@ -1,0 +1,18 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "End Adventures ENDERITE TEST helper (server tests only)",
+    "description": "Puts a simulated player in The End to try the Enderite gear for tools/test_enderite.py. Needs the Beta APIs experiment. Don't add this to a real world.",
+    "uuid": "9f586b6d-3c93-4798-b57b-240939d78c3e",
+    "version": [1, 0, 0],
+    "min_engine_version": [1, 21, 90]
+  },
+  "modules": [
+    { "type": "script", "language": "javascript", "uuid": "cc0f72be-73b2-477d-ae55-795d740556a6",
+      "version": [1, 0, 0], "entry": "scripts/enderite_test.js" }
+  ],
+  "dependencies": [
+    { "module_name": "@minecraft/server", "version": "2.12.0-beta" },
+    { "module_name": "@minecraft/server-gametest", "version": "1.0.0-beta" }
+  ]
+}

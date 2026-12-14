@@ -1,0 +1,22 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:feature_rules": {
+    "description": {
+      "identifier": "endx:end_plains_rule",
+      "places_feature": "endx:end_plains_patch"
+    },
+    "conditions": {
+      "placement_pass": "after_surface_pass",
+      "minecraft:biome_filter": [
+        { "test": "has_biome_tag", "operator": "==", "value": "the_end" }
+      ]
+    },
+    "distribution": {
+      "iterations": "(math.sin(variable.originx * 0.46 + 95) + math.sin(variable.originz * 0.51 + 115) + math.sin((variable.originx + variable.originz) * 0.6 + 265) + math.sin((variable.originx - variable.originz) * 0.45 + 75) > 0.9) ? 3 : 0",
+      "coordinate_eval_order": "xzy",
+      "x": { "distribution": "uniform", "extent": [0, 16] },
+      "z": { "distribution": "uniform", "extent": [0, 16] },
+      "y": "(math.abs(variable.worldx) > 624 || math.abs(variable.worldz) > 624) ? (query.heightmap(variable.worldx, variable.worldz) > 10 ? query.heightmap(variable.worldx, variable.worldz) : 62) : 250"
+    }
+  }
+}

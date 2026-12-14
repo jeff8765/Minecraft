@@ -1,0 +1,32 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ocean:scallop",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/ocean/entity/scallop"
+      },
+      "geometry": {
+        "default": "geometry.ocean.scallop"
+      },
+      "render_controllers": [
+        "controller.render.ocean.swimmer"
+      ],
+      "animations": {
+        "clap": "animation.ocean.scallop.clap"
+      },
+      "scripts": {
+        "animate": [
+          "clap"
+        ]
+      },
+      "spawn_egg": {
+        "base_color": "#f2a06a",
+        "overlay_color": "#c86a3a"
+      }
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:block": {
+    "description": {
+      "identifier": "ants:acid_sprayer",
+      "menu_category": {
+        "category": "none"
+      }
+    },
+    "components": {
+      "minecraft:geometry": "geometry.ants.block.acid_sprayer",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "ants_acid_sprayer",
+          "render_method": "alpha_test"
+        }
+      },
+      "minecraft:collision_box": {
+        "origin": [
+          -5.0,
+          0.0,
+          -5.0
+        ],
+        "size": [
+          10.0,
+          13.0,
+          10.0
+        ]
+      },
+      "minecraft:selection_box": {
+        "origin": [
+          -5.0,
+          0.0,
+          -5.0
+        ],
+        "size": [
+          10.0,
+          13.0,
+          10.0
+        ]
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:destructible_by_mining": false,
+      "minecraft:light_emission": 6,
+      "minecraft:destructible_by_explosion": false,
+      "minecraft:loot": "loot_tables/ants/empty.json"
+    }
+  }
+}

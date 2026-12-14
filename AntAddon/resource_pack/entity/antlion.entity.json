@@ -1,0 +1,32 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ants:antlion",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/ants/antlion"
+      },
+      "geometry": {
+        "default": "geometry.ants.antlion"
+      },
+      "animations": {
+        "idle": "animation.ants.antlion.idle",
+        "look": "animation.ants.antlion.look",
+        "bite": "animation.ants.antlion.bite",
+        "moves": "controller.animation.ants.antlion"
+      },
+      "scripts": {
+        "animate": [
+          "look",
+          "moves"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.ants.antlion"
+      ]
+    }
+  }
+}

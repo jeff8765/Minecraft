@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ants:bee",
+      "materials": {
+        "default": "entity_alphatest",
+        "wings": "entity_alphablend"
+      },
+      "textures": {
+        "default": "textures/ants/bee",
+        "angry": "textures/ants/bee_angry"
+      },
+      "geometry": {
+        "default": "geometry.ants.bee"
+      },
+      "spawn_egg": {
+        "base_color": "#f2bd1d",
+        "overlay_color": "#2a1d12"
+      },
+      "scripts": {
+        "animate": [
+          "look",
+          "moves"
+        ]
+      },
+      "animations": {
+        "fly": "animation.ants.bee.fly",
+        "look": "animation.ants.bee.look",
+        "angry": "animation.ants.bee.angry",
+        "tired": "animation.ants.bee.tired",
+        "sting": "animation.ants.bee.sting",
+        "moves": "controller.animation.ants.bee"
+      },
+      "render_controllers": [
+        "controller.render.ants.bee"
+      ]
+    }
+  }
+}

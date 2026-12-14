@@ -1,0 +1,15 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ocean:fish_catch",
+      "menu_category": {
+        "category": "none"
+      }
+    },
+    "components": {
+      "minecraft:icon": "ocean_fish_catch",
+      "minecraft:max_stack_size": 64
+    }
+  }
+}

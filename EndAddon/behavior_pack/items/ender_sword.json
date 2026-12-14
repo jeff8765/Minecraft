@@ -1,0 +1,22 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:item": {
+    "description": {
+      "identifier": "endx:ender_sword",
+      "menu_category": {
+        "category": "equipment",
+        "group": "minecraft:itemGroup.name.sword"
+      }
+    },
+    "components": {
+      "minecraft:display_name": { "value": "Ender Sword" },
+      "minecraft:icon": "endx_ender_sword",
+      "minecraft:max_stack_size": 1,
+      "minecraft:hand_equipped": true,
+      "minecraft:damage": 9,
+      "minecraft:durability": { "max_durability": 2000 },
+      "minecraft:enchantable": { "slot": "sword", "value": 15 },
+      "minecraft:can_destroy_in_creative": false
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:feature_rules": {
+    "description": {
+      "identifier": "endx:end_mountain_rule",
+      "places_feature": "endx:end_mountain_chunk"
+    },
+    "conditions": {
+      "placement_pass": "first_pass",
+      "minecraft:biome_filter": [
+        {
+          "test": "has_biome_tag",
+          "operator": "==",
+          "value": "the_end"
+        }
+      ]
+    },
+    "distribution": {
+      "iterations": "t.ci = math.floor(((variable.originx + 8) - 72) / 320); t.cj = math.floor(((variable.originz + 8) - 72) / 320); t.a = math.mod(math.mod(t.ci, 512) + 512, 512); t.b = math.mod(math.mod(t.cj, 512) + 512, 512); t.h1 = math.mod(t.a * 193 + t.b * 389 + 94, 509); t.h2 = math.mod(t.h1 * t.h1 + t.a * 53 + t.b * 29, 499); t.h3 = math.mod(t.h2 * t.h2 + t.h1 * 11 + 5, 487); t.h4 = math.mod(t.h3 * t.h3 + t.h2 * 3 + 7, 479); t.lng = math.mod(t.h2, 81) - 40; t.sht = math.mod(t.h4, 17) - 8; t.odd = math.mod(t.h1, 2); t.mx = t.ci * 320 + 232 + (t.odd ? t.lng : t.sht); t.mz = t.cj * 320 + 232 + (t.odd ? t.sht : t.lng); t.here = (t.h3 < 365 && (math.abs(t.mx) > 760 || math.abs(t.mz) > 760)); t.near = (t.here && math.abs(variable.originx + 8 - t.mx) < 104 && math.abs(variable.originz + 8 - t.mz) < 104); return t.near ? 9 : 0;",
+      "coordinate_eval_order": "xzy",
+      "x": {
+        "distribution": "fixed_grid",
+        "extent": [
+          -16,
+          31
+        ],
+        "step_size": 16
+      },
+      "z": {
+        "distribution": "fixed_grid",
+        "extent": [
+          -16,
+          31
+        ],
+        "step_size": 16
+      },
+      "y": 0
+    }
+  }
+}

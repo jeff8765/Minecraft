@@ -1,0 +1,11 @@
+{
+  "format_version": "1.21.10",
+  "minecraft:single_block_feature": {
+    "description": { "identifier": "endx:tall_end_grass_single" },
+    "places_block": "endx:tall_end_grass",
+    "enforce_placement_rules": false,
+    "enforce_survivability_rules": false,
+    "may_attach_to": { "bottom": ["endx:end_grass"] },
+    "may_replace": ["minecraft:air"]
+  }
+}

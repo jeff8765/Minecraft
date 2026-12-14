@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:weighted_random_feature": {
+    "description": {
+      "identifier": "endx:end_village_pick_d3_decor_d"
+    },
+    "features": [
+      [
+        "endx:end_village_lamp_random",
+        3
+      ],
+      [
+        "endx:end_village_moss_patch_random",
+        2
+      ]
+    ]
+  }
+}

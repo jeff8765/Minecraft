@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Ant Colony (Resources)",
+    "description": "Ant models and pictures for Ant Colony",
+    "uuid": "ff4d1b79-f34c-45c8-be21-60271c0d0abf",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      100
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "69249453-e7ef-4d83-a0ee-14b21bc8accb",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

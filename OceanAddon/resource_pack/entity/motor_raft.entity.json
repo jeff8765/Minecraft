@@ -1,0 +1,32 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ocean:motor_raft",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/ocean/entity/motor_raft"
+      },
+      "geometry": {
+        "default": "geometry.ocean.motor_raft"
+      },
+      "render_controllers": [
+        "controller.render.ocean.boat"
+      ],
+      "animations": {
+        "motor": "animation.ocean.motor_raft.motor"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.row = math.clamp(q.ground_speed / 3.0, 0, 1);",
+          "v.run = q.ground_speed > 0.4 ? 1 : 0;"
+        ],
+        "animate": [
+          "motor"
+        ]
+      }
+    }
+  }
+}

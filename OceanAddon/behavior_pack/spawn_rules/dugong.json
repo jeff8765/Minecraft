@@ -1,0 +1,52 @@
+{
+  "format_version": "1.8.0",
+  "minecraft:spawn_rules": {
+    "description": {
+      "identifier": "ocean:dugong",
+      "population_control": "animal"
+    },
+    "conditions": [
+      {
+        "minecraft:weight": {
+          "default": 4
+        },
+        "minecraft:herd": {
+          "min_size": 1,
+          "max_size": 2
+        },
+        "minecraft:density_limit": {
+          "surface": 2,
+          "underground": 2
+        },
+        "minecraft:biome_filter": {
+          "all_of": [
+            {
+              "test": "has_biome_tag",
+              "operator": "==",
+              "value": "ocean"
+            },
+            {
+              "any_of": [
+                {
+                  "test": "has_biome_tag",
+                  "operator": "==",
+                  "value": "warm"
+                },
+                {
+                  "test": "has_biome_tag",
+                  "operator": "==",
+                  "value": "lukewarm"
+                }
+              ]
+            }
+          ]
+        },
+        "minecraft:spawns_underwater": {},
+        "minecraft:height_filter": {
+          "min": 50,
+          "max": 64
+        }
+      }
+    ]
+  }
+}

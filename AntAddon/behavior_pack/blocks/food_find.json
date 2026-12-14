@@ -1,0 +1,84 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:block": {
+    "description": {
+      "identifier": "ants:food_find",
+      "menu_category": {
+        "category": "nature"
+      },
+      "states": {
+        "ants:kind": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    "components": {
+      "minecraft:geometry": "geometry.ants.block.food_find",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "ants_food_find",
+          "render_method": "alpha_test"
+        }
+      },
+      "minecraft:collision_box": false,
+      "minecraft:selection_box": {
+        "origin": [
+          -3,
+          0.0,
+          -3
+        ],
+        "size": [
+          6,
+          3.0,
+          6
+        ]
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0.6
+      },
+      "minecraft:loot": "loot_tables/ants/empty.json"
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('ants:kind') == 1",
+        "components": {
+          "minecraft:geometry": "geometry.ants.block.food_find_1",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "ants_food_find_1",
+              "render_method": "alpha_test"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('ants:kind') == 2",
+        "components": {
+          "minecraft:geometry": "geometry.ants.block.food_find_2",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "ants_food_find_2",
+              "render_method": "alpha_test"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('ants:kind') == 3",
+        "components": {
+          "minecraft:geometry": "geometry.ants.block.food_find_3",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "ants_food_find_3",
+              "render_method": "alpha_test"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

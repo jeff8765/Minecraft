@@ -1,0 +1,38 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:feature_rules": {
+    "description": {
+      "identifier": "endx:end_mountain_ore_rule",
+      "places_feature": "endx:endurn_ore_vein"
+    },
+    "conditions": {
+      "placement_pass": "underground_pass",
+      "minecraft:biome_filter": [
+        {
+          "test": "has_biome_tag",
+          "operator": "==",
+          "value": "the_end"
+        }
+      ]
+    },
+    "distribution": {
+      "iterations": "t.ci = math.floor(((variable.originx + 8) - 72) / 320); t.cj = math.floor(((variable.originz + 8) - 72) / 320); t.a = math.mod(math.mod(t.ci, 512) + 512, 512); t.b = math.mod(math.mod(t.cj, 512) + 512, 512); t.h1 = math.mod(t.a * 193 + t.b * 389 + 94, 509); t.h2 = math.mod(t.h1 * t.h1 + t.a * 53 + t.b * 29, 499); t.h3 = math.mod(t.h2 * t.h2 + t.h1 * 11 + 5, 487); t.h4 = math.mod(t.h3 * t.h3 + t.h2 * 3 + 7, 479); t.lng = math.mod(t.h2, 81) - 40; t.sht = math.mod(t.h4, 17) - 8; t.odd = math.mod(t.h1, 2); t.mx = t.ci * 320 + 232 + (t.odd ? t.lng : t.sht); t.mz = t.cj * 320 + 232 + (t.odd ? t.sht : t.lng); t.here = (t.h3 < 365 && (math.abs(t.mx) > 760 || math.abs(t.mz) > 760)); t.near = (t.here && math.abs(variable.originx + 8 - t.mx) < 88 && math.abs(variable.originz + 8 - t.mz) < 88); return t.near ? 1 : 0;",
+      "coordinate_eval_order": "xzy",
+      "x": {
+        "distribution": "uniform",
+        "extent": [
+          0,
+          16
+        ]
+      },
+      "z": {
+        "distribution": "uniform",
+        "extent": [
+          0,
+          16
+        ]
+      },
+      "y": "t.ci = math.floor((variable.worldx - 72) / 320); t.cj = math.floor((variable.worldz - 72) / 320); t.a = math.mod(math.mod(t.ci, 512) + 512, 512); t.b = math.mod(math.mod(t.cj, 512) + 512, 512); t.h1 = math.mod(t.a * 193 + t.b * 389 + 94, 509); t.h2 = math.mod(t.h1 * t.h1 + t.a * 53 + t.b * 29, 499); t.h3 = math.mod(t.h2 * t.h2 + t.h1 * 11 + 5, 487); t.h4 = math.mod(t.h3 * t.h3 + t.h2 * 3 + 7, 479); t.lng = math.mod(t.h2, 81) - 40; t.sht = math.mod(t.h4, 17) - 8; t.odd = math.mod(t.h1, 2); t.mx = t.ci * 320 + 232 + (t.odd ? t.lng : t.sht); t.mz = t.cj * 320 + 232 + (t.odd ? t.sht : t.lng); t.here = (t.h3 < 365 && (math.abs(t.mx) > 760 || math.abs(t.mz) > 760)); t.far = t.here ? math.sqrt(math.pow(variable.worldx - t.mx, 2) + math.pow(variable.worldz - t.mz, 2)) : 80; t.wx = variable.worldx + 4 * math.sin(variable.worldz * 6.5 + t.h1); t.wz = variable.worldz + 4 * math.sin(variable.worldx * 5.5 + t.h2); t.peak = 46 + math.mod(t.h1, 19); t.turn = math.mod(t.h2 * 7, 360); t.dx = t.wx - t.mx; t.dz = t.wz - t.mz; t.raw = t.peak - 0.95 * math.sqrt(t.dx * t.dx + t.dz * t.dz) * (1 + 0.16 * math.sin(3 * math.atan2(t.dz, t.dx) + t.turn)); t.ang = t.turn + 120 + math.mod(t.h3 + 37, 61) - 30; t.dist = 24 + math.mod(t.h4 + 53, 15); t.dx = t.wx - (t.mx + t.dist * math.cos(t.ang)); t.dz = t.wz - (t.mz + t.dist * math.sin(t.ang)); t.raw = math.max(t.raw, t.peak * (0.55 + 0.01 * math.mod(t.h1 + 29, 26)) - math.sqrt(t.dx * t.dx + t.dz * t.dz) * (1 + 0.14 * math.sin(2 * math.atan2(t.dz, t.dx) + t.h2 + 90))); t.ang = t.turn + 240 + math.mod(t.h3 + 74, 61) - 30; t.dist = 24 + math.mod(t.h4 + 106, 15); t.dx = t.wx - (t.mx + t.dist * math.cos(t.ang)); t.dz = t.wz - (t.mz + t.dist * math.sin(t.ang)); t.raw = math.max(t.raw, t.peak * (0.55 + 0.01 * math.mod(t.h1 + 58, 26)) - math.sqrt(t.dx * t.dx + t.dz * t.dz) * (1 + 0.14 * math.sin(2 * math.atan2(t.dz, t.dx) + t.h2 + 180))); t.ang = t.turn + 360 + math.mod(t.h3 + 111, 61) - 30; t.dist = 24 + math.mod(t.h4 + 159, 15); t.dx = t.wx - (t.mx + t.dist * math.cos(t.ang)); t.dz = t.wz - (t.mz + t.dist * math.sin(t.ang)); t.raw = math.max(t.raw, t.peak * (0.55 + 0.01 * math.mod(t.h1 + 87, 26)) - math.sqrt(t.dx * t.dx + t.dz * t.dz) * (1 + 0.14 * math.sin(2 * math.atan2(t.dz, t.dx) + t.h2 + 270))); t.raw = math.min(t.raw, (80 - t.far) * 1.5); t.up = (t.far < 80 && t.raw > 0); t.raw = t.raw + 0.9 * math.sin(t.raw * 40) * math.min(1, t.raw / 6); t.raw = t.raw + 1.3 * math.sin(variable.worldx * 19 + variable.worldz * 5) * math.sin(variable.worldz * 23 - variable.worldx * 7) * math.min(1, t.raw / 8); t.h = t.up ? math.max(0, math.floor(t.raw)) : 0; return (t.h > 12) ? query.heightmap(variable.worldx, variable.worldz) + t.h - math.random_integer(1, 2) : 250;"
+    }
+  }
+}

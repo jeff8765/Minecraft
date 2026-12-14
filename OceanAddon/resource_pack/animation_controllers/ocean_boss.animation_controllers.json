@@ -1,0 +1,1314 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.ocean.boss_crab": {
+      "initial_state": "s0",
+      "states": {
+        "s0": {
+          "animations": [
+            "idle"
+          ],
+          "transitions": [
+            {
+              "s1": "q.property('ocean:act') == 1"
+            },
+            {
+              "s2": "q.property('ocean:act') == 2"
+            },
+            {
+              "s3": "q.property('ocean:act') == 3"
+            },
+            {
+              "s4": "q.property('ocean:act') == 4"
+            },
+            {
+              "s5": "q.property('ocean:act') == 5"
+            },
+            {
+              "s6": "q.property('ocean:act') == 6"
+            },
+            {
+              "s7": "q.property('ocean:act') == 7"
+            },
+            {
+              "s8": "q.property('ocean:act') == 8"
+            }
+          ],
+          "blend_transition": 0.15
+        },
+        "s1": {
+          "animations": [
+            "walk"
+          ],
+          "transitions": [
+            {
+              "s0": "q.property('ocean:act') == 0"
+            },
+            {
+              "s2": "q.property('ocean:act') == 2"
+            },
+            {
+              "s3": "q.property('ocean:act') == 3"
+            },
+            {
+              "s4": "q.property('ocean:act') == 4"
+            },
+            {
+              "s5": "q.property('ocean:act') == 5"
+            },
+            {
+              "s6": "q.property('ocean:act') == 6"
+            },
+            {
+              "s7": "q.property('ocean:act') == 7"
+            },
+            {
+              "s8": "q.property('ocean:act') == 8"
+            }
+          ],
+          "blend_transition": 0.15
+        },
+        "s2": {
+          "animations": [
+            "pinch_windup"
+          ],
+          "transitions": [
+            {
+              "s0": "q.property('ocean:act') == 0"
+            },
+            {
+              "s1": "q.property('ocean:act') == 1"
+            },
+            {
+              "s3": "q.property('ocean:act') == 3"
+            },
+            {
+              "s4": "q.property('ocean:act') == 4"
+            },
+            {
+              "s5": "q.property('ocean:act') == 5"
+            },
+            {
+              "s6": "q.property('ocean:act') == 6"
+            },
+            {
+              "s7": "q.property('ocean:act') == 7"
+            },
+            {
+              "s8": "q.property('ocean:act') == 8"
+            }
+          ],
+          "blend_transition": 0.15
+        },
+        "s3": {
+          "animations": [
+            "pinch"
+          ],
+          "transitions": [
+            {
+              "s0": "q.property('ocean:act') == 0"
+            },
+            {
+              "s1": "q.property('ocean:act') == 1"
+            },
+            {
+              "s2": "q.property('ocean:act') == 2"
+            },
+            {
+              "s4": "q.property('ocean:act') == 4"
+            },
+            {
+              "s5": "q.property('ocean:act') == 5"
+            },
+            {
+              "s6": "q.property('ocean:act') == 6"
+            },
+            {
+              "s7": "q.property('ocean:act') == 7"
+            },
+            {
+              "s8": "q.property('ocean:act') == 8"
+            }
+          ],
+          "blend_transition": 0.15
+        },
+        "s4": {
+          "animations": [
+            "slam_windup"
+          ],
+          "transitions": [
+            {
+              "s0": "q.property('ocean:act') == 0"
+            },
+            {
+              "s1": "q.property('ocean:act') == 1"
+            },
+            {
+              "s2": "q.property('ocean:act') == 2"
+            },
+            {
+              "s3": "q.property('ocean:act') == 3"
+            },
+            {
+              "s5": "q.property('ocean:act') == 5"
+            },
+            {
+              "s6": "q.property('ocean:act') == 6"
+            },
+            {
+              "s7": "q.property('ocean:act') == 7"
+            },
+            {
+              "s8": "q.property('ocean:act') == 8"
+            }
+          ],
+          "blend_transition": 0.15
+        },
+        "s5": {
+          "animations": [
+            "slam"
+          ],
+          "transitions": [
+            {
+              "s0": "q.property('ocean:act') == 0"
+            },
+            {
+              "s1": "q.property('ocean:act') == 1"
+            },
+            {
+              "s2": "q.property('ocean:act') == 2"
+            },
+            {
+              "s3": "q.property('ocean:act') == 3"
+            },
+            {
+              "s4": "q.property('ocean:act') == 4"
+            },
+            {
+              "s6": "q.property('ocean:act') == 6"
+            },
+            {
+              "s7": "q.property('ocean:act') == 7"
+            },
+            {
+              "s8": "q.property('ocean:act') == 8"
+            }
+          ],
+          "blend_transition": 0.15
+        },
+        "s6": {
+          "animations": [
+            "tired"
+          ],
+          "transitions": [
+            {
+              "s0": "q.property('ocean:act') == 0"
+            },
+            {
+              "s1": "q.property('ocean:act') == 1"
+            },
+            {
+              "s2": "q.property('ocean:act') == 2"
+            },
+            {
+              "s3": "q.property('ocean:act') == 3"
+            },
+            {
+              "s4": "q.property('ocean:act') == 4"
+            },
+            {
+              "s5": "q.property('ocean:act') == 5"
+            },
+            {
+              "s7": "q.property('ocean:act') == 7"
+            },
+            {
+              "s8": "q.property('ocean:act') == 8"
+            }
+          ],
+          "blend_transition": 0.15
+        },
+        "s7": {
+          "animations": [
+            "spit"
+          ],
+          "transitions": [
+            {
+              "s0": "q.property('ocean:act') == 0"
+            },
+            {
+              "s1": "q.property('ocean:act') == 1"
+            },
+            {
+              "s2": "q.property('ocean:act') == 2"
+            },
+            {
+              "s3": "q.property('ocean:act') == 3"
+            },
+            {
+              "s4": "q.property('ocean:act') == 4"
+            },
+            {
+              "s5": "q.property('ocean:act') == 5"
+            },
+            {
+              "s6": "q.property('ocean:act') == 6"
+            },
+            {
+              "s8": "q.property('ocean:act') == 8"
+            }
+          ],
+          "blend_transition": 0.15
+        },
+        "s8": {
+          "animations": [
+            "spin"
+          ],
+          "transitions": [
+            {
+              "s0": "q.property('ocean:act') == 0"
+            },
+            {
+              "s1": "q.property('ocean:act') == 1"
+            },
+            {
+              "s2": "q.property('ocean:act') == 2"
+            },
+            {
+              "s3": "q.property('ocean:act') == 3"
+            },
+            {
+              "s4": "q.property('ocean:act') == 4"
+            },
+            {
+              "s5": "q.property('ocean:act') == 5"
+            },
+            {
+              "s6": "q.property('ocean:act') == 6"
+            },
+            {
+              "s7": "q.property('ocean:act') == 7"
+            }
+          ],
+          "blend_transition": 0.15
+        }
+      }
+    },
+    "controller.animation.ocean.boss_shark": {
+      "initial_state": "s0",
+      "states": {
+        "s0": {
+          "animations": [
+            "swim"
+          ],
+          "transitions": [
+            {
+              "s1": "q.property('ocean:act') == 1"
+            },
+            {
+              "s2": "q.property('ocean:act') == 2"
+            },
+            {
+              "s3": "q.property('ocean:act') == 3"
+            },
+            {
+              "s4": "q.property('ocean:act') == 4"
+            },
+            {
+              "s5": "q.property('ocean:act') == 5"
+            }
+          ],
+          "blend_transition": 0.15
+        },
+        "s1": {
+          "animations": [
+            "windup"
+          ],
+          "transitions": [
+            {
+              "s0": "q.property('ocean:act') == 0"
+            },
+            {
+              "s2": "q.property('ocean:act') == 2"
+            },
+            {
+              "s3": "q.property('ocean:act') == 3"
+            },
+            {
+              "s4": "q.property('ocean:act') == 4"
+            },
+            {
+              "s5": "q.property('ocean:act') == 5"
+            }
+          ],
+          "blend_transition": 0.15
+        },
+        "s2": {
+          "animations": [
+            "charge"
+          ],
+          "transitions": [
+            {
+              "s0": "q.property('ocean:act') == 0"
+            },
+            {
+              "s1": "q.property('ocean:act') == 1"
+            },
+            {
+              "s3": "q.property('ocean:act') == 3"
+            },
+            {
+              "s4": "q.property('ocean:act') == 4"
+            },
+            {
+              "s5": "q.property('ocean:act') == 5"
+            }
+          ],
+          "blend_transition": 0.15
+        },
+        "s3": {
+          "animations": [
+            "tired"
+          ],
+          "transitions": [
+            {
+              "s0": "q.property('ocean:act') == 0"
+            },
+            {
+              "s1": "q.property('ocean:act') == 1"
+            },
+            {
+              "s2": "q.property('ocean:act') == 2"
+            },
+            {
+              "s4": "q.property('ocean:act') == 4"
+            },
+            {
+              "s5": "q.property('ocean:act') == 5"
+            }
+          ],
+          "blend_transition": 0.15
+        },
+        "s4": {
+          "animations": [
+            "swipe"
+          ],
+          "transitions": [
+            {
+              "s0": "q.property('ocean:act') == 0"
+            },
+            {
+              "s1": "q.property('ocean:act') == 1"
+            },
+            {
+              "s2": "q.property('ocean:act') == 2"
+            },
+            {
+              "s3": "q.property('ocean:act') == 3"
+            },
+            {
+              "s5": "q.property('ocean:act') == 5"
+            }
+          ],
+          "blend_transition": 0.15
+        },
+        "s5": {
+          "animations": [
+            "whirl"
+          ],
+          "transitions": [
+            {
+              "s0": "q.property('ocean:act') == 0"
+            },
+            {
+              "s1": "q.property('ocean:act') == 1"
+            },
+            {
+              "s2": "q.property('ocean:act') == 2"
+            },
+            {
+              "s3": "q.property('ocean:act') == 3"
+            },
+            {
+              "s4": "q.property('ocean:act') == 4"
+            }
+          ],
+          "blend_transition": 0.15
+        }
+      }
+    },
+    "controller.animation.ocean.boss_kraken": {
+      "initial_state": "s0",
+      "states": {
+        "s0": {
+          "animations": [
+            "idle"
+          ],
+          "transitions": [
+            {
+              "s1": "q.property('ocean:act') == 1"
+            },
+            {
+              "s2": "q.property('ocean:act') == 2"
+            },
+            {
+              "s3": "q.property('ocean:act') == 3"
+            },
+            {
+              "s4": "q.property('ocean:act') == 4"
+            }
+          ],
+          "blend_transition": 0.15
+        },
+        "s1": {
+          "animations": [
+            "rise"
+          ],
+          "transitions": [
+            {
+              "s0": "q.property('ocean:act') == 0"
+            },
+            {
+              "s2": "q.property('ocean:act') == 2"
+            },
+            {
+              "s3": "q.property('ocean:act') == 3"
+            },
+            {
+              "s4": "q.property('ocean:act') == 4"
+            }
+          ],
+          "blend_transition": 0.15
+        },
+        "s2": {
+          "animations": [
+            "roar"
+          ],
+          "transitions": [
+            {
+              "s0": "q.property('ocean:act') == 0"
+            },
+            {
+              "s1": "q.property('ocean:act') == 1"
+            },
+            {
+              "s3": "q.property('ocean:act') == 3"
+            },
+            {
+              "s4": "q.property('ocean:act') == 4"
+            }
+          ],
+          "blend_transition": 0.15
+        },
+        "s3": {
+          "animations": [
+            "ink"
+          ],
+          "transitions": [
+            {
+              "s0": "q.property('ocean:act') == 0"
+            },
+            {
+              "s1": "q.property('ocean:act') == 1"
+            },
+            {
+              "s2": "q.property('ocean:act') == 2"
+            },
+            {
+              "s4": "q.property('ocean:act') == 4"
+            }
+          ],
+          "blend_transition": 0.15
+        },
+        "s4": {
+          "animations": [
+            "dizzy"
+          ],
+          "transitions": [
+            {
+              "s0": "q.property('ocean:act') == 0"
+            },
+            {
+              "s1": "q.property('ocean:act') == 1"
+            },
+            {
+              "s2": "q.property('ocean:act') == 2"
+            },
+            {
+              "s3": "q.property('ocean:act') == 3"
+            }
+          ],
+          "blend_transition": 0.15
+        }
+      }
+    },
+    "controller.animation.ocean.boss_puffer": {
+      "initial_state": "s0",
+      "states": {
+        "s0": {
+          "animations": [
+            "swim"
+          ],
+          "transitions": [
+            {
+              "s1": "q.property('ocean:act') == 1"
+            },
+            {
+              "s2": "q.property('ocean:act') == 2"
+            },
+            {
+              "s3": "q.property('ocean:act') == 3"
+            },
+            {
+              "s4": "q.property('ocean:act') == 4"
+            },
+            {
+              "s5": "q.property('ocean:act') == 5"
+            },
+            {
+              "s6": "q.property('ocean:act') == 6"
+            }
+          ],
+          "blend_transition": 0.15
+        },
+        "s1": {
+          "animations": [
+            "aim"
+          ],
+          "transitions": [
+            {
+              "s0": "q.property('ocean:act') == 0"
+            },
+            {
+              "s2": "q.property('ocean:act') == 2"
+            },
+            {
+              "s3": "q.property('ocean:act') == 3"
+            },
+            {
+              "s4": "q.property('ocean:act') == 4"
+            },
+            {
+              "s5": "q.property('ocean:act') == 5"
+            },
+            {
+              "s6": "q.property('ocean:act') == 6"
+            }
+          ],
+          "blend_transition": 0.15
+        },
+        "s2": {
+          "animations": [
+            "shoot"
+          ],
+          "transitions": [
+            {
+              "s0": "q.property('ocean:act') == 0"
+            },
+            {
+              "s1": "q.property('ocean:act') == 1"
+            },
+            {
+              "s3": "q.property('ocean:act') == 3"
+            },
+            {
+              "s4": "q.property('ocean:act') == 4"
+            },
+            {
+              "s5": "q.property('ocean:act') == 5"
+            },
+            {
+              "s6": "q.property('ocean:act') == 6"
+            }
+          ],
+          "blend_transition": 0.15
+        },
+        "s3": {
+          "animations": [
+            "puff"
+          ],
+          "transitions": [
+            {
+              "s0": "q.property('ocean:act') == 0"
+            },
+            {
+              "s1": "q.property('ocean:act') == 1"
+            },
+            {
+              "s2": "q.property('ocean:act') == 2"
+            },
+            {
+              "s4": "q.property('ocean:act') == 4"
+            },
+            {
+              "s5": "q.property('ocean:act') == 5"
+            },
+            {
+              "s6": "q.property('ocean:act') == 6"
+            }
+          ],
+          "blend_transition": 0.15
+        },
+        "s4": {
+          "animations": [
+            "burst"
+          ],
+          "transitions": [
+            {
+              "s0": "q.property('ocean:act') == 0"
+            },
+            {
+              "s1": "q.property('ocean:act') == 1"
+            },
+            {
+              "s2": "q.property('ocean:act') == 2"
+            },
+            {
+              "s3": "q.property('ocean:act') == 3"
+            },
+            {
+              "s5": "q.property('ocean:act') == 5"
+            },
+            {
+              "s6": "q.property('ocean:act') == 6"
+            }
+          ],
+          "blend_transition": 0.15
+        },
+        "s5": {
+          "animations": [
+            "bounce"
+          ],
+          "transitions": [
+            {
+              "s0": "q.property('ocean:act') == 0"
+            },
+            {
+              "s1": "q.property('ocean:act') == 1"
+            },
+            {
+              "s2": "q.property('ocean:act') == 2"
+            },
+            {
+              "s3": "q.property('ocean:act') == 3"
+            },
+            {
+              "s4": "q.property('ocean:act') == 4"
+            },
+            {
+              "s6": "q.property('ocean:act') == 6"
+            }
+          ],
+          "blend_transition": 0.15
+        },
+        "s6": {
+          "animations": [
+            "tired"
+          ],
+          "transitions": [
+            {
+              "s0": "q.property('ocean:act') == 0"
+            },
+            {
+              "s1": "q.property('ocean:act') == 1"
+            },
+            {
+              "s2": "q.property('ocean:act') == 2"
+            },
+            {
+              "s3": "q.property('ocean:act') == 3"
+            },
+            {
+              "s4": "q.property('ocean:act') == 4"
+            },
+            {
+              "s5": "q.property('ocean:act') == 5"
+            }
+          ],
+          "blend_transition": 0.15
+        }
+      }
+    },
+    "controller.animation.ocean.boss_ship": {
+      "initial_state": "s0",
+      "states": {
+        "s0": {
+          "animations": [
+            "sail"
+          ],
+          "transitions": [
+            {
+              "s1": "q.property('ocean:act') == 1"
+            },
+            {
+              "s2": "q.property('ocean:act') == 2"
+            },
+            {
+              "s3": "q.property('ocean:act') == 3"
+            },
+            {
+              "s4": "q.property('ocean:act') == 4"
+            },
+            {
+              "s5": "q.property('ocean:act') == 5"
+            },
+            {
+              "s6": "q.property('ocean:act') == 6"
+            }
+          ],
+          "blend_transition": 0.15
+        },
+        "s1": {
+          "animations": [
+            "aim"
+          ],
+          "transitions": [
+            {
+              "s0": "q.property('ocean:act') == 0"
+            },
+            {
+              "s2": "q.property('ocean:act') == 2"
+            },
+            {
+              "s3": "q.property('ocean:act') == 3"
+            },
+            {
+              "s4": "q.property('ocean:act') == 4"
+            },
+            {
+              "s5": "q.property('ocean:act') == 5"
+            },
+            {
+              "s6": "q.property('ocean:act') == 6"
+            }
+          ],
+          "blend_transition": 0.15
+        },
+        "s2": {
+          "animations": [
+            "fire"
+          ],
+          "transitions": [
+            {
+              "s0": "q.property('ocean:act') == 0"
+            },
+            {
+              "s1": "q.property('ocean:act') == 1"
+            },
+            {
+              "s3": "q.property('ocean:act') == 3"
+            },
+            {
+              "s4": "q.property('ocean:act') == 4"
+            },
+            {
+              "s5": "q.property('ocean:act') == 5"
+            },
+            {
+              "s6": "q.property('ocean:act') == 6"
+            }
+          ],
+          "blend_transition": 0.15
+        },
+        "s3": {
+          "animations": [
+            "sink"
+          ],
+          "transitions": [
+            {
+              "s0": "q.property('ocean:act') == 0"
+            },
+            {
+              "s1": "q.property('ocean:act') == 1"
+            },
+            {
+              "s2": "q.property('ocean:act') == 2"
+            },
+            {
+              "s4": "q.property('ocean:act') == 4"
+            },
+            {
+              "s5": "q.property('ocean:act') == 5"
+            },
+            {
+              "s6": "q.property('ocean:act') == 6"
+            }
+          ],
+          "blend_transition": 0.15
+        },
+        "s4": {
+          "animations": [
+            "under"
+          ],
+          "transitions": [
+            {
+              "s0": "q.property('ocean:act') == 0"
+            },
+            {
+              "s1": "q.property('ocean:act') == 1"
+            },
+            {
+              "s2": "q.property('ocean:act') == 2"
+            },
+            {
+              "s3": "q.property('ocean:act') == 3"
+            },
+            {
+              "s5": "q.property('ocean:act') == 5"
+            },
+            {
+              "s6": "q.property('ocean:act') == 6"
+            }
+          ],
+          "blend_transition": 0.15
+        },
+        "s5": {
+          "animations": [
+            "rise"
+          ],
+          "transitions": [
+            {
+              "s0": "q.property('ocean:act') == 0"
+            },
+            {
+              "s1": "q.property('ocean:act') == 1"
+            },
+            {
+              "s2": "q.property('ocean:act') == 2"
+            },
+            {
+              "s3": "q.property('ocean:act') == 3"
+            },
+            {
+              "s4": "q.property('ocean:act') == 4"
+            },
+            {
+              "s6": "q.property('ocean:act') == 6"
+            }
+          ],
+          "blend_transition": 0.15
+        },
+        "s6": {
+          "animations": [
+            "tired"
+          ],
+          "transitions": [
+            {
+              "s0": "q.property('ocean:act') == 0"
+            },
+            {
+              "s1": "q.property('ocean:act') == 1"
+            },
+            {
+              "s2": "q.property('ocean:act') == 2"
+            },
+            {
+              "s3": "q.property('ocean:act') == 3"
+            },
+            {
+              "s4": "q.property('ocean:act') == 4"
+            },
+            {
+              "s5": "q.property('ocean:act') == 5"
+            }
+          ],
+          "blend_transition": 0.15
+        }
+      }
+    },
+    "controller.animation.ocean.boss_serpent": {
+      "initial_state": "s0",
+      "states": {
+        "s0": {
+          "animations": [
+            "swim"
+          ],
+          "transitions": [
+            {
+              "s1": "q.property('ocean:act') == 1"
+            },
+            {
+              "s2": "q.property('ocean:act') == 2"
+            },
+            {
+              "s3": "q.property('ocean:act') == 3"
+            },
+            {
+              "s4": "q.property('ocean:act') == 4"
+            },
+            {
+              "s5": "q.property('ocean:act') == 5"
+            }
+          ],
+          "blend_transition": 0.15
+        },
+        "s1": {
+          "animations": [
+            "windup"
+          ],
+          "transitions": [
+            {
+              "s0": "q.property('ocean:act') == 0"
+            },
+            {
+              "s2": "q.property('ocean:act') == 2"
+            },
+            {
+              "s3": "q.property('ocean:act') == 3"
+            },
+            {
+              "s4": "q.property('ocean:act') == 4"
+            },
+            {
+              "s5": "q.property('ocean:act') == 5"
+            }
+          ],
+          "blend_transition": 0.15
+        },
+        "s2": {
+          "animations": [
+            "lunge"
+          ],
+          "transitions": [
+            {
+              "s0": "q.property('ocean:act') == 0"
+            },
+            {
+              "s1": "q.property('ocean:act') == 1"
+            },
+            {
+              "s3": "q.property('ocean:act') == 3"
+            },
+            {
+              "s4": "q.property('ocean:act') == 4"
+            },
+            {
+              "s5": "q.property('ocean:act') == 5"
+            }
+          ],
+          "blend_transition": 0.15
+        },
+        "s3": {
+          "animations": [
+            "tired"
+          ],
+          "transitions": [
+            {
+              "s0": "q.property('ocean:act') == 0"
+            },
+            {
+              "s1": "q.property('ocean:act') == 1"
+            },
+            {
+              "s2": "q.property('ocean:act') == 2"
+            },
+            {
+              "s4": "q.property('ocean:act') == 4"
+            },
+            {
+              "s5": "q.property('ocean:act') == 5"
+            }
+          ],
+          "blend_transition": 0.15
+        },
+        "s4": {
+          "animations": [
+            "roar"
+          ],
+          "transitions": [
+            {
+              "s0": "q.property('ocean:act') == 0"
+            },
+            {
+              "s1": "q.property('ocean:act') == 1"
+            },
+            {
+              "s2": "q.property('ocean:act') == 2"
+            },
+            {
+              "s3": "q.property('ocean:act') == 3"
+            },
+            {
+              "s5": "q.property('ocean:act') == 5"
+            }
+          ],
+          "blend_transition": 0.15
+        },
+        "s5": {
+          "animations": [
+            "coil"
+          ],
+          "transitions": [
+            {
+              "s0": "q.property('ocean:act') == 0"
+            },
+            {
+              "s1": "q.property('ocean:act') == 1"
+            },
+            {
+              "s2": "q.property('ocean:act') == 2"
+            },
+            {
+              "s3": "q.property('ocean:act') == 3"
+            },
+            {
+              "s4": "q.property('ocean:act') == 4"
+            }
+          ],
+          "blend_transition": 0.15
+        }
+      }
+    },
+    "controller.animation.ocean.kraken_arm": {
+      "initial_state": "s0",
+      "states": {
+        "s0": {
+          "animations": [
+            "sway"
+          ],
+          "transitions": [
+            {
+              "s1": "q.property('ocean:act') == 1"
+            },
+            {
+              "s2": "q.property('ocean:act') == 2"
+            },
+            {
+              "s3": "q.property('ocean:act') == 3"
+            },
+            {
+              "s4": "q.property('ocean:act') == 4"
+            },
+            {
+              "s5": "q.property('ocean:act') == 5"
+            }
+          ],
+          "blend_transition": 0.15
+        },
+        "s1": {
+          "animations": [
+            "rise"
+          ],
+          "transitions": [
+            {
+              "s0": "q.property('ocean:act') == 0"
+            },
+            {
+              "s2": "q.property('ocean:act') == 2"
+            },
+            {
+              "s3": "q.property('ocean:act') == 3"
+            },
+            {
+              "s4": "q.property('ocean:act') == 4"
+            },
+            {
+              "s5": "q.property('ocean:act') == 5"
+            }
+          ],
+          "blend_transition": 0.15
+        },
+        "s2": {
+          "animations": [
+            "windup"
+          ],
+          "transitions": [
+            {
+              "s0": "q.property('ocean:act') == 0"
+            },
+            {
+              "s1": "q.property('ocean:act') == 1"
+            },
+            {
+              "s3": "q.property('ocean:act') == 3"
+            },
+            {
+              "s4": "q.property('ocean:act') == 4"
+            },
+            {
+              "s5": "q.property('ocean:act') == 5"
+            }
+          ],
+          "blend_transition": 0.15
+        },
+        "s3": {
+          "animations": [
+            "slam"
+          ],
+          "transitions": [
+            {
+              "s0": "q.property('ocean:act') == 0"
+            },
+            {
+              "s1": "q.property('ocean:act') == 1"
+            },
+            {
+              "s2": "q.property('ocean:act') == 2"
+            },
+            {
+              "s4": "q.property('ocean:act') == 4"
+            },
+            {
+              "s5": "q.property('ocean:act') == 5"
+            }
+          ],
+          "blend_transition": 0.15
+        },
+        "s4": {
+          "animations": [
+            "recover"
+          ],
+          "transitions": [
+            {
+              "s0": "q.property('ocean:act') == 0"
+            },
+            {
+              "s1": "q.property('ocean:act') == 1"
+            },
+            {
+              "s2": "q.property('ocean:act') == 2"
+            },
+            {
+              "s3": "q.property('ocean:act') == 3"
+            },
+            {
+              "s5": "q.property('ocean:act') == 5"
+            }
+          ],
+          "blend_transition": 0.15
+        },
+        "s5": {
+          "animations": [
+            "sink"
+          ],
+          "transitions": [
+            {
+              "s0": "q.property('ocean:act') == 0"
+            },
+            {
+              "s1": "q.property('ocean:act') == 1"
+            },
+            {
+              "s2": "q.property('ocean:act') == 2"
+            },
+            {
+              "s3": "q.property('ocean:act') == 3"
+            },
+            {
+              "s4": "q.property('ocean:act') == 4"
+            }
+          ],
+          "blend_transition": 0.15
+        }
+      }
+    },
+    "controller.animation.ocean.serpent_body": {
+      "initial_state": "s0",
+      "states": {
+        "s0": {
+          "animations": [
+            "swim"
+          ],
+          "transitions": [
+            {
+              "s1": "q.property('ocean:act') == 1"
+            }
+          ],
+          "blend_transition": 0.15
+        },
+        "s1": {
+          "animations": [
+            "tired"
+          ],
+          "transitions": [
+            {
+              "s0": "q.property('ocean:act') == 0"
+            }
+          ],
+          "blend_transition": 0.15
+        }
+      }
+    },
+    "controller.animation.ocean.serpent_tail": {
+      "initial_state": "s0",
+      "states": {
+        "s0": {
+          "animations": [
+            "swim"
+          ],
+          "transitions": [
+            {
+              "s1": "q.property('ocean:act') == 1"
+            }
+          ],
+          "blend_transition": 0.15
+        },
+        "s1": {
+          "animations": [
+            "tired"
+          ],
+          "transitions": [
+            {
+              "s0": "q.property('ocean:act') == 0"
+            }
+          ],
+          "blend_transition": 0.15
+        }
+      }
+    },
+    "controller.animation.ocean.boss_shot": {
+      "initial_state": "s0",
+      "states": {
+        "s0": {
+          "animations": [
+            "spike"
+          ],
+          "transitions": [
+            {
+              "s1": "q.property('ocean:act') == 1"
+            }
+          ],
+          "blend_transition": 0.15
+        },
+        "s1": {
+          "animations": [
+            "ball"
+          ],
+          "transitions": [
+            {
+              "s0": "q.property('ocean:act') == 0"
+            }
+          ],
+          "blend_transition": 0.15
+        }
+      }
+    },
+    "controller.animation.ocean.boss_wisp": {
+      "initial_state": "s0",
+      "states": {
+        "s0": {
+          "animations": [
+            "float"
+          ],
+          "transitions": [
+            {
+              "s1": "q.property('ocean:act') == 1"
+            }
+          ],
+          "blend_transition": 0.15
+        },
+        "s1": {
+          "animations": [
+            "pop"
+          ],
+          "transitions": [
+            {
+              "s0": "q.property('ocean:act') == 0"
+            }
+          ],
+          "blend_transition": 0.15
+        }
+      }
+    }
+  }
+}

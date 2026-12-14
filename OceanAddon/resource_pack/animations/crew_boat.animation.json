@@ -1,0 +1,31 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.ocean.crew_boat.row": {
+      "loop": true,
+      "bones": {
+        "oar_l": {
+          "rotation": [
+            0,
+            "q.property('ocean:rowing') ? math.sin(q.life_time * 220) * 28 : 62",
+            "q.property('ocean:rowing') ? 6 + math.cos(q.life_time * 220) * 9 : -14"
+          ]
+        },
+        "oar_r": {
+          "rotation": [
+            0,
+            "q.property('ocean:rowing') ? -math.sin(q.life_time * 220) * 28 : -62",
+            "q.property('ocean:rowing') ? -6 - math.cos(q.life_time * 220) * 9 : 14"
+          ]
+        },
+        "hull": {
+          "rotation": [
+            0,
+            0,
+            "math.sin(q.life_time * 50) * 1.2"
+          ]
+        }
+      }
+    }
+  }
+}

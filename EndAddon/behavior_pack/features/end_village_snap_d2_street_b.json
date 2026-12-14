@@ -1,0 +1,12 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:snap_to_surface_feature": {
+    "description": {
+      "identifier": "endx:end_village_snap_d2_street_b"
+    },
+    "feature_to_snap": "endx:end_village_street_north",
+    "vertical_search_range": 14,
+    "surface": "floor",
+    "embed_in_surface": true
+  }
+}

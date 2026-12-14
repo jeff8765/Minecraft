@@ -1,0 +1,37 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ants:butler",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "butler": "textures/ants/butler",
+        "guard": "textures/ants/guard"
+      },
+      "geometry": {
+        "default": "geometry.ants.butler"
+      },
+      "animations": {
+        "walk": "animation.ants.mansion.walk",
+        "look": "animation.ants.mansion.look",
+        "chase": "animation.ants.mansion.chase"
+      },
+      "scripts": {
+        "animate": [
+          "look",
+          {
+            "walk": "q.modified_move_speed"
+          },
+          {
+            "chase": "q.has_target"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.ants.butler"
+      ]
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "endx:end_villager",
+      "materials": { "default": "entity_alphatest" },
+      "textures": { "default": "textures/entity/end_villager" },
+      "geometry": { "default": "geometry.endx_end_villager" },
+      "animations": {
+        "look_at_target": "animation.endx_end_villager.look_at_target",
+        "walk": "animation.endx_end_villager.walk"
+      },
+      "scripts": {
+        "scale": "0.9375",
+        "animate": ["look_at_target", "walk"]
+      },
+      "render_controllers": ["controller.render.endx_end_villager"],
+      "spawn_egg": { "base_color": "#5b2a86", "overlay_color": "#3b7bea" }
+    }
+  }
+}

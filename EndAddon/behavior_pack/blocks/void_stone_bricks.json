@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:block": {
+    "description": {
+      "identifier": "endx:void_stone_bricks",
+      "menu_category": { "category": "construction", "group": "minecraft:itemGroup.name.stoneBrick" }
+    },
+    "components": {
+      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:material_instances": { "*": { "texture": "endx_void_stone_bricks" } },
+      "minecraft:destructible_by_mining": { "seconds_to_destroy": 1.5 },
+      "minecraft:destructible_by_explosion": { "explosion_resistance": 6 },
+      "minecraft:map_color": "#2c1a3c",
+      "tag:stone": {},
+      "tag:minecraft:is_pickaxe_item_destructible": {}
+    }
+  }
+}

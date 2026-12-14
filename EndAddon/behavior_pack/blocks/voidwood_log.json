@@ -1,0 +1,37 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:block": {
+    "description": {
+      "identifier": "endx:voidwood_log",
+      "menu_category": { "category": "nature", "group": "minecraft:itemGroup.name.log" },
+      "traits": {
+        "minecraft:placement_position": { "enabled_states": ["minecraft:block_face"] }
+      }
+    },
+    "components": {
+      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:material_instances": {
+        "*": { "texture": "endx_voidwood_log_side" },
+        "up": { "texture": "endx_voidwood_log_top" },
+        "down": { "texture": "endx_voidwood_log_top" }
+      },
+      "minecraft:destructible_by_mining": { "seconds_to_destroy": 2 },
+      "minecraft:destructible_by_explosion": { "explosion_resistance": 2 },
+      "minecraft:flammable": { "catch_chance_modifier": 5, "destroy_chance_modifier": 5 },
+      "minecraft:map_color": "#a03ad6",
+      "tag:wood": {},
+      "tag:log": {},
+      "tag:minecraft:is_axe_item_destructible": {}
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('minecraft:block_face') == 'north' || q.block_state('minecraft:block_face') == 'south'",
+        "components": { "minecraft:transformation": { "rotation": [90, 0, 0] } }
+      },
+      {
+        "condition": "q.block_state('minecraft:block_face') == 'east' || q.block_state('minecraft:block_face') == 'west'",
+        "components": { "minecraft:transformation": { "rotation": [0, 0, 90] } }
+      }
+    ]
+  }
+}

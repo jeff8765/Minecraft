@@ -1,0 +1,128 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "ocean:crew_boat",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "properties": {
+        "ocean:rowing": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        }
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "ocean_crew_boat",
+          "inanimate"
+        ]
+      },
+      "minecraft:collision_box": {
+        "width": 1.5,
+        "height": 0.6
+      },
+      "minecraft:physics": {},
+      "minecraft:buoyant": {
+        "liquid_blocks": [
+          "minecraft:water",
+          "minecraft:flowing_water"
+        ],
+        "simulate_waves": false,
+        "base_buoyancy": 1.0,
+        "apply_gravity": true
+      },
+      "minecraft:rideable": {
+        "seat_count": 6,
+        "family_types": [
+          "ocean_worker"
+        ],
+        "pull_in_entities": false,
+        "seats": [
+          {
+            "position": [
+              -0.38,
+              0.0,
+              1.2
+            ],
+            "min_rider_count": 0,
+            "max_rider_count": 6
+          },
+          {
+            "position": [
+              0.38,
+              0.0,
+              1.2
+            ],
+            "min_rider_count": 0,
+            "max_rider_count": 6
+          },
+          {
+            "position": [
+              -0.38,
+              0.0,
+              0.0
+            ],
+            "min_rider_count": 0,
+            "max_rider_count": 6
+          },
+          {
+            "position": [
+              0.38,
+              0.0,
+              0.0
+            ],
+            "min_rider_count": 0,
+            "max_rider_count": 6
+          },
+          {
+            "position": [
+              -0.38,
+              0.0,
+              -1.2
+            ],
+            "min_rider_count": 0,
+            "max_rider_count": 6
+          },
+          {
+            "position": [
+              0.38,
+              0.0,
+              -1.2
+            ],
+            "min_rider_count": 0,
+            "max_rider_count": 6
+          }
+        ]
+      },
+      "minecraft:health": {
+        "value": 20,
+        "max": 20
+      },
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "cause": "void",
+            "deals_damage": "yes"
+          },
+          {
+            "cause": "all",
+            "deals_damage": "no"
+          }
+        ]
+      },
+      "minecraft:fire_immune": {},
+      "minecraft:knockback_resistance": {
+        "value": 1.0
+      },
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": false
+      },
+      "minecraft:persistent": {},
+      "minecraft:conditional_bandwidth_optimization": {}
+    }
+  }
+}

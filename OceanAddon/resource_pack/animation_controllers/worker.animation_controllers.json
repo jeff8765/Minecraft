@@ -1,0 +1,97 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.ocean.worker": {
+      "initial_state": "stand",
+      "states": {
+        "stand": {
+          "animations": [
+            "idle",
+            {
+              "walk_legs": "(q.is_riding ? 0 : q.modified_move_speed)"
+            }
+          ],
+          "transitions": [
+            {
+              "fish": "q.property('ocean:mode') == 1"
+            },
+            {
+              "reel": "q.property('ocean:mode') == 2"
+            },
+            {
+              "stroll": "q.property('ocean:mode') == 4"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "stroll": {
+          "animations": [
+            "stroll"
+          ],
+          "transitions": [
+            {
+              "fish": "q.property('ocean:mode') == 1"
+            },
+            {
+              "reel": "q.property('ocean:mode') == 2"
+            },
+            {
+              "stand": "q.property('ocean:mode') == 0 || q.property('ocean:mode') == 3"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "fish": {
+          "animations": [
+            {
+              "fish": "q.property('ocean:tool') == 0"
+            },
+            {
+              "fish_harpoon": "q.property('ocean:tool') == 1"
+            },
+            {
+              "fish_trap": "q.property('ocean:tool') == 2"
+            }
+          ],
+          "transitions": [
+            {
+              "reel": "q.property('ocean:mode') == 2"
+            },
+            {
+              "stroll": "q.property('ocean:mode') == 4"
+            },
+            {
+              "stand": "q.property('ocean:mode') == 0 || q.property('ocean:mode') == 3"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "reel": {
+          "animations": [
+            {
+              "reel": "q.property('ocean:tool') == 0"
+            },
+            {
+              "reel_harpoon": "q.property('ocean:tool') == 1"
+            },
+            {
+              "reel_trap": "q.property('ocean:tool') == 2"
+            }
+          ],
+          "transitions": [
+            {
+              "fish": "q.property('ocean:mode') == 1"
+            },
+            {
+              "stroll": "q.property('ocean:mode') == 4"
+            },
+            {
+              "stand": "q.property('ocean:mode') == 0 || q.property('ocean:mode') == 3"
+            }
+          ],
+          "blend_transition": 0.2
+        }
+      }
+    }
+  }
+}

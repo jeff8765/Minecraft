@@ -1,0 +1,37 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "End Adventures MOUNTAIN TEST helper (server tests only)",
+    "description": "Measures heights and counts blocks for tools/test_mountains.py. Do not add this to a real world.",
+    "uuid": "b11e302c-ab71-44c7-a9f3-3a145a96400b",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "276ce8a1-1350-48cc-8b2d-7625728a7dc1",
+      "version": [
+        1,
+        0,
+        0
+      ],
+      "entry": "scripts/test.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.0.0"
+    }
+  ]
+}

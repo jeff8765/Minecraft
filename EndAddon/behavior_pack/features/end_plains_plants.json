@@ -1,0 +1,11 @@
+{
+  "format_version": "1.21.10",
+  "minecraft:weighted_random_feature": {
+    "description": { "identifier": "endx:end_plains_plants" },
+    "features": [
+      ["endx:end_grass_tuft_single", 12],
+      ["endx:tall_end_grass_single", 4],
+      ["endx:starbloom_single", 1]
+    ]
+  }
+}

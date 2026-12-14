@@ -1,0 +1,286 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.ants.player": {
+      "arrays": {
+        "geometries": {
+          "Array.geo": [
+            "Geometry.ant_ghost",
+            "Geometry.ant_bulldog",
+            "Geometry.ant_green",
+            "Geometry.ant_army",
+            "Geometry.ant_weaver",
+            "Geometry.ant_dinosaur",
+            "Geometry.ant_trapjaw",
+            "Geometry.ant_bullet",
+            "Geometry.ant_carpenter",
+            "Geometry.ant_honeypot"
+          ]
+        },
+        "textures": {
+          "Array.skin": [
+            "Texture.ant_ghost",
+            "Texture.ant_bulldog",
+            "Texture.ant_green",
+            "Texture.ant_army",
+            "Texture.ant_weaver",
+            "Texture.ant_dinosaur",
+            "Texture.ant_trapjaw",
+            "Texture.ant_bullet",
+            "Texture.ant_carpenter",
+            "Texture.ant_honeypot"
+          ]
+        }
+      },
+      "geometry": "Array.geo[q.property('ants:type') - 1]",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.skin[q.property('ants:type') - 1]"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "crown": false
+        },
+        {
+          "band_guard": false
+        },
+        {
+          "band_gather": false
+        },
+        {
+          "band_nurse": false
+        },
+        {
+          "band_clean": false
+        },
+        {
+          "carry_food": false
+        },
+        {
+          "carry_rubbish": false
+        },
+        {
+          "jaw_nectar": false
+        },
+        {
+          "jaw_mop_stick": false
+        },
+        {
+          "jaw_mop": false
+        },
+        {
+          "top_hat": "q.property('ants:hat') && !q.property('ants:santa_hat')"
+        },
+        {
+          "santa_hat": "q.property('ants:santa_hat')"
+        }
+      ]
+    },
+    "controller.render.ants.ant": {
+      "arrays": {
+        "geometries": {
+          "Array.geo": [
+            "Geometry.ant_ghost",
+            "Geometry.ant_bulldog",
+            "Geometry.ant_green",
+            "Geometry.ant_army",
+            "Geometry.ant_weaver",
+            "Geometry.ant_dinosaur",
+            "Geometry.ant_trapjaw",
+            "Geometry.ant_bullet",
+            "Geometry.ant_carpenter",
+            "Geometry.ant_honeypot"
+          ]
+        },
+        "textures": {
+          "Array.skin": [
+            "Texture.ant_ghost",
+            "Texture.ant_bulldog",
+            "Texture.ant_green",
+            "Texture.ant_army",
+            "Texture.ant_weaver",
+            "Texture.ant_dinosaur",
+            "Texture.ant_trapjaw",
+            "Texture.ant_bullet",
+            "Texture.ant_carpenter",
+            "Texture.ant_honeypot"
+          ]
+        }
+      },
+      "geometry": "Array.geo[q.property('ants:type') - 1]",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.skin[q.property('ants:type') - 1]"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "crown": false
+        },
+        {
+          "band_guard": "q.property('ants:job') == 1"
+        },
+        {
+          "band_gather": "q.property('ants:job') == 2"
+        },
+        {
+          "band_nurse": "q.property('ants:job') == 3"
+        },
+        {
+          "band_clean": "q.property('ants:job') == 4"
+        },
+        {
+          "carry_food": "q.property('ants:carry') == 1"
+        },
+        {
+          "carry_rubbish": "q.property('ants:carry') == 2"
+        },
+        {
+          "jaw_nectar": "q.property('ants:job') == 3"
+        },
+        {
+          "jaw_mop_stick": "q.property('ants:job') == 4 && q.property('ants:carry') == 0"
+        },
+        {
+          "jaw_mop": "q.property('ants:job') == 4 && q.property('ants:carry') == 0"
+        },
+        {
+          "top_hat": false
+        },
+        {
+          "santa_hat": false
+        }
+      ]
+    },
+    "controller.render.ants.queen": {
+      "arrays": {
+        "geometries": {
+          "Array.geo": [
+            "Geometry.ant_ghost",
+            "Geometry.ant_bulldog",
+            "Geometry.ant_green",
+            "Geometry.ant_army",
+            "Geometry.ant_weaver",
+            "Geometry.ant_dinosaur",
+            "Geometry.ant_trapjaw",
+            "Geometry.ant_bullet",
+            "Geometry.ant_carpenter",
+            "Geometry.ant_honeypot"
+          ]
+        },
+        "textures": {
+          "Array.skin": [
+            "Texture.ant_ghost",
+            "Texture.ant_bulldog",
+            "Texture.ant_green",
+            "Texture.ant_army",
+            "Texture.ant_weaver",
+            "Texture.ant_dinosaur",
+            "Texture.ant_trapjaw",
+            "Texture.ant_bullet",
+            "Texture.ant_carpenter",
+            "Texture.ant_honeypot"
+          ]
+        }
+      },
+      "geometry": "Array.geo[q.property('ants:type') - 1]",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.skin[q.property('ants:type') - 1]"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "crown": true
+        },
+        {
+          "band_guard": false
+        },
+        {
+          "band_gather": false
+        },
+        {
+          "band_nurse": false
+        },
+        {
+          "band_clean": false
+        },
+        {
+          "carry_food": false
+        },
+        {
+          "carry_rubbish": false
+        },
+        {
+          "jaw_nectar": false
+        },
+        {
+          "jaw_mop_stick": false
+        },
+        {
+          "jaw_mop": false
+        },
+        {
+          "top_hat": false
+        },
+        {
+          "santa_hat": false
+        }
+      ]
+    },
+    "controller.render.ants.player_arm": {
+      "arrays": {
+        "textures": {
+          "Array.arm": [
+            "Texture.ant_arm_ghost",
+            "Texture.ant_arm_bulldog",
+            "Texture.ant_arm_green",
+            "Texture.ant_arm_army",
+            "Texture.ant_arm_weaver",
+            "Texture.ant_arm_dinosaur",
+            "Texture.ant_arm_trapjaw",
+            "Texture.ant_arm_bullet",
+            "Texture.ant_arm_carpenter",
+            "Texture.ant_arm_honeypot"
+          ]
+        }
+      },
+      "geometry": "Geometry.ant_arm",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.arm[q.property('ants:type') - 1]"
+      ],
+      "part_visibility": [
+        {
+          "*": false
+        },
+        {
+          "rightArm": "query.get_equipped_item_name(0, 1) == ''"
+        }
+      ]
+    }
+  }
+}

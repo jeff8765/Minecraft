@@ -1,0 +1,14 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:aggregate_feature": {
+    "description": {
+      "identifier": "endx:end_village_square"
+    },
+    "features": [
+      "endx:end_village_plaza_snap",
+      "endx:end_village_small_plaza_snap",
+      "endx:end_village_deep_plaza_snap"
+    ],
+    "early_out": "first_success"
+  }
+}

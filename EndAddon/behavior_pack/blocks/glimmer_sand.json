@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:block": {
+    "description": {
+      "identifier": "endx:glimmer_sand",
+      "menu_category": { "category": "nature" }
+    },
+    "components": {
+      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:material_instances": { "*": { "texture": "endx_glimmer_sand" } },
+      "minecraft:light_emission": 10,
+      "minecraft:destructible_by_mining": { "seconds_to_destroy": 0.6 },
+      "minecraft:destructible_by_explosion": { "explosion_resistance": 0.5 },
+      "minecraft:map_color": "#5fe0cf",
+      "tag:minecraft:is_shovel_item_destructible": {}
+    }
+  }
+}

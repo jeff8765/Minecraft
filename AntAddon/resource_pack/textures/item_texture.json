@@ -1,0 +1,477 @@
+{
+  "resource_pack_name": "ant_colony",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "ants_guide": {
+      "textures": "textures/ants/items/guide"
+    },
+    "ants_queen_egg": {
+      "textures": "textures/ants/items/queen_egg"
+    },
+    "ants_power_ghost": {
+      "textures": "textures/ants/items/power_ghost"
+    },
+    "ants_power_bulldog": {
+      "textures": "textures/ants/items/power_bulldog"
+    },
+    "ants_power_green": {
+      "textures": "textures/ants/items/power_green"
+    },
+    "ants_power_army": {
+      "textures": "textures/ants/items/power_army"
+    },
+    "ants_power_weaver": {
+      "textures": "textures/ants/items/power_weaver"
+    },
+    "ants_power_dinosaur": {
+      "textures": "textures/ants/items/power_dinosaur"
+    },
+    "ants_power_trapjaw": {
+      "textures": "textures/ants/items/power_trapjaw"
+    },
+    "ants_power_bullet": {
+      "textures": "textures/ants/items/power_bullet"
+    },
+    "ants_power_carpenter": {
+      "textures": "textures/ants/items/power_carpenter"
+    },
+    "ants_power_honeypot": {
+      "textures": "textures/ants/items/power_honeypot"
+    },
+    "ants_nectar_drop": {
+      "textures": "textures/ants/items/nectar_drop"
+    },
+    "ants_job_follow": {
+      "textures": "textures/ants/items/job_follow"
+    },
+    "ants_job_guard": {
+      "textures": "textures/ants/items/job_guard"
+    },
+    "ants_job_gather": {
+      "textures": "textures/ants/items/job_gather"
+    },
+    "ants_job_nurse": {
+      "textures": "textures/ants/items/job_nurse"
+    },
+    "ants_job_clean": {
+      "textures": "textures/ants/items/job_clean"
+    },
+    "ants_point": {
+      "textures": "textures/ants/items/point"
+    },
+    "ants_shop": {
+      "textures": "textures/ants/items/shop"
+    },
+    "ants_mop_1": {
+      "textures": "textures/ants/items/mop_1"
+    },
+    "ants_mop_2": {
+      "textures": "textures/ants/items/mop_2"
+    },
+    "ants_mop_3": {
+      "textures": "textures/ants/items/mop_3"
+    },
+    "ants_mop_4": {
+      "textures": "textures/ants/items/mop_4"
+    },
+    "ants_basket_1": {
+      "textures": "textures/ants/items/basket_1"
+    },
+    "ants_basket_2": {
+      "textures": "textures/ants/items/basket_2"
+    },
+    "ants_basket_3": {
+      "textures": "textures/ants/items/basket_3"
+    },
+    "ants_basket_4": {
+      "textures": "textures/ants/items/basket_4"
+    },
+    "ants_dropper_1": {
+      "textures": "textures/ants/items/dropper_1"
+    },
+    "ants_dropper_2": {
+      "textures": "textures/ants/items/dropper_2"
+    },
+    "ants_dropper_3": {
+      "textures": "textures/ants/items/dropper_3"
+    },
+    "ants_dropper_4": {
+      "textures": "textures/ants/items/dropper_4"
+    },
+    "ants_stinger_1": {
+      "textures": "textures/ants/items/stinger_1"
+    },
+    "ants_stinger_2": {
+      "textures": "textures/ants/items/stinger_2"
+    },
+    "ants_stinger_3": {
+      "textures": "textures/ants/items/stinger_3"
+    },
+    "ants_stinger_4": {
+      "textures": "textures/ants/items/stinger_4"
+    },
+    "ants_scent_1": {
+      "textures": "textures/ants/items/scent_1"
+    },
+    "ants_scent_2": {
+      "textures": "textures/ants/items/scent_2"
+    },
+    "ants_scent_3": {
+      "textures": "textures/ants/items/scent_3"
+    },
+    "ants_scent_4": {
+      "textures": "textures/ants/items/scent_4"
+    },
+    "ants_jaws_1": {
+      "textures": "textures/ants/items/jaws_1"
+    },
+    "ants_jaws_2": {
+      "textures": "textures/ants/items/jaws_2"
+    },
+    "ants_jaws_3": {
+      "textures": "textures/ants/items/jaws_3"
+    },
+    "ants_jaws_4": {
+      "textures": "textures/ants/items/jaws_4"
+    },
+    "ants_leaf_1": {
+      "textures": "textures/ants/items/leaf_1"
+    },
+    "ants_leaf_2": {
+      "textures": "textures/ants/items/leaf_2"
+    },
+    "ants_leaf_3": {
+      "textures": "textures/ants/items/leaf_3"
+    },
+    "ants_leaf_4": {
+      "textures": "textures/ants/items/leaf_4"
+    },
+    "ants_home_1": {
+      "textures": "textures/ants/items/home_1"
+    },
+    "ants_home_2": {
+      "textures": "textures/ants/items/home_2"
+    },
+    "ants_home_3": {
+      "textures": "textures/ants/items/home_3"
+    },
+    "ants_home_4": {
+      "textures": "textures/ants/items/home_4"
+    },
+    "ants_strawberry": {
+      "textures": "textures/ants/items/strawberry"
+    },
+    "ants_blueberries": {
+      "textures": "textures/ants/items/blueberries"
+    },
+    "ants_lemon": {
+      "textures": "textures/ants/items/lemon"
+    },
+    "ants_cranberry": {
+      "textures": "textures/ants/items/cranberry"
+    },
+    "ants_clementine": {
+      "textures": "textures/ants/items/clementine"
+    },
+    "ants_apricot": {
+      "textures": "textures/ants/items/apricot"
+    },
+    "ants_guava": {
+      "textures": "textures/ants/items/guava"
+    },
+    "ants_mango": {
+      "textures": "textures/ants/items/mango"
+    },
+    "ants_banana": {
+      "textures": "textures/ants/items/banana"
+    },
+    "ants_honeydew": {
+      "textures": "textures/ants/items/honeydew"
+    },
+    "ants_watermelon": {
+      "textures": "textures/ants/items/watermelon"
+    },
+    "ants_hamburger": {
+      "textures": "textures/ants/items/hamburger"
+    },
+    "ants_hot_dog": {
+      "textures": "textures/ants/items/hot_dog"
+    },
+    "ants_chicken_nuggets": {
+      "textures": "textures/ants/items/chicken_nuggets"
+    },
+    "ants_pizza_slice": {
+      "textures": "textures/ants/items/pizza_slice"
+    },
+    "ants_salad": {
+      "textures": "textures/ants/items/salad"
+    },
+    "ants_french_fries": {
+      "textures": "textures/ants/items/french_fries"
+    },
+    "ants_toast": {
+      "textures": "textures/ants/items/toast"
+    },
+    "ants_fried_egg": {
+      "textures": "textures/ants/items/fried_egg"
+    },
+    "ants_bacon": {
+      "textures": "textures/ants/items/bacon"
+    },
+    "ants_sausage": {
+      "textures": "textures/ants/items/sausage"
+    },
+    "ants_waffle": {
+      "textures": "textures/ants/items/waffle"
+    },
+    "ants_breakfast_croissant": {
+      "textures": "textures/ants/items/breakfast_croissant"
+    },
+    "ants_spaghetti": {
+      "textures": "textures/ants/items/spaghetti"
+    },
+    "ants_roast_chicken": {
+      "textures": "textures/ants/items/roast_chicken"
+    },
+    "ants_vegetable_soup": {
+      "textures": "textures/ants/items/vegetable_soup"
+    },
+    "ants_mashed_potatoes": {
+      "textures": "textures/ants/items/mashed_potatoes"
+    },
+    "ants_apple_pie": {
+      "textures": "textures/ants/items/apple_pie"
+    },
+    "ants_drink_cola": {
+      "textures": "textures/ants/items/drink_cola"
+    },
+    "ants_drink_orange_juice": {
+      "textures": "textures/ants/items/drink_orange_juice"
+    },
+    "ants_drink_apple_juice": {
+      "textures": "textures/ants/items/drink_apple_juice"
+    },
+    "ants_drink_lemonade": {
+      "textures": "textures/ants/items/drink_lemonade"
+    },
+    "ants_drink_berry_smoothie": {
+      "textures": "textures/ants/items/drink_berry_smoothie"
+    },
+    "ants_drink_chocolate_milk": {
+      "textures": "textures/ants/items/drink_chocolate_milk"
+    },
+    "ants_drink_cranberry_juice": {
+      "textures": "textures/ants/items/drink_cranberry_juice"
+    },
+    "ants_drink_soy_milk": {
+      "textures": "textures/ants/items/drink_soy_milk"
+    },
+    "ants_drink_almond_milk": {
+      "textures": "textures/ants/items/drink_almond_milk"
+    },
+    "ants_drink_clementine_juice": {
+      "textures": "textures/ants/items/drink_clementine_juice"
+    },
+    "ants_drink_strawberry_juice": {
+      "textures": "textures/ants/items/drink_strawberry_juice"
+    },
+    "ants_drink_strawberry_milk": {
+      "textures": "textures/ants/items/drink_strawberry_milk"
+    },
+    "ants_chef_hat": {
+      "textures": "textures/ants/items/chef_hat"
+    },
+    "ants_shrimp": {
+      "textures": "textures/ants/items/shrimp"
+    },
+    "ants_fried_shrimp": {
+      "textures": "textures/ants/items/fried_shrimp"
+    },
+    "ants_shrimp_skewer": {
+      "textures": "textures/ants/items/shrimp_skewer"
+    },
+    "ants_popcorn_shrimp": {
+      "textures": "textures/ants/items/popcorn_shrimp"
+    },
+    "ants_shrimp_burger": {
+      "textures": "textures/ants/items/shrimp_burger"
+    },
+    "ants_shrimp_soup": {
+      "textures": "textures/ants/items/shrimp_soup"
+    },
+    "ants_shrimp_fried_rice": {
+      "textures": "textures/ants/items/shrimp_fried_rice"
+    },
+    "ants_shrimp_platter": {
+      "textures": "textures/ants/items/shrimp_platter"
+    },
+    "ants_beetle_horn": {
+      "textures": "textures/ants/items/beetle_horn"
+    },
+    "ants_prank_snatcher": {
+      "textures": "textures/ants/items/prank_snatcher"
+    },
+    "ants_prank_cushion": {
+      "textures": "textures/ants/items/prank_cushion"
+    },
+    "ants_prank_popper": {
+      "textures": "textures/ants/items/prank_popper"
+    },
+    "ants_prank_sneeze": {
+      "textures": "textures/ants/items/prank_sneeze"
+    },
+    "ants_prank_spider": {
+      "textures": "textures/ants/items/prank_spider"
+    },
+    "ants_prank_stink": {
+      "textures": "textures/ants/items/prank_stink"
+    },
+    "ants_prank_point": {
+      "textures": "textures/ants/items/prank_point"
+    },
+    "ants_prank_shop": {
+      "textures": "textures/ants/items/prank_shop"
+    },
+    "ants_rest_room": {
+      "textures": "textures/ants/items/rest_room"
+    },
+    "ants_comfy_bed": {
+      "textures": "textures/ants/items/comfy_bed"
+    },
+    "ants_sleep": {
+      "textures": "textures/ants/items/sleep"
+    },
+    "ants_picnic_basket": {
+      "textures": "textures/ants/items/picnic_basket"
+    },
+    "ants_top_hat": {
+      "textures": "textures/ants/items/top_hat"
+    },
+    "ants_money_rain": {
+      "textures": "textures/ants/items/money_rain"
+    },
+    "ants_golden_cane": {
+      "textures": "textures/ants/items/golden_cane"
+    },
+    "ants_royal_banquet": {
+      "textures": "textures/ants/items/royal_banquet"
+    },
+    "ants_mansion": {
+      "textures": "textures/ants/items/mansion"
+    },
+    "ants_vault": {
+      "textures": "textures/ants/items/vault"
+    },
+    "ants_golden_shop": {
+      "textures": "textures/ants/items/golden_shop"
+    },
+    "ants_defenses": {
+      "textures": "textures/ants/items/defenses"
+    },
+    "ants_door_iron": {
+      "textures": "textures/ants/items/door_iron"
+    },
+    "ants_door_gold": {
+      "textures": "textures/ants/items/door_gold"
+    },
+    "ants_door_diamond": {
+      "textures": "textures/ants/items/door_diamond"
+    },
+    "ants_door_laser": {
+      "textures": "textures/ants/items/door_laser"
+    },
+    "ants_wall_stone": {
+      "textures": "textures/ants/items/wall_stone"
+    },
+    "ants_wall_iron": {
+      "textures": "textures/ants/items/wall_iron"
+    },
+    "ants_wall_crystal": {
+      "textures": "textures/ants/items/wall_crystal"
+    },
+    "ants_goo_sap": {
+      "textures": "textures/ants/items/goo_sap"
+    },
+    "ants_goo_honey": {
+      "textures": "textures/ants/items/goo_honey"
+    },
+    "ants_goo_silk": {
+      "textures": "textures/ants/items/goo_silk"
+    },
+    "ants_acid_squirter": {
+      "textures": "textures/ants/items/acid_squirter"
+    },
+    "ants_acid_sprayer": {
+      "textures": "textures/ants/items/acid_sprayer"
+    },
+    "ants_acid_cannon": {
+      "textures": "textures/ants/items/acid_cannon"
+    },
+    "ants_wire_barbed": {
+      "textures": "textures/ants/items/wire_barbed"
+    },
+    "ants_wire_razor": {
+      "textures": "textures/ants/items/wire_razor"
+    },
+    "ants_wire_electric": {
+      "textures": "textures/ants/items/wire_electric"
+    },
+    "ants_pebble_pocket": {
+      "textures": "textures/ants/items/pebble_pocket"
+    },
+    "ants_rock_pocket": {
+      "textures": "textures/ants/items/rock_pocket"
+    },
+    "ants_boulder_pocket": {
+      "textures": "textures/ants/items/boulder_pocket"
+    },
+    "ants_toy_soldier": {
+      "textures": "textures/ants/items/toy_soldier"
+    },
+    "ants_toy_teddy": {
+      "textures": "textures/ants/items/toy_teddy"
+    },
+    "ants_toy_train": {
+      "textures": "textures/ants/items/toy_train"
+    },
+    "ants_toy_yoyo": {
+      "textures": "textures/ants/items/toy_yoyo"
+    },
+    "ants_toy_top": {
+      "textures": "textures/ants/items/toy_top"
+    },
+    "ants_toy_duck": {
+      "textures": "textures/ants/items/toy_duck"
+    },
+    "ants_candy_cane": {
+      "textures": "textures/ants/items/candy_cane"
+    },
+    "ants_gingerbread_ant": {
+      "textures": "textures/ants/items/gingerbread_ant"
+    },
+    "ants_christmas_cookie": {
+      "textures": "textures/ants/items/christmas_cookie"
+    },
+    "ants_chocolate_coin": {
+      "textures": "textures/ants/items/chocolate_coin"
+    },
+    "ants_peppermint": {
+      "textures": "textures/ants/items/peppermint"
+    },
+    "ants_hot_cocoa": {
+      "textures": "textures/ants/items/hot_cocoa"
+    },
+    "ants_santa_hat": {
+      "textures": "textures/ants/items/santa_hat"
+    },
+    "ants_gift_sack": {
+      "textures": "textures/ants/items/gift_sack"
+    },
+    "ants_lump_of_coal": {
+      "textures": "textures/ants/items/lump_of_coal"
+    },
+    "ants_santa": {
+      "textures": "textures/ants/items/santa"
+    }
+  }
+}

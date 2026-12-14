@@ -1,0 +1,57 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.ants.centipede": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "animations": [
+            "idle",
+            {
+              "walk": "q.modified_move_speed"
+            }
+          ],
+          "transitions": [
+            {
+              "strike": "q.is_delayed_attacking"
+            },
+            {
+              "ready": "q.has_target"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "ready": {
+          "animations": [
+            "idle",
+            {
+              "walk": "q.modified_move_speed"
+            },
+            "ready"
+          ],
+          "transitions": [
+            {
+              "strike": "q.is_delayed_attacking"
+            },
+            {
+              "default": "!q.has_target"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "strike": {
+          "animations": [
+            "idle",
+            "strike"
+          ],
+          "transitions": [
+            {
+              "ready": "!q.is_delayed_attacking && q.all_animations_finished"
+            }
+          ],
+          "blend_transition": 0.1
+        }
+      }
+    }
+  }
+}

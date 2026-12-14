@@ -1,0 +1,36 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ants:fly",
+      "materials": {
+        "default": "entity_alphatest",
+        "wings": "entity_alphablend"
+      },
+      "textures": {
+        "default": "textures/ants/fly"
+      },
+      "geometry": {
+        "default": "geometry.ants.fly"
+      },
+      "spawn_egg": {
+        "base_color": "#3b3f46",
+        "overlay_color": "#c0281e"
+      },
+      "scripts": {
+        "animate": [
+          "fly",
+          "look"
+        ]
+      },
+      "animations": {
+        "fly": "animation.ants.fly.fly",
+        "look": "animation.ants.fly.look",
+        "nibble": "animation.ants.fly.nibble"
+      },
+      "render_controllers": [
+        "controller.render.ants.fly"
+      ]
+    }
+  }
+}

@@ -1,0 +1,209 @@
+{
+  "resource_pack_name": "fishing_shack",
+  "texture_name": "atlas.terrain",
+  "padding": 8,
+  "num_mip_levels": 4,
+  "texture_data": {
+    "ocean_tool_stand": {
+      "textures": "textures/ocean/blocks/tool_stand"
+    },
+    "ocean_fish_crate": {
+      "textures": "textures/ocean/blocks/fish_crate"
+    },
+    "ocean_shack_desk": {
+      "textures": "textures/ocean/blocks/shack_desk"
+    },
+    "ocean_crab_trap": {
+      "textures": "textures/ocean/blocks/crab_trap"
+    },
+    "ocean_crab_trap_full": {
+      "textures": "textures/ocean/blocks/crab_trap_full"
+    },
+    "ocean_boat_port": {
+      "textures": "textures/ocean/blocks/boat_port"
+    },
+    "ocean_kitchen_rack": {
+      "textures": "textures/ocean/blocks/kitchen_rack"
+    },
+    "ocean_cutting_board": {
+      "textures": "textures/ocean/blocks/cutting_board"
+    },
+    "ocean_fish_grill": {
+      "textures": "textures/ocean/blocks/fish_grill"
+    },
+    "ocean_sandwich_board": {
+      "textures": "textures/ocean/blocks/sandwich_board"
+    },
+    "ocean_soup_pot": {
+      "textures": "textures/ocean/blocks/soup_pot"
+    },
+    "ocean_open_sign": {
+      "textures": "textures/ocean/blocks/open_sign"
+    },
+    "ocean_open_sign_open": {
+      "textures": "textures/ocean/blocks/open_sign_open"
+    },
+    "ocean_crop_seaweed": {
+      "textures": "textures/ocean/blocks/crop_seaweed"
+    },
+    "ocean_crop_sea_lettuce": {
+      "textures": "textures/ocean/blocks/crop_sea_lettuce"
+    },
+    "ocean_crop_sea_grapes": {
+      "textures": "textures/ocean/blocks/crop_sea_grapes"
+    },
+    "ocean_crop_nori": {
+      "textures": "textures/ocean/blocks/crop_nori"
+    },
+    "ocean_crop_giant_kelp": {
+      "textures": "textures/ocean/blocks/crop_giant_kelp"
+    },
+    "ocean_giant_kelp_stalk": {
+      "textures": "textures/ocean/blocks/giant_kelp_stalk"
+    },
+    "ocean_crop_wakame": {
+      "textures": "textures/ocean/blocks/crop_wakame"
+    },
+    "ocean_crop_dulse": {
+      "textures": "textures/ocean/blocks/crop_dulse"
+    },
+    "ocean_crop_mermaids_wineglass": {
+      "textures": "textures/ocean/blocks/crop_mermaids_wineglass"
+    },
+    "ocean_crop_sea_beans": {
+      "textures": "textures/ocean/blocks/crop_sea_beans"
+    },
+    "ocean_aquarium_desk": {
+      "textures": "textures/ocean/blocks/aquarium_desk"
+    },
+    "ocean_slide_s1": {
+      "textures": "textures/ocean/blocks/slide_s1"
+    },
+    "ocean_slide_s2": {
+      "textures": "textures/ocean/blocks/slide_s2"
+    },
+    "ocean_slide_s3": {
+      "textures": "textures/ocean/blocks/slide_s3"
+    },
+    "ocean_slide_s4": {
+      "textures": "textures/ocean/blocks/slide_s4"
+    },
+    "ocean_slide_s5": {
+      "textures": "textures/ocean/blocks/slide_s5"
+    },
+    "ocean_slide_s6": {
+      "textures": "textures/ocean/blocks/slide_s6"
+    },
+    "ocean_slide_g1": {
+      "textures": "textures/ocean/blocks/slide_g1"
+    },
+    "ocean_slide_g2": {
+      "textures": "textures/ocean/blocks/slide_g2"
+    },
+    "ocean_slide_g3": {
+      "textures": "textures/ocean/blocks/slide_g3"
+    },
+    "ocean_slide_g4": {
+      "textures": "textures/ocean/blocks/slide_g4"
+    },
+    "ocean_slide_g5": {
+      "textures": "textures/ocean/blocks/slide_g5"
+    },
+    "ocean_slide_g6": {
+      "textures": "textures/ocean/blocks/slide_g6"
+    },
+    "ocean_slide_g7": {
+      "textures": "textures/ocean/blocks/slide_g7"
+    },
+    "ocean_slide_g8": {
+      "textures": "textures/ocean/blocks/slide_g8"
+    },
+    "ocean_slide_g9": {
+      "textures": "textures/ocean/blocks/slide_g9"
+    },
+    "ocean_slide_g10": {
+      "textures": "textures/ocean/blocks/slide_g10"
+    },
+    "ocean_slide_g11": {
+      "textures": "textures/ocean/blocks/slide_g11"
+    },
+    "ocean_slide_g12": {
+      "textures": "textures/ocean/blocks/slide_g12"
+    },
+    "ocean_slide_g13": {
+      "textures": "textures/ocean/blocks/slide_g13"
+    },
+    "ocean_slide_g14": {
+      "textures": "textures/ocean/blocks/slide_g14"
+    },
+    "ocean_slide_g15": {
+      "textures": "textures/ocean/blocks/slide_g15"
+    },
+    "ocean_slide_g16": {
+      "textures": "textures/ocean/blocks/slide_g16"
+    },
+    "ocean_slide_g17": {
+      "textures": "textures/ocean/blocks/slide_g17"
+    },
+    "ocean_slide_g18": {
+      "textures": "textures/ocean/blocks/slide_g18"
+    },
+    "ocean_slide_g19": {
+      "textures": "textures/ocean/blocks/slide_g19"
+    },
+    "ocean_slide_g20": {
+      "textures": "textures/ocean/blocks/slide_g20"
+    },
+    "ocean_slide_g21": {
+      "textures": "textures/ocean/blocks/slide_g21"
+    },
+    "ocean_slide_g22": {
+      "textures": "textures/ocean/blocks/slide_g22"
+    },
+    "ocean_slide_g23": {
+      "textures": "textures/ocean/blocks/slide_g23"
+    },
+    "ocean_slide_g24": {
+      "textures": "textures/ocean/blocks/slide_g24"
+    },
+    "ocean_slide_g25": {
+      "textures": "textures/ocean/blocks/slide_g25"
+    },
+    "ocean_slide_g26": {
+      "textures": "textures/ocean/blocks/slide_g26"
+    },
+    "ocean_slide_g27": {
+      "textures": "textures/ocean/blocks/slide_g27"
+    },
+    "ocean_slide_g28": {
+      "textures": "textures/ocean/blocks/slide_g28"
+    },
+    "ocean_slide_g29": {
+      "textures": "textures/ocean/blocks/slide_g29"
+    },
+    "ocean_slide_g30": {
+      "textures": "textures/ocean/blocks/slide_g30"
+    },
+    "ocean_slide_g31": {
+      "textures": "textures/ocean/blocks/slide_g31"
+    },
+    "ocean_jelly_pad": {
+      "textures": "textures/ocean/blocks/jelly_pad"
+    },
+    "ocean_carousel_pole": {
+      "textures": "textures/ocean/blocks/carousel_pole"
+    },
+    "ocean_cosy_stove": {
+      "textures": "textures/ocean/blocks/cosy_stove"
+    },
+    "ocean_telescope": {
+      "textures": "textures/ocean/blocks/telescope"
+    },
+    "ocean_fog_horn": {
+      "textures": "textures/ocean/blocks/fog_horn"
+    },
+    "ocean_ice_cream_cart": {
+      "textures": "textures/ocean/blocks/ice_cream_cart"
+    }
+  }
+}

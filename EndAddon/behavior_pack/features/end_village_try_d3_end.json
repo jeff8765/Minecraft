@@ -1,0 +1,13 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:aggregate_feature": {
+    "description": {
+      "identifier": "endx:end_village_try_d3_end"
+    },
+    "features": [
+      "endx:end_village_snap_d3_end",
+      "endx:end_village_snap_d3_end_backup"
+    ],
+    "early_out": "first_success"
+  }
+}

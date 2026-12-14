@@ -1,0 +1,44 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "endx:chorus_hen",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/chorus_hen"
+      },
+      "geometry": {
+        "default": "geometry.endx_chorus_hen"
+      },
+      "animations": {
+        "look_at_target": "animation.endx_animal.look_at_target",
+        "walk": "animation.endx_chorus_hen.walk",
+        "flap": "animation.endx_chorus_hen.flap",
+        "baby_head": "animation.endx_chorus_hen.baby_head"
+      },
+      "scripts": {
+        "pre_animation": [
+          "variable.wing_flap = query.is_on_ground ? 0.0 : (math.sin(query.life_time * 1440.0) * 0.5 + 0.5) * 75.0;"
+        ],
+        "scale": "query.is_baby ? 0.5 : 1.0",
+        "animate": [
+          "look_at_target",
+          "walk",
+          "flap",
+          {
+            "baby_head": "query.is_baby"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.endx_chorus_hen"
+      ],
+      "spawn_egg": {
+        "base_color": "#5fd6c4",
+        "overlay_color": "#c9a2f0"
+      }
+    }
+  }
+}

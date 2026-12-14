@@ -1,0 +1,32 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ocean:serpent_body",
+      "materials": {
+        "default": "entity_emissive"
+      },
+      "textures": {
+        "default": "textures/ocean/entity/serpent_body"
+      },
+      "geometry": {
+        "default": "geometry.ocean.serpent_body"
+      },
+      "render_controllers": [
+        "controller.render.ocean.swimmer"
+      ],
+      "animations": {
+        "swim": "animation.ocean.serpent_body.swim",
+        "tired": "animation.ocean.serpent_body.tired",
+        "moves": "controller.animation.ocean.serpent_body",
+        "pitch": "animation.ocean.serpent_body.pitch"
+      },
+      "scripts": {
+        "animate": [
+          "moves",
+          "pitch"
+        ]
+      }
+    }
+  }
+}

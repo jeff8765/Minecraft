@@ -1,0 +1,32 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ocean:boss_shot",
+      "materials": {
+        "default": "entity_emissive"
+      },
+      "textures": {
+        "default": "textures/ocean/entity/boss_shot"
+      },
+      "geometry": {
+        "default": "geometry.ocean.boss_shot"
+      },
+      "render_controllers": [
+        "controller.render.ocean.swimmer"
+      ],
+      "animations": {
+        "spike": "animation.ocean.boss_shot.spike",
+        "ball": "animation.ocean.boss_shot.ball",
+        "moves": "controller.animation.ocean.boss_shot",
+        "pitch": "animation.ocean.boss_shot.pitch"
+      },
+      "scripts": {
+        "animate": [
+          "moves",
+          "pitch"
+        ]
+      }
+    }
+  }
+}

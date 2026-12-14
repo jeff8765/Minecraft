@@ -1,0 +1,729 @@
+{
+  "resource_pack_name": "fishing_shack",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "ocean_sardine": {
+      "textures": "textures/ocean/items/sardine"
+    },
+    "ocean_shadow_sardine": {
+      "textures": "textures/ocean/items/shadow_sardine"
+    },
+    "ocean_anchovy": {
+      "textures": "textures/ocean/items/anchovy"
+    },
+    "ocean_shadow_anchovy": {
+      "textures": "textures/ocean/items/shadow_anchovy"
+    },
+    "ocean_mackerel": {
+      "textures": "textures/ocean/items/mackerel"
+    },
+    "ocean_shadow_mackerel": {
+      "textures": "textures/ocean/items/shadow_mackerel"
+    },
+    "ocean_arctic_char": {
+      "textures": "textures/ocean/items/arctic_char"
+    },
+    "ocean_shadow_arctic_char": {
+      "textures": "textures/ocean/items/shadow_arctic_char"
+    },
+    "ocean_yellowfin_tuna": {
+      "textures": "textures/ocean/items/yellowfin_tuna"
+    },
+    "ocean_shadow_yellowfin_tuna": {
+      "textures": "textures/ocean/items/shadow_yellowfin_tuna"
+    },
+    "ocean_bluefin_tuna": {
+      "textures": "textures/ocean/items/bluefin_tuna"
+    },
+    "ocean_shadow_bluefin_tuna": {
+      "textures": "textures/ocean/items/shadow_bluefin_tuna"
+    },
+    "ocean_butterflyfish": {
+      "textures": "textures/ocean/items/butterflyfish"
+    },
+    "ocean_shadow_butterflyfish": {
+      "textures": "textures/ocean/items/shadow_butterflyfish"
+    },
+    "ocean_bumblebee_goby": {
+      "textures": "textures/ocean/items/bumblebee_goby"
+    },
+    "ocean_shadow_bumblebee_goby": {
+      "textures": "textures/ocean/items/shadow_bumblebee_goby"
+    },
+    "ocean_angelfish": {
+      "textures": "textures/ocean/items/angelfish"
+    },
+    "ocean_shadow_angelfish": {
+      "textures": "textures/ocean/items/shadow_angelfish"
+    },
+    "ocean_squid": {
+      "textures": "textures/ocean/items/squid"
+    },
+    "ocean_shadow_squid": {
+      "textures": "textures/ocean/items/shadow_squid"
+    },
+    "ocean_eel": {
+      "textures": "textures/ocean/items/eel"
+    },
+    "ocean_shadow_eel": {
+      "textures": "textures/ocean/items/shadow_eel"
+    },
+    "ocean_octopus": {
+      "textures": "textures/ocean/items/octopus"
+    },
+    "ocean_shadow_octopus": {
+      "textures": "textures/ocean/items/shadow_octopus"
+    },
+    "ocean_stingray": {
+      "textures": "textures/ocean/items/stingray"
+    },
+    "ocean_shadow_stingray": {
+      "textures": "textures/ocean/items/shadow_stingray"
+    },
+    "ocean_swordfish": {
+      "textures": "textures/ocean/items/swordfish"
+    },
+    "ocean_shadow_swordfish": {
+      "textures": "textures/ocean/items/shadow_swordfish"
+    },
+    "ocean_reef_shark": {
+      "textures": "textures/ocean/items/reef_shark"
+    },
+    "ocean_shadow_reef_shark": {
+      "textures": "textures/ocean/items/shadow_reef_shark"
+    },
+    "ocean_mako_shark": {
+      "textures": "textures/ocean/items/mako_shark"
+    },
+    "ocean_shadow_mako_shark": {
+      "textures": "textures/ocean/items/shadow_mako_shark"
+    },
+    "ocean_anglerfish": {
+      "textures": "textures/ocean/items/anglerfish"
+    },
+    "ocean_shadow_anglerfish": {
+      "textures": "textures/ocean/items/shadow_anglerfish"
+    },
+    "ocean_hammerhead": {
+      "textures": "textures/ocean/items/hammerhead"
+    },
+    "ocean_shadow_hammerhead": {
+      "textures": "textures/ocean/items/shadow_hammerhead"
+    },
+    "ocean_great_white": {
+      "textures": "textures/ocean/items/great_white"
+    },
+    "ocean_shadow_great_white": {
+      "textures": "textures/ocean/items/shadow_great_white"
+    },
+    "ocean_whale_shark": {
+      "textures": "textures/ocean/items/whale_shark"
+    },
+    "ocean_shadow_whale_shark": {
+      "textures": "textures/ocean/items/shadow_whale_shark"
+    },
+    "ocean_giant_squid": {
+      "textures": "textures/ocean/items/giant_squid"
+    },
+    "ocean_shadow_giant_squid": {
+      "textures": "textures/ocean/items/shadow_giant_squid"
+    },
+    "ocean_golden_marlin": {
+      "textures": "textures/ocean/items/golden_marlin"
+    },
+    "ocean_shadow_golden_marlin": {
+      "textures": "textures/ocean/items/shadow_golden_marlin"
+    },
+    "ocean_herring": {
+      "textures": "textures/ocean/items/herring"
+    },
+    "ocean_shadow_herring": {
+      "textures": "textures/ocean/items/shadow_herring"
+    },
+    "ocean_barracuda": {
+      "textures": "textures/ocean/items/barracuda"
+    },
+    "ocean_shadow_barracuda": {
+      "textures": "textures/ocean/items/shadow_barracuda"
+    },
+    "ocean_flounder": {
+      "textures": "textures/ocean/items/flounder"
+    },
+    "ocean_shadow_flounder": {
+      "textures": "textures/ocean/items/shadow_flounder"
+    },
+    "ocean_red_snapper": {
+      "textures": "textures/ocean/items/red_snapper"
+    },
+    "ocean_shadow_red_snapper": {
+      "textures": "textures/ocean/items/shadow_red_snapper"
+    },
+    "ocean_clownfish": {
+      "textures": "textures/ocean/items/clownfish"
+    },
+    "ocean_shadow_clownfish": {
+      "textures": "textures/ocean/items/shadow_clownfish"
+    },
+    "ocean_blue_tang": {
+      "textures": "textures/ocean/items/blue_tang"
+    },
+    "ocean_shadow_blue_tang": {
+      "textures": "textures/ocean/items/shadow_blue_tang"
+    },
+    "ocean_lionfish": {
+      "textures": "textures/ocean/items/lionfish"
+    },
+    "ocean_shadow_lionfish": {
+      "textures": "textures/ocean/items/shadow_lionfish"
+    },
+    "ocean_moray_eel": {
+      "textures": "textures/ocean/items/moray_eel"
+    },
+    "ocean_shadow_moray_eel": {
+      "textures": "textures/ocean/items/shadow_moray_eel"
+    },
+    "ocean_cuttlefish": {
+      "textures": "textures/ocean/items/cuttlefish"
+    },
+    "ocean_shadow_cuttlefish": {
+      "textures": "textures/ocean/items/shadow_cuttlefish"
+    },
+    "ocean_whitetip_reef_shark": {
+      "textures": "textures/ocean/items/whitetip_reef_shark"
+    },
+    "ocean_shadow_whitetip_reef_shark": {
+      "textures": "textures/ocean/items/shadow_whitetip_reef_shark"
+    },
+    "ocean_goliath_grouper": {
+      "textures": "textures/ocean/items/goliath_grouper"
+    },
+    "ocean_shadow_goliath_grouper": {
+      "textures": "textures/ocean/items/shadow_goliath_grouper"
+    },
+    "ocean_mahi_mahi": {
+      "textures": "textures/ocean/items/mahi_mahi"
+    },
+    "ocean_shadow_mahi_mahi": {
+      "textures": "textures/ocean/items/shadow_mahi_mahi"
+    },
+    "ocean_ocean_sunfish": {
+      "textures": "textures/ocean/items/ocean_sunfish"
+    },
+    "ocean_shadow_ocean_sunfish": {
+      "textures": "textures/ocean/items/shadow_ocean_sunfish"
+    },
+    "ocean_manta_ray": {
+      "textures": "textures/ocean/items/manta_ray"
+    },
+    "ocean_shadow_manta_ray": {
+      "textures": "textures/ocean/items/shadow_manta_ray"
+    },
+    "ocean_sailfish": {
+      "textures": "textures/ocean/items/sailfish"
+    },
+    "ocean_shadow_sailfish": {
+      "textures": "textures/ocean/items/shadow_sailfish"
+    },
+    "ocean_coelacanth": {
+      "textures": "textures/ocean/items/coelacanth"
+    },
+    "ocean_shadow_coelacanth": {
+      "textures": "textures/ocean/items/shadow_coelacanth"
+    },
+    "ocean_shrimp": {
+      "textures": "textures/ocean/items/shrimp"
+    },
+    "ocean_shadow_shrimp": {
+      "textures": "textures/ocean/items/shadow_shrimp"
+    },
+    "ocean_starfish": {
+      "textures": "textures/ocean/items/starfish"
+    },
+    "ocean_shadow_starfish": {
+      "textures": "textures/ocean/items/shadow_starfish"
+    },
+    "ocean_hermit_crab": {
+      "textures": "textures/ocean/items/hermit_crab"
+    },
+    "ocean_shadow_hermit_crab": {
+      "textures": "textures/ocean/items/shadow_hermit_crab"
+    },
+    "ocean_jellyfish": {
+      "textures": "textures/ocean/items/jellyfish"
+    },
+    "ocean_shadow_jellyfish": {
+      "textures": "textures/ocean/items/shadow_jellyfish"
+    },
+    "ocean_sardine_school": {
+      "textures": "textures/ocean/items/sardine_school"
+    },
+    "ocean_shadow_sardine_school": {
+      "textures": "textures/ocean/items/shadow_sardine_school"
+    },
+    "ocean_seahorse": {
+      "textures": "textures/ocean/items/seahorse"
+    },
+    "ocean_shadow_seahorse": {
+      "textures": "textures/ocean/items/shadow_seahorse"
+    },
+    "ocean_sand_dollar": {
+      "textures": "textures/ocean/items/sand_dollar"
+    },
+    "ocean_shadow_sand_dollar": {
+      "textures": "textures/ocean/items/shadow_sand_dollar"
+    },
+    "ocean_glow_jellyfish": {
+      "textures": "textures/ocean/items/glow_jellyfish"
+    },
+    "ocean_shadow_glow_jellyfish": {
+      "textures": "textures/ocean/items/shadow_glow_jellyfish"
+    },
+    "ocean_sea_bunny": {
+      "textures": "textures/ocean/items/sea_bunny"
+    },
+    "ocean_shadow_sea_bunny": {
+      "textures": "textures/ocean/items/shadow_sea_bunny"
+    },
+    "ocean_fish_eggs": {
+      "textures": "textures/ocean/items/fish_eggs"
+    },
+    "ocean_shadow_fish_eggs": {
+      "textures": "textures/ocean/items/shadow_fish_eggs"
+    },
+    "ocean_baby_fish": {
+      "textures": "textures/ocean/items/baby_fish"
+    },
+    "ocean_shadow_baby_fish": {
+      "textures": "textures/ocean/items/shadow_baby_fish"
+    },
+    "ocean_clam": {
+      "textures": "textures/ocean/items/clam"
+    },
+    "ocean_shadow_clam": {
+      "textures": "textures/ocean/items/shadow_clam"
+    },
+    "ocean_oyster": {
+      "textures": "textures/ocean/items/oyster"
+    },
+    "ocean_shadow_oyster": {
+      "textures": "textures/ocean/items/shadow_oyster"
+    },
+    "ocean_scallop": {
+      "textures": "textures/ocean/items/scallop"
+    },
+    "ocean_shadow_scallop": {
+      "textures": "textures/ocean/items/shadow_scallop"
+    },
+    "ocean_sea_urchin": {
+      "textures": "textures/ocean/items/sea_urchin"
+    },
+    "ocean_shadow_sea_urchin": {
+      "textures": "textures/ocean/items/shadow_sea_urchin"
+    },
+    "ocean_horseshoe_crab": {
+      "textures": "textures/ocean/items/horseshoe_crab"
+    },
+    "ocean_shadow_horseshoe_crab": {
+      "textures": "textures/ocean/items/shadow_horseshoe_crab"
+    },
+    "ocean_lions_mane": {
+      "textures": "textures/ocean/items/lions_mane"
+    },
+    "ocean_shadow_lions_mane": {
+      "textures": "textures/ocean/items/shadow_lions_mane"
+    },
+    "ocean_pearl_clam": {
+      "textures": "textures/ocean/items/pearl_clam"
+    },
+    "ocean_shadow_pearl_clam": {
+      "textures": "textures/ocean/items/shadow_pearl_clam"
+    },
+    "ocean_crab": {
+      "textures": "textures/ocean/items/crab"
+    },
+    "ocean_shadow_crab": {
+      "textures": "textures/ocean/items/shadow_crab"
+    },
+    "ocean_lobster": {
+      "textures": "textures/ocean/items/lobster"
+    },
+    "ocean_shadow_lobster": {
+      "textures": "textures/ocean/items/shadow_lobster"
+    },
+    "ocean_pistol_shrimp": {
+      "textures": "textures/ocean/items/pistol_shrimp"
+    },
+    "ocean_shadow_pistol_shrimp": {
+      "textures": "textures/ocean/items/shadow_pistol_shrimp"
+    },
+    "ocean_snow_crab": {
+      "textures": "textures/ocean/items/snow_crab"
+    },
+    "ocean_shadow_snow_crab": {
+      "textures": "textures/ocean/items/shadow_snow_crab"
+    },
+    "ocean_king_crab": {
+      "textures": "textures/ocean/items/king_crab"
+    },
+    "ocean_shadow_king_crab": {
+      "textures": "textures/ocean/items/shadow_king_crab"
+    },
+    "ocean_golden_lobster": {
+      "textures": "textures/ocean/items/golden_lobster"
+    },
+    "ocean_shadow_golden_lobster": {
+      "textures": "textures/ocean/items/shadow_golden_lobster"
+    },
+    "ocean_blue_crab": {
+      "textures": "textures/ocean/items/blue_crab"
+    },
+    "ocean_shadow_blue_crab": {
+      "textures": "textures/ocean/items/shadow_blue_crab"
+    },
+    "ocean_nautilus": {
+      "textures": "textures/ocean/items/nautilus"
+    },
+    "ocean_shadow_nautilus": {
+      "textures": "textures/ocean/items/shadow_nautilus"
+    },
+    "ocean_baby_kraken": {
+      "textures": "textures/ocean/items/baby_kraken"
+    },
+    "ocean_shadow_baby_kraken": {
+      "textures": "textures/ocean/items/shadow_baby_kraken"
+    },
+    "ocean_sea_serpent": {
+      "textures": "textures/ocean/items/sea_serpent"
+    },
+    "ocean_shadow_sea_serpent": {
+      "textures": "textures/ocean/items/shadow_sea_serpent"
+    },
+    "ocean_glowing_mermaids_purse": {
+      "textures": "textures/ocean/items/glowing_mermaids_purse"
+    },
+    "ocean_shadow_glowing_mermaids_purse": {
+      "textures": "textures/ocean/items/shadow_glowing_mermaids_purse"
+    },
+    "ocean_spider_crab": {
+      "textures": "textures/ocean/items/spider_crab"
+    },
+    "ocean_shadow_spider_crab": {
+      "textures": "textures/ocean/items/shadow_spider_crab"
+    },
+    "ocean_japanese_spider_crab": {
+      "textures": "textures/ocean/items/japanese_spider_crab"
+    },
+    "ocean_shadow_japanese_spider_crab": {
+      "textures": "textures/ocean/items/shadow_japanese_spider_crab"
+    },
+    "ocean_comet_fish": {
+      "textures": "textures/ocean/items/comet_fish"
+    },
+    "ocean_shadow_comet_fish": {
+      "textures": "textures/ocean/items/shadow_comet_fish"
+    },
+    "ocean_nebula_ray": {
+      "textures": "textures/ocean/items/nebula_ray"
+    },
+    "ocean_shadow_nebula_ray": {
+      "textures": "textures/ocean/items/shadow_nebula_ray"
+    },
+    "ocean_starlight_jellyfish": {
+      "textures": "textures/ocean/items/starlight_jellyfish"
+    },
+    "ocean_shadow_starlight_jellyfish": {
+      "textures": "textures/ocean/items/shadow_starlight_jellyfish"
+    },
+    "ocean_barreleye": {
+      "textures": "textures/ocean/items/barreleye"
+    },
+    "ocean_shadow_barreleye": {
+      "textures": "textures/ocean/items/shadow_barreleye"
+    },
+    "ocean_ghost_octopus": {
+      "textures": "textures/ocean/items/ghost_octopus"
+    },
+    "ocean_shadow_ghost_octopus": {
+      "textures": "textures/ocean/items/shadow_ghost_octopus"
+    },
+    "ocean_sea_pig": {
+      "textures": "textures/ocean/items/sea_pig"
+    },
+    "ocean_shadow_sea_pig": {
+      "textures": "textures/ocean/items/shadow_sea_pig"
+    },
+    "ocean_moonfish": {
+      "textures": "textures/ocean/items/moonfish"
+    },
+    "ocean_shadow_moonfish": {
+      "textures": "textures/ocean/items/shadow_moonfish"
+    },
+    "ocean_sunrise_flyingfish": {
+      "textures": "textures/ocean/items/sunrise_flyingfish"
+    },
+    "ocean_shadow_sunrise_flyingfish": {
+      "textures": "textures/ocean/items/shadow_sunrise_flyingfish"
+    },
+    "ocean_constellation_starfish": {
+      "textures": "textures/ocean/items/constellation_starfish"
+    },
+    "ocean_shadow_constellation_starfish": {
+      "textures": "textures/ocean/items/shadow_constellation_starfish"
+    },
+    "ocean_leviathan": {
+      "textures": "textures/ocean/items/leviathan"
+    },
+    "ocean_shadow_leviathan": {
+      "textures": "textures/ocean/items/shadow_leviathan"
+    },
+    "ocean_neptunes_crab": {
+      "textures": "textures/ocean/items/neptunes_crab"
+    },
+    "ocean_shadow_neptunes_crab": {
+      "textures": "textures/ocean/items/shadow_neptunes_crab"
+    },
+    "ocean_golden_sea_dragon": {
+      "textures": "textures/ocean/items/golden_sea_dragon"
+    },
+    "ocean_shadow_golden_sea_dragon": {
+      "textures": "textures/ocean/items/shadow_golden_sea_dragon"
+    },
+    "ocean_unknown": {
+      "textures": "textures/ocean/items/unknown"
+    },
+    "ocean_fish_catch": {
+      "textures": "textures/ocean/items/fish_catch"
+    },
+    "ocean_crab_trap": {
+      "textures": "textures/ocean/items/crab_trap"
+    },
+    "ocean_fishing_net": {
+      "textures": "textures/ocean/items/fishing_net"
+    },
+    "ocean_catch_book": {
+      "textures": "textures/ocean/items/catch_book"
+    },
+    "ocean_shack_kit": {
+      "textures": "textures/ocean/items/shack_kit"
+    },
+    "ocean_fishing_kit": {
+      "textures": "textures/ocean/items/fishing_kit"
+    },
+    "ocean_old_boat_port": {
+      "textures": "textures/ocean/items/old_boat_port"
+    },
+    "ocean_boat_engine": {
+      "textures": "textures/ocean/items/boat_engine"
+    },
+    "ocean_fish_finder": {
+      "textures": "textures/ocean/items/fish_finder"
+    },
+    "ocean_boat_old_boat": {
+      "textures": "textures/ocean/items/boat_old_boat"
+    },
+    "ocean_boat_old_boat_l2": {
+      "textures": "textures/ocean/items/boat_old_boat_l2"
+    },
+    "ocean_boat_old_boat_l3": {
+      "textures": "textures/ocean/items/boat_old_boat_l3"
+    },
+    "ocean_boat_old_boat_l4": {
+      "textures": "textures/ocean/items/boat_old_boat_l4"
+    },
+    "ocean_boat_old_boat_l5": {
+      "textures": "textures/ocean/items/boat_old_boat_l5"
+    },
+    "ocean_boat_old_boat_l6": {
+      "textures": "textures/ocean/items/boat_old_boat_l6"
+    },
+    "ocean_boat_raft": {
+      "textures": "textures/ocean/items/boat_raft"
+    },
+    "ocean_boat_old_canoe": {
+      "textures": "textures/ocean/items/boat_old_canoe"
+    },
+    "ocean_boat_rescue_raft": {
+      "textures": "textures/ocean/items/boat_rescue_raft"
+    },
+    "ocean_boat_new_canoe": {
+      "textures": "textures/ocean/items/boat_new_canoe"
+    },
+    "ocean_boat_motor_raft": {
+      "textures": "textures/ocean/items/boat_motor_raft"
+    },
+    "ocean_boat_old_fishing_boat": {
+      "textures": "textures/ocean/items/boat_old_fishing_boat"
+    },
+    "ocean_boat_new_fishing_boat": {
+      "textures": "textures/ocean/items/boat_new_fishing_boat"
+    },
+    "ocean_crew_boat": {
+      "textures": "textures/ocean/items/crew_boat"
+    },
+    "ocean_harpoon": {
+      "textures": "textures/ocean/items/harpoon"
+    },
+    "ocean_diving_helmet": {
+      "textures": "textures/ocean/items/diving_helmet"
+    },
+    "ocean_wetsuit": {
+      "textures": "textures/ocean/items/wetsuit"
+    },
+    "ocean_flippers": {
+      "textures": "textures/ocean/items/flippers"
+    },
+    "ocean_masher": {
+      "textures": "textures/ocean/items/masher"
+    },
+    "ocean_shredder": {
+      "textures": "textures/ocean/items/shredder"
+    },
+    "ocean_spatula": {
+      "textures": "textures/ocean/items/spatula"
+    },
+    "ocean_ladle": {
+      "textures": "textures/ocean/items/ladle"
+    },
+    "ocean_peeled_fish": {
+      "textures": "textures/ocean/items/peeled_fish"
+    },
+    "ocean_fish_patty": {
+      "textures": "textures/ocean/items/fish_patty"
+    },
+    "ocean_grilled_patty": {
+      "textures": "textures/ocean/items/grilled_patty"
+    },
+    "ocean_grilled_fish": {
+      "textures": "textures/ocean/items/grilled_fish"
+    },
+    "ocean_fish_sandwich": {
+      "textures": "textures/ocean/items/fish_sandwich"
+    },
+    "ocean_fish_soup": {
+      "textures": "textures/ocean/items/fish_soup"
+    },
+    "ocean_seaweed": {
+      "textures": "textures/ocean/items/seaweed"
+    },
+    "ocean_shadow_seaweed": {
+      "textures": "textures/ocean/items/shadow_seaweed"
+    },
+    "ocean_seaweed_cutting": {
+      "textures": "textures/ocean/items/seaweed_cutting"
+    },
+    "ocean_sea_lettuce": {
+      "textures": "textures/ocean/items/sea_lettuce"
+    },
+    "ocean_shadow_sea_lettuce": {
+      "textures": "textures/ocean/items/shadow_sea_lettuce"
+    },
+    "ocean_sea_lettuce_cutting": {
+      "textures": "textures/ocean/items/sea_lettuce_cutting"
+    },
+    "ocean_sea_grapes": {
+      "textures": "textures/ocean/items/sea_grapes"
+    },
+    "ocean_shadow_sea_grapes": {
+      "textures": "textures/ocean/items/shadow_sea_grapes"
+    },
+    "ocean_sea_grapes_cutting": {
+      "textures": "textures/ocean/items/sea_grapes_cutting"
+    },
+    "ocean_nori": {
+      "textures": "textures/ocean/items/nori"
+    },
+    "ocean_shadow_nori": {
+      "textures": "textures/ocean/items/shadow_nori"
+    },
+    "ocean_nori_cutting": {
+      "textures": "textures/ocean/items/nori_cutting"
+    },
+    "ocean_giant_kelp": {
+      "textures": "textures/ocean/items/giant_kelp"
+    },
+    "ocean_shadow_giant_kelp": {
+      "textures": "textures/ocean/items/shadow_giant_kelp"
+    },
+    "ocean_giant_kelp_cutting": {
+      "textures": "textures/ocean/items/giant_kelp_cutting"
+    },
+    "ocean_wakame": {
+      "textures": "textures/ocean/items/wakame"
+    },
+    "ocean_shadow_wakame": {
+      "textures": "textures/ocean/items/shadow_wakame"
+    },
+    "ocean_wakame_cutting": {
+      "textures": "textures/ocean/items/wakame_cutting"
+    },
+    "ocean_dulse": {
+      "textures": "textures/ocean/items/dulse"
+    },
+    "ocean_shadow_dulse": {
+      "textures": "textures/ocean/items/shadow_dulse"
+    },
+    "ocean_dulse_cutting": {
+      "textures": "textures/ocean/items/dulse_cutting"
+    },
+    "ocean_mermaids_wineglass": {
+      "textures": "textures/ocean/items/mermaids_wineglass"
+    },
+    "ocean_shadow_mermaids_wineglass": {
+      "textures": "textures/ocean/items/shadow_mermaids_wineglass"
+    },
+    "ocean_mermaids_wineglass_cutting": {
+      "textures": "textures/ocean/items/mermaids_wineglass_cutting"
+    },
+    "ocean_sea_beans": {
+      "textures": "textures/ocean/items/sea_beans"
+    },
+    "ocean_shadow_sea_beans": {
+      "textures": "textures/ocean/items/shadow_sea_beans"
+    },
+    "ocean_sea_beans_cutting": {
+      "textures": "textures/ocean/items/sea_beans_cutting"
+    },
+    "ocean_shadow_kelp": {
+      "textures": "textures/ocean/items/shadow_kelp"
+    },
+    "ocean_seed_box": {
+      "textures": "textures/ocean/items/seed_box"
+    },
+    "ocean_crab_rattle": {
+      "textures": "textures/ocean/items/crab_rattle"
+    },
+    "ocean_big_pinch_claw": {
+      "textures": "textures/ocean/items/big_pinch_claw"
+    },
+    "ocean_shark_lure": {
+      "textures": "textures/ocean/items/shark_lure"
+    },
+    "ocean_gnasher_tooth": {
+      "textures": "textures/ocean/items/gnasher_tooth"
+    },
+    "ocean_kraken_horn": {
+      "textures": "textures/ocean/items/kraken_horn"
+    },
+    "ocean_kraken_eye": {
+      "textures": "textures/ocean/items/kraken_eye"
+    },
+    "ocean_bubble_whistle": {
+      "textures": "textures/ocean/items/bubble_whistle"
+    },
+    "ocean_prickles_spike": {
+      "textures": "textures/ocean/items/prickles_spike"
+    },
+    "ocean_ghost_lantern": {
+      "textures": "textures/ocean/items/ghost_lantern"
+    },
+    "ocean_ghost_wheel": {
+      "textures": "textures/ocean/items/ghost_wheel"
+    },
+    "ocean_storm_conch": {
+      "textures": "textures/ocean/items/storm_conch"
+    },
+    "ocean_stormcoil_scale": {
+      "textures": "textures/ocean/items/stormcoil_scale"
+    }
+  }
+}

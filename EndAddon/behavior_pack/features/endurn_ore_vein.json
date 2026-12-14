@@ -1,0 +1,10 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:ore_feature": {
+    "description": { "identifier": "endx:endurn_ore_vein" },
+    "count": 6,
+    "replace_rules": [
+      { "places_block": "endx:endurn_ore", "may_replace": ["minecraft:end_stone"] }
+    ]
+  }
+}

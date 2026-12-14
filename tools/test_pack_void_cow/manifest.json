@@ -1,0 +1,18 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "End Adventures VOID COW TEST helper (server tests only)",
+    "description": "Puts simulated players in The End for tools/test_void_cow.py. Needs the Beta APIs experiment. Don't add this to a real world.",
+    "uuid": "10edb74f-378d-4e41-ba09-a7eb6183c41d",
+    "version": [1, 0, 0],
+    "min_engine_version": [1, 21, 90]
+  },
+  "modules": [
+    { "type": "script", "language": "javascript", "uuid": "97a23b92-75c2-42bb-be9a-e5c615f043fb",
+      "version": [1, 0, 0], "entry": "scripts/cow_test.js" }
+  ],
+  "dependencies": [
+    { "module_name": "@minecraft/server", "version": "2.12.0-beta" },
+    { "module_name": "@minecraft/server-gametest", "version": "1.0.0-beta" }
+  ]
+}

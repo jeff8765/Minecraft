@@ -1,0 +1,15 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "End Adventures ANIMALS TEST helper (server tests only)",
+    "description": "Answers questions for tools/test_animals.py. Don't add this to a real world.",
+    "uuid": "5501a17a-b478-4141-8a09-732d4ae6b50c",
+    "version": [1, 0, 0],
+    "min_engine_version": [1, 21, 90]
+  },
+  "modules": [
+    { "type": "script", "language": "javascript", "uuid": "7dfcfe90-a21c-42f1-af1d-14fd7b16eb02",
+      "version": [1, 0, 0], "entry": "scripts/test.js" }
+  ],
+  "dependencies": [ { "module_name": "@minecraft/server", "version": "2.0.0" } ]
+}

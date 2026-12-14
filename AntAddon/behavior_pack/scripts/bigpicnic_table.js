@@ -1,0 +1,12 @@
+// MADE BY tools/make_ants.py from tools/ants/bigpicnic.py - change it there, not here.
+export const NAME = "Big Picnic";
+export const PLATE = "ants:picnic_plate";
+export const BASKET = "ants:picnic_basket";
+export const SEAT = "ants:picnic_seat";
+export const MEAL_ORDER = ["breakfast", "lunch", "dinner"]; // the ants:meal block state: 0, 1, 2
+export const SPOTS = {"cell": 128, "edge": 24, "chance": 0.9}; // blocks: see CELL, EDGE and CHANCE in bigpicnic.py
+export const CHECK = 3.0; // seconds between a plate's checks (bigpicnic_gen.py)
+export const GUESTS = ["minecraft:spawn_farmer", "minecraft:spawn_butcher", "minecraft:spawn_librarian"];
+export const CHILDREN = 1;
+export const CHILD_EVENT = "minecraft:entity_born";
+export const PLAN = {"size": [13, 5, 11], "layers": [[".............", ".rwr.....cyc.", ".wPw.....yPy.", ".rwr.....cyc.", ".....K.......", "f.....f.....f", ".............", ".sss.....lol.", ".ttt.....oPo.", ".sss.....lol.", "............."], ["             ", "             ", "             ", "             ", "             ", "f     f     f", "             ", "             ", " P.P         ", "             ", "             "], ["             ", "             ", "             ", "             ", "             ", "L     f     L", "             ", "             ", "             ", "             ", "             "], ["             ", "             ", "             ", "             ", "     RYR     ", "     YRY     ", "     RYR     ", "             ", "             ", "             ", "             "], ["             ", "             ", "             ", "             ", "             ", "      R      ", "             ", "             ", "             ", "             ", "             "]], "legend": {"r": ["minecraft:red_carpet"], "w": ["minecraft:white_carpet"], "c": ["minecraft:light_blue_carpet"], "y": ["minecraft:yellow_carpet"], "l": ["minecraft:lime_carpet"], "o": ["minecraft:orange_carpet"], "t": ["minecraft:oak_slab", {"minecraft:vertical_half": "top"}], "s": ["minecraft:oak_slab", {"minecraft:vertical_half": "bottom"}], "f": ["minecraft:oak_fence"], "L": ["minecraft:lantern"], "R": ["minecraft:red_wool"], "Y": ["minecraft:yellow_wool"], "K": ["ants:picnic_basket"], "P": ["ants:picnic_plate"], ".": ["minecraft:air"]}, "basket": [5, 0, 4], "plates": [[2, 0, 2], [10, 0, 2], [10, 0, 8], [1, 1, 8], [3, 1, 8]], "seats": [{"at": [2.5, 0.0625, 1.5], "faces": [2.5, 2.5]}, {"at": [11.5, 0.0625, 2.5], "faces": [10.5, 2.5]}, {"at": [2.5, 0.5, 9.5], "faces": [2.5, 8.5]}], "play": [6.5, 7.5]};

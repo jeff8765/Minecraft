@@ -1,0 +1,19 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:structure_template_feature": {
+    "description": {
+      "identifier": "endx:end_mountain_solid_check"
+    },
+    "structure_name": "endx:mountain_solid_check",
+    "facing_direction": "south",
+    "ground_level": 0,
+    "constraints": {
+      "block_intersection": {
+        "block_allowlist": [
+          "minecraft:end_stone"
+        ],
+        "only_check_intersection_for_motion_blocking_blocks": false
+      }
+    }
+  }
+}

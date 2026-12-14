@@ -1,0 +1,60 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "endx:end_villager",
+      "is_summonable": true,
+      "is_spawnable": true,
+      "is_experimental": false
+    },
+    "components": {
+      "minecraft:type_family": { "family": ["end_villager", "mob"] },
+      "minecraft:collision_box": { "width": 0.6, "height": 1.9 },
+      "minecraft:health": { "value": 20, "max": 20 },
+      "minecraft:movement": { "value": 0.5 },
+      "minecraft:movement.basic": {},
+      "minecraft:jump.static": {},
+      "minecraft:navigation.walk": {
+        "avoid_water": true,
+        "avoid_damage_blocks": true,
+        "can_pass_doors": true,
+        "can_open_doors": true
+      },
+      "minecraft:physics": {},
+      "minecraft:pushable": { "is_pushable": true, "is_pushable_by_piston": true },
+      "minecraft:nameable": {},
+      "minecraft:persistent": {},
+      "minecraft:breathable": { "total_supply": 15, "suffocate_time": 0 },
+      "minecraft:can_climb": {},
+      "minecraft:conditional_bandwidth_optimization": {},
+      "minecraft:damage_sensor": { "triggers": { "cause": "fall", "deals_damage": "no" } },
+      "minecraft:home": { "restriction_radius": 14, "restriction_type": "random_movement" },
+      "minecraft:economy_trade_table": {
+        "display_name": "entity.endx:end_villager.name",
+        "table": "trading/end_villager_trades.json",
+        "new_screen": true,
+        "persist_trades": true
+      },
+      "minecraft:behavior.float": { "priority": 0 },
+      "minecraft:behavior.panic": { "priority": 1, "speed_multiplier": 0.7 },
+      "minecraft:behavior.trade_with_player": { "priority": 1 },
+      "minecraft:behavior.avoid_mob_type": {
+        "priority": 2,
+        "max_dist": 6,
+        "walk_speed_multiplier": 0.6,
+        "sprint_speed_multiplier": 0.7,
+        "entity_types": [
+          { "filters": { "any_of": [
+            { "test": "is_family", "subject": "other", "value": "endermite" },
+            { "test": "is_family", "subject": "other", "value": "zombie" }
+          ] } }
+        ]
+      },
+      "minecraft:behavior.look_at_trading_player": { "priority": 3 },
+      "minecraft:behavior.move_towards_home_restriction": { "priority": 5, "speed_multiplier": 0.6 },
+      "minecraft:behavior.random_stroll": { "priority": 6, "speed_multiplier": 0.5, "xz_dist": 6 },
+      "minecraft:behavior.look_at_player": { "priority": 7, "look_distance": 8, "probability": 0.05 },
+      "minecraft:behavior.random_look_around": { "priority": 8 }
+    }
+  }
+}

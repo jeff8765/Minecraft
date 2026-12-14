@@ -1,0 +1,32 @@
+{
+  "format_version": "1.21.10",
+  "minecraft:single_block_feature": {
+    "description": {
+      "identifier": "ants:fruit_mango_single"
+    },
+    "places_block": {
+      "name": "ants:mango_tree",
+      "states": {
+        "ants:ripe": 1
+      }
+    },
+    "enforce_placement_rules": false,
+    "enforce_survivability_rules": false,
+    "may_attach_to": {
+      "bottom": [
+        "minecraft:grass_block",
+        "minecraft:dirt",
+        "minecraft:podzol",
+        "minecraft:farmland",
+        "minecraft:moss_block",
+        "minecraft:dirt_with_roots",
+        "minecraft:mud"
+      ]
+    },
+    "may_replace": [
+      "minecraft:air",
+      "minecraft:short_grass",
+      "minecraft:fern"
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "format_version": "1.21.10",
+  "minecraft:single_block_feature": {
+    "description": { "identifier": "endx:starbloom_single" },
+    "places_block": "endx:starbloom",
+    "enforce_placement_rules": false,
+    "enforce_survivability_rules": false,
+    "may_attach_to": { "bottom": ["endx:end_grass"] },
+    "may_replace": ["minecraft:air"]
+  }
+}

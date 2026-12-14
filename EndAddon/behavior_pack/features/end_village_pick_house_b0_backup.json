@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:weighted_random_feature": {
+    "description": {
+      "identifier": "endx:end_village_pick_house_b0_backup"
+    },
+    "features": [
+      [
+        "endx:end_village_lamp_east",
+        3
+      ],
+      [
+        "endx:end_village_moss_patch_east",
+        2
+      ]
+    ]
+  }
+}

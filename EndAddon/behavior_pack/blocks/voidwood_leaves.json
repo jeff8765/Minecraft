@@ -1,0 +1,22 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:block": {
+    "description": {
+      "identifier": "endx:voidwood_leaves",
+      "menu_category": { "category": "nature", "group": "minecraft:itemGroup.name.leaves" }
+    },
+    "components": {
+      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:material_instances": {
+        "*": { "texture": "endx_voidwood_leaves", "render_method": "alpha_test" }
+      },
+      "minecraft:light_dampening": 1,
+      "minecraft:light_emission": 4,
+      "minecraft:destructible_by_mining": { "seconds_to_destroy": 0.3 },
+      "minecraft:destructible_by_explosion": { "explosion_resistance": 0.2 },
+      "minecraft:flammable": { "catch_chance_modifier": 30, "destroy_chance_modifier": 60 },
+      "minecraft:map_color": "#2fd6c4",
+      "tag:minecraft:is_hoe_item_destructible": {}
+    }
+  }
+}

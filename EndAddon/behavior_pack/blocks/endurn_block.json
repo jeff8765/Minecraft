@@ -1,0 +1,19 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:block": {
+    "description": {
+      "identifier": "endx:endurn_block",
+      "menu_category": { "category": "construction", "group": "minecraft:itemGroup.name.mineralBlocks" }
+    },
+    "components": {
+      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:material_instances": { "*": { "texture": "endx_endurn_block" } },
+      "minecraft:destructible_by_mining": { "seconds_to_destroy": 5 },
+      "minecraft:destructible_by_explosion": { "explosion_resistance": 30 },
+      "minecraft:light_emission": 7,
+      "minecraft:map_color": "#286eeb",
+      "tag:metal": {},
+      "tag:minecraft:is_pickaxe_item_destructible": {}
+    }
+  }
+}

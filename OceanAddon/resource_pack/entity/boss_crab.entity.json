@@ -1,0 +1,37 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ocean:boss_crab",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/ocean/entity/boss_crab"
+      },
+      "geometry": {
+        "default": "geometry.ocean.boss_crab"
+      },
+      "render_controllers": [
+        "controller.render.ocean.swimmer"
+      ],
+      "animations": {
+        "idle": "animation.ocean.boss_crab.idle",
+        "walk": "animation.ocean.boss_crab.walk",
+        "pinch_windup": "animation.ocean.boss_crab.pinch_windup",
+        "pinch": "animation.ocean.boss_crab.pinch",
+        "slam_windup": "animation.ocean.boss_crab.slam_windup",
+        "slam": "animation.ocean.boss_crab.slam",
+        "tired": "animation.ocean.boss_crab.tired",
+        "spit": "animation.ocean.boss_crab.spit",
+        "spin": "animation.ocean.boss_crab.spin",
+        "moves": "controller.animation.ocean.boss_crab"
+      },
+      "scripts": {
+        "animate": [
+          "moves"
+        ]
+      }
+    }
+  }
+}

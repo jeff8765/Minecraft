@@ -1,0 +1,26 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:feature_rules": {
+    "description": {
+      "identifier": "endx:end_village_district2_rule",
+      "places_feature": "endx:end_village_district2"
+    },
+    "conditions": {
+      "placement_pass": "surface_pass",
+      "minecraft:biome_filter": [
+        {
+          "test": "has_biome_tag",
+          "operator": "==",
+          "value": "the_end"
+        }
+      ]
+    },
+    "distribution": {
+      "iterations": 1,
+      "coordinate_eval_order": "xzy",
+      "x": 8,
+      "z": 8,
+      "y": "((math.abs(variable.worldx) > 600 || math.abs((variable.worldz + 48)) > 600) && (math.floor(variable.worldx / 16) - math.floor(math.floor(variable.worldx / 16) / 7) * 7) == (2 + math.mod(math.mod(math.mod(math.mod(math.mod(math.mod(math.floor(math.floor(variable.worldx / 16) / 7), 512) + 512, 512) * 311 + math.mod(math.mod(math.floor(math.floor((variable.worldz + 48) / 16) / 7), 512) + 512, 512) * 127 + 17, 509) * math.mod(math.mod(math.mod(math.floor(math.floor(variable.worldx / 16) / 7), 512) + 512, 512) * 311 + math.mod(math.mod(math.floor(math.floor((variable.worldz + 48) / 16) / 7), 512) + 512, 512) * 127 + 17, 509) + math.mod(math.mod(math.floor(math.floor(variable.worldx / 16) / 7), 512) + 512, 512) * 37 + math.mod(math.mod(math.floor(math.floor((variable.worldz + 48) / 16) / 7), 512) + 512, 512) * 91, 499) * math.mod(math.mod(math.mod(math.mod(math.floor(math.floor(variable.worldx / 16) / 7), 512) + 512, 512) * 311 + math.mod(math.mod(math.floor(math.floor((variable.worldz + 48) / 16) / 7), 512) + 512, 512) * 127 + 17, 509) * math.mod(math.mod(math.mod(math.floor(math.floor(variable.worldx / 16) / 7), 512) + 512, 512) * 311 + math.mod(math.mod(math.floor(math.floor((variable.worldz + 48) / 16) / 7), 512) + 512, 512) * 127 + 17, 509) + math.mod(math.mod(math.floor(math.floor(variable.worldx / 16) / 7), 512) + 512, 512) * 37 + math.mod(math.mod(math.floor(math.floor((variable.worldz + 48) / 16) / 7), 512) + 512, 512) * 91, 499) + math.mod(math.mod(math.mod(math.floor(math.floor(variable.worldx / 16) / 7), 512) + 512, 512) * 311 + math.mod(math.mod(math.floor(math.floor((variable.worldz + 48) / 16) / 7), 512) + 512, 512) * 127 + 17, 509) * 7 + 3, 487), 2)) && (math.floor((variable.worldz + 48) / 16) - math.floor(math.floor((variable.worldz + 48) / 16) / 7) * 7) == (2 + math.mod(math.floor(math.mod(math.mod(math.mod(math.mod(math.mod(math.floor(math.floor(variable.worldx / 16) / 7), 512) + 512, 512) * 311 + math.mod(math.mod(math.floor(math.floor((variable.worldz + 48) / 16) / 7), 512) + 512, 512) * 127 + 17, 509) * math.mod(math.mod(math.mod(math.floor(math.floor(variable.worldx / 16) / 7), 512) + 512, 512) * 311 + math.mod(math.mod(math.floor(math.floor((variable.worldz + 48) / 16) / 7), 512) + 512, 512) * 127 + 17, 509) + math.mod(math.mod(math.floor(math.floor(variable.worldx / 16) / 7), 512) + 512, 512) * 37 + math.mod(math.mod(math.floor(math.floor((variable.worldz + 48) / 16) / 7), 512) + 512, 512) * 91, 499) * math.mod(math.mod(math.mod(math.mod(math.floor(math.floor(variable.worldx / 16) / 7), 512) + 512, 512) * 311 + math.mod(math.mod(math.floor(math.floor((variable.worldz + 48) / 16) / 7), 512) + 512, 512) * 127 + 17, 509) * math.mod(math.mod(math.mod(math.floor(math.floor(variable.worldx / 16) / 7), 512) + 512, 512) * 311 + math.mod(math.mod(math.floor(math.floor((variable.worldz + 48) / 16) / 7), 512) + 512, 512) * 127 + 17, 509) + math.mod(math.mod(math.floor(math.floor(variable.worldx / 16) / 7), 512) + 512, 512) * 37 + math.mod(math.mod(math.floor(math.floor((variable.worldz + 48) / 16) / 7), 512) + 512, 512) * 91, 499) + math.mod(math.mod(math.mod(math.floor(math.floor(variable.worldx / 16) / 7), 512) + 512, 512) * 311 + math.mod(math.mod(math.floor(math.floor((variable.worldz + 48) / 16) / 7), 512) + 512, 512) * 127 + 17, 509) * 7 + 3, 487) / 2), 2))) ? query.heightmap(variable.worldx, variable.worldz) + 2 : 250"
+    }
+  }
+}

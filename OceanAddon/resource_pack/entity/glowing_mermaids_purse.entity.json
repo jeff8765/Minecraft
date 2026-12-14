@@ -1,0 +1,32 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ocean:glowing_mermaids_purse",
+      "materials": {
+        "default": "entity_emissive"
+      },
+      "textures": {
+        "default": "textures/ocean/entity/glowing_mermaids_purse"
+      },
+      "geometry": {
+        "default": "geometry.ocean.glowing_mermaids_purse"
+      },
+      "render_controllers": [
+        "controller.render.ocean.swimmer"
+      ],
+      "animations": {
+        "rest": "animation.ocean.glowing_mermaids_purse.rest"
+      },
+      "scripts": {
+        "animate": [
+          "rest"
+        ]
+      },
+      "spawn_egg": {
+        "base_color": "#2a6a5a",
+        "overlay_color": "#None"
+      }
+    }
+  }
+}

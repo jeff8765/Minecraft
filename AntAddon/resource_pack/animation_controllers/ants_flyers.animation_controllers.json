@@ -1,0 +1,54 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.ants.bee": {
+      "initial_state": "calm",
+      "states": {
+        "calm": {
+          "animations": [
+            "fly"
+          ],
+          "blend_transition": 0.2,
+          "transitions": [
+            {
+              "angry": "q.variant == 1"
+            },
+            {
+              "tired": "q.variant == 2"
+            }
+          ]
+        },
+        "angry": {
+          "animations": [
+            "fly",
+            "angry"
+          ],
+          "blend_transition": 0.2,
+          "transitions": [
+            {
+              "calm": "q.variant == 0"
+            },
+            {
+              "tired": "q.variant == 2"
+            }
+          ]
+        },
+        "tired": {
+          "animations": [
+            "fly",
+            "tired"
+          ],
+          "blend_transition": 0.2,
+          "transitions": [
+            {
+              "calm": "q.variant == 0"
+            },
+            {
+              "angry": "q.variant == 1"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

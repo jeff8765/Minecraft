@@ -1,0 +1,99 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.ants.santa": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "animations": [
+            "idle",
+            {
+              "walk": "q.modified_move_speed"
+            }
+          ],
+          "transitions": [
+            {
+              "bump": "q.is_delayed_attacking"
+            },
+            {
+              "throw": "q.property('ants:throw')"
+            }
+          ],
+          "blend_transition": 0.1
+        },
+        "bump": {
+          "animations": [
+            "bump"
+          ],
+          "transitions": [
+            {
+              "default": "!q.is_delayed_attacking"
+            }
+          ],
+          "blend_transition": 0.1
+        },
+        "throw": {
+          "animations": [
+            "throw",
+            {
+              "walk": "q.modified_move_speed"
+            }
+          ],
+          "transitions": [
+            {
+              "default": "!q.property('ants:throw')"
+            }
+          ],
+          "blend_transition": 0.1
+        }
+      }
+    },
+    "controller.animation.ants.elf": {
+      "initial_state": "work",
+      "states": {
+        "work": {
+          "animations": [
+            "work"
+          ],
+          "transitions": [
+            {
+              "alarm": "q.property('ants:mood') == 1"
+            },
+            {
+              "toss": "q.property('ants:mood') == 2"
+            }
+          ],
+          "blend_transition": 0.15
+        },
+        "alarm": {
+          "animations": [
+            "alarm"
+          ],
+          "transitions": [
+            {
+              "work": "q.property('ants:mood') == 0"
+            },
+            {
+              "toss": "q.property('ants:mood') == 2"
+            }
+          ],
+          "blend_transition": 0.15
+        },
+        "toss": {
+          "animations": [
+            "toss"
+          ],
+          "transitions": [
+            {
+              "work": "q.property('ants:mood') == 0"
+            },
+            {
+              "alarm": "q.property('ants:mood') == 1"
+            }
+          ],
+          "blend_transition": 0.15
+        }
+      }
+    }
+  }
+}

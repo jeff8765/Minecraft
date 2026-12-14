@@ -1,0 +1,15 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "endx:end_village_slot_d3_link_b"
+    },
+    "places_feature": "endx:end_village_snap_d3_link_b",
+    "distribution": {
+      "iterations": 1,
+      "x": -23,
+      "y": 6,
+      "z": 0
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ocean:old_boat_port_from_warped_fence_gate"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "G G",
+      "PPP",
+      "P P"
+    ],
+    "key": {
+      "G": {
+        "item": "minecraft:warped_fence_gate"
+      },
+      "P": {
+        "tag": "minecraft:planks"
+      }
+    },
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
+    "result": {
+      "item": "ocean:old_boat_port",
+      "count": 1
+    }
+  }
+}

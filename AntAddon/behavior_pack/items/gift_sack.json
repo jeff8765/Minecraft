@@ -1,0 +1,19 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ants:gift_sack",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:display_name": {
+        "value": "Big Gift Sack"
+      },
+      "minecraft:icon": "ants_gift_sack",
+      "minecraft:max_stack_size": 16,
+      "minecraft:can_destroy_in_creative": false
+    }
+  }
+}

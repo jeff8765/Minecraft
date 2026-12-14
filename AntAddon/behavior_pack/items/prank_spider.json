@@ -1,0 +1,29 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ants:prank_spider",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:display_name": {
+        "value": "Fake Spider"
+      },
+      "minecraft:icon": "ants_prank_spider",
+      "minecraft:max_stack_size": 1,
+      "minecraft:can_destroy_in_creative": false,
+      "minecraft:cooldown": {
+        "category": "ants_prank_spider",
+        "duration": 3.0
+      },
+      "minecraft:hand_equipped": false,
+      "minecraft:tags": {
+        "tags": [
+          "ants:prank_tool"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.ants.mansion.walk": {
+      "loop": true,
+      "anim_time_update": "q.modified_distance_moved",
+      "bones": {
+        "leg_r": {
+          "rotation": [
+            "math.cos(q.anim_time * 38.17) * 32",
+            0,
+            0
+          ]
+        },
+        "leg_l": {
+          "rotation": [
+            "-(math.cos(q.anim_time * 38.17) * 32)",
+            0,
+            0
+          ]
+        },
+        "arm_r": {
+          "rotation": [
+            "-(math.cos(q.anim_time * 38.17) * 32) * 0.5",
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.ants.mansion.look": {
+      "loop": true,
+      "bones": {
+        "head": {
+          "rotation": [
+            "math.clamp(q.target_x_rotation, -30, 30)",
+            "math.clamp(q.target_y_rotation, -60, 60)",
+            0
+          ]
+        }
+      }
+    },
+    "animation.ants.mansion.rich_idle": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "scale": [
+            "1 + math.sin(q.life_time * 70) * 0.015",
+            1,
+            "1 + math.sin(q.life_time * 70) * 0.03"
+          ]
+        },
+        "arm_l": {
+          "rotation": [
+            0,
+            0,
+            "-4 + math.sin(q.life_time * 70) * 2"
+          ]
+        },
+        "cane": {
+          "rotation": [
+            "math.sin(q.life_time * 240) > 0.9 ? -8 : 0",
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.ants.mansion.rich_swing": {
+      "loop": true,
+      "animation_length": 1.2,
+      "bones": {
+        "arm_r": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.456": [
+              -165,
+              0,
+              10
+            ],
+            "0.6": [
+              -40,
+              0,
+              0
+            ],
+            "0.84": [
+              -25,
+              0,
+              0
+            ],
+            "1.2": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "body": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.456": [
+              -8,
+              0,
+              0
+            ],
+            "0.6": [
+              10,
+              0,
+              0
+            ],
+            "1.2": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "animation.ants.mansion.chase": {
+      "loop": true,
+      "bones": {
+        "arm_r": {
+          "rotation": [
+            "-70 + math.sin(q.life_time * 500) * 14",
+            0,
+            0
+          ]
+        }
+      }
+    }
+  }
+}

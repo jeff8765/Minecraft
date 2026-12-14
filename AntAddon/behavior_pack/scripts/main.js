@@ -1,0 +1,34 @@
+// Entry point for all Ant Colony scripts.
+// Each feature lives in its own file; add one import line per feature.
+import "./morph.js";
+import "./abilities.js";
+import "./menu.js";
+import "./commands.js";
+import "./camera.js";
+import "./points.js";
+import "./shop.js";
+import "./tools.js";
+import "./colony.js";
+import "./jobs.js";
+import "./wild.js";
+import "./raids.js";
+import "./rumble.js";
+import "./fruit.js";
+import "./meals.js";
+import "./restaurants.js";
+import "./village.js";
+import "./drinks.js";
+import "./bedbugs.js";
+import "./beetles.js";
+import "./bees.js";
+import "./flies.js";
+import "./rivals.js";
+import "./pranks.js";
+import "./sleep.js";
+import "./bigpicnic.js";
+import "./roaches.js";
+import "./centipedes.js";
+import "./mansion.js";
+import "./defenses.js";
+import "./traps.js";
+import "./santa.js";

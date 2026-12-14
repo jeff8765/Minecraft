@@ -1,0 +1,10 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": { "identifier": "endx:voidwood_planks_from_log" },
+    "tags": ["crafting_table"],
+    "unlock": [{ "item": "endx:voidwood_log" }],
+    "ingredients": [{ "item": "endx:voidwood_log" }],
+    "result": { "item": "endx:voidwood_planks", "count": 4 }
+  }
+}

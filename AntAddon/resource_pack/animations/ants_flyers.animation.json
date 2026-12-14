@@ -1,0 +1,384 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.ants.bee.fly": {
+      "loop": true,
+      "bones": {
+        "wing_r": {
+          "rotation": [
+            0,
+            0,
+            "math.sin(q.life_time * 2400.0) * 32"
+          ]
+        },
+        "wing_l": {
+          "rotation": [
+            0,
+            0,
+            "-math.sin(q.life_time * 2400.0) * 32"
+          ]
+        },
+        "wing2_r": {
+          "rotation": [
+            0,
+            0,
+            "math.sin(q.life_time * 2400.0) * 24"
+          ]
+        },
+        "wing2_l": {
+          "rotation": [
+            0,
+            0,
+            "-math.sin(q.life_time * 2400.0) * 24"
+          ]
+        },
+        "body": {
+          "position": [
+            0,
+            "math.sin(q.life_time * 180) * 0.6",
+            0
+          ],
+          "rotation": [
+            "math.sin(q.life_time * 90) * 3",
+            0,
+            0
+          ]
+        },
+        "abdomen": {
+          "rotation": [
+            "math.sin(q.life_time * 180 + 60) * 4",
+            0,
+            0
+          ]
+        },
+        "feeler_r": {
+          "rotation": [
+            "math.sin(q.life_time * 260) * 8",
+            0,
+            0
+          ]
+        },
+        "feeler_l": {
+          "rotation": [
+            "math.sin(q.life_time * 260 + 90) * 8",
+            0,
+            0
+          ]
+        },
+        "leg_r1": {
+          "rotation": [
+            "math.sin(q.life_time * 220 + 70) * 8",
+            0,
+            0
+          ]
+        },
+        "leg_l1": {
+          "rotation": [
+            "math.sin(q.life_time * 220 + 70) * 8",
+            0,
+            0
+          ]
+        },
+        "leg_r2": {
+          "rotation": [
+            "math.sin(q.life_time * 220 + 140) * 8",
+            0,
+            0
+          ]
+        },
+        "leg_l2": {
+          "rotation": [
+            "math.sin(q.life_time * 220 + 140) * 8",
+            0,
+            0
+          ]
+        },
+        "leg_r3": {
+          "rotation": [
+            "math.sin(q.life_time * 220 + 210) * 8",
+            0,
+            0
+          ]
+        },
+        "leg_l3": {
+          "rotation": [
+            "math.sin(q.life_time * 220 + 210) * 8",
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.ants.bee.look": {
+      "loop": true,
+      "bones": {
+        "head": {
+          "rotation": [
+            0,
+            "math.clamp(q.target_y_rotation, -25, 25)",
+            0
+          ]
+        }
+      }
+    },
+    "animation.ants.bee.angry": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "rotation": [
+            "-14 + math.sin(q.life_time * 1400) * 2",
+            0,
+            "math.sin(q.life_time * 1100) * 3"
+          ]
+        },
+        "abdomen": {
+          "rotation": [
+            -34,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.ants.bee.tired": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "rotation": [
+            8,
+            0,
+            0
+          ]
+        },
+        "abdomen": {
+          "rotation": [
+            10,
+            0,
+            0
+          ]
+        },
+        "feeler_r": {
+          "rotation": [
+            25,
+            0,
+            0
+          ]
+        },
+        "feeler_l": {
+          "rotation": [
+            25,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.ants.bee.sting": {
+      "loop": false,
+      "animation_length": 0.45,
+      "bones": {
+        "body": {
+          "rotation": {
+            "0.0": [
+              -14,
+              0,
+              0
+            ],
+            "0.135": [
+              -38,
+              0,
+              0
+            ],
+            "0.27": [
+              -38,
+              0,
+              0
+            ],
+            "0.45": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "abdomen": {
+          "rotation": {
+            "0.0": [
+              -34,
+              0,
+              0
+            ],
+            "0.135": [
+              -70,
+              0,
+              0
+            ],
+            "0.27": [
+              -70,
+              0,
+              0
+            ],
+            "0.45": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "stinger": {
+          "position": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.135": [
+              0,
+              0,
+              1.5
+            ],
+            "0.27": [
+              0,
+              0,
+              1.5
+            ],
+            "0.45": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "animation.ants.fly.fly": {
+      "loop": true,
+      "bones": {
+        "wing_r": {
+          "rotation": [
+            0,
+            0,
+            "math.sin(q.life_time * 2400.0) * 30"
+          ]
+        },
+        "wing_l": {
+          "rotation": [
+            0,
+            0,
+            "-math.sin(q.life_time * 2400.0) * 30"
+          ]
+        },
+        "body": {
+          "position": [
+            "math.sin(q.life_time * 700) * 0.8",
+            "math.sin(q.life_time * 530 + 40) * 1.0",
+            0
+          ],
+          "rotation": [
+            0,
+            "math.sin(q.life_time * 410) * 10",
+            "math.sin(q.life_time * 610) * 8"
+          ]
+        },
+        "leg_r1": {
+          "rotation": [
+            0,
+            "-18 + math.sin(q.life_time * 900) * 10",
+            0
+          ]
+        },
+        "leg_l1": {
+          "rotation": [
+            0,
+            "18 - math.sin(q.life_time * 900) * 10",
+            0
+          ]
+        },
+        "leg_r2": {
+          "rotation": [
+            0,
+            "math.sin(q.life_time * 500 + 180) * 6",
+            0
+          ]
+        },
+        "leg_l2": {
+          "rotation": [
+            0,
+            "math.sin(q.life_time * 500 + 180) * -6",
+            0
+          ]
+        },
+        "leg_r3": {
+          "rotation": [
+            0,
+            "math.sin(q.life_time * 500 + 270) * 6",
+            0
+          ]
+        },
+        "leg_l3": {
+          "rotation": [
+            0,
+            "math.sin(q.life_time * 500 + 270) * -6",
+            0
+          ]
+        }
+      }
+    },
+    "animation.ants.fly.look": {
+      "loop": true,
+      "bones": {
+        "head": {
+          "rotation": [
+            0,
+            "math.clamp(q.target_y_rotation, -30, 30)",
+            0
+          ]
+        }
+      }
+    },
+    "animation.ants.fly.nibble": {
+      "loop": false,
+      "animation_length": 0.3,
+      "bones": {
+        "body": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.12": [
+              24,
+              0,
+              0
+            ],
+            "0.3": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "head": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.12": [
+              18,
+              0,
+              0
+            ],
+            "0.3": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    }
+  }
+}

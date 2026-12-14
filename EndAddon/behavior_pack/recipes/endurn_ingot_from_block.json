@@ -1,0 +1,10 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": { "identifier": "endx:endurn_ingot_from_block" },
+    "tags": ["crafting_table"],
+    "unlock": [{ "item": "endx:endurn_block" }],
+    "ingredients": [{ "item": "endx:endurn_block" }],
+    "result": { "item": "endx:endurn_ingot", "count": 9 }
+  }
+}

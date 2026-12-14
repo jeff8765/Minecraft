@@ -1,0 +1,1071 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "ocean:old_boat",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "properties": {
+        "ocean:level": {
+          "type": "int",
+          "range": [
+            1,
+            6
+          ],
+          "default": 1,
+          "client_sync": true
+        },
+        "ocean:lamp": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        }
+      }
+    },
+    "component_groups": {
+      "ocean:speed_1_0": {
+        "minecraft:underwater_movement": {
+          "value": 0.045
+        }
+      },
+      "ocean:speed_1_1": {
+        "minecraft:underwater_movement": {
+          "value": 0.0542
+        }
+      },
+      "ocean:speed_1_2": {
+        "minecraft:underwater_movement": {
+          "value": 0.0633
+        }
+      },
+      "ocean:speed_1_3": {
+        "minecraft:underwater_movement": {
+          "value": 0.0724
+        }
+      },
+      "ocean:speed_2_0": {
+        "minecraft:underwater_movement": {
+          "value": 0.057
+        }
+      },
+      "ocean:speed_2_1": {
+        "minecraft:underwater_movement": {
+          "value": 0.0686
+        }
+      },
+      "ocean:speed_2_2": {
+        "minecraft:underwater_movement": {
+          "value": 0.0797
+        }
+      },
+      "ocean:speed_2_3": {
+        "minecraft:underwater_movement": {
+          "value": 0.0897
+        }
+      },
+      "ocean:speed_3_0": {
+        "minecraft:underwater_movement": {
+          "value": 0.057
+        }
+      },
+      "ocean:speed_3_1": {
+        "minecraft:underwater_movement": {
+          "value": 0.0686
+        }
+      },
+      "ocean:speed_3_2": {
+        "minecraft:underwater_movement": {
+          "value": 0.0797
+        }
+      },
+      "ocean:speed_3_3": {
+        "minecraft:underwater_movement": {
+          "value": 0.0897
+        }
+      },
+      "ocean:speed_4_0": {
+        "minecraft:underwater_movement": {
+          "value": 0.0657
+        }
+      },
+      "ocean:speed_4_1": {
+        "minecraft:underwater_movement": {
+          "value": 0.0787
+        }
+      },
+      "ocean:speed_4_2": {
+        "minecraft:underwater_movement": {
+          "value": 0.0902
+        }
+      },
+      "ocean:speed_4_3": {
+        "minecraft:underwater_movement": {
+          "value": 0.1024
+        }
+      },
+      "ocean:speed_5_0": {
+        "minecraft:underwater_movement": {
+          "value": 0.0657
+        }
+      },
+      "ocean:speed_5_1": {
+        "minecraft:underwater_movement": {
+          "value": 0.0787
+        }
+      },
+      "ocean:speed_5_2": {
+        "minecraft:underwater_movement": {
+          "value": 0.0902
+        }
+      },
+      "ocean:speed_5_3": {
+        "minecraft:underwater_movement": {
+          "value": 0.1024
+        }
+      },
+      "ocean:speed_6_0": {
+        "minecraft:underwater_movement": {
+          "value": 0.0743
+        }
+      },
+      "ocean:speed_6_1": {
+        "minecraft:underwater_movement": {
+          "value": 0.0877
+        }
+      },
+      "ocean:speed_6_2": {
+        "minecraft:underwater_movement": {
+          "value": 0.101
+        }
+      },
+      "ocean:speed_6_3": {
+        "minecraft:underwater_movement": {
+          "value": 0.119
+        }
+      }
+    },
+    "events": {
+      "ocean:speed_1_0": {
+        "remove": {
+          "component_groups": [
+            "ocean:speed_1_1",
+            "ocean:speed_1_2",
+            "ocean:speed_1_3",
+            "ocean:speed_2_0",
+            "ocean:speed_2_1",
+            "ocean:speed_2_2",
+            "ocean:speed_2_3",
+            "ocean:speed_3_0",
+            "ocean:speed_3_1",
+            "ocean:speed_3_2",
+            "ocean:speed_3_3",
+            "ocean:speed_4_0",
+            "ocean:speed_4_1",
+            "ocean:speed_4_2",
+            "ocean:speed_4_3",
+            "ocean:speed_5_0",
+            "ocean:speed_5_1",
+            "ocean:speed_5_2",
+            "ocean:speed_5_3",
+            "ocean:speed_6_0",
+            "ocean:speed_6_1",
+            "ocean:speed_6_2",
+            "ocean:speed_6_3"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "ocean:speed_1_0"
+          ]
+        }
+      },
+      "ocean:speed_1_1": {
+        "remove": {
+          "component_groups": [
+            "ocean:speed_1_0",
+            "ocean:speed_1_2",
+            "ocean:speed_1_3",
+            "ocean:speed_2_0",
+            "ocean:speed_2_1",
+            "ocean:speed_2_2",
+            "ocean:speed_2_3",
+            "ocean:speed_3_0",
+            "ocean:speed_3_1",
+            "ocean:speed_3_2",
+            "ocean:speed_3_3",
+            "ocean:speed_4_0",
+            "ocean:speed_4_1",
+            "ocean:speed_4_2",
+            "ocean:speed_4_3",
+            "ocean:speed_5_0",
+            "ocean:speed_5_1",
+            "ocean:speed_5_2",
+            "ocean:speed_5_3",
+            "ocean:speed_6_0",
+            "ocean:speed_6_1",
+            "ocean:speed_6_2",
+            "ocean:speed_6_3"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "ocean:speed_1_1"
+          ]
+        }
+      },
+      "ocean:speed_1_2": {
+        "remove": {
+          "component_groups": [
+            "ocean:speed_1_0",
+            "ocean:speed_1_1",
+            "ocean:speed_1_3",
+            "ocean:speed_2_0",
+            "ocean:speed_2_1",
+            "ocean:speed_2_2",
+            "ocean:speed_2_3",
+            "ocean:speed_3_0",
+            "ocean:speed_3_1",
+            "ocean:speed_3_2",
+            "ocean:speed_3_3",
+            "ocean:speed_4_0",
+            "ocean:speed_4_1",
+            "ocean:speed_4_2",
+            "ocean:speed_4_3",
+            "ocean:speed_5_0",
+            "ocean:speed_5_1",
+            "ocean:speed_5_2",
+            "ocean:speed_5_3",
+            "ocean:speed_6_0",
+            "ocean:speed_6_1",
+            "ocean:speed_6_2",
+            "ocean:speed_6_3"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "ocean:speed_1_2"
+          ]
+        }
+      },
+      "ocean:speed_1_3": {
+        "remove": {
+          "component_groups": [
+            "ocean:speed_1_0",
+            "ocean:speed_1_1",
+            "ocean:speed_1_2",
+            "ocean:speed_2_0",
+            "ocean:speed_2_1",
+            "ocean:speed_2_2",
+            "ocean:speed_2_3",
+            "ocean:speed_3_0",
+            "ocean:speed_3_1",
+            "ocean:speed_3_2",
+            "ocean:speed_3_3",
+            "ocean:speed_4_0",
+            "ocean:speed_4_1",
+            "ocean:speed_4_2",
+            "ocean:speed_4_3",
+            "ocean:speed_5_0",
+            "ocean:speed_5_1",
+            "ocean:speed_5_2",
+            "ocean:speed_5_3",
+            "ocean:speed_6_0",
+            "ocean:speed_6_1",
+            "ocean:speed_6_2",
+            "ocean:speed_6_3"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "ocean:speed_1_3"
+          ]
+        }
+      },
+      "ocean:speed_2_0": {
+        "remove": {
+          "component_groups": [
+            "ocean:speed_1_0",
+            "ocean:speed_1_1",
+            "ocean:speed_1_2",
+            "ocean:speed_1_3",
+            "ocean:speed_2_1",
+            "ocean:speed_2_2",
+            "ocean:speed_2_3",
+            "ocean:speed_3_0",
+            "ocean:speed_3_1",
+            "ocean:speed_3_2",
+            "ocean:speed_3_3",
+            "ocean:speed_4_0",
+            "ocean:speed_4_1",
+            "ocean:speed_4_2",
+            "ocean:speed_4_3",
+            "ocean:speed_5_0",
+            "ocean:speed_5_1",
+            "ocean:speed_5_2",
+            "ocean:speed_5_3",
+            "ocean:speed_6_0",
+            "ocean:speed_6_1",
+            "ocean:speed_6_2",
+            "ocean:speed_6_3"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "ocean:speed_2_0"
+          ]
+        }
+      },
+      "ocean:speed_2_1": {
+        "remove": {
+          "component_groups": [
+            "ocean:speed_1_0",
+            "ocean:speed_1_1",
+            "ocean:speed_1_2",
+            "ocean:speed_1_3",
+            "ocean:speed_2_0",
+            "ocean:speed_2_2",
+            "ocean:speed_2_3",
+            "ocean:speed_3_0",
+            "ocean:speed_3_1",
+            "ocean:speed_3_2",
+            "ocean:speed_3_3",
+            "ocean:speed_4_0",
+            "ocean:speed_4_1",
+            "ocean:speed_4_2",
+            "ocean:speed_4_3",
+            "ocean:speed_5_0",
+            "ocean:speed_5_1",
+            "ocean:speed_5_2",
+            "ocean:speed_5_3",
+            "ocean:speed_6_0",
+            "ocean:speed_6_1",
+            "ocean:speed_6_2",
+            "ocean:speed_6_3"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "ocean:speed_2_1"
+          ]
+        }
+      },
+      "ocean:speed_2_2": {
+        "remove": {
+          "component_groups": [
+            "ocean:speed_1_0",
+            "ocean:speed_1_1",
+            "ocean:speed_1_2",
+            "ocean:speed_1_3",
+            "ocean:speed_2_0",
+            "ocean:speed_2_1",
+            "ocean:speed_2_3",
+            "ocean:speed_3_0",
+            "ocean:speed_3_1",
+            "ocean:speed_3_2",
+            "ocean:speed_3_3",
+            "ocean:speed_4_0",
+            "ocean:speed_4_1",
+            "ocean:speed_4_2",
+            "ocean:speed_4_3",
+            "ocean:speed_5_0",
+            "ocean:speed_5_1",
+            "ocean:speed_5_2",
+            "ocean:speed_5_3",
+            "ocean:speed_6_0",
+            "ocean:speed_6_1",
+            "ocean:speed_6_2",
+            "ocean:speed_6_3"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "ocean:speed_2_2"
+          ]
+        }
+      },
+      "ocean:speed_2_3": {
+        "remove": {
+          "component_groups": [
+            "ocean:speed_1_0",
+            "ocean:speed_1_1",
+            "ocean:speed_1_2",
+            "ocean:speed_1_3",
+            "ocean:speed_2_0",
+            "ocean:speed_2_1",
+            "ocean:speed_2_2",
+            "ocean:speed_3_0",
+            "ocean:speed_3_1",
+            "ocean:speed_3_2",
+            "ocean:speed_3_3",
+            "ocean:speed_4_0",
+            "ocean:speed_4_1",
+            "ocean:speed_4_2",
+            "ocean:speed_4_3",
+            "ocean:speed_5_0",
+            "ocean:speed_5_1",
+            "ocean:speed_5_2",
+            "ocean:speed_5_3",
+            "ocean:speed_6_0",
+            "ocean:speed_6_1",
+            "ocean:speed_6_2",
+            "ocean:speed_6_3"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "ocean:speed_2_3"
+          ]
+        }
+      },
+      "ocean:speed_3_0": {
+        "remove": {
+          "component_groups": [
+            "ocean:speed_1_0",
+            "ocean:speed_1_1",
+            "ocean:speed_1_2",
+            "ocean:speed_1_3",
+            "ocean:speed_2_0",
+            "ocean:speed_2_1",
+            "ocean:speed_2_2",
+            "ocean:speed_2_3",
+            "ocean:speed_3_1",
+            "ocean:speed_3_2",
+            "ocean:speed_3_3",
+            "ocean:speed_4_0",
+            "ocean:speed_4_1",
+            "ocean:speed_4_2",
+            "ocean:speed_4_3",
+            "ocean:speed_5_0",
+            "ocean:speed_5_1",
+            "ocean:speed_5_2",
+            "ocean:speed_5_3",
+            "ocean:speed_6_0",
+            "ocean:speed_6_1",
+            "ocean:speed_6_2",
+            "ocean:speed_6_3"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "ocean:speed_3_0"
+          ]
+        }
+      },
+      "ocean:speed_3_1": {
+        "remove": {
+          "component_groups": [
+            "ocean:speed_1_0",
+            "ocean:speed_1_1",
+            "ocean:speed_1_2",
+            "ocean:speed_1_3",
+            "ocean:speed_2_0",
+            "ocean:speed_2_1",
+            "ocean:speed_2_2",
+            "ocean:speed_2_3",
+            "ocean:speed_3_0",
+            "ocean:speed_3_2",
+            "ocean:speed_3_3",
+            "ocean:speed_4_0",
+            "ocean:speed_4_1",
+            "ocean:speed_4_2",
+            "ocean:speed_4_3",
+            "ocean:speed_5_0",
+            "ocean:speed_5_1",
+            "ocean:speed_5_2",
+            "ocean:speed_5_3",
+            "ocean:speed_6_0",
+            "ocean:speed_6_1",
+            "ocean:speed_6_2",
+            "ocean:speed_6_3"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "ocean:speed_3_1"
+          ]
+        }
+      },
+      "ocean:speed_3_2": {
+        "remove": {
+          "component_groups": [
+            "ocean:speed_1_0",
+            "ocean:speed_1_1",
+            "ocean:speed_1_2",
+            "ocean:speed_1_3",
+            "ocean:speed_2_0",
+            "ocean:speed_2_1",
+            "ocean:speed_2_2",
+            "ocean:speed_2_3",
+            "ocean:speed_3_0",
+            "ocean:speed_3_1",
+            "ocean:speed_3_3",
+            "ocean:speed_4_0",
+            "ocean:speed_4_1",
+            "ocean:speed_4_2",
+            "ocean:speed_4_3",
+            "ocean:speed_5_0",
+            "ocean:speed_5_1",
+            "ocean:speed_5_2",
+            "ocean:speed_5_3",
+            "ocean:speed_6_0",
+            "ocean:speed_6_1",
+            "ocean:speed_6_2",
+            "ocean:speed_6_3"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "ocean:speed_3_2"
+          ]
+        }
+      },
+      "ocean:speed_3_3": {
+        "remove": {
+          "component_groups": [
+            "ocean:speed_1_0",
+            "ocean:speed_1_1",
+            "ocean:speed_1_2",
+            "ocean:speed_1_3",
+            "ocean:speed_2_0",
+            "ocean:speed_2_1",
+            "ocean:speed_2_2",
+            "ocean:speed_2_3",
+            "ocean:speed_3_0",
+            "ocean:speed_3_1",
+            "ocean:speed_3_2",
+            "ocean:speed_4_0",
+            "ocean:speed_4_1",
+            "ocean:speed_4_2",
+            "ocean:speed_4_3",
+            "ocean:speed_5_0",
+            "ocean:speed_5_1",
+            "ocean:speed_5_2",
+            "ocean:speed_5_3",
+            "ocean:speed_6_0",
+            "ocean:speed_6_1",
+            "ocean:speed_6_2",
+            "ocean:speed_6_3"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "ocean:speed_3_3"
+          ]
+        }
+      },
+      "ocean:speed_4_0": {
+        "remove": {
+          "component_groups": [
+            "ocean:speed_1_0",
+            "ocean:speed_1_1",
+            "ocean:speed_1_2",
+            "ocean:speed_1_3",
+            "ocean:speed_2_0",
+            "ocean:speed_2_1",
+            "ocean:speed_2_2",
+            "ocean:speed_2_3",
+            "ocean:speed_3_0",
+            "ocean:speed_3_1",
+            "ocean:speed_3_2",
+            "ocean:speed_3_3",
+            "ocean:speed_4_1",
+            "ocean:speed_4_2",
+            "ocean:speed_4_3",
+            "ocean:speed_5_0",
+            "ocean:speed_5_1",
+            "ocean:speed_5_2",
+            "ocean:speed_5_3",
+            "ocean:speed_6_0",
+            "ocean:speed_6_1",
+            "ocean:speed_6_2",
+            "ocean:speed_6_3"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "ocean:speed_4_0"
+          ]
+        }
+      },
+      "ocean:speed_4_1": {
+        "remove": {
+          "component_groups": [
+            "ocean:speed_1_0",
+            "ocean:speed_1_1",
+            "ocean:speed_1_2",
+            "ocean:speed_1_3",
+            "ocean:speed_2_0",
+            "ocean:speed_2_1",
+            "ocean:speed_2_2",
+            "ocean:speed_2_3",
+            "ocean:speed_3_0",
+            "ocean:speed_3_1",
+            "ocean:speed_3_2",
+            "ocean:speed_3_3",
+            "ocean:speed_4_0",
+            "ocean:speed_4_2",
+            "ocean:speed_4_3",
+            "ocean:speed_5_0",
+            "ocean:speed_5_1",
+            "ocean:speed_5_2",
+            "ocean:speed_5_3",
+            "ocean:speed_6_0",
+            "ocean:speed_6_1",
+            "ocean:speed_6_2",
+            "ocean:speed_6_3"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "ocean:speed_4_1"
+          ]
+        }
+      },
+      "ocean:speed_4_2": {
+        "remove": {
+          "component_groups": [
+            "ocean:speed_1_0",
+            "ocean:speed_1_1",
+            "ocean:speed_1_2",
+            "ocean:speed_1_3",
+            "ocean:speed_2_0",
+            "ocean:speed_2_1",
+            "ocean:speed_2_2",
+            "ocean:speed_2_3",
+            "ocean:speed_3_0",
+            "ocean:speed_3_1",
+            "ocean:speed_3_2",
+            "ocean:speed_3_3",
+            "ocean:speed_4_0",
+            "ocean:speed_4_1",
+            "ocean:speed_4_3",
+            "ocean:speed_5_0",
+            "ocean:speed_5_1",
+            "ocean:speed_5_2",
+            "ocean:speed_5_3",
+            "ocean:speed_6_0",
+            "ocean:speed_6_1",
+            "ocean:speed_6_2",
+            "ocean:speed_6_3"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "ocean:speed_4_2"
+          ]
+        }
+      },
+      "ocean:speed_4_3": {
+        "remove": {
+          "component_groups": [
+            "ocean:speed_1_0",
+            "ocean:speed_1_1",
+            "ocean:speed_1_2",
+            "ocean:speed_1_3",
+            "ocean:speed_2_0",
+            "ocean:speed_2_1",
+            "ocean:speed_2_2",
+            "ocean:speed_2_3",
+            "ocean:speed_3_0",
+            "ocean:speed_3_1",
+            "ocean:speed_3_2",
+            "ocean:speed_3_3",
+            "ocean:speed_4_0",
+            "ocean:speed_4_1",
+            "ocean:speed_4_2",
+            "ocean:speed_5_0",
+            "ocean:speed_5_1",
+            "ocean:speed_5_2",
+            "ocean:speed_5_3",
+            "ocean:speed_6_0",
+            "ocean:speed_6_1",
+            "ocean:speed_6_2",
+            "ocean:speed_6_3"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "ocean:speed_4_3"
+          ]
+        }
+      },
+      "ocean:speed_5_0": {
+        "remove": {
+          "component_groups": [
+            "ocean:speed_1_0",
+            "ocean:speed_1_1",
+            "ocean:speed_1_2",
+            "ocean:speed_1_3",
+            "ocean:speed_2_0",
+            "ocean:speed_2_1",
+            "ocean:speed_2_2",
+            "ocean:speed_2_3",
+            "ocean:speed_3_0",
+            "ocean:speed_3_1",
+            "ocean:speed_3_2",
+            "ocean:speed_3_3",
+            "ocean:speed_4_0",
+            "ocean:speed_4_1",
+            "ocean:speed_4_2",
+            "ocean:speed_4_3",
+            "ocean:speed_5_1",
+            "ocean:speed_5_2",
+            "ocean:speed_5_3",
+            "ocean:speed_6_0",
+            "ocean:speed_6_1",
+            "ocean:speed_6_2",
+            "ocean:speed_6_3"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "ocean:speed_5_0"
+          ]
+        }
+      },
+      "ocean:speed_5_1": {
+        "remove": {
+          "component_groups": [
+            "ocean:speed_1_0",
+            "ocean:speed_1_1",
+            "ocean:speed_1_2",
+            "ocean:speed_1_3",
+            "ocean:speed_2_0",
+            "ocean:speed_2_1",
+            "ocean:speed_2_2",
+            "ocean:speed_2_3",
+            "ocean:speed_3_0",
+            "ocean:speed_3_1",
+            "ocean:speed_3_2",
+            "ocean:speed_3_3",
+            "ocean:speed_4_0",
+            "ocean:speed_4_1",
+            "ocean:speed_4_2",
+            "ocean:speed_4_3",
+            "ocean:speed_5_0",
+            "ocean:speed_5_2",
+            "ocean:speed_5_3",
+            "ocean:speed_6_0",
+            "ocean:speed_6_1",
+            "ocean:speed_6_2",
+            "ocean:speed_6_3"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "ocean:speed_5_1"
+          ]
+        }
+      },
+      "ocean:speed_5_2": {
+        "remove": {
+          "component_groups": [
+            "ocean:speed_1_0",
+            "ocean:speed_1_1",
+            "ocean:speed_1_2",
+            "ocean:speed_1_3",
+            "ocean:speed_2_0",
+            "ocean:speed_2_1",
+            "ocean:speed_2_2",
+            "ocean:speed_2_3",
+            "ocean:speed_3_0",
+            "ocean:speed_3_1",
+            "ocean:speed_3_2",
+            "ocean:speed_3_3",
+            "ocean:speed_4_0",
+            "ocean:speed_4_1",
+            "ocean:speed_4_2",
+            "ocean:speed_4_3",
+            "ocean:speed_5_0",
+            "ocean:speed_5_1",
+            "ocean:speed_5_3",
+            "ocean:speed_6_0",
+            "ocean:speed_6_1",
+            "ocean:speed_6_2",
+            "ocean:speed_6_3"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "ocean:speed_5_2"
+          ]
+        }
+      },
+      "ocean:speed_5_3": {
+        "remove": {
+          "component_groups": [
+            "ocean:speed_1_0",
+            "ocean:speed_1_1",
+            "ocean:speed_1_2",
+            "ocean:speed_1_3",
+            "ocean:speed_2_0",
+            "ocean:speed_2_1",
+            "ocean:speed_2_2",
+            "ocean:speed_2_3",
+            "ocean:speed_3_0",
+            "ocean:speed_3_1",
+            "ocean:speed_3_2",
+            "ocean:speed_3_3",
+            "ocean:speed_4_0",
+            "ocean:speed_4_1",
+            "ocean:speed_4_2",
+            "ocean:speed_4_3",
+            "ocean:speed_5_0",
+            "ocean:speed_5_1",
+            "ocean:speed_5_2",
+            "ocean:speed_6_0",
+            "ocean:speed_6_1",
+            "ocean:speed_6_2",
+            "ocean:speed_6_3"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "ocean:speed_5_3"
+          ]
+        }
+      },
+      "ocean:speed_6_0": {
+        "remove": {
+          "component_groups": [
+            "ocean:speed_1_0",
+            "ocean:speed_1_1",
+            "ocean:speed_1_2",
+            "ocean:speed_1_3",
+            "ocean:speed_2_0",
+            "ocean:speed_2_1",
+            "ocean:speed_2_2",
+            "ocean:speed_2_3",
+            "ocean:speed_3_0",
+            "ocean:speed_3_1",
+            "ocean:speed_3_2",
+            "ocean:speed_3_3",
+            "ocean:speed_4_0",
+            "ocean:speed_4_1",
+            "ocean:speed_4_2",
+            "ocean:speed_4_3",
+            "ocean:speed_5_0",
+            "ocean:speed_5_1",
+            "ocean:speed_5_2",
+            "ocean:speed_5_3",
+            "ocean:speed_6_1",
+            "ocean:speed_6_2",
+            "ocean:speed_6_3"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "ocean:speed_6_0"
+          ]
+        }
+      },
+      "ocean:speed_6_1": {
+        "remove": {
+          "component_groups": [
+            "ocean:speed_1_0",
+            "ocean:speed_1_1",
+            "ocean:speed_1_2",
+            "ocean:speed_1_3",
+            "ocean:speed_2_0",
+            "ocean:speed_2_1",
+            "ocean:speed_2_2",
+            "ocean:speed_2_3",
+            "ocean:speed_3_0",
+            "ocean:speed_3_1",
+            "ocean:speed_3_2",
+            "ocean:speed_3_3",
+            "ocean:speed_4_0",
+            "ocean:speed_4_1",
+            "ocean:speed_4_2",
+            "ocean:speed_4_3",
+            "ocean:speed_5_0",
+            "ocean:speed_5_1",
+            "ocean:speed_5_2",
+            "ocean:speed_5_3",
+            "ocean:speed_6_0",
+            "ocean:speed_6_2",
+            "ocean:speed_6_3"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "ocean:speed_6_1"
+          ]
+        }
+      },
+      "ocean:speed_6_2": {
+        "remove": {
+          "component_groups": [
+            "ocean:speed_1_0",
+            "ocean:speed_1_1",
+            "ocean:speed_1_2",
+            "ocean:speed_1_3",
+            "ocean:speed_2_0",
+            "ocean:speed_2_1",
+            "ocean:speed_2_2",
+            "ocean:speed_2_3",
+            "ocean:speed_3_0",
+            "ocean:speed_3_1",
+            "ocean:speed_3_2",
+            "ocean:speed_3_3",
+            "ocean:speed_4_0",
+            "ocean:speed_4_1",
+            "ocean:speed_4_2",
+            "ocean:speed_4_3",
+            "ocean:speed_5_0",
+            "ocean:speed_5_1",
+            "ocean:speed_5_2",
+            "ocean:speed_5_3",
+            "ocean:speed_6_0",
+            "ocean:speed_6_1",
+            "ocean:speed_6_3"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "ocean:speed_6_2"
+          ]
+        }
+      },
+      "ocean:speed_6_3": {
+        "remove": {
+          "component_groups": [
+            "ocean:speed_1_0",
+            "ocean:speed_1_1",
+            "ocean:speed_1_2",
+            "ocean:speed_1_3",
+            "ocean:speed_2_0",
+            "ocean:speed_2_1",
+            "ocean:speed_2_2",
+            "ocean:speed_2_3",
+            "ocean:speed_3_0",
+            "ocean:speed_3_1",
+            "ocean:speed_3_2",
+            "ocean:speed_3_3",
+            "ocean:speed_4_0",
+            "ocean:speed_4_1",
+            "ocean:speed_4_2",
+            "ocean:speed_4_3",
+            "ocean:speed_5_0",
+            "ocean:speed_5_1",
+            "ocean:speed_5_2",
+            "ocean:speed_5_3",
+            "ocean:speed_6_0",
+            "ocean:speed_6_1",
+            "ocean:speed_6_2"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "ocean:speed_6_3"
+          ]
+        }
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "ocean_boat",
+          "old_boat",
+          "inanimate"
+        ]
+      },
+      "minecraft:collision_box": {
+        "width": 1.5,
+        "height": 0.6
+      },
+      "minecraft:physics": {},
+      "minecraft:buoyant": {
+        "liquid_blocks": [
+          "minecraft:water",
+          "minecraft:flowing_water"
+        ],
+        "simulate_waves": true,
+        "base_buoyancy": 1.0,
+        "apply_gravity": true
+      },
+      "minecraft:movement": {
+        "value": 0.012
+      },
+      "minecraft:underwater_movement": {
+        "value": 0.045
+      },
+      "minecraft:movement.basic": {},
+      "minecraft:input_ground_controlled": {},
+      "minecraft:rideable": {
+        "seat_count": 4,
+        "family_types": [
+          "player",
+          "ocean_worker"
+        ],
+        "controlling_seat": 0,
+        "interact_text": "action.interact.ride.boat",
+        "pull_in_entities": false,
+        "crouching_skip_interact": true,
+        "seats": [
+          {
+            "position": [
+              0.0,
+              0.0,
+              0.7
+            ],
+            "min_rider_count": 0,
+            "max_rider_count": 4
+          },
+          {
+            "position": [
+              0.33,
+              0.0,
+              -0.05
+            ],
+            "min_rider_count": 0,
+            "max_rider_count": 4
+          },
+          {
+            "position": [
+              -0.33,
+              0.0,
+              -0.05
+            ],
+            "min_rider_count": 0,
+            "max_rider_count": 4
+          },
+          {
+            "position": [
+              0.0,
+              0.0,
+              -0.8
+            ],
+            "min_rider_count": 0,
+            "max_rider_count": 4
+          }
+        ]
+      },
+      "minecraft:health": {
+        "value": 20,
+        "max": 20
+      },
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "cause": "void",
+            "deals_damage": "yes"
+          },
+          {
+            "cause": "all",
+            "deals_damage": "no"
+          }
+        ]
+      },
+      "minecraft:fire_immune": {},
+      "minecraft:knockback_resistance": {
+        "value": 1.0
+      },
+      "minecraft:pushable": {
+        "is_pushable": true,
+        "is_pushable_by_piston": false
+      },
+      "minecraft:conditional_bandwidth_optimization": {}
+    }
+  }
+}

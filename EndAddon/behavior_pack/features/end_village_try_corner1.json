@@ -1,0 +1,13 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:aggregate_feature": {
+    "description": {
+      "identifier": "endx:end_village_try_corner1"
+    },
+    "features": [
+      "endx:end_village_snap_corner1",
+      "endx:end_village_snap_corner1_backup"
+    ],
+    "early_out": "first_success"
+  }
+}

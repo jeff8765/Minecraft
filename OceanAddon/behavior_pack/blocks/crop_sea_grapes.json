@@ -1,0 +1,126 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:block": {
+    "description": {
+      "identifier": "ocean:crop_sea_grapes",
+      "menu_category": {
+        "category": "none"
+      },
+      "states": {
+        "ocean:stage": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "ocean:wild": [
+          false,
+          true
+        ]
+      }
+    },
+    "components": {
+      "minecraft:geometry": "geometry.ocean.crop_sea_grapes_0",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "ocean_crop_sea_grapes",
+          "render_method": "alpha_test",
+          "ambient_occlusion": false,
+          "face_dimming": false
+        }
+      },
+      "minecraft:collision_box": false,
+      "minecraft:selection_box": {
+        "origin": [
+          -5.0,
+          0.0,
+          -5.0
+        ],
+        "size": [
+          10.0,
+          4.0,
+          10.0
+        ]
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0
+      },
+      "minecraft:destructible_by_explosion": false,
+      "minecraft:liquid_detection": {
+        "detection_rules": [
+          {
+            "liquid_type": "water",
+            "can_contain_liquid": true,
+            "on_liquid_touches": "no_reaction"
+          }
+        ]
+      },
+      "minecraft:loot": "loot_tables/ocean/farm/sea_grapes.json",
+      "minecraft:tick": {
+        "interval_range": [
+          40,
+          60
+        ],
+        "looping": true
+      },
+      "ocean:sea_crop": {}
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('ocean:stage') == 1",
+        "components": {
+          "minecraft:geometry": "geometry.ocean.crop_sea_grapes_1",
+          "minecraft:selection_box": {
+            "origin": [
+              -5.0,
+              0.0,
+              -5.0
+            ],
+            "size": [
+              10.0,
+              8.0,
+              10.0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('ocean:stage') == 2",
+        "components": {
+          "minecraft:geometry": "geometry.ocean.crop_sea_grapes_2",
+          "minecraft:selection_box": {
+            "origin": [
+              -5.0,
+              0.0,
+              -5.0
+            ],
+            "size": [
+              10.0,
+              12.0,
+              10.0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('ocean:stage') == 3",
+        "components": {
+          "minecraft:geometry": "geometry.ocean.crop_sea_grapes_3",
+          "minecraft:selection_box": {
+            "origin": [
+              -5.0,
+              0.0,
+              -5.0
+            ],
+            "size": [
+              10.0,
+              16.0,
+              10.0
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,258 @@
+{
+  "format_version": "1.21.40",
+  "ants:trail_mark": {
+    "sound": "gravel"
+  },
+  "ants:guard_post": {
+    "sound": "stone"
+  },
+  "ants:food_pile": {
+    "sound": "gravel"
+  },
+  "ants:rubbish_pile": {
+    "sound": "gravel"
+  },
+  "ants:egg_pile": {
+    "sound": "honey_block"
+  },
+  "ants:larva_hungry": {
+    "sound": "honey_block"
+  },
+  "ants:larva": {
+    "sound": "honey_block"
+  },
+  "ants:pupa": {
+    "sound": "cloth"
+  },
+  "ants:pupa_ready": {
+    "sound": "cloth"
+  },
+  "ants:mess": {
+    "sound": "gravel"
+  },
+  "ants:food_find": {
+    "sound": "gravel"
+  },
+  "ants:trophy_scouts": {
+    "sound": "stone"
+  },
+  "ants:trophy_spiders": {
+    "sound": "stone"
+  },
+  "ants:trophy_thieves": {
+    "sound": "stone"
+  },
+  "ants:trophy_army": {
+    "sound": "stone"
+  },
+  "ants:trophy_beetles": {
+    "sound": "stone"
+  },
+  "ants:trophy_antlion": {
+    "sound": "stone"
+  },
+  "ants:trophy_anteater": {
+    "sound": "stone"
+  },
+  "ants:strawberry_plant": {
+    "sound": "grass"
+  },
+  "ants:blueberry_bush": {
+    "sound": "grass"
+  },
+  "ants:lemon_tree": {
+    "sound": "grass"
+  },
+  "ants:cranberry_bush": {
+    "sound": "grass"
+  },
+  "ants:clementine_tree": {
+    "sound": "grass"
+  },
+  "ants:apricot_tree": {
+    "sound": "grass"
+  },
+  "ants:guava_tree": {
+    "sound": "grass"
+  },
+  "ants:mango_tree": {
+    "sound": "grass"
+  },
+  "ants:banana_plant": {
+    "sound": "grass"
+  },
+  "ants:honeydew_vine": {
+    "sound": "grass"
+  },
+  "ants:watermelon_vine": {
+    "sound": "grass"
+  },
+  "ants:picnic": {
+    "sound": "cloth"
+  },
+  "ants:drink_cooler": {
+    "sound": "stone"
+  },
+  "ants:tray_hamburger": {
+    "sound": "stone"
+  },
+  "ants:tray_french_fries": {
+    "sound": "stone"
+  },
+  "ants:tray_hot_dog": {
+    "sound": "stone"
+  },
+  "ants:tray_pizza_slice": {
+    "sound": "stone"
+  },
+  "ants:tray_salad": {
+    "sound": "stone"
+  },
+  "ants:tray_chicken_nuggets": {
+    "sound": "stone"
+  },
+  "ants:tray_shrimp": {
+    "sound": "stone"
+  },
+  "ants:tray_fried_shrimp": {
+    "sound": "stone"
+  },
+  "ants:tray_shrimp_skewer": {
+    "sound": "stone"
+  },
+  "ants:tray_popcorn_shrimp": {
+    "sound": "stone"
+  },
+  "ants:tray_shrimp_burger": {
+    "sound": "stone"
+  },
+  "ants:tray_shrimp_soup": {
+    "sound": "stone"
+  },
+  "ants:tray_shrimp_fried_rice": {
+    "sound": "stone"
+  },
+  "ants:tray_shrimp_platter": {
+    "sound": "stone"
+  },
+  "ants:soda_machine": {
+    "sound": "metal"
+  },
+  "ants:kitchen_grill": {
+    "sound": "metal"
+  },
+  "ants:restaurant_seed": {
+    "sound": "gravel"
+  },
+  "ants:shrimp_fryer": {
+    "sound": "metal"
+  },
+  "ants:shrimp_seed": {
+    "sound": "gravel"
+  },
+  "ants:whoopee_cushion": {
+    "sound": "cloth"
+  },
+  "ants:fake_spider": {
+    "sound": "cloth"
+  },
+  "ants:leaf_bed": {
+    "sound": "grass"
+  },
+  "ants:firefly_jar": {
+    "sound": "glass"
+  },
+  "ants:picnic_plate": {
+    "sound": "stone"
+  },
+  "ants:picnic_basket": {
+    "sound": "wood"
+  },
+  "ants:nest_wall_gold": {
+    "sound": "stone"
+  },
+  "ants:nest_wall_diamond": {
+    "sound": "stone"
+  },
+  "ants:nest_wall_emerald": {
+    "sound": "stone"
+  },
+  "ants:nest_wall_netherite": {
+    "sound": "stone"
+  },
+  "ants:loose_brick": {
+    "sound": "stone"
+  },
+  "ants:ant_cage": {
+    "sound": "metal"
+  },
+  "ants:door_iron": {
+    "sound": "metal"
+  },
+  "ants:door_gold": {
+    "sound": "metal"
+  },
+  "ants:door_diamond": {
+    "sound": "metal"
+  },
+  "ants:door_laser": {
+    "sound": "glass"
+  },
+  "ants:wall_stone": {
+    "sound": "stone"
+  },
+  "ants:wall_iron": {
+    "sound": "stone"
+  },
+  "ants:wall_crystal": {
+    "sound": "stone"
+  },
+  "ants:goo_sap": {
+    "sound": "slime"
+  },
+  "ants:goo_honey": {
+    "sound": "slime"
+  },
+  "ants:goo_silk": {
+    "sound": "cloth"
+  },
+  "ants:acid_squirter": {
+    "sound": "metal"
+  },
+  "ants:acid_sprayer": {
+    "sound": "metal"
+  },
+  "ants:acid_cannon": {
+    "sound": "metal"
+  },
+  "ants:wire_barbed": {
+    "sound": "metal"
+  },
+  "ants:wire_razor": {
+    "sound": "metal"
+  },
+  "ants:wire_electric": {
+    "sound": "metal"
+  },
+  "ants:pebble_pocket": {
+    "sound": "gravel"
+  },
+  "ants:rock_pocket": {
+    "sound": "gravel"
+  },
+  "ants:boulder_pocket": {
+    "sound": "gravel"
+  },
+  "ants:stocking": {
+    "sound": "cloth"
+  },
+  "ants:nest_stocking": {
+    "sound": "cloth"
+  },
+  "ants:toy_shelf": {
+    "sound": "wood"
+  },
+  "ants:present": {
+    "sound": "cloth"
+  }
+}

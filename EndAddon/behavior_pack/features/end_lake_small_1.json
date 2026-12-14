@@ -1,0 +1,26 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:structure_template_feature": {
+    "description": {
+      "identifier": "endx:end_lake_small_1"
+    },
+    "structure_name": "endx:lake_small_1",
+    "facing_direction": "random",
+    "rotate_around_center": true,
+    "ground_level": 0,
+    "constraints": {
+      "grounded": {},
+      "block_intersection": {
+        "block_allowlist": [
+          "minecraft:air",
+          "minecraft:end_stone",
+          "endx:end_grass",
+          "endx:end_grass_tuft",
+          "endx:tall_end_grass",
+          "endx:starbloom"
+        ],
+        "only_check_intersection_for_motion_blocking_blocks": false
+      }
+    }
+  }
+}

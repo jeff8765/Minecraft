@@ -1,0 +1,38 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ants:centipede",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/ants/centipede"
+      },
+      "geometry": {
+        "default": "geometry.ants.centipede"
+      },
+      "spawn_egg": {
+        "base_color": "#e8742a",
+        "overlay_color": "#f2c14e"
+      },
+      "scripts": {
+        "animate": [
+          "look",
+          "moves"
+        ]
+      },
+      "animations": {
+        "idle": "animation.ants.centipede.idle",
+        "walk": "animation.ants.centipede.walk",
+        "look": "animation.ants.centipede.look",
+        "ready": "animation.ants.centipede.ready",
+        "strike": "animation.ants.centipede.strike",
+        "moves": "controller.animation.ants.centipede"
+      },
+      "render_controllers": [
+        "controller.render.ants.centipede"
+      ]
+    }
+  }
+}

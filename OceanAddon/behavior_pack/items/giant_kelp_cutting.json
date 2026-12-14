@@ -1,0 +1,20 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ocean:giant_kelp_cutting",
+      "menu_category": {
+        "category": "nature"
+      }
+    },
+    "components": {
+      "minecraft:icon": "ocean_giant_kelp_cutting",
+      "minecraft:max_stack_size": 64,
+      "minecraft:tags": {
+        "tags": [
+          "ocean:cutting"
+        ]
+      }
+    }
+  }
+}

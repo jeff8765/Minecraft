@@ -1,0 +1,33 @@
+{
+  "resource_pack_name": "end_adventures",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "endx_ender_sword": { "textures": "textures/items/ender_sword" },
+    "endx_end_bow": { "textures": "textures/items/end_bow" },
+    "endx_endurn_ingot": { "textures": "textures/items/endurn_ingot" },
+    "endx_enderite_ingot": { "textures": "textures/items/enderite_ingot" },
+    "endx_celestial_gem": { "textures": "textures/items/celestial_gem" },
+    "endx_celestial_sword": { "textures": "textures/items/celestial_sword" },
+    "endx_celestial_pickaxe": { "textures": "textures/items/celestial_pickaxe" },
+    "endx_celestial_axe": { "textures": "textures/items/celestial_axe" },
+    "endx_celestial_shovel": { "textures": "textures/items/celestial_shovel" },
+    "endx_endurn_helmet": { "textures": "textures/items/endurn_helmet" },
+    "endx_endurn_chestplate": { "textures": "textures/items/endurn_chestplate" },
+    "endx_endurn_leggings": { "textures": "textures/items/endurn_leggings" },
+    "endx_endurn_boots": { "textures": "textures/items/endurn_boots" },
+    "endx_enderite_helmet": { "textures": "textures/items/enderite_helmet" },
+    "endx_enderite_chestplate": { "textures": "textures/items/enderite_chestplate" },
+    "endx_enderite_leggings": { "textures": "textures/items/enderite_leggings" },
+    "endx_enderite_boots": { "textures": "textures/items/enderite_boots" },
+    "endx_enderite_sword": { "textures": "textures/items/enderite_sword" },
+    "endx_enderite_pickaxe": { "textures": "textures/items/enderite_pickaxe" },
+    "endx_raw_void_pork": { "textures": "textures/items/raw_void_pork" },
+    "endx_cooked_void_pork": { "textures": "textures/items/cooked_void_pork" },
+    "endx_void_milk_bucket": { "textures": "textures/items/void_milk_bucket" },
+    "endx_raw_chorus_chicken": { "textures": "textures/items/raw_chorus_chicken" },
+    "endx_raw_ender_chicken": { "textures": "textures/items/raw_ender_chicken" },
+    "endx_cooked_ender_chicken": { "textures": "textures/items/cooked_ender_chicken" },
+    "endx_end_feather": { "textures": "textures/items/end_feather" },
+    "endx_cooked_chorus_chicken": { "textures": "textures/items/cooked_chorus_chicken" }
+  }
+}

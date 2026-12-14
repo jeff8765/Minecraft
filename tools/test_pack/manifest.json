@@ -1,0 +1,15 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "End Adventures TEST helper (server tests only)",
+    "description": "Prints maps of End Villages for tools/test_villages.py. Don't add this to a real world.",
+    "uuid": "29f1a4a8-f368-44c2-941f-6660282be50a",
+    "version": [1, 0, 0],
+    "min_engine_version": [1, 21, 90]
+  },
+  "modules": [
+    { "type": "script", "language": "javascript", "uuid": "93d3c9a2-cb6e-4f1b-84b9-77129e6d3aba",
+      "version": [1, 0, 0], "entry": "scripts/test.js" }
+  ],
+  "dependencies": [ { "module_name": "@minecraft/server", "version": "2.0.0" } ]
+}

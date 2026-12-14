@@ -1,0 +1,252 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.ants.walk": {
+      "loop": true,
+      "anim_time_update": "q.modified_distance_moved",
+      "bones": {
+        "leg_r1": {
+          "rotation": [
+            0,
+            "math.sin(q.anim_time * 200.0 + 0) * 18",
+            0
+          ]
+        },
+        "leg_r1_upper": {
+          "rotation": [
+            0,
+            0,
+            "math.max(0, math.cos(q.anim_time * 200.0 + 0)) * -12"
+          ]
+        },
+        "leg_r2": {
+          "rotation": [
+            0,
+            "math.sin(q.anim_time * 200.0 + 180) * 18",
+            0
+          ]
+        },
+        "leg_r2_upper": {
+          "rotation": [
+            0,
+            0,
+            "math.max(0, math.cos(q.anim_time * 200.0 + 180)) * -12"
+          ]
+        },
+        "leg_r3": {
+          "rotation": [
+            0,
+            "math.sin(q.anim_time * 200.0 + 0) * 18",
+            0
+          ]
+        },
+        "leg_r3_upper": {
+          "rotation": [
+            0,
+            0,
+            "math.max(0, math.cos(q.anim_time * 200.0 + 0)) * -12"
+          ]
+        },
+        "leg_l1": {
+          "rotation": [
+            0,
+            "math.sin(q.anim_time * 200.0 + 180) * -18",
+            0
+          ]
+        },
+        "leg_l1_upper": {
+          "rotation": [
+            0,
+            0,
+            "math.max(0, math.cos(q.anim_time * 200.0 + 180)) * 12"
+          ]
+        },
+        "leg_l2": {
+          "rotation": [
+            0,
+            "math.sin(q.anim_time * 200.0 + 0) * -18",
+            0
+          ]
+        },
+        "leg_l2_upper": {
+          "rotation": [
+            0,
+            0,
+            "math.max(0, math.cos(q.anim_time * 200.0 + 0)) * 12"
+          ]
+        },
+        "leg_l3": {
+          "rotation": [
+            0,
+            "math.sin(q.anim_time * 200.0 + 180) * -18",
+            0
+          ]
+        },
+        "leg_l3_upper": {
+          "rotation": [
+            0,
+            0,
+            "math.max(0, math.cos(q.anim_time * 200.0 + 180)) * 12"
+          ]
+        },
+        "abdomen": {
+          "rotation": [
+            "math.sin(q.anim_time * 400.0) * 2",
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.ants.look": {
+      "loop": true,
+      "bones": {
+        "ant_head": {
+          "rotation": [
+            "math.clamp(q.target_x_rotation, -30, 30)",
+            "math.clamp(q.target_y_rotation, -45, 45)",
+            0
+          ]
+        }
+      }
+    },
+    "animation.ants.idle": {
+      "loop": true,
+      "bones": {
+        "antenna_r": {
+          "rotation": [
+            "math.sin(q.life_time * 230) * 9",
+            0,
+            "math.cos(q.life_time * 170) * 6"
+          ]
+        },
+        "antenna_l": {
+          "rotation": [
+            "math.cos(q.life_time * 170) * 6",
+            0,
+            "math.sin(q.life_time * 230) * 9"
+          ]
+        },
+        "abdomen": {
+          "rotation": [
+            "math.sin(q.life_time * 80) * 1.5",
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.ants.bite_player": {
+      "loop": true,
+      "bones": {
+        "mandible_r": {
+          "rotation": [
+            0,
+            "math.sin(math.clamp(v.attack_time, 0, 1) * 180) * 35",
+            0
+          ]
+        },
+        "mandible_l": {
+          "rotation": [
+            0,
+            "-(math.sin(math.clamp(v.attack_time, 0, 1) * 180) * 35)",
+            0
+          ]
+        }
+      }
+    },
+    "animation.ants.bite_mob": {
+      "loop": true,
+      "bones": {
+        "mandible_r": {
+          "rotation": [
+            0,
+            "q.has_target ? (math.sin(q.life_time * 900) * 0.5 + 0.5) * 30 : 0",
+            0
+          ]
+        },
+        "mandible_l": {
+          "rotation": [
+            0,
+            "-(q.has_target ? (math.sin(q.life_time * 900) * 0.5 + 0.5) * 30 : 0)",
+            0
+          ]
+        }
+      }
+    },
+    "animation.ants.climb": {
+      "loop": true,
+      "bones": {
+        "ant": {
+          "rotation": [
+            -80,
+            0,
+            0
+          ],
+          "position": [
+            0,
+            5,
+            0
+          ]
+        }
+      }
+    },
+    "animation.ants.sneak": {
+      "loop": true,
+      "bones": {
+        "ant": {
+          "position": [
+            0,
+            -1.2,
+            0
+          ]
+        },
+        "ant_head": {
+          "rotation": [
+            8,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.ants.queen": {
+      "loop": true,
+      "bones": {
+        "abdomen": {
+          "scale": [
+            1.35,
+            1.35,
+            1.5
+          ]
+        }
+      }
+    },
+    "animation.ants.work": {
+      "loop": true,
+      "bones": {
+        "ant_head": {
+          "rotation": [
+            "14 + math.sin(q.life_time * 720) * 10",
+            0,
+            0
+          ]
+        },
+        "mandible_r": {
+          "rotation": [
+            0,
+            "math.sin(q.life_time * 900) * 12 + 12",
+            0
+          ]
+        },
+        "mandible_l": {
+          "rotation": [
+            0,
+            "-(math.sin(q.life_time * 900) * 12 + 12)",
+            0
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ocean:horseshoe_crab",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/ocean/entity/horseshoe_crab"
+      },
+      "geometry": {
+        "default": "geometry.ocean.horseshoe_crab"
+      },
+      "render_controllers": [
+        "controller.render.ocean.swimmer"
+      ],
+      "animations": {
+        "crawl": "animation.ocean.horseshoe_crab.crawl"
+      },
+      "scripts": {
+        "animate": [
+          "crawl"
+        ]
+      },
+      "spawn_egg": {
+        "base_color": "#8a6e44",
+        "overlay_color": "#5a4428"
+      }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ocean:constellation_starfish",
+      "materials": {
+        "default": "entity_emissive"
+      },
+      "textures": {
+        "default": "textures/ocean/entity/constellation_starfish"
+      },
+      "geometry": {
+        "default": "geometry.ocean.constellation_starfish"
+      },
+      "render_controllers": [
+        "controller.render.ocean.swimmer"
+      ],
+      "animations": {
+        "crawl": "animation.ocean.constellation_starfish.crawl"
+      },
+      "scripts": {
+        "animate": [
+          "crawl"
+        ]
+      },
+      "spawn_egg": {
+        "base_color": "#1a2a6a",
+        "overlay_color": "#0e1640"
+      }
+    }
+  }
+}

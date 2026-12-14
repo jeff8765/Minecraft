@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ocean:old_boat",
+      "materials": {
+        "default": "entity_alphatest",
+        "glow": "entity_emissive_alpha"
+      },
+      "textures": {
+        "default": "textures/ocean/entity/old_boat",
+        "clean": "textures/ocean/entity/old_boat_clean"
+      },
+      "geometry": {
+        "default": "geometry.ocean.old_boat"
+      },
+      "render_controllers": [
+        "controller.render.ocean.old_boat"
+      ],
+      "animations": {
+        "row": "animation.ocean.old_boat.row",
+        "sway": "animation.ocean.old_boat.sway",
+        "props": "animation.ocean.old_boat.props",
+        "dunk": "animation.ocean.old_boat.dunk"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.row = math.clamp(q.ground_speed / 3.0, 0, 1);",
+          "v.run = q.ground_speed > 0.4 ? 1 : 0;"
+        ],
+        "animate": [
+          "row",
+          "sway",
+          "props",
+          "dunk"
+        ]
+      }
+    }
+  }
+}

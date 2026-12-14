@@ -1,0 +1,34 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ocean:new_fishing_boat",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/ocean/entity/new_fishing_boat"
+      },
+      "geometry": {
+        "default": "geometry.ocean.new_fishing_boat"
+      },
+      "render_controllers": [
+        "controller.render.ocean.boat"
+      ],
+      "animations": {
+        "lights": "animation.ocean.new_fishing_boat.lights",
+        "net": "animation.ocean.new_fishing_boat.net"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.row = math.clamp(q.ground_speed / 3.0, 0, 1);",
+          "v.run = q.ground_speed > 0.4 ? 1 : 0;"
+        ],
+        "animate": [
+          "lights",
+          "net"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ants:beetle",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/ants/beetle",
+        "king": "textures/ants/beetle_king"
+      },
+      "geometry": {
+        "default": "geometry.ants.beetle"
+      },
+      "spawn_egg": {
+        "base_color": "#3a1c10",
+        "overlay_color": "#c8823c"
+      },
+      "scripts": {
+        "animate": [
+          "look",
+          "moves"
+        ]
+      },
+      "animations": {
+        "idle": "animation.ants.beetle.idle",
+        "walk": "animation.ants.beetle.walk",
+        "look": "animation.ants.beetle.look",
+        "ready": "animation.ants.beetle.ready",
+        "toss": "animation.ants.beetle.toss",
+        "moves": "controller.animation.ants.beetle"
+      },
+      "render_controllers": [
+        "controller.render.ants.beetle"
+      ]
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "item",
+          "name": "ants:beetle_horn",
+          "weight": 34
+        },
+        {
+          "type": "empty",
+          "weight": 66
+        }
+      ]
+    }
+  ]
+}

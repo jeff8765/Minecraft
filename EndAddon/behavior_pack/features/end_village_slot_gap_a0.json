@@ -1,0 +1,15 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "endx:end_village_slot_gap_a0"
+    },
+    "places_feature": "endx:end_village_snap_gap_a0",
+    "distribution": {
+      "iterations": 1,
+      "x": 0,
+      "y": 6,
+      "z": 23
+    }
+  }
+}

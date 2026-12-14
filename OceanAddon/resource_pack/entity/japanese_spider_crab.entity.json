@@ -1,0 +1,32 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ocean:japanese_spider_crab",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/ocean/entity/japanese_spider_crab"
+      },
+      "geometry": {
+        "default": "geometry.ocean.japanese_spider_crab"
+      },
+      "render_controllers": [
+        "controller.render.ocean.swimmer"
+      ],
+      "animations": {
+        "walk": "animation.ocean.japanese_spider_crab.walk"
+      },
+      "scripts": {
+        "animate": [
+          "walk"
+        ]
+      },
+      "spawn_egg": {
+        "base_color": "#e8642a",
+        "overlay_color": "#a43a14"
+      }
+    }
+  }
+}

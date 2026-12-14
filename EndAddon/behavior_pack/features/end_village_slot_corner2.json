@@ -1,0 +1,15 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "endx:end_village_slot_corner2"
+    },
+    "places_feature": "endx:end_village_try_corner2",
+    "distribution": {
+      "iterations": 1,
+      "x": -18,
+      "y": 6,
+      "z": -18
+    }
+  }
+}

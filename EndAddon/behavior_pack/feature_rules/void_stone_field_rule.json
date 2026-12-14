@@ -1,0 +1,23 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:feature_rules": {
+    "description": {
+      "identifier": "endx:void_stone_field_rule",
+      "places_feature": "endx:void_stone_field"
+    },
+    "conditions": {
+      "placement_pass": "surface_pass",
+      "minecraft:biome_filter": [
+        { "test": "has_biome_tag", "operator": "==", "value": "the_end" }
+      ]
+    },
+    "distribution": {
+      "iterations": "(math.sin(variable.originx * 0.46 + 95) + math.sin(variable.originz * 0.51 + 115) + math.sin((variable.originx + variable.originz) * 0.6 + 265) + math.sin((variable.originx - variable.originz) * 0.45 + 75) > 0.9) ? 0 : 1",
+      "scatter_chance": { "numerator": 1, "denominator": 8 },
+      "coordinate_eval_order": "xzy",
+      "x": { "distribution": "uniform", "extent": [0, 16] },
+      "z": { "distribution": "uniform", "extent": [0, 16] },
+      "y": "(math.abs(variable.worldx) > 600 || math.abs(variable.worldz) > 600) ? query.heightmap(variable.worldx, variable.worldz) : 250"
+    }
+  }
+}

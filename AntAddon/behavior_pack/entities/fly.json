@@ -1,0 +1,170 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "ants:fly",
+      "spawn_category": "monster",
+      "is_spawnable": true,
+      "is_summonable": true
+    },
+    "components": {
+      "minecraft:movement": {
+        "value": 0.4
+      },
+      "minecraft:flying_speed": {
+        "value": 0.2
+      },
+      "minecraft:navigation.hover": {
+        "can_path_over_water": true,
+        "can_sink": false,
+        "can_pass_doors": false,
+        "can_path_from_air": true,
+        "avoid_water": true,
+        "avoid_damage_blocks": true,
+        "avoid_sun": false
+      },
+      "minecraft:movement.hover": {},
+      "minecraft:jump.static": {},
+      "minecraft:can_fly": {},
+      "minecraft:physics": {},
+      "minecraft:pushable": {
+        "is_pushable": true,
+        "is_pushable_by_piston": true
+      },
+      "minecraft:breathable": {
+        "total_supply": 15,
+        "suffocate_time": 0
+      },
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "cause": "fall",
+            "deals_damage": "no"
+          }
+        ]
+      },
+      "minecraft:nameable": {},
+      "minecraft:conditional_bandwidth_optimization": {},
+      "minecraft:behavior.float": {
+        "priority": 0
+      },
+      "minecraft:type_family": {
+        "family": [
+          "fly",
+          "pest",
+          "monster",
+          "arthropod",
+          "mob"
+        ]
+      },
+      "minecraft:collision_box": {
+        "width": 0.45,
+        "height": 0.4
+      },
+      "minecraft:scale": {
+        "value": 0.4
+      },
+      "minecraft:health": {
+        "value": 2,
+        "max": 2
+      },
+      "minecraft:attack": {
+        "damage": 1
+      },
+      "minecraft:follow_range": {
+        "value": 12
+      },
+      "minecraft:home": {
+        "restriction_type": "random_movement",
+        "restriction_radius": 8
+      },
+      "minecraft:despawn": {
+        "despawn_from_distance": {
+          "min_distance": 24,
+          "max_distance": 48
+        }
+      },
+      "minecraft:experience_reward": {
+        "on_death": "query.last_hit_by_player ? 1 : 0"
+      },
+      "minecraft:behavior.hurt_by_target": {
+        "priority": 1
+      },
+      "minecraft:behavior.nearest_attackable_target": {
+        "priority": 2,
+        "must_see": true,
+        "reselect_targets": true,
+        "within_radius": 5.0,
+        "entity_types": [
+          {
+            "filters": {
+              "test": "is_family",
+              "subject": "other",
+              "operator": "==",
+              "value": "player"
+            },
+            "max_dist": 5
+          }
+        ]
+      },
+      "minecraft:behavior.melee_box_attack": {
+        "priority": 3,
+        "speed_multiplier": 1.0,
+        "track_target": true,
+        "horizontal_reach": 0.6,
+        "cooldown_time": 3.0
+      },
+      "minecraft:behavior.move_to_block": {
+        "priority": 5,
+        "tick_interval": 1,
+        "start_chance": 0.5,
+        "search_range": 10,
+        "search_height": 6,
+        "goal_radius": 1.2,
+        "stay_duration": 2.0,
+        "target_selection_method": "random",
+        "target_offset": [
+          0,
+          0.1,
+          0
+        ],
+        "target_blocks": [
+          "ants:food_pile",
+          "ants:mess",
+          "ants:picnic",
+          "ants:picnic_plate",
+          "ants:rubbish_pile",
+          "ants:tray_chicken_nuggets",
+          "ants:tray_french_fries",
+          "ants:tray_fried_shrimp",
+          "ants:tray_hamburger",
+          "ants:tray_hot_dog",
+          "ants:tray_pizza_slice",
+          "ants:tray_popcorn_shrimp",
+          "ants:tray_salad",
+          "ants:tray_shrimp",
+          "ants:tray_shrimp_burger",
+          "ants:tray_shrimp_fried_rice",
+          "ants:tray_shrimp_platter",
+          "ants:tray_shrimp_skewer",
+          "ants:tray_shrimp_soup",
+          "minecraft:composter"
+        ]
+      },
+      "minecraft:behavior.move_towards_home_restriction": {
+        "priority": 6
+      },
+      "minecraft:behavior.random_hover": {
+        "priority": 7,
+        "xz_dist": 3,
+        "y_dist": 2,
+        "y_offset": -1,
+        "interval": 1,
+        "hover_height": [
+          0.3,
+          1.2
+        ]
+      }
+    }
+  }
+}

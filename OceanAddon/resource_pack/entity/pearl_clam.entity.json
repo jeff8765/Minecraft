@@ -1,0 +1,32 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ocean:pearl_clam",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/ocean/entity/pearl_clam"
+      },
+      "geometry": {
+        "default": "geometry.ocean.pearl_clam"
+      },
+      "render_controllers": [
+        "controller.render.ocean.swimmer"
+      ],
+      "animations": {
+        "breathe": "animation.ocean.pearl_clam.breathe"
+      },
+      "scripts": {
+        "animate": [
+          "breathe"
+        ]
+      },
+      "spawn_egg": {
+        "base_color": "#e6d4b4",
+        "overlay_color": "#a88e68"
+      }
+    }
+  }
+}

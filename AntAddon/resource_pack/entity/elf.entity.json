@@ -1,0 +1,33 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ants:elf",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/ants/elf"
+      },
+      "geometry": {
+        "default": "geometry.ants.elf"
+      },
+      "animations": {
+        "look": "animation.ants.santa.look",
+        "work": "animation.ants.santa.elf_work",
+        "alarm": "animation.ants.santa.elf_alarm",
+        "toss": "animation.ants.santa.elf_throw",
+        "moves": "controller.animation.ants.elf"
+      },
+      "scripts": {
+        "animate": [
+          "look",
+          "moves"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.ants.elf"
+      ]
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "endx:arrow_from_end_feather"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "endx:end_feather"
+      }
+    ],
+    "pattern": [
+      "F",
+      "S",
+      "E"
+    ],
+    "key": {
+      "F": {
+        "item": "minecraft:flint"
+      },
+      "S": {
+        "item": "minecraft:stick"
+      },
+      "E": {
+        "item": "endx:end_feather"
+      }
+    },
+    "result": {
+      "item": "minecraft:arrow",
+      "count": 4
+    }
+  }
+}

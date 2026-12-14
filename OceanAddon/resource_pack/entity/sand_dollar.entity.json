@@ -1,0 +1,32 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ocean:sand_dollar",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/ocean/entity/sand_dollar"
+      },
+      "geometry": {
+        "default": "geometry.ocean.sand_dollar"
+      },
+      "render_controllers": [
+        "controller.render.ocean.swimmer"
+      ],
+      "animations": {
+        "turn": "animation.ocean.sand_dollar.turn"
+      },
+      "scripts": {
+        "animate": [
+          "turn"
+        ]
+      },
+      "spawn_egg": {
+        "base_color": "#e6d8b8",
+        "overlay_color": "#b8a47c"
+      }
+    }
+  }
+}

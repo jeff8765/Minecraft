@@ -1,0 +1,47 @@
+{
+  "entity_sounds": {
+    "entities": {
+      "endx:void_cow": {
+        "volume": 1.0,
+        "pitch": [0.8, 1.2],
+        "events": {
+          "ambient": "mob.cow.say",
+          "hurt": "mob.cow.hurt",
+          "death": "mob.cow.hurt",
+          "step": { "sound": "mob.cow.step", "volume": 0.65, "pitch": [0.9, 1.1] }
+        }
+      },
+      "endx:void_boar": {
+        "volume": 1.0,
+        "pitch": [0.7, 0.85],
+        "events": {
+          "ambient": "mob.pig.say",
+          "hurt": "mob.pig.say",
+          "death": "mob.pig.death",
+          "step": { "sound": "mob.pig.step", "volume": 0.2, "pitch": 0.9 }
+        }
+      },
+      "endx:ender_chicken": {
+        "volume": 1.0,
+        "pitch": [0.7, 0.9],
+        "events": {
+          "ambient": "mob.chicken.say",
+          "hurt": "mob.chicken.hurt",
+          "death": "mob.chicken.hurt",
+          "step": { "sound": "mob.chicken.step", "volume": 0.25, "pitch": 0.9 }
+        }
+      },
+      "endx:chorus_hen": {
+        "volume": 1.0,
+        "pitch": [1.0, 1.3],
+        "events": {
+          "ambient": "mob.chicken.say",
+          "hurt": "mob.chicken.hurt",
+          "death": "mob.chicken.hurt",
+          "step": { "sound": "mob.chicken.step", "volume": 0.25, "pitch": 1.0 },
+          "plop": "mob.chicken.plop"
+        }
+      }
+    }
+  }
+}

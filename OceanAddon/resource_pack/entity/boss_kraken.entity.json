@@ -1,0 +1,33 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ocean:boss_kraken",
+      "materials": {
+        "default": "entity_emissive"
+      },
+      "textures": {
+        "default": "textures/ocean/entity/boss_kraken"
+      },
+      "geometry": {
+        "default": "geometry.ocean.boss_kraken"
+      },
+      "render_controllers": [
+        "controller.render.ocean.swimmer"
+      ],
+      "animations": {
+        "idle": "animation.ocean.boss_kraken.idle",
+        "rise": "animation.ocean.boss_kraken.rise",
+        "roar": "animation.ocean.boss_kraken.roar",
+        "ink": "animation.ocean.boss_kraken.ink",
+        "dizzy": "animation.ocean.boss_kraken.dizzy",
+        "moves": "controller.animation.ocean.boss_kraken"
+      },
+      "scripts": {
+        "animate": [
+          "moves"
+        ]
+      }
+    }
+  }
+}

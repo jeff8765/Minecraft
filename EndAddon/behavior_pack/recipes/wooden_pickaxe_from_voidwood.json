@@ -1,0 +1,33 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "endx:wooden_pickaxe_from_voidwood"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "endx:voidwood_planks"
+      }
+    ],
+    "pattern": [
+      "###",
+      " S ",
+      " S "
+    ],
+    "key": {
+      "#": {
+        "item": "endx:voidwood_planks"
+      },
+      "S": {
+        "item": "minecraft:stick"
+      }
+    },
+    "result": {
+      "item": "minecraft:wooden_pickaxe",
+      "count": 1
+    }
+  }
+}

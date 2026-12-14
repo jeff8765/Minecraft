@@ -1,0 +1,34 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:weighted_random_feature": {
+    "description": {
+      "identifier": "endx:end_village_pick_d0_house_a"
+    },
+    "features": [
+      [
+        "endx:end_village_voidwood_cottage_west",
+        3
+      ],
+      [
+        "endx:end_village_voidwood_house_west",
+        3
+      ],
+      [
+        "endx:end_village_purpur_townhouse_west",
+        3
+      ],
+      [
+        "endx:end_village_purpur_hut_west",
+        2
+      ],
+      [
+        "endx:end_village_endurn_tower_west",
+        2
+      ],
+      [
+        "endx:end_village_endurn_forge_west",
+        2
+      ]
+    ]
+  }
+}

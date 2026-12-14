@@ -1,0 +1,83 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:block": {
+    "description": {
+      "identifier": "ants:mango_tree",
+      "menu_category": {
+        "category": "nature"
+      },
+      "states": {
+        "ants:ripe": [
+          0,
+          1
+        ]
+      }
+    },
+    "components": {
+      "minecraft:geometry": {
+        "identifier": "geometry.ants.block.mango_tree",
+        "bone_visibility": {
+          "fruit": "q.block_state('ants:ripe') == 1"
+        }
+      },
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "ants_mango_tree",
+          "render_method": "alpha_test"
+        }
+      },
+      "minecraft:collision_box": false,
+      "minecraft:selection_box": {
+        "origin": [
+          -8.0,
+          0.0,
+          -8.0
+        ],
+        "size": [
+          16.0,
+          16.0,
+          16.0
+        ]
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 1.2
+      },
+      "minecraft:loot": "loot_tables/ants/fruit/mango_bare.json",
+      "minecraft:placement_filter": {
+        "conditions": [
+          {
+            "allowed_faces": [
+              "up"
+            ],
+            "block_filter": [
+              "minecraft:grass_block",
+              "minecraft:dirt",
+              "minecraft:podzol",
+              "minecraft:farmland",
+              "minecraft:moss_block",
+              "minecraft:dirt_with_roots",
+              "minecraft:mud"
+            ]
+          }
+        ]
+      },
+      "minecraft:tick": {
+        "interval_range": [
+          200,
+          400
+        ],
+        "looping": true
+      },
+      "ants:fruit_plant": {}
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('ants:ripe') == 1",
+        "components": {
+          "minecraft:loot": "loot_tables/ants/fruit/mango_ripe.json"
+        }
+      }
+    ]
+  }
+}

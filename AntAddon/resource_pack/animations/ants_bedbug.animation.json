@@ -1,0 +1,123 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.ants.bedbug.walk": {
+      "loop": true,
+      "anim_time_update": "q.modified_distance_moved * 1.5",
+      "bones": {
+        "leg_r1": {
+          "rotation": [
+            "math.max(0, math.sin(q.anim_time * 110.0) * 22) * -0.5",
+            "1 * math.sin(q.anim_time * 110.0) * 22",
+            0
+          ]
+        },
+        "leg_l1": {
+          "rotation": [
+            "math.max(0, -math.sin(q.anim_time * 110.0) * 22) * -0.5",
+            "-1 * math.sin(q.anim_time * 110.0) * 22",
+            0
+          ]
+        },
+        "leg_r2": {
+          "rotation": [
+            "math.max(0, -math.sin(q.anim_time * 110.0) * 22) * -0.5",
+            "-1 * math.sin(q.anim_time * 110.0) * 22",
+            0
+          ]
+        },
+        "leg_l2": {
+          "rotation": [
+            "math.max(0, math.sin(q.anim_time * 110.0) * 22) * -0.5",
+            "1 * math.sin(q.anim_time * 110.0) * 22",
+            0
+          ]
+        },
+        "leg_r3": {
+          "rotation": [
+            "math.max(0, math.sin(q.anim_time * 110.0) * 22) * -0.5",
+            "1 * math.sin(q.anim_time * 110.0) * 22",
+            0
+          ]
+        },
+        "leg_l3": {
+          "rotation": [
+            "math.max(0, -math.sin(q.anim_time * 110.0) * 22) * -0.5",
+            "-1 * math.sin(q.anim_time * 110.0) * 22",
+            0
+          ]
+        },
+        "body": {
+          "position": [
+            0,
+            "math.abs(math.sin(q.anim_time * 110.0)) * 0.3",
+            0
+          ]
+        }
+      }
+    },
+    "animation.ants.bedbug.idle": {
+      "loop": true,
+      "bones": {
+        "feeler_r": {
+          "rotation": [
+            "math.sin(q.life_time * 400) * 8",
+            0,
+            0
+          ]
+        },
+        "feeler_l": {
+          "rotation": [
+            "-(math.sin(q.life_time * 400) * 8)",
+            0,
+            0
+          ]
+        },
+        "body": {
+          "scale": [
+            1,
+            "1 + math.sin(q.life_time * 120) * 0.05",
+            1
+          ]
+        }
+      }
+    },
+    "animation.ants.bedbug.look": {
+      "loop": true,
+      "bones": {
+        "head": {
+          "rotation": [
+            0,
+            "math.clamp(q.target_y_rotation, -25, 25)",
+            0
+          ]
+        }
+      }
+    },
+    "animation.ants.bedbug.bite": {
+      "loop": false,
+      "animation_length": 0.3,
+      "bones": {
+        "head": {
+          "position": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.12": [
+              0,
+              -0.3,
+              -1.5
+            ],
+            "0.3": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    }
+  }
+}

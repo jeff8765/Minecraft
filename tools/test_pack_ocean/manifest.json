@@ -1,0 +1,19 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Fishing Shack TEST helper (server tests only)",
+    "description": "Lets tools/test_ocean*.py run script snippets and simulated players. Needs the Beta APIs experiment. Don't add this to a real world.",
+    "uuid": "1f26b291-4878-4844-9c70-9ffd699de8bc",
+    "version": [1, 0, 0],
+    "min_engine_version": [1, 21, 100]
+  },
+  "modules": [
+    { "type": "script", "language": "javascript", "uuid": "468e8379-e930-4dc4-a99f-84f0329c2904",
+      "version": [1, 0, 0], "entry": "scripts/ocean_test.js" }
+  ],
+  "capabilities": ["script_eval"],
+  "dependencies": [
+    { "module_name": "@minecraft/server", "version": "2.12.0-beta" },
+    { "module_name": "@minecraft/server-gametest", "version": "1.0.0-beta" }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:feature_rules": {
+    "description": {
+      "identifier": "endx:end_cave_rule",
+      "places_feature": "endx:end_cave"
+    },
+    "conditions": {
+      "placement_pass": "underground_pass",
+      "minecraft:biome_filter": [
+        {
+          "test": "has_biome_tag",
+          "operator": "==",
+          "value": "the_end"
+        }
+      ]
+    },
+    "distribution": {
+      "iterations": 1,
+      "scatter_chance": {
+        "numerator": 1,
+        "denominator": 5
+      },
+      "coordinate_eval_order": "xzy",
+      "x": {
+        "distribution": "uniform",
+        "extent": [
+          4,
+          12
+        ]
+      },
+      "z": {
+        "distribution": "uniform",
+        "extent": [
+          4,
+          12
+        ]
+      },
+      "y": "(math.abs(variable.worldx) > 600 || math.abs(variable.worldz) > 600) ? query.heightmap(variable.worldx, variable.worldz) - math.random_integer(8, 13) : 250"
+    }
+  }
+}

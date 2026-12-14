@@ -1,0 +1,32 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ocean:oyster",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/ocean/entity/oyster"
+      },
+      "geometry": {
+        "default": "geometry.ocean.oyster"
+      },
+      "render_controllers": [
+        "controller.render.ocean.swimmer"
+      ],
+      "animations": {
+        "breathe": "animation.ocean.oyster.breathe"
+      },
+      "scripts": {
+        "animate": [
+          "breathe"
+        ]
+      },
+      "spawn_egg": {
+        "base_color": "#8c8a7a",
+        "overlay_color": "#5a5a4c"
+      }
+    }
+  }
+}

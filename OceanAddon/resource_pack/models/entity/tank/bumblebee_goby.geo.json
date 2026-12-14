@@ -1,0 +1,151 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.ocean.tank.bumblebee_goby",
+        "texture_width": 32,
+        "texture_height": 16,
+        "visible_bounds_width": 12,
+        "visible_bounds_height": 5,
+        "visible_bounds_offset": [
+          0,
+          1.5,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "tk_root",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "tk_move",
+          "parent": "tk_root",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "tk_size",
+          "parent": "tk_move",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "tk_turn",
+          "parent": "tk_size",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "tk_mid",
+          "parent": "tk_turn",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "body",
+          "pivot": [
+            0.0,
+            1.2,
+            0.0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -1.0,
+                0.0,
+                -3.0
+              ],
+              "size": [
+                2.0,
+                2.4,
+                6.0
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -0.25,
+                2.4,
+                -1.5
+              ],
+              "size": [
+                0.5,
+                1.0,
+                1.5
+              ],
+              "uv": [
+                20,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -0.25,
+                2.4,
+                0.5
+              ],
+              "size": [
+                0.5,
+                0.8,
+                1.5
+              ],
+              "uv": [
+                26,
+                0
+              ]
+            }
+          ],
+          "parent": "tk_mid"
+        },
+        {
+          "name": "tail",
+          "pivot": [
+            0.0,
+            1.2,
+            3.0
+          ],
+          "parent": "body",
+          "cubes": [
+            {
+              "origin": [
+                0.0,
+                0.2,
+                3.0
+              ],
+              "size": [
+                0.0,
+                2.0,
+                2.0
+              ],
+              "uv": [
+                16,
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

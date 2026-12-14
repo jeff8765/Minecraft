@@ -1,0 +1,203 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.ants.cockroach.walk": {
+      "loop": true,
+      "anim_time_update": "q.modified_distance_moved * 1.5",
+      "bones": {
+        "leg_r1": {
+          "rotation": [
+            0,
+            "1 * math.sin(q.anim_time * 90.0) * 26",
+            0
+          ]
+        },
+        "leg_l1": {
+          "rotation": [
+            0,
+            "-1 * math.sin(q.anim_time * 90.0) * 26",
+            0
+          ]
+        },
+        "leg_r2": {
+          "rotation": [
+            0,
+            "-1 * math.sin(q.anim_time * 90.0) * 26",
+            0
+          ]
+        },
+        "leg_l2": {
+          "rotation": [
+            0,
+            "1 * math.sin(q.anim_time * 90.0) * 26",
+            0
+          ]
+        },
+        "leg_r3": {
+          "rotation": [
+            0,
+            "1 * math.sin(q.anim_time * 90.0) * 26",
+            0
+          ]
+        },
+        "leg_l3": {
+          "rotation": [
+            0,
+            "-1 * math.sin(q.anim_time * 90.0) * 26",
+            0
+          ]
+        },
+        "body": {
+          "rotation": [
+            0,
+            "math.sin(q.anim_time * 90.0) * 3",
+            0
+          ]
+        }
+      }
+    },
+    "animation.ants.cockroach.idle": {
+      "loop": true,
+      "bones": {
+        "feeler_r": {
+          "rotation": [
+            "math.sin(q.life_time * 260) * 9",
+            "-(math.sin(q.life_time * 260 - 70) * 12)",
+            0
+          ]
+        },
+        "feeler_l": {
+          "rotation": [
+            "-(math.sin(q.life_time * 260) * 9)",
+            "math.sin(q.life_time * 260 - 70) * 12",
+            0
+          ]
+        },
+        "feeler_r2": {
+          "rotation": [
+            0,
+            "-(math.sin(q.life_time * 260) * 9)",
+            0
+          ]
+        },
+        "feeler_l2": {
+          "rotation": [
+            0,
+            "math.sin(q.life_time * 260) * 9",
+            0
+          ]
+        },
+        "tail_r": {
+          "rotation": [
+            0,
+            "math.sin(q.life_time * 180) * 6",
+            0
+          ]
+        },
+        "tail_l": {
+          "rotation": [
+            0,
+            "-math.sin(q.life_time * 180) * 6",
+            0
+          ]
+        }
+      }
+    },
+    "animation.ants.cockroach.look": {
+      "loop": true,
+      "bones": {
+        "head": {
+          "rotation": [
+            0,
+            "math.clamp(q.target_y_rotation, -20, 20)",
+            0
+          ]
+        }
+      }
+    },
+    "animation.ants.cockroach.bite": {
+      "loop": false,
+      "animation_length": 0.25,
+      "bones": {
+        "head": {
+          "position": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.1": [
+              0,
+              0,
+              -1.5
+            ],
+            "0.25": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "shield": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.1": [
+              8,
+              0,
+              0
+            ],
+            "0.25": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "animation.ants.cockroach.scared": {
+      "loop": true,
+      "bones": {
+        "feeler_r": {
+          "rotation": [
+            14,
+            120,
+            0
+          ]
+        },
+        "feeler_l": {
+          "rotation": [
+            14,
+            -120,
+            0
+          ]
+        },
+        "feeler_r2": {
+          "rotation": [
+            0,
+            -20,
+            0
+          ]
+        },
+        "feeler_l2": {
+          "rotation": [
+            0,
+            20,
+            0
+          ]
+        },
+        "shield": {
+          "rotation": [
+            6,
+            0,
+            0
+          ]
+        }
+      }
+    }
+  }
+}

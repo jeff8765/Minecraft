@@ -1,0 +1,19 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ocean:shack_kit",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "ocean_shack_kit",
+      "minecraft:max_stack_size": 1,
+      "minecraft:cooldown": {
+        "category": "ocean_kit",
+        "duration": 1.0
+      }
+    }
+  }
+}

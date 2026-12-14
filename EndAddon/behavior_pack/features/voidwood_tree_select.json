@@ -1,0 +1,10 @@
+{
+  "format_version": "1.21.10",
+  "minecraft:weighted_random_feature": {
+    "description": { "identifier": "endx:voidwood_tree_select" },
+    "features": [
+      ["endx:voidwood_giant_tree", 3],
+      ["endx:voidwood_tree", 5]
+    ]
+  }
+}

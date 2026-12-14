@@ -1,0 +1,20 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:ore_feature": {
+    "description": {
+      "identifier": "endx:end_cave_hollow"
+    },
+    "count": 40,
+    "replace_rules": [
+      {
+        "places_block": "minecraft:air",
+        "may_replace": [
+          "minecraft:end_stone",
+          "endx:endurn_ore",
+          "endx:enderite_ore",
+          "endx:celestial_gem_ore"
+        ]
+      }
+    ]
+  }
+}

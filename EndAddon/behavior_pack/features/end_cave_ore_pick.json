@@ -1,0 +1,22 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:weighted_random_feature": {
+    "description": {
+      "identifier": "endx:end_cave_ore_pick"
+    },
+    "features": [
+      [
+        "endx:endurn_ore_vein",
+        6
+      ],
+      [
+        "endx:enderite_ore_vein",
+        3
+      ],
+      [
+        "endx:celestial_gem_ore_vein",
+        2
+      ]
+    ]
+  }
+}

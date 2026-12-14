@@ -1,40 +1,19 @@
-# gradle
+# Back up only the add-on source, the tools, and the docs.
+# Test servers, world backups, scratch work and built .mcaddon files stay local.
+/*
+!/.gitignore
+!/LICENSE
+!/README.md
+!/EndAddon/
+!/AntAddon/
+!/OceanAddon/
+!/tools/
+!/java-fabric-mod/
 
-.gradle/
-build/
-out/
-classes/
+# Python caches
+__pycache__/
+*.pyc
 
-# eclipse
-
-*.launch
-
-# idea
-
-.idea/
-*.iml
-*.ipr
-*.iws
-
-# vscode
-
-.settings/
-.vscode/
-bin/
-.classpath
-.project
-
-# macos
-
-*.DS_Store
-
-# fabric
-
-run/
-
-# java
-
-hs_err_*.log
-replay_*.log
-*.hprof
-*.jfr
+# Copies of Mojang's own textures (reference only, not ours to publish)
+/tools/reference/
+/tools/vanilla_ref/

@@ -1,0 +1,10 @@
+{
+  "format_version": "1.21.10",
+  "minecraft:ore_feature": {
+    "description": { "identifier": "endx:void_stone_boulder" },
+    "count": 24,
+    "replace_rules": [
+      { "places_block": "endx:void_stone", "may_replace": ["minecraft:air", "minecraft:end_stone"] }
+    ]
+  }
+}

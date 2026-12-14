@@ -1,0 +1,30 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:item": {
+    "description": {
+      "identifier": "endx:end_bow",
+      "menu_category": {
+        "category": "equipment",
+        "group": "minecraft:itemGroup.name.bow"
+      }
+    },
+    "components": {
+      "minecraft:display_name": { "value": "End Bow" },
+      "minecraft:icon": "endx_end_bow",
+      "minecraft:max_stack_size": 1,
+      "minecraft:hand_equipped": true,
+      "minecraft:glint": true,
+      "minecraft:durability": { "max_durability": 768 },
+      "minecraft:enchantable": { "slot": "bow", "value": 15 },
+      "minecraft:use_modifiers": { "use_duration": 3600, "movement_modifier": 0.35 },
+      "minecraft:shooter": {
+        "ammunition": [
+          { "item": "minecraft:arrow", "use_offhand": true, "search_inventory": true, "use_in_creative": true }
+        ],
+        "max_draw_duration": 0.8,
+        "scale_power_by_draw_duration": true,
+        "charge_on_draw": false
+      }
+    }
+  }
+}

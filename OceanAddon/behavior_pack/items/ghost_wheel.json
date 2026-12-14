@@ -1,0 +1,16 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ocean:ghost_wheel",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "ocean_ghost_wheel",
+      "minecraft:max_stack_size": 64,
+      "minecraft:glint": true
+    }
+  }
+}

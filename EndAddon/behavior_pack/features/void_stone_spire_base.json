@@ -1,0 +1,15 @@
+{
+  "format_version": "1.21.10",
+  "minecraft:tree_feature": {
+    "description": { "identifier": "endx:void_stone_spire_base" },
+    "base_block": ["endx:void_stone"],
+    "may_grow_on": ["endx:void_stone", "minecraft:end_stone"],
+    "may_replace": ["minecraft:air", "endx:void_crystal"],
+    "may_grow_through": ["endx:void_stone", "endx:void_crystal"],
+    "mega_trunk": {
+      "trunk_width": 2,
+      "trunk_height": { "base": 3, "intervals": [3] },
+      "trunk_block": "endx:void_stone"
+    }
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.ocean.customer": {
+      "initial_state": "stand",
+      "states": {
+        "stand": {
+          "animations": [
+            "stand"
+          ],
+          "blend_transition": 0.25,
+          "transitions": [
+            {
+              "walk": "q.property('ocean:pose') == 1"
+            },
+            {
+              "sit": "q.property('ocean:pose') == 2"
+            },
+            {
+              "eat": "q.property('ocean:pose') == 3"
+            },
+            {
+              "happy": "q.property('ocean:pose') == 4"
+            },
+            {
+              "sad": "q.property('ocean:pose') == 5"
+            }
+          ]
+        },
+        "walk": {
+          "animations": [
+            "walk"
+          ],
+          "blend_transition": 0.25,
+          "transitions": [
+            {
+              "stand": "q.property('ocean:pose') == 0"
+            },
+            {
+              "sit": "q.property('ocean:pose') == 2"
+            },
+            {
+              "eat": "q.property('ocean:pose') == 3"
+            },
+            {
+              "happy": "q.property('ocean:pose') == 4"
+            },
+            {
+              "sad": "q.property('ocean:pose') == 5"
+            }
+          ]
+        },
+        "sit": {
+          "animations": [
+            "seated",
+            "sit"
+          ],
+          "blend_transition": 0.25,
+          "transitions": [
+            {
+              "stand": "q.property('ocean:pose') == 0"
+            },
+            {
+              "walk": "q.property('ocean:pose') == 1"
+            },
+            {
+              "eat": "q.property('ocean:pose') == 3"
+            },
+            {
+              "happy": "q.property('ocean:pose') == 4"
+            },
+            {
+              "sad": "q.property('ocean:pose') == 5"
+            }
+          ]
+        },
+        "eat": {
+          "animations": [
+            "seated",
+            "eat"
+          ],
+          "blend_transition": 0.25,
+          "transitions": [
+            {
+              "stand": "q.property('ocean:pose') == 0"
+            },
+            {
+              "walk": "q.property('ocean:pose') == 1"
+            },
+            {
+              "sit": "q.property('ocean:pose') == 2"
+            },
+            {
+              "happy": "q.property('ocean:pose') == 4"
+            },
+            {
+              "sad": "q.property('ocean:pose') == 5"
+            }
+          ]
+        },
+        "happy": {
+          "animations": [
+            "seated",
+            "happy"
+          ],
+          "blend_transition": 0.25,
+          "transitions": [
+            {
+              "stand": "q.property('ocean:pose') == 0"
+            },
+            {
+              "walk": "q.property('ocean:pose') == 1"
+            },
+            {
+              "sit": "q.property('ocean:pose') == 2"
+            },
+            {
+              "eat": "q.property('ocean:pose') == 3"
+            },
+            {
+              "sad": "q.property('ocean:pose') == 5"
+            }
+          ]
+        },
+        "sad": {
+          "animations": [
+            "seated",
+            "sad"
+          ],
+          "blend_transition": 0.25,
+          "transitions": [
+            {
+              "stand": "q.property('ocean:pose') == 0"
+            },
+            {
+              "walk": "q.property('ocean:pose') == 1"
+            },
+            {
+              "sit": "q.property('ocean:pose') == 2"
+            },
+            {
+              "eat": "q.property('ocean:pose') == 3"
+            },
+            {
+              "happy": "q.property('ocean:pose') == 4"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "format_version": "1.21.10",
+  "minecraft:tree_feature": {
+    "description": { "identifier": "endx:voidwood_tree" },
+    "base_block": ["endx:end_moss"],
+    "may_grow_on": ["endx:end_moss", "minecraft:end_stone"],
+    "may_replace": ["minecraft:air", "endx:voidwood_leaves", "endx:void_vine"],
+    "may_grow_through": ["endx:end_moss", "endx:voidwood_leaves", "endx:void_vine"],
+    "trunk": {
+      "trunk_height": { "range_min": 6, "range_max": 10 },
+      "trunk_block": "endx:voidwood_log"
+    },
+    "canopy": {
+      "canopy_offset": { "min": -3, "max": 0 },
+      "min_width": 0,
+      "canopy_slope": { "rise": 2, "run": 1 },
+      "variation_chance": [
+        { "numerator": 1, "denominator": 2 },
+        { "numerator": 1, "denominator": 2 },
+        { "numerator": 1, "denominator": 2 },
+        { "numerator": 1, "denominator": 1 }
+      ],
+      "leaf_block": "endx:voidwood_leaves",
+      "canopy_decoration": {
+        "decoration_chance": { "numerator": 1, "denominator": 2 },
+        "decoration_block": "endx:void_vine",
+        "num_steps": 4,
+        "step_direction": "down"
+      }
+    }
+  }
+}

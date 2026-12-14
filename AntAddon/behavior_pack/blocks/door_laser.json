@@ -1,0 +1,103 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:block": {
+    "description": {
+      "identifier": "ants:door_laser",
+      "menu_category": {
+        "category": "none"
+      },
+      "states": {
+        "ants:mode": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "ants:crack": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "ants:top": [
+          0,
+          1
+        ],
+        "ants:turn": [
+          0,
+          1
+        ]
+      }
+    },
+    "components": {
+      "minecraft:geometry": {
+        "identifier": "geometry.ants.block.door_laser",
+        "bone_visibility": {
+          "cap": "q.block_state('ants:top') == 1",
+          "beam0": "(q.block_state('ants:mode') == 0 || q.block_state('ants:mode') == 2) && q.block_state('ants:crack') <= 3",
+          "beam1": "(q.block_state('ants:mode') == 0 || q.block_state('ants:mode') == 2) && q.block_state('ants:crack') <= 0",
+          "beam2": "(q.block_state('ants:mode') == 0 || q.block_state('ants:mode') == 2) && q.block_state('ants:crack') <= 2",
+          "beam3": "(q.block_state('ants:mode') == 0 || q.block_state('ants:mode') == 2) && q.block_state('ants:crack') <= 1",
+          "beam4": "(q.block_state('ants:mode') == 0 || q.block_state('ants:mode') == 2) && q.block_state('ants:crack') <= 3",
+          "beam5": "(q.block_state('ants:mode') == 0 || q.block_state('ants:mode') == 2) && q.block_state('ants:crack') <= 1",
+          "off": "(q.block_state('ants:mode') == 1 || q.block_state('ants:mode') == 3)"
+        }
+      },
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "ants_door_laser",
+          "render_method": "blend"
+        }
+      },
+      "minecraft:collision_box": false,
+      "minecraft:selection_box": {
+        "origin": [
+          -8,
+          0,
+          -2
+        ],
+        "size": [
+          16,
+          16,
+          4
+        ]
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:destructible_by_mining": false,
+      "minecraft:light_emission": 10,
+      "minecraft:destructible_by_explosion": false,
+      "minecraft:loot": "loot_tables/ants/empty.json"
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('ants:mode') == 2",
+        "components": {
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -1.5
+            ],
+            "size": [
+              16,
+              16,
+              3
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('ants:turn') == 1",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

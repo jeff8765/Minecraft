@@ -1,0 +1,65 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:block": {
+    "description": {
+      "identifier": "ants:drink_cooler",
+      "menu_category": {
+        "category": "items"
+      },
+      "states": {
+        "ants:drinks": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    "components": {
+      "minecraft:geometry": {
+        "identifier": "geometry.ants.block.drink_cooler",
+        "bone_visibility": {
+          "drink1": "q.block_state('ants:drinks') >= 1",
+          "drink2": "q.block_state('ants:drinks') >= 2",
+          "drink3": "q.block_state('ants:drinks') >= 3",
+          "drink4": "q.block_state('ants:drinks') >= 4"
+        }
+      },
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "ants_drink_cooler",
+          "render_method": "alpha_test"
+        }
+      },
+      "minecraft:collision_box": {
+        "origin": [
+          -7,
+          0,
+          -6
+        ],
+        "size": [
+          14,
+          9,
+          12
+        ]
+      },
+      "minecraft:selection_box": {
+        "origin": [
+          -8.0,
+          0.0,
+          -6
+        ],
+        "size": [
+          16.0,
+          13.0,
+          12
+        ]
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:destructible_by_mining": false,
+      "minecraft:destructible_by_explosion": false,
+      "minecraft:loot": "loot_tables/ants/empty.json"
+    }
+  }
+}

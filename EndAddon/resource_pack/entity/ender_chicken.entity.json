@@ -1,0 +1,47 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "endx:ender_chicken",
+      "materials": {
+        "default": "entity_alphatest",
+        "eyes": "entity_emissive_layer_alpha_test"
+      },
+      "textures": {
+        "default": "textures/entity/ender_chicken",
+        "eyes": "textures/entity/ender_chicken_eyes"
+      },
+      "geometry": {
+        "default": "geometry.endx_ender_chicken"
+      },
+      "animations": {
+        "look_at_target": "animation.endx_ender_chicken.look_at_target",
+        "walk": "animation.endx_ender_chicken.walk",
+        "flap": "animation.endx_ender_chicken.flap",
+        "baby_head": "animation.endx_ender_chicken.baby_head"
+      },
+      "scripts": {
+        "pre_animation": [
+          "variable.wing_flap = query.is_on_ground ? 0.0 : (math.sin(query.life_time * 1440.0) * 0.5 + 0.5) * 75.0;"
+        ],
+        "scale": "query.is_baby ? 0.5 : 1.0",
+        "animate": [
+          "look_at_target",
+          "walk",
+          "flap",
+          {
+            "baby_head": "query.is_baby"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.endx_ender_chicken",
+        "controller.render.endx_ender_chicken_eyes"
+      ],
+      "spawn_egg": {
+        "base_color": "#17131f",
+        "overlay_color": "#e070ff"
+      }
+    }
+  }
+}

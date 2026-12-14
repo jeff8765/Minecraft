@@ -1,0 +1,195 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "ocean:raft",
+      "is_spawnable": false,
+      "is_summonable": true
+    },
+    "component_groups": {
+      "ocean:speed_1_0": {
+        "minecraft:underwater_movement": {
+          "value": 0.0226
+        }
+      },
+      "ocean:speed_1_1": {
+        "minecraft:underwater_movement": {
+          "value": 0.0272
+        }
+      },
+      "ocean:speed_1_2": {
+        "minecraft:underwater_movement": {
+          "value": 0.0318
+        }
+      },
+      "ocean:speed_1_3": {
+        "minecraft:underwater_movement": {
+          "value": 0.0363
+        }
+      }
+    },
+    "events": {
+      "ocean:speed_1_0": {
+        "remove": {
+          "component_groups": [
+            "ocean:speed_1_1",
+            "ocean:speed_1_2",
+            "ocean:speed_1_3"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "ocean:speed_1_0"
+          ]
+        }
+      },
+      "ocean:speed_1_1": {
+        "remove": {
+          "component_groups": [
+            "ocean:speed_1_0",
+            "ocean:speed_1_2",
+            "ocean:speed_1_3"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "ocean:speed_1_1"
+          ]
+        }
+      },
+      "ocean:speed_1_2": {
+        "remove": {
+          "component_groups": [
+            "ocean:speed_1_0",
+            "ocean:speed_1_1",
+            "ocean:speed_1_3"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "ocean:speed_1_2"
+          ]
+        }
+      },
+      "ocean:speed_1_3": {
+        "remove": {
+          "component_groups": [
+            "ocean:speed_1_0",
+            "ocean:speed_1_1",
+            "ocean:speed_1_2"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "ocean:speed_1_3"
+          ]
+        }
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "ocean_boat",
+          "raft",
+          "inanimate"
+        ]
+      },
+      "minecraft:collision_box": {
+        "width": 2.4,
+        "height": 0.5
+      },
+      "minecraft:physics": {},
+      "minecraft:buoyant": {
+        "liquid_blocks": [
+          "minecraft:water",
+          "minecraft:flowing_water"
+        ],
+        "simulate_waves": false,
+        "base_buoyancy": 1.0,
+        "apply_gravity": true
+      },
+      "minecraft:movement": {
+        "value": 0.012
+      },
+      "minecraft:underwater_movement": {
+        "value": 0.0226
+      },
+      "minecraft:movement.basic": {},
+      "minecraft:input_ground_controlled": {},
+      "minecraft:rideable": {
+        "seat_count": 4,
+        "family_types": [
+          "player",
+          "ocean_worker"
+        ],
+        "controlling_seat": 0,
+        "interact_text": "action.interact.ride.boat",
+        "pull_in_entities": false,
+        "crouching_skip_interact": true,
+        "seats": [
+          {
+            "position": [
+              -0.55,
+              0.0,
+              0.6
+            ],
+            "min_rider_count": 0,
+            "max_rider_count": 4
+          },
+          {
+            "position": [
+              0.55,
+              0.0,
+              0.6
+            ],
+            "min_rider_count": 0,
+            "max_rider_count": 4
+          },
+          {
+            "position": [
+              -0.55,
+              0.0,
+              -0.55
+            ],
+            "min_rider_count": 0,
+            "max_rider_count": 4
+          },
+          {
+            "position": [
+              0.55,
+              0.0,
+              -0.55
+            ],
+            "min_rider_count": 0,
+            "max_rider_count": 4
+          }
+        ]
+      },
+      "minecraft:health": {
+        "value": 20,
+        "max": 20
+      },
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "cause": "void",
+            "deals_damage": "yes"
+          },
+          {
+            "cause": "all",
+            "deals_damage": "no"
+          }
+        ]
+      },
+      "minecraft:fire_immune": {},
+      "minecraft:knockback_resistance": {
+        "value": 1.0
+      },
+      "minecraft:pushable": {
+        "is_pushable": true,
+        "is_pushable_by_piston": false
+      },
+      "minecraft:conditional_bandwidth_optimization": {}
+    }
+  }
+}

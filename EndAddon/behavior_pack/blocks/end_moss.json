@@ -1,0 +1,21 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:block": {
+    "description": {
+      "identifier": "endx:end_moss",
+      "menu_category": { "category": "nature", "group": "minecraft:itemGroup.name.grass" }
+    },
+    "components": {
+      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:material_instances": {
+        "*": { "texture": "endx_end_moss_side" },
+        "up": { "texture": "endx_end_moss_top" },
+        "down": { "texture": "endx_end_stone" }
+      },
+      "minecraft:destructible_by_mining": { "seconds_to_destroy": 1.2 },
+      "minecraft:destructible_by_explosion": { "explosion_resistance": 9 },
+      "minecraft:map_color": "#3fb8a0",
+      "tag:minecraft:is_pickaxe_item_destructible": {}
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:block": {
+    "description": {
+      "identifier": "ants:soda_machine",
+      "menu_category": {
+        "category": "items"
+      },
+      "states": {
+        "ants:full": [
+          0,
+          1
+        ]
+      }
+    },
+    "components": {
+      "minecraft:geometry": {
+        "identifier": "geometry.ants.block.soda_machine",
+        "bone_visibility": {
+          "cups": "q.block_state('ants:full') == 1"
+        }
+      },
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "ants_soda_machine",
+          "render_method": "alpha_test"
+        }
+      },
+      "minecraft:collision_box": {
+        "origin": [
+          -8.0,
+          0.0,
+          -8.0
+        ],
+        "size": [
+          16.0,
+          16.0,
+          16.0
+        ]
+      },
+      "minecraft:selection_box": {
+        "origin": [
+          -8.0,
+          0.0,
+          -8.0
+        ],
+        "size": [
+          16.0,
+          16.0,
+          16.0
+        ]
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:destructible_by_mining": false,
+      "minecraft:light_emission": 7,
+      "minecraft:destructible_by_explosion": false,
+      "minecraft:loot": "loot_tables/ants/empty.json",
+      "minecraft:tick": {
+        "interval_range": [
+          40,
+          80
+        ],
+        "looping": true
+      },
+      "ants:soda_machine": {}
+    }
+  }
+}

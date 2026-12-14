@@ -1,0 +1,37 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "endx:void_cow",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/void_cow",
+        "baby": "textures/entity/void_cow_baby"
+      },
+      "geometry": {
+        "default": "geometry.endx_void_cow",
+        "baby": "geometry.endx_void_cow_baby"
+      },
+      "animations": {
+        "look_at_target": "animation.endx_void_cow.look_at_target",
+        "walk": "animation.endx_void_cow.walk"
+      },
+      "scripts": {
+        "scale": "query.is_baby ? 2.0 : 1.0",
+        "animate": [
+          "look_at_target",
+          "walk"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.endx_void_cow"
+      ],
+      "spawn_egg": {
+        "base_color": "#443626",
+        "overlay_color": "#a23cf0"
+      }
+    }
+  }
+}

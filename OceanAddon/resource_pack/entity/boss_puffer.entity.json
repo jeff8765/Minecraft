@@ -1,0 +1,35 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ocean:boss_puffer",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/ocean/entity/boss_puffer"
+      },
+      "geometry": {
+        "default": "geometry.ocean.boss_puffer"
+      },
+      "render_controllers": [
+        "controller.render.ocean.swimmer"
+      ],
+      "animations": {
+        "swim": "animation.ocean.boss_puffer.swim",
+        "aim": "animation.ocean.boss_puffer.aim",
+        "shoot": "animation.ocean.boss_puffer.shoot",
+        "puff": "animation.ocean.boss_puffer.puff",
+        "burst": "animation.ocean.boss_puffer.burst",
+        "bounce": "animation.ocean.boss_puffer.bounce",
+        "tired": "animation.ocean.boss_puffer.tired",
+        "moves": "controller.animation.ocean.boss_puffer"
+      },
+      "scripts": {
+        "animate": [
+          "moves"
+        ]
+      }
+    }
+  }
+}

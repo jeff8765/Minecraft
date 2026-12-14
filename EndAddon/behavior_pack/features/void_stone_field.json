@@ -1,0 +1,13 @@
+{
+  "format_version": "1.21.10",
+  "minecraft:scatter_feature": {
+    "description": { "identifier": "endx:void_stone_field" },
+    "places_feature": "endx:void_stone_patch",
+    "distribution": {
+      "iterations": 5,
+      "x": { "distribution": "uniform", "extent": [-7, 7] },
+      "y": 0,
+      "z": { "distribution": "uniform", "extent": [-7, 7] }
+    }
+  }
+}

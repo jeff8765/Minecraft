@@ -1,0 +1,15 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:aggregate_feature": {
+    "description": {
+      "identifier": "endx:end_village_slot_d1_street_a"
+    },
+    "features": [
+      "endx:end_village_d1_street_a_level",
+      "endx:end_village_d1_street_a_down",
+      "endx:end_village_d1_street_a_up",
+      "endx:end_village_d1_street_a_ground"
+    ],
+    "early_out": "first_success"
+  }
+}

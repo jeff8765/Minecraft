@@ -1,0 +1,13 @@
+{
+  "format_version": "1.21.10",
+  "minecraft:aggregate_feature": {
+    "description": {
+      "identifier": "endx:end_mountain_column"
+    },
+    "features": [
+      "endx:end_mountain_thick_0",
+      "endx:end_mountain_start"
+    ],
+    "early_out": "first_failure"
+  }
+}

@@ -1,0 +1,780 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.ocean.tank.glowing_mermaids_purse",
+        "texture_width": 32,
+        "texture_height": 32,
+        "visible_bounds_width": 12,
+        "visible_bounds_height": 5,
+        "visible_bounds_offset": [
+          0,
+          1.5,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "tk_root",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "tk_move",
+          "parent": "tk_root",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "tk_size",
+          "parent": "tk_move",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "tk_turn",
+          "parent": "tk_size",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "tk_mid",
+          "parent": "tk_turn",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "body",
+          "pivot": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -4.0,
+                0.0,
+                -3.0
+              ],
+              "size": [
+                8.0,
+                2.4,
+                6.0
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -3.0,
+                2.4,
+                -2.0
+              ],
+              "size": [
+                6.0,
+                0.6,
+                4.0
+              ],
+              "uv": [
+                0,
+                9
+              ]
+            }
+          ],
+          "parent": "tk_mid"
+        },
+        {
+          "name": "tendril0_0",
+          "pivot": [
+            3.5,
+            0.5,
+            -2.5
+          ],
+          "parent": "body",
+          "rotation": [
+            0.0,
+            -45.0,
+            0.0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "tendril0_0m",
+          "pivot": [
+            3.5,
+            0.5,
+            -2.5
+          ],
+          "parent": "tendril0_0",
+          "cubes": [
+            {
+              "origin": [
+                3.1,
+                0.2,
+                -4.9
+              ],
+              "size": [
+                0.8,
+                0.6,
+                2.4
+              ],
+              "uv": [
+                20,
+                9
+              ]
+            }
+          ]
+        },
+        {
+          "name": "tendril0_1",
+          "pivot": [
+            3.5,
+            0.5,
+            -4.9
+          ],
+          "parent": "tendril0_0m",
+          "rotation": [
+            0.0,
+            45.0,
+            0.0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "tendril0_1m",
+          "pivot": [
+            3.5,
+            0.5,
+            -4.9
+          ],
+          "parent": "tendril0_1",
+          "cubes": [
+            {
+              "origin": [
+                3.15,
+                0.25,
+                -6.9
+              ],
+              "size": [
+                0.7,
+                0.5,
+                2.0
+              ],
+              "uv": [
+                24,
+                14
+              ]
+            }
+          ]
+        },
+        {
+          "name": "tendril0_2",
+          "pivot": [
+            3.5,
+            0.5,
+            -6.9
+          ],
+          "parent": "tendril0_1m",
+          "rotation": [
+            0.0,
+            45.0,
+            0.0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "tendril0_2m",
+          "pivot": [
+            3.5,
+            0.5,
+            -6.9
+          ],
+          "parent": "tendril0_2",
+          "cubes": [
+            {
+              "origin": [
+                3.2,
+                0.25,
+                -8.5
+              ],
+              "size": [
+                0.6,
+                0.5,
+                1.6
+              ],
+              "uv": [
+                18,
+                18
+              ]
+            }
+          ]
+        },
+        {
+          "name": "tendril0_3",
+          "pivot": [
+            3.5,
+            0.5,
+            -8.5
+          ],
+          "parent": "tendril0_2m",
+          "rotation": [
+            0.0,
+            45.0,
+            0.0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "tendril0_3m",
+          "pivot": [
+            3.5,
+            0.5,
+            -8.5
+          ],
+          "parent": "tendril0_3",
+          "cubes": [
+            {
+              "origin": [
+                3.25,
+                0.25,
+                -9.7
+              ],
+              "size": [
+                0.5,
+                0.5,
+                1.2
+              ],
+              "uv": [
+                12,
+                21
+              ]
+            }
+          ]
+        },
+        {
+          "name": "tendril1_0",
+          "pivot": [
+            -3.5,
+            0.5,
+            -2.5
+          ],
+          "parent": "body",
+          "rotation": [
+            0.0,
+            45.0,
+            0.0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "tendril1_0m",
+          "pivot": [
+            -3.5,
+            0.5,
+            -2.5
+          ],
+          "parent": "tendril1_0",
+          "cubes": [
+            {
+              "origin": [
+                -3.9,
+                0.2,
+                -4.9
+              ],
+              "size": [
+                0.8,
+                0.6,
+                2.4
+              ],
+              "uv": [
+                0,
+                14
+              ]
+            }
+          ]
+        },
+        {
+          "name": "tendril1_1",
+          "pivot": [
+            -3.5,
+            0.5,
+            -4.9
+          ],
+          "parent": "tendril1_0m",
+          "rotation": [
+            0.0,
+            -45.0,
+            0.0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "tendril1_1m",
+          "pivot": [
+            -3.5,
+            0.5,
+            -4.9
+          ],
+          "parent": "tendril1_1",
+          "cubes": [
+            {
+              "origin": [
+                -3.85,
+                0.25,
+                -6.9
+              ],
+              "size": [
+                0.7,
+                0.5,
+                2.0
+              ],
+              "uv": [
+                0,
+                18
+              ]
+            }
+          ]
+        },
+        {
+          "name": "tendril1_2",
+          "pivot": [
+            -3.5,
+            0.5,
+            -6.9
+          ],
+          "parent": "tendril1_1m",
+          "rotation": [
+            0.0,
+            -45.0,
+            0.0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "tendril1_2m",
+          "pivot": [
+            -3.5,
+            0.5,
+            -6.9
+          ],
+          "parent": "tendril1_2",
+          "cubes": [
+            {
+              "origin": [
+                -3.8,
+                0.25,
+                -8.5
+              ],
+              "size": [
+                0.6,
+                0.5,
+                1.6
+              ],
+              "uv": [
+                24,
+                18
+              ]
+            }
+          ]
+        },
+        {
+          "name": "tendril1_3",
+          "pivot": [
+            -3.5,
+            0.5,
+            -8.5
+          ],
+          "parent": "tendril1_2m",
+          "rotation": [
+            0.0,
+            -45.0,
+            0.0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "tendril1_3m",
+          "pivot": [
+            -3.5,
+            0.5,
+            -8.5
+          ],
+          "parent": "tendril1_3",
+          "cubes": [
+            {
+              "origin": [
+                -3.75,
+                0.25,
+                -9.7
+              ],
+              "size": [
+                0.5,
+                0.5,
+                1.2
+              ],
+              "uv": [
+                18,
+                21
+              ]
+            }
+          ]
+        },
+        {
+          "name": "tendril2_0",
+          "pivot": [
+            3.5,
+            0.5,
+            2.5
+          ],
+          "parent": "body",
+          "rotation": [
+            0.0,
+            -135.0,
+            0.0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "tendril2_0m",
+          "pivot": [
+            3.5,
+            0.5,
+            2.5
+          ],
+          "parent": "tendril2_0",
+          "cubes": [
+            {
+              "origin": [
+                3.1,
+                0.2,
+                0.10000000000000009
+              ],
+              "size": [
+                0.8,
+                0.6,
+                2.4
+              ],
+              "uv": [
+                8,
+                14
+              ]
+            }
+          ]
+        },
+        {
+          "name": "tendril2_1",
+          "pivot": [
+            3.5,
+            0.5,
+            0.10000000000000009
+          ],
+          "parent": "tendril2_0m",
+          "rotation": [
+            0.0,
+            -45.0,
+            0.0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "tendril2_1m",
+          "pivot": [
+            3.5,
+            0.5,
+            0.10000000000000009
+          ],
+          "parent": "tendril2_1",
+          "cubes": [
+            {
+              "origin": [
+                3.15,
+                0.25,
+                -1.9
+              ],
+              "size": [
+                0.7,
+                0.5,
+                2.0
+              ],
+              "uv": [
+                6,
+                18
+              ]
+            }
+          ]
+        },
+        {
+          "name": "tendril2_2",
+          "pivot": [
+            3.5,
+            0.5,
+            -1.9
+          ],
+          "parent": "tendril2_1m",
+          "rotation": [
+            0.0,
+            -45.0,
+            0.0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "tendril2_2m",
+          "pivot": [
+            3.5,
+            0.5,
+            -1.9
+          ],
+          "parent": "tendril2_2",
+          "cubes": [
+            {
+              "origin": [
+                3.2,
+                0.25,
+                -3.5
+              ],
+              "size": [
+                0.6,
+                0.5,
+                1.6
+              ],
+              "uv": [
+                0,
+                21
+              ]
+            }
+          ]
+        },
+        {
+          "name": "tendril2_3",
+          "pivot": [
+            3.5,
+            0.5,
+            -3.5
+          ],
+          "parent": "tendril2_2m",
+          "rotation": [
+            0.0,
+            -45.0,
+            0.0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "tendril2_3m",
+          "pivot": [
+            3.5,
+            0.5,
+            -3.5
+          ],
+          "parent": "tendril2_3",
+          "cubes": [
+            {
+              "origin": [
+                3.25,
+                0.25,
+                -4.7
+              ],
+              "size": [
+                0.5,
+                0.5,
+                1.2
+              ],
+              "uv": [
+                24,
+                21
+              ]
+            }
+          ]
+        },
+        {
+          "name": "tendril3_0",
+          "pivot": [
+            -3.5,
+            0.5,
+            2.5
+          ],
+          "parent": "body",
+          "rotation": [
+            0.0,
+            135.0,
+            0.0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "tendril3_0m",
+          "pivot": [
+            -3.5,
+            0.5,
+            2.5
+          ],
+          "parent": "tendril3_0",
+          "cubes": [
+            {
+              "origin": [
+                -3.9,
+                0.2,
+                0.10000000000000009
+              ],
+              "size": [
+                0.8,
+                0.6,
+                2.4
+              ],
+              "uv": [
+                16,
+                14
+              ]
+            }
+          ]
+        },
+        {
+          "name": "tendril3_1",
+          "pivot": [
+            -3.5,
+            0.5,
+            0.10000000000000009
+          ],
+          "parent": "tendril3_0m",
+          "rotation": [
+            0.0,
+            45.0,
+            0.0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "tendril3_1m",
+          "pivot": [
+            -3.5,
+            0.5,
+            0.10000000000000009
+          ],
+          "parent": "tendril3_1",
+          "cubes": [
+            {
+              "origin": [
+                -3.85,
+                0.25,
+                -1.9
+              ],
+              "size": [
+                0.7,
+                0.5,
+                2.0
+              ],
+              "uv": [
+                12,
+                18
+              ]
+            }
+          ]
+        },
+        {
+          "name": "tendril3_2",
+          "pivot": [
+            -3.5,
+            0.5,
+            -1.9
+          ],
+          "parent": "tendril3_1m",
+          "rotation": [
+            0.0,
+            45.0,
+            0.0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "tendril3_2m",
+          "pivot": [
+            -3.5,
+            0.5,
+            -1.9
+          ],
+          "parent": "tendril3_2",
+          "cubes": [
+            {
+              "origin": [
+                -3.8,
+                0.25,
+                -3.5
+              ],
+              "size": [
+                0.6,
+                0.5,
+                1.6
+              ],
+              "uv": [
+                6,
+                21
+              ]
+            }
+          ]
+        },
+        {
+          "name": "tendril3_3",
+          "pivot": [
+            -3.5,
+            0.5,
+            -3.5
+          ],
+          "parent": "tendril3_2m",
+          "rotation": [
+            0.0,
+            45.0,
+            0.0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "tendril3_3m",
+          "pivot": [
+            -3.5,
+            0.5,
+            -3.5
+          ],
+          "parent": "tendril3_3",
+          "cubes": [
+            {
+              "origin": [
+                -3.75,
+                0.25,
+                -4.7
+              ],
+              "size": [
+                0.5,
+                0.5,
+                1.2
+              ],
+              "uv": [
+                0,
+                24
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

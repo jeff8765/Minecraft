@@ -1,0 +1,49 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.ants.cook": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "animations": [
+            "idle"
+          ],
+          "transitions": [
+            {
+              "sleep": "q.property('ants:sleep')"
+            },
+            {
+              "shoo": "q.property('ants:shoo')"
+            }
+          ],
+          "blend_transition": 0.15
+        },
+        "shoo": {
+          "animations": [
+            "shoo"
+          ],
+          "transitions": [
+            {
+              "sleep": "q.property('ants:sleep')"
+            },
+            {
+              "default": "!q.property('ants:shoo')"
+            }
+          ],
+          "blend_transition": 0.15
+        },
+        "sleep": {
+          "animations": [
+            "sleep"
+          ],
+          "transitions": [
+            {
+              "default": "!q.property('ants:sleep')"
+            }
+          ],
+          "blend_transition": 0.3
+        }
+      }
+    }
+  }
+}

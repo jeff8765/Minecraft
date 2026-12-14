@@ -1,0 +1,61 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:block": {
+    "description": {
+      "identifier": "ants:tray_shrimp",
+      "menu_category": {
+        "category": "items"
+      },
+      "states": {
+        "ants:food": [
+          0,
+          1
+        ],
+        "ants:lid": [
+          0,
+          1
+        ]
+      }
+    },
+    "components": {
+      "minecraft:geometry": {
+        "identifier": "geometry.ants.block.tray_shrimp",
+        "bone_visibility": {
+          "food": "q.block_state('ants:food') == 1 && q.block_state('ants:lid') == 0",
+          "lid": "q.block_state('ants:lid') == 1"
+        }
+      },
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "ants_tray_shrimp",
+          "render_method": "alpha_test"
+        }
+      },
+      "minecraft:collision_box": false,
+      "minecraft:selection_box": {
+        "origin": [
+          -6,
+          0.0,
+          -5
+        ],
+        "size": [
+          12,
+          11.0,
+          10
+        ]
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:destructible_by_mining": false,
+      "minecraft:destructible_by_explosion": false,
+      "minecraft:loot": "loot_tables/ants/empty.json",
+      "minecraft:tick": {
+        "interval_range": [
+          40,
+          80
+        ],
+        "looping": true
+      },
+      "ants:food_tray": {}
+    }
+  }
+}

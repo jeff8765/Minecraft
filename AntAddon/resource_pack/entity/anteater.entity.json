@@ -1,0 +1,37 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ants:anteater",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/ants/anteater"
+      },
+      "geometry": {
+        "default": "geometry.ants.anteater"
+      },
+      "animations": {
+        "idle": "animation.ants.anteater.idle",
+        "look": "animation.ants.anteater.look",
+        "walk": "animation.ants.anteater.walk",
+        "tongue": "animation.ants.anteater.tongue",
+        "swipe": "animation.ants.anteater.swipe",
+        "moves": "controller.animation.ants.anteater"
+      },
+      "scripts": {
+        "animate": [
+          "look",
+          "moves",
+          {
+            "tongue": "q.is_delayed_attacking"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.ants.anteater"
+      ]
+    }
+  }
+}

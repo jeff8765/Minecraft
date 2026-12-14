@@ -1,0 +1,29 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "ants:meal_popcorn_shrimp"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "ants:shrimp"
+      },
+      {
+        "item": "ants:shrimp"
+      },
+      {
+        "item": "minecraft:wheat"
+      }
+    ],
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
+    "result": {
+      "item": "ants:popcorn_shrimp",
+      "count": 4
+    }
+  }
+}

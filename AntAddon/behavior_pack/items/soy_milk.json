@@ -1,0 +1,35 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ants:soy_milk",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:display_name": {
+        "value": "Soy Milk"
+      },
+      "minecraft:icon": "ants_drink_soy_milk",
+      "minecraft:max_stack_size": 16,
+      "minecraft:can_destroy_in_creative": false,
+      "minecraft:food": {
+        "nutrition": 2,
+        "saturation_modifier": 0.3,
+        "can_always_eat": true
+      },
+      "minecraft:use_modifiers": {
+        "use_duration": 1.2,
+        "movement_modifier": 0.35
+      },
+      "minecraft:use_animation": "drink",
+      "minecraft:tags": {
+        "tags": [
+          "minecraft:is_food",
+          "ants:drink"
+        ]
+      }
+    }
+  }
+}

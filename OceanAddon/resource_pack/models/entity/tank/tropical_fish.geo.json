@@ -1,0 +1,189 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.ocean.tank.tropical_fish",
+        "texture_width": 32,
+        "texture_height": 32,
+        "visible_bounds_width": 12,
+        "visible_bounds_height": 5,
+        "visible_bounds_offset": [
+          0,
+          1.5,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "tk_root",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "tk_move",
+          "parent": "tk_root",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "tk_size",
+          "parent": "tk_move",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "tk_turn",
+          "parent": "tk_size",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "tk_mid",
+          "parent": "tk_turn",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "pivot": [
+            -0.5,
+            0.0,
+            0.0
+          ],
+          "name": "body",
+          "cubes": [
+            {
+              "origin": [
+                -1.0,
+                0.0,
+                -3.0
+              ],
+              "size": [
+                2.0,
+                3.0,
+                6.0
+              ],
+              "uv": [
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "origin": [
+                0.0,
+                3.0,
+                -2.9992
+              ],
+              "size": [
+                0.0,
+                4.0,
+                6.0
+              ],
+              "uv": [
+                10.0,
+                -6.0
+              ]
+            }
+          ],
+          "parent": "tk_mid"
+        },
+        {
+          "pivot": [
+            0.0,
+            0.0,
+            3.0
+          ],
+          "name": "tailfin",
+          "parent": "body",
+          "cubes": [
+            {
+              "origin": [
+                0.0,
+                0.0,
+                3.0
+              ],
+              "size": [
+                0.0,
+                3.0,
+                4.0
+              ],
+              "uv": [
+                24.0,
+                -4.0
+              ]
+            }
+          ]
+        },
+        {
+          "pivot": [
+            0.5,
+            0.0,
+            1.0
+          ],
+          "name": "leftFin",
+          "parent": "body",
+          "cubes": [
+            {
+              "origin": [
+                0.336,
+                0.0,
+                -0.10594
+              ],
+              "size": [
+                2.0,
+                2.0,
+                0.0
+              ],
+              "uv": [
+                2.0,
+                12.0
+              ]
+            }
+          ]
+        },
+        {
+          "pivot": [
+            -0.5,
+            0.0,
+            1.0
+          ],
+          "name": "rightFin",
+          "parent": "body",
+          "cubes": [
+            {
+              "origin": [
+                -2.336,
+                0.0,
+                -0.10594
+              ],
+              "size": [
+                2.0,
+                2.0,
+                0.0
+              ],
+              "uv": [
+                2.0,
+                16.0
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

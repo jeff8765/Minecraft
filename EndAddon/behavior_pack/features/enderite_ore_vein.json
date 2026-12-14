@@ -1,0 +1,17 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:ore_feature": {
+    "description": {
+      "identifier": "endx:enderite_ore_vein"
+    },
+    "count": 4,
+    "replace_rules": [
+      {
+        "places_block": "endx:enderite_ore",
+        "may_replace": [
+          "minecraft:end_stone"
+        ]
+      }
+    ]
+  }
+}

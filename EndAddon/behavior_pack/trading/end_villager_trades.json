@@ -1,0 +1,183 @@
+{
+  "tiers": [
+    {
+      "groups": [
+        {
+          "num_to_select": 4,
+          "trades": [
+            {
+              "wants": [
+                {
+                  "item": "minecraft:chorus_fruit",
+                  "quantity": 12
+                }
+              ],
+              "gives": [
+                {
+                  "item": "endx:void_crystal",
+                  "quantity": 1
+                }
+              ],
+              "max_uses": 16
+            },
+            {
+              "wants": [
+                {
+                  "item": "minecraft:end_stone",
+                  "quantity": 24
+                }
+              ],
+              "gives": [
+                {
+                  "item": "endx:void_crystal",
+                  "quantity": 1
+                }
+              ],
+              "max_uses": 16
+            },
+            {
+              "wants": [
+                {
+                  "item": "endx:voidwood_log",
+                  "quantity": 6
+                }
+              ],
+              "gives": [
+                {
+                  "item": "endx:void_crystal",
+                  "quantity": 1
+                }
+              ],
+              "max_uses": 16
+            },
+            {
+              "wants": [
+                {
+                  "item": "minecraft:ender_pearl",
+                  "quantity": 2
+                }
+              ],
+              "gives": [
+                {
+                  "item": "endx:void_crystal",
+                  "quantity": 1
+                }
+              ],
+              "max_uses": 16
+            }
+          ]
+        },
+        {
+          "num_to_select": 7,
+          "trades": [
+            {
+              "wants": [
+                {
+                  "item": "endx:void_crystal",
+                  "quantity": 1
+                }
+              ],
+              "gives": [
+                {
+                  "item": "minecraft:ender_pearl",
+                  "quantity": 1
+                }
+              ],
+              "max_uses": 16
+            },
+            {
+              "wants": [
+                {
+                  "item": "endx:void_crystal",
+                  "quantity": 1
+                }
+              ],
+              "gives": [
+                {
+                  "item": "minecraft:end_rod",
+                  "quantity": 4
+                }
+              ],
+              "max_uses": 16
+            },
+            {
+              "wants": [
+                {
+                  "item": "endx:void_crystal",
+                  "quantity": 2
+                }
+              ],
+              "gives": [
+                {
+                  "item": "minecraft:popped_chorus_fruit",
+                  "quantity": 8
+                }
+              ],
+              "max_uses": 16
+            },
+            {
+              "wants": [
+                {
+                  "item": "endx:void_crystal",
+                  "quantity": 4
+                }
+              ],
+              "gives": [
+                {
+                  "item": "minecraft:shulker_shell",
+                  "quantity": 1
+                }
+              ],
+              "max_uses": 8
+            },
+            {
+              "wants": [
+                {
+                  "item": "endx:void_crystal",
+                  "quantity": 8
+                }
+              ],
+              "gives": [
+                {
+                  "item": "endx:endurn_golem_spawn_egg",
+                  "quantity": 1
+                }
+              ],
+              "max_uses": 4
+            },
+            {
+              "wants": [
+                {
+                  "item": "endx:void_crystal",
+                  "quantity": 16
+                }
+              ],
+              "gives": [
+                {
+                  "item": "endx:ender_sword",
+                  "quantity": 1
+                }
+              ],
+              "max_uses": 2
+            },
+            {
+              "wants": [
+                {
+                  "item": "endx:void_crystal",
+                  "quantity": 32
+                }
+              ],
+              "gives": [
+                {
+                  "item": "minecraft:elytra",
+                  "quantity": 1
+                }
+              ],
+              "max_uses": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

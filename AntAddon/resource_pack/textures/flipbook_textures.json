@@ -1,0 +1,17 @@
+[
+  {
+    "flipbook_texture": "textures/ants/blocks/larva_hungry",
+    "atlas_tile": "ants_larva_hungry",
+    "ticks_per_frame": 8
+  },
+  {
+    "flipbook_texture": "textures/ants/blocks/pupa_ready",
+    "atlas_tile": "ants_pupa_ready",
+    "ticks_per_frame": 6
+  },
+  {
+    "flipbook_texture": "textures/ants/blocks/door_laser",
+    "atlas_tile": "ants_door_laser",
+    "ticks_per_frame": 3
+  }
+]

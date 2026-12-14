@@ -1,0 +1,14 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:weighted_random_feature": {
+    "description": {
+      "identifier": "endx:end_village_pick_d3_green"
+    },
+    "features": [
+      [
+        "endx:end_village_district_square_random",
+        1
+      ]
+    ]
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.endx_ender_chicken.look_at_target": {
+      "loop": true,
+      "bones": {
+        "head": {
+          "rotation": [
+            "query.target_x_rotation",
+            "query.target_y_rotation",
+            0.0
+          ]
+        }
+      }
+    },
+    "animation.endx_ender_chicken.walk": {
+      "loop": true,
+      "bones": {
+        "leg0": {
+          "rotation": [
+            "math.cos(query.modified_distance_moved * 38.17) * 80.0 * query.modified_move_speed",
+            0.0,
+            0.0
+          ]
+        },
+        "leg1": {
+          "rotation": [
+            "math.cos(query.modified_distance_moved * 38.17) * -80.0 * query.modified_move_speed",
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "animation.endx_ender_chicken.flap": {
+      "loop": true,
+      "bones": {
+        "wing0": {
+          "rotation": [
+            0.0,
+            0.0,
+            "variable.wing_flap"
+          ]
+        },
+        "wing1": {
+          "rotation": [
+            0.0,
+            0.0,
+            "-variable.wing_flap"
+          ]
+        }
+      }
+    },
+    "animation.endx_ender_chicken.baby_head": {
+      "loop": true,
+      "bones": {
+        "head": {
+          "scale": 1.5
+        }
+      }
+    }
+  }
+}

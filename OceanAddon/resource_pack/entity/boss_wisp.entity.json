@@ -1,0 +1,30 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ocean:boss_wisp",
+      "materials": {
+        "default": "entity_emissive"
+      },
+      "textures": {
+        "default": "textures/ocean/entity/boss_wisp"
+      },
+      "geometry": {
+        "default": "geometry.ocean.boss_wisp"
+      },
+      "render_controllers": [
+        "controller.render.ocean.swimmer"
+      ],
+      "animations": {
+        "float": "animation.ocean.boss_wisp.float",
+        "pop": "animation.ocean.boss_wisp.pop",
+        "moves": "controller.animation.ocean.boss_wisp"
+      },
+      "scripts": {
+        "animate": [
+          "moves"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ocean:worker",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "look0": "textures/ocean/entity/worker_0",
+        "look1": "textures/ocean/entity/worker_1",
+        "look2": "textures/ocean/entity/worker_2",
+        "look3": "textures/ocean/entity/worker_3",
+        "look4": "textures/ocean/entity/worker_4",
+        "look5": "textures/ocean/entity/worker_5",
+        "look6": "textures/ocean/entity/worker_6",
+        "look7": "textures/ocean/entity/worker_7"
+      },
+      "geometry": {
+        "default": "geometry.ocean.worker"
+      },
+      "render_controllers": [
+        "controller.render.ocean.worker"
+      ],
+      "animations": {
+        "look": "animation.ocean.worker.look",
+        "idle": "animation.ocean.worker.idle",
+        "walk_legs": "animation.ocean.worker.walk_legs",
+        "stroll": "animation.ocean.worker.stroll",
+        "fish": "animation.ocean.worker.fish",
+        "reel": "animation.ocean.worker.reel",
+        "sit": "animation.ocean.worker.sit",
+        "fish_harpoon": "animation.ocean.worker.fish_harpoon",
+        "reel_harpoon": "animation.ocean.worker.reel_harpoon",
+        "fish_trap": "animation.ocean.worker.fish_trap",
+        "reel_trap": "animation.ocean.worker.reel_trap",
+        "moves": "controller.animation.ocean.worker"
+      },
+      "scripts": {
+        "animate": [
+          "look",
+          "moves",
+          {
+            "sit": "q.is_riding"
+          }
+        ]
+      }
+    }
+  }
+}

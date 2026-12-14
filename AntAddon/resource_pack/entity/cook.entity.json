@@ -1,0 +1,36 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ants:cook",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/ants/cook",
+        "cook_shrimp": "textures/ants/cook_shrimp"
+      },
+      "geometry": {
+        "default": "geometry.ants.cook"
+      },
+      "animations": {
+        "look": "animation.ants.cook.look",
+        "idle": "animation.ants.cook.idle",
+        "shoo": "animation.ants.cook.shoo",
+        "sleep": "animation.ants.cook.sleep",
+        "moves": "controller.animation.ants.cook"
+      },
+      "scripts": {
+        "animate": [
+          {
+            "look": "!q.property('ants:sleep')"
+          },
+          "moves"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.ants.cook"
+      ]
+    }
+  }
+}

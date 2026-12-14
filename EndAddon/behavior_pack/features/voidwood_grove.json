@@ -1,0 +1,13 @@
+{
+  "format_version": "1.21.10",
+  "minecraft:scatter_feature": {
+    "description": { "identifier": "endx:voidwood_grove" },
+    "places_feature": "endx:voidwood_grove_patch",
+    "distribution": {
+      "iterations": 4,
+      "x": { "distribution": "uniform", "extent": [-5, 5] },
+      "y": 0,
+      "z": { "distribution": "uniform", "extent": [-5, 5] }
+    }
+  }
+}

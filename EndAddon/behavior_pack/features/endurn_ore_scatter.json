@@ -1,0 +1,13 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:scatter_feature": {
+    "description": { "identifier": "endx:endurn_ore_scatter" },
+    "places_feature": "endx:endurn_ore_vein",
+    "distribution": {
+      "iterations": 6,
+      "x": { "distribution": "uniform", "extent": [-6, 6] },
+      "y": { "distribution": "uniform", "extent": [-16, -2] },
+      "z": { "distribution": "uniform", "extent": [-6, 6] }
+    }
+  }
+}

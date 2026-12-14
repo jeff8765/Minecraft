@@ -1,0 +1,20 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ocean:fishing_net",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": "ocean_fishing_net",
+      "minecraft:max_stack_size": 1,
+      "minecraft:cooldown": {
+        "category": "ocean_net",
+        "duration": 4.0
+      },
+      "minecraft:hand_equipped": true
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.ants.body": {
+      "initial_state": "ground",
+      "states": {
+        "ground": {
+          "animations": [
+            "ants_look",
+            "ants_idle",
+            {
+              "ants_walk": "q.modified_move_speed"
+            },
+            "ants_bite",
+            {
+              "ants_sneak": "q.is_sneaking"
+            }
+          ],
+          "transitions": [
+            {
+              "wall": "q.property('ants:climb')"
+            }
+          ],
+          "blend_transition": 0.15
+        },
+        "wall": {
+          "animations": [
+            "ants_look",
+            "ants_idle",
+            {
+              "ants_walk": "q.modified_move_speed"
+            },
+            "ants_bite",
+            {
+              "ants_sneak": "q.is_sneaking"
+            },
+            "ants_climb"
+          ],
+          "transitions": [
+            {
+              "ground": "!q.property('ants:climb')"
+            }
+          ],
+          "blend_transition": 0.15
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,563 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "ants:queen",
+      "spawn_category": "creature",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "properties": {
+        "ants:type": {
+          "type": "int",
+          "range": [
+            1,
+            10
+          ],
+          "default": 1,
+          "client_sync": true
+        },
+        "ants:climb": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        }
+      }
+    },
+    "component_groups": {
+      "ants:sp_ghost": {
+        "minecraft:scale": {
+          "value": 0.408
+        },
+        "minecraft:type_family": {
+          "family": [
+            "ant",
+            "ant_colony",
+            "ant_queen",
+            "ant_ghost",
+            "mob"
+          ]
+        }
+      },
+      "ants:sp_bulldog": {
+        "minecraft:scale": {
+          "value": 0.782
+        },
+        "minecraft:type_family": {
+          "family": [
+            "ant",
+            "ant_colony",
+            "ant_queen",
+            "ant_bulldog",
+            "mob"
+          ]
+        }
+      },
+      "ants:sp_green": {
+        "minecraft:scale": {
+          "value": 0.544
+        },
+        "minecraft:type_family": {
+          "family": [
+            "ant",
+            "ant_colony",
+            "ant_queen",
+            "ant_green",
+            "mob"
+          ]
+        }
+      },
+      "ants:sp_army": {
+        "minecraft:scale": {
+          "value": 0.578
+        },
+        "minecraft:type_family": {
+          "family": [
+            "ant",
+            "ant_colony",
+            "ant_queen",
+            "ant_army",
+            "mob"
+          ]
+        }
+      },
+      "ants:sp_weaver": {
+        "minecraft:scale": {
+          "value": 0.544
+        },
+        "minecraft:type_family": {
+          "family": [
+            "ant",
+            "ant_colony",
+            "ant_queen",
+            "ant_weaver",
+            "mob"
+          ]
+        }
+      },
+      "ants:sp_dinosaur": {
+        "minecraft:scale": {
+          "value": 0.714
+        },
+        "minecraft:type_family": {
+          "family": [
+            "ant",
+            "ant_colony",
+            "ant_queen",
+            "ant_dinosaur",
+            "mob"
+          ]
+        }
+      },
+      "ants:sp_trapjaw": {
+        "minecraft:scale": {
+          "value": 0.578
+        },
+        "minecraft:type_family": {
+          "family": [
+            "ant",
+            "ant_colony",
+            "ant_queen",
+            "ant_trapjaw",
+            "mob"
+          ]
+        }
+      },
+      "ants:sp_bullet": {
+        "minecraft:scale": {
+          "value": 0.782
+        },
+        "minecraft:type_family": {
+          "family": [
+            "ant",
+            "ant_colony",
+            "ant_queen",
+            "ant_bullet",
+            "mob"
+          ]
+        }
+      },
+      "ants:sp_carpenter": {
+        "minecraft:scale": {
+          "value": 0.646
+        },
+        "minecraft:type_family": {
+          "family": [
+            "ant",
+            "ant_colony",
+            "ant_queen",
+            "ant_carpenter",
+            "mob"
+          ]
+        }
+      },
+      "ants:sp_honeypot": {
+        "minecraft:scale": {
+          "value": 0.612
+        },
+        "minecraft:type_family": {
+          "family": [
+            "ant",
+            "ant_colony",
+            "ant_queen",
+            "ant_honeypot",
+            "mob"
+          ]
+        }
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "ant",
+          "ant_colony",
+          "ant_queen",
+          "mob"
+        ]
+      },
+      "minecraft:collision_box": {
+        "width": 1.4,
+        "height": 1.0
+      },
+      "minecraft:health": {
+        "value": 80,
+        "max": 80
+      },
+      "minecraft:movement": {
+        "value": 0.0
+      },
+      "minecraft:knockback_resistance": {
+        "value": 1.0
+      },
+      "minecraft:physics": {},
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": true
+      },
+      "minecraft:persistent": {},
+      "minecraft:nameable": {
+        "always_show": false
+      },
+      "minecraft:interact": {
+        "interactions": [
+          {
+            "on_interact": {
+              "filters": {
+                "test": "is_family",
+                "subject": "other",
+                "value": "player"
+              },
+              "event": "ants:tapped",
+              "target": "self"
+            },
+            "interact_text": "action.ants.queen",
+            "swing": true
+          }
+        ]
+      },
+      "minecraft:breathable": {
+        "total_supply": 15,
+        "suffocate_time": 0
+      },
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "on_damage": {
+              "filters": {
+                "test": "is_family",
+                "subject": "other",
+                "value": "ant_raider"
+              }
+            },
+            "deals_damage": "yes"
+          },
+          {
+            "cause": "all",
+            "deals_damage": "no"
+          }
+        ]
+      },
+      "minecraft:conditional_bandwidth_optimization": {},
+      "minecraft:behavior.look_at_player": {
+        "priority": 7,
+        "look_distance": 6.0,
+        "probability": 0.05
+      },
+      "minecraft:behavior.random_look_around": {
+        "priority": 8
+      }
+    },
+    "events": {
+      "ants:tapped": {},
+      "ants:queen_ghost": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "ants:sp_bulldog",
+                "ants:sp_green",
+                "ants:sp_army",
+                "ants:sp_weaver",
+                "ants:sp_dinosaur",
+                "ants:sp_trapjaw",
+                "ants:sp_bullet",
+                "ants:sp_carpenter",
+                "ants:sp_honeypot"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "ants:sp_ghost"
+              ]
+            }
+          },
+          {
+            "set_property": {
+              "ants:type": 1
+            }
+          }
+        ]
+      },
+      "ants:queen_bulldog": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "ants:sp_ghost",
+                "ants:sp_green",
+                "ants:sp_army",
+                "ants:sp_weaver",
+                "ants:sp_dinosaur",
+                "ants:sp_trapjaw",
+                "ants:sp_bullet",
+                "ants:sp_carpenter",
+                "ants:sp_honeypot"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "ants:sp_bulldog"
+              ]
+            }
+          },
+          {
+            "set_property": {
+              "ants:type": 2
+            }
+          }
+        ]
+      },
+      "ants:queen_green": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "ants:sp_ghost",
+                "ants:sp_bulldog",
+                "ants:sp_army",
+                "ants:sp_weaver",
+                "ants:sp_dinosaur",
+                "ants:sp_trapjaw",
+                "ants:sp_bullet",
+                "ants:sp_carpenter",
+                "ants:sp_honeypot"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "ants:sp_green"
+              ]
+            }
+          },
+          {
+            "set_property": {
+              "ants:type": 3
+            }
+          }
+        ]
+      },
+      "ants:queen_army": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "ants:sp_ghost",
+                "ants:sp_bulldog",
+                "ants:sp_green",
+                "ants:sp_weaver",
+                "ants:sp_dinosaur",
+                "ants:sp_trapjaw",
+                "ants:sp_bullet",
+                "ants:sp_carpenter",
+                "ants:sp_honeypot"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "ants:sp_army"
+              ]
+            }
+          },
+          {
+            "set_property": {
+              "ants:type": 4
+            }
+          }
+        ]
+      },
+      "ants:queen_weaver": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "ants:sp_ghost",
+                "ants:sp_bulldog",
+                "ants:sp_green",
+                "ants:sp_army",
+                "ants:sp_dinosaur",
+                "ants:sp_trapjaw",
+                "ants:sp_bullet",
+                "ants:sp_carpenter",
+                "ants:sp_honeypot"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "ants:sp_weaver"
+              ]
+            }
+          },
+          {
+            "set_property": {
+              "ants:type": 5
+            }
+          }
+        ]
+      },
+      "ants:queen_dinosaur": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "ants:sp_ghost",
+                "ants:sp_bulldog",
+                "ants:sp_green",
+                "ants:sp_army",
+                "ants:sp_weaver",
+                "ants:sp_trapjaw",
+                "ants:sp_bullet",
+                "ants:sp_carpenter",
+                "ants:sp_honeypot"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "ants:sp_dinosaur"
+              ]
+            }
+          },
+          {
+            "set_property": {
+              "ants:type": 6
+            }
+          }
+        ]
+      },
+      "ants:queen_trapjaw": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "ants:sp_ghost",
+                "ants:sp_bulldog",
+                "ants:sp_green",
+                "ants:sp_army",
+                "ants:sp_weaver",
+                "ants:sp_dinosaur",
+                "ants:sp_bullet",
+                "ants:sp_carpenter",
+                "ants:sp_honeypot"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "ants:sp_trapjaw"
+              ]
+            }
+          },
+          {
+            "set_property": {
+              "ants:type": 7
+            }
+          }
+        ]
+      },
+      "ants:queen_bullet": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "ants:sp_ghost",
+                "ants:sp_bulldog",
+                "ants:sp_green",
+                "ants:sp_army",
+                "ants:sp_weaver",
+                "ants:sp_dinosaur",
+                "ants:sp_trapjaw",
+                "ants:sp_carpenter",
+                "ants:sp_honeypot"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "ants:sp_bullet"
+              ]
+            }
+          },
+          {
+            "set_property": {
+              "ants:type": 8
+            }
+          }
+        ]
+      },
+      "ants:queen_carpenter": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "ants:sp_ghost",
+                "ants:sp_bulldog",
+                "ants:sp_green",
+                "ants:sp_army",
+                "ants:sp_weaver",
+                "ants:sp_dinosaur",
+                "ants:sp_trapjaw",
+                "ants:sp_bullet",
+                "ants:sp_honeypot"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "ants:sp_carpenter"
+              ]
+            }
+          },
+          {
+            "set_property": {
+              "ants:type": 9
+            }
+          }
+        ]
+      },
+      "ants:queen_honeypot": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "ants:sp_ghost",
+                "ants:sp_bulldog",
+                "ants:sp_green",
+                "ants:sp_army",
+                "ants:sp_weaver",
+                "ants:sp_dinosaur",
+                "ants:sp_trapjaw",
+                "ants:sp_bullet",
+                "ants:sp_carpenter"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "ants:sp_honeypot"
+              ]
+            }
+          },
+          {
+            "set_property": {
+              "ants:type": 10
+            }
+          }
+        ]
+      }
+    }
+  }
+}

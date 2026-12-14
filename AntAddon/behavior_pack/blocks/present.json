@@ -1,0 +1,91 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:block": {
+    "description": {
+      "identifier": "ants:present",
+      "menu_category": {
+        "category": "items"
+      },
+      "states": {
+        "ants:colour": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    "components": {
+      "minecraft:geometry": "geometry.ants.block.present",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "ants_present",
+          "render_method": "alpha_test"
+        }
+      },
+      "minecraft:collision_box": {
+        "origin": [
+          -6.0,
+          0.0,
+          -6.0
+        ],
+        "size": [
+          12.0,
+          10.0,
+          12.0
+        ]
+      },
+      "minecraft:selection_box": {
+        "origin": [
+          -6.0,
+          0.0,
+          -6.0
+        ],
+        "size": [
+          12.0,
+          10.0,
+          12.0
+        ]
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:destructible_by_mining": false,
+      "minecraft:destructible_by_explosion": false,
+      "minecraft:loot": "loot_tables/ants/empty.json"
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('ants:colour') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "ants_present_green",
+              "render_method": "alpha_test"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('ants:colour') == 2",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "ants_present_blue",
+              "render_method": "alpha_test"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('ants:colour') == 3",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "ants_present_purple",
+              "render_method": "alpha_test"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

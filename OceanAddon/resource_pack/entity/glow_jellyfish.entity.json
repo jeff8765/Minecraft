@@ -1,0 +1,32 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ocean:glow_jellyfish",
+      "materials": {
+        "default": "entity_emissive"
+      },
+      "textures": {
+        "default": "textures/ocean/entity/glow_jellyfish"
+      },
+      "geometry": {
+        "default": "geometry.ocean.glow_jellyfish"
+      },
+      "render_controllers": [
+        "controller.render.ocean.swimmer"
+      ],
+      "animations": {
+        "drift": "animation.ocean.glow_jellyfish.drift"
+      },
+      "scripts": {
+        "animate": [
+          "drift"
+        ]
+      },
+      "spawn_egg": {
+        "base_color": "#52e8d8",
+        "overlay_color": "#1fa8a0"
+      }
+    }
+  }
+}

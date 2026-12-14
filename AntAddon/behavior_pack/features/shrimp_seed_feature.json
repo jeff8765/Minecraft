@@ -1,0 +1,30 @@
+{
+  "format_version": "1.21.10",
+  "minecraft:single_block_feature": {
+    "description": {
+      "identifier": "ants:shrimp_seed_feature"
+    },
+    "places_block": "ants:shrimp_seed",
+    "enforce_placement_rules": false,
+    "enforce_survivability_rules": false,
+    "may_attach_to": {
+      "bottom": [
+        "minecraft:sand",
+        "minecraft:red_sand",
+        "minecraft:gravel",
+        "minecraft:grass_block",
+        "minecraft:dirt",
+        "minecraft:coarse_dirt",
+        "minecraft:mud",
+        "minecraft:podzol"
+      ]
+    },
+    "may_replace": [
+      "minecraft:air",
+      "minecraft:short_grass",
+      "minecraft:tall_grass",
+      "minecraft:fern",
+      "minecraft:snow_layer"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "format_version": "1.21.10",
+  "minecraft:aggregate_feature": {
+    "description": {
+      "identifier": "endx:end_mountain_chunk"
+    },
+    "features": [
+      "endx:end_mountain_marker",
+      "endx:end_mountain_columns"
+    ],
+    "early_out": "first_failure"
+  }
+}

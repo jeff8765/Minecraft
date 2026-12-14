@@ -1,0 +1,62 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.ants.antlion": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "animations": [
+            "idle"
+          ],
+          "transitions": [
+            {
+              "special": "q.is_delayed_attacking"
+            }
+          ],
+          "blend_transition": 0.1
+        },
+        "special": {
+          "animations": [
+            "bite"
+          ],
+          "transitions": [
+            {
+              "default": "!(q.is_delayed_attacking)"
+            }
+          ],
+          "blend_transition": 0.1
+        }
+      }
+    },
+    "controller.animation.ants.anteater": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "animations": [
+            "idle",
+            {
+              "walk": "q.modified_move_speed"
+            }
+          ],
+          "transitions": [
+            {
+              "special": "q.is_roaring"
+            }
+          ],
+          "blend_transition": 0.1
+        },
+        "special": {
+          "animations": [
+            "swipe"
+          ],
+          "transitions": [
+            {
+              "default": "!(q.is_roaring)"
+            }
+          ],
+          "blend_transition": 0.1
+        }
+      }
+    }
+  }
+}

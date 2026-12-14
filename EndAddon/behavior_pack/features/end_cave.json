@@ -1,0 +1,16 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:aggregate_feature": {
+    "description": {
+      "identifier": "endx:end_cave"
+    },
+    "features": [
+      "endx:end_cave_room",
+      "endx:end_cave_tunnel_x",
+      "endx:end_cave_tunnel_z",
+      "endx:end_cave_entrance",
+      "endx:end_cave_ores"
+    ],
+    "early_out": "none"
+  }
+}

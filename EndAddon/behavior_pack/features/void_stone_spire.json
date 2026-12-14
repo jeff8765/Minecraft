@@ -1,0 +1,10 @@
+{
+  "format_version": "1.21.10",
+  "minecraft:weighted_random_feature": {
+    "description": { "identifier": "endx:void_stone_spire" },
+    "features": [
+      ["endx:void_stone_spire_tapered", 3],
+      ["endx:void_stone_spire_leaning", 2]
+    ]
+  }
+}

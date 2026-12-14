@@ -1,0 +1,80 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "endx:end_skeleton",
+      "is_summonable": true,
+      "is_spawnable": true,
+      "spawn_category": "monster",
+      "properties": {
+        "endx:hanging": { "type": "bool", "default": false, "client_sync": true }
+      }
+    },
+    "components": {
+      "minecraft:type_family": { "family": ["end_skeleton", "skeleton", "undead", "monster", "mob"] },
+      "minecraft:health": { "value": 24, "max": 24 },
+      "minecraft:collision_box": { "width": 0.6, "height": 1.9 },
+      "minecraft:loot": { "table": "loot_tables/entities/end_skeleton.json" },
+      "minecraft:equipment": { "table": "loot_tables/entities/end_skeleton_gear.json" },
+      "minecraft:experience_reward": { "on_death": "query.last_hit_by_player ? 8 : 0" },
+      "minecraft:breathable": { "total_supply": 15, "suffocate_time": 0, "breathes_water": true },
+      "minecraft:damage_sensor": {
+        "triggers": [{ "cause": "fall", "deals_damage": "no" }]
+      },
+      "minecraft:jump.static": {},
+      "minecraft:movement.basic": {},
+      "minecraft:navigation.walk": { "avoid_water": true },
+      "minecraft:can_climb": {},
+      "minecraft:pushable": { "is_pushable": true, "is_pushable_by_piston": true },
+      "minecraft:nameable": {},
+      "minecraft:conditional_bandwidth_optimization": {},
+      "minecraft:is_hidden_when_invisible": {},
+      "minecraft:behavior.hurt_by_target": { "priority": 1 },
+      "minecraft:behavior.look_at_player": { "priority": 7, "look_distance": 12 },
+      "minecraft:behavior.random_look_around": { "priority": 8 }
+    },
+    "component_groups": {
+      "endx:hanging": {
+        "minecraft:physics": { "has_gravity": false, "has_collision": true },
+        "minecraft:movement": { "value": 0 },
+        "minecraft:knockback_resistance": { "value": 1.0 },
+        "minecraft:despawn": { "despawn_from_distance": { "min_distance": 56, "max_distance": 96 } }
+      },
+      "endx:hunting": {
+        "minecraft:physics": {},
+        "minecraft:movement": { "value": 0.27 },
+        "minecraft:despawn": { "despawn_from_distance": {} },
+        "minecraft:behavior.nearest_attackable_target": {
+          "priority": 2,
+          "reselect_targets": true,
+          "must_see": true,
+          "entity_types": [
+            { "filters": { "test": "is_family", "subject": "other", "value": "player" }, "max_dist": 20 },
+            { "filters": { "test": "is_family", "subject": "other", "value": "irongolem" }, "max_dist": 16 }
+          ]
+        },
+        "minecraft:behavior.ranged_attack": {
+          "priority": 0,
+          "attack_interval_min": 2.5,
+          "attack_interval_max": 3.0,
+          "attack_radius": 15.0
+        },
+        "minecraft:shooter": { "def": "minecraft:arrow", "sound": "bow" },
+        "minecraft:behavior.random_stroll": { "priority": 6, "speed_multiplier": 1 }
+      }
+    },
+    "events": {
+      "minecraft:entity_spawned": {
+        "add": { "component_groups": ["endx:hunting"] }
+      },
+      "endx:start_hanging": {
+        "add": { "component_groups": ["endx:hanging"] },
+        "remove": { "component_groups": ["endx:hunting"] }
+      },
+      "endx:drop": {
+        "add": { "component_groups": ["endx:hunting"] },
+        "remove": { "component_groups": ["endx:hanging"] }
+      }
+    }
+  }
+}

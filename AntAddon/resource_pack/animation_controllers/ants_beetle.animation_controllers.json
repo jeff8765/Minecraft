@@ -1,0 +1,39 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.ants.beetle": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "animations": [
+            "idle",
+            {
+              "walk": "q.modified_move_speed"
+            }
+          ],
+          "transitions": [
+            {
+              "ready": "q.has_target"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "ready": {
+          "animations": [
+            "idle",
+            {
+              "walk": "q.modified_move_speed"
+            },
+            "ready"
+          ],
+          "transitions": [
+            {
+              "default": "!q.has_target"
+            }
+          ],
+          "blend_transition": 0.2
+        }
+      }
+    }
+  }
+}

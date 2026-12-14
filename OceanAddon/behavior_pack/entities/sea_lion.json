@@ -1,0 +1,261 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "ocean:sea_lion",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "properties": {
+        "ocean:friend": {
+          "type": "bool",
+          "default": false,
+          "client_sync": false
+        }
+      }
+    },
+    "component_groups": {
+      "ocean:scared": {
+        "minecraft:behavior.avoid_mob_type": {
+          "priority": 1,
+          "entity_types": [
+            {
+              "filters": {
+                "test": "is_family",
+                "subject": "other",
+                "value": "player"
+              },
+              "max_dist": 10,
+              "walk_speed_multiplier": 1.4,
+              "sprint_speed_multiplier": 1.6
+            }
+          ]
+        },
+        "minecraft:timer": {
+          "time": 5,
+          "looping": false,
+          "time_down_event": {
+            "event": "ocean:calm"
+          }
+        }
+      },
+      "ocean:befriended": {
+        "minecraft:persistent": {}
+      },
+      "ocean:ashore": {
+        "minecraft:behavior.move_to_land": {
+          "priority": 4,
+          "search_range": 16,
+          "search_height": 5,
+          "goal_radius": 0.5
+        },
+        "minecraft:timer": {
+          "looping": false,
+          "randomInterval": true,
+          "time": [
+            25,
+            50
+          ],
+          "time_down_event": {
+            "event": "ocean:to_sea"
+          }
+        }
+      },
+      "ocean:at_sea": {
+        "minecraft:behavior.move_to_water": {
+          "priority": 4,
+          "search_range": 16,
+          "search_height": 5,
+          "goal_radius": 0.5
+        },
+        "minecraft:timer": {
+          "looping": false,
+          "randomInterval": true,
+          "time": [
+            30,
+            60
+          ],
+          "time_down_event": {
+            "event": "ocean:haul_out"
+          }
+        }
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "ocean_friend",
+          "ocean_sea_lion",
+          "mob"
+        ]
+      },
+      "minecraft:collision_box": {
+        "width": 0.9,
+        "height": 0.8
+      },
+      "minecraft:health": {
+        "value": 10,
+        "max": 10
+      },
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "cause": "void",
+            "deals_damage": "yes"
+          },
+          {
+            "cause": "all",
+            "deals_damage": "no",
+            "on_damage": {
+              "event": "ocean:scared",
+              "target": "self"
+            }
+          }
+        ]
+      },
+      "minecraft:breathable": {
+        "breathes_air": true,
+        "breathes_water": true,
+        "suffocate_time": 0,
+        "total_supply": 15
+      },
+      "minecraft:nameable": {},
+      "minecraft:loot": {
+        "table": "loot_tables/empty.json"
+      },
+      "minecraft:pushable": {
+        "is_pushable": true,
+        "is_pushable_by_piston": true
+      },
+      "minecraft:despawn": {
+        "filters": {
+          "all_of": [
+            {
+              "test": "is_persistent",
+              "value": false
+            },
+            {
+              "test": "distance_to_nearest_player",
+              "operator": ">",
+              "value": 54
+            }
+          ]
+        }
+      },
+      "minecraft:conditional_bandwidth_optimization": {},
+      "minecraft:behavior.look_at_player": {
+        "priority": 8,
+        "look_distance": 8,
+        "probability": 0.05
+      },
+      "minecraft:interact": {
+        "interactions": [
+          {
+            "on_interact": {
+              "filters": {
+                "test": "is_family",
+                "subject": "other",
+                "value": "player"
+              },
+              "event": "ocean:friend_tapped",
+              "target": "self"
+            },
+            "interact_text": "action.ocean.feed",
+            "swing": true
+          }
+        ]
+      },
+      "minecraft:movement": {
+        "value": 0.12
+      },
+      "minecraft:underwater_movement": {
+        "value": 0.18
+      },
+      "minecraft:movement.amphibious": {
+        "max_turn": 10
+      },
+      "minecraft:navigation.generic": {
+        "avoid_damage_blocks": true,
+        "can_path_over_water": false,
+        "can_sink": false,
+        "can_swim": true,
+        "can_walk": true,
+        "is_amphibious": true
+      },
+      "minecraft:physics": {},
+      "minecraft:jump.static": {},
+      "minecraft:water_movement": {
+        "drag_factor": 0.9
+      },
+      "minecraft:behavior.random_swim": {
+        "priority": 6,
+        "interval": 40,
+        "xz_dist": 12,
+        "y_dist": 4
+      },
+      "minecraft:behavior.random_stroll": {
+        "priority": 7,
+        "interval": 80,
+        "speed_multiplier": 0.8,
+        "xz_dist": 5
+      }
+    },
+    "events": {
+      "ocean:friend_tapped": {},
+      "ocean:befriended": {
+        "add": {
+          "component_groups": [
+            "ocean:befriended"
+          ]
+        },
+        "set_property": {
+          "ocean:friend": true
+        }
+      },
+      "ocean:scared": {
+        "add": {
+          "component_groups": [
+            "ocean:scared"
+          ]
+        }
+      },
+      "ocean:calm": {
+        "remove": {
+          "component_groups": [
+            "ocean:scared"
+          ]
+        }
+      },
+      "minecraft:entity_spawned": {
+        "add": {
+          "component_groups": [
+            "ocean:ashore"
+          ]
+        }
+      },
+      "ocean:haul_out": {
+        "remove": {
+          "component_groups": [
+            "ocean:at_sea"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "ocean:ashore"
+          ]
+        }
+      },
+      "ocean:to_sea": {
+        "remove": {
+          "component_groups": [
+            "ocean:ashore"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "ocean:at_sea"
+          ]
+        }
+      }
+    }
+  }
+}

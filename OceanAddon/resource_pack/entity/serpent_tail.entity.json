@@ -1,0 +1,32 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ocean:serpent_tail",
+      "materials": {
+        "default": "entity_emissive"
+      },
+      "textures": {
+        "default": "textures/ocean/entity/serpent_tail"
+      },
+      "geometry": {
+        "default": "geometry.ocean.serpent_tail"
+      },
+      "render_controllers": [
+        "controller.render.ocean.swimmer"
+      ],
+      "animations": {
+        "swim": "animation.ocean.serpent_tail.swim",
+        "tired": "animation.ocean.serpent_tail.tired",
+        "moves": "controller.animation.ocean.serpent_tail",
+        "pitch": "animation.ocean.serpent_tail.pitch"
+      },
+      "scripts": {
+        "animate": [
+          "moves",
+          "pitch"
+        ]
+      }
+    }
+  }
+}

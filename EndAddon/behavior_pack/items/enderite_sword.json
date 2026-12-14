@@ -1,0 +1,62 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:item": {
+    "description": {
+      "identifier": "endx:enderite_sword",
+      "menu_category": {
+        "category": "equipment",
+        "group": "minecraft:itemGroup.name.sword"
+      }
+    },
+    "components": {
+      "minecraft:display_name": {
+        "value": "Enderite Sword"
+      },
+      "minecraft:icon": "endx_enderite_sword",
+      "minecraft:max_stack_size": 1,
+      "minecraft:hand_equipped": true,
+      "minecraft:damage": 11,
+      "minecraft:durability": {
+        "max_durability": 2200
+      },
+      "minecraft:enchantable": {
+        "slot": "sword",
+        "value": 15
+      },
+      "minecraft:cooldown": {
+        "category": "endx_blink",
+        "duration": 2.0
+      },
+      "minecraft:repairable": {
+        "repair_items": [
+          {
+            "items": [
+              "endx:enderite_ingot"
+            ],
+            "repair_amount": "query.max_durability * 0.25"
+          }
+        ]
+      },
+      "minecraft:digger": {
+        "use_efficiency": true,
+        "destroy_speeds": [
+          {
+            "block": {
+              "tags": "q.any_tag('minecraft:is_sword_item_destructible')"
+            },
+            "speed": 15
+          }
+        ]
+      },
+      "minecraft:tags": {
+        "tags": [
+          "minecraft:is_sword",
+          "minecraft:diamond_tier",
+          "minecraft:is_tool",
+          "endx:enderite_tier"
+        ]
+      },
+      "minecraft:can_destroy_in_creative": false
+    }
+  }
+}

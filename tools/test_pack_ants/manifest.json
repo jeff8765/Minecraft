@@ -1,0 +1,19 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Ant Colony TEST helper (server tests only)",
+    "description": "Lets tools/test_ants*.py run script snippets and simulated players. Needs the Beta APIs experiment. Don't add this to a real world.",
+    "uuid": "22ad48be-54fd-4ef3-8ba5-94ce0cc1b6b8",
+    "version": [1, 0, 0],
+    "min_engine_version": [1, 21, 100]
+  },
+  "modules": [
+    { "type": "script", "language": "javascript", "uuid": "f7a5361b-afa5-4ad3-8d6b-e69621eff80e",
+      "version": [1, 0, 0], "entry": "scripts/ant_test.js" }
+  ],
+  "capabilities": ["script_eval"],
+  "dependencies": [
+    { "module_name": "@minecraft/server", "version": "2.12.0-beta" },
+    { "module_name": "@minecraft/server-gametest", "version": "1.0.0-beta" }
+  ]
+}

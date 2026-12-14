@@ -1,0 +1,322 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.ants.santa.walk": {
+      "loop": true,
+      "anim_time_update": "q.modified_distance_moved",
+      "bones": {
+        "leg_r": {
+          "rotation": [
+            "math.cos(q.anim_time * 38.17) * 30",
+            0,
+            0
+          ]
+        },
+        "leg_l": {
+          "rotation": [
+            "-(math.cos(q.anim_time * 38.17) * 30)",
+            0,
+            0
+          ]
+        },
+        "arm_r": {
+          "rotation": [
+            "-(math.cos(q.anim_time * 38.17) * 30) * 0.6",
+            0,
+            0
+          ]
+        },
+        "arm_l": {
+          "rotation": [
+            "(math.cos(q.anim_time * 38.17) * 30) * 0.6",
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.ants.santa.look": {
+      "loop": true,
+      "bones": {
+        "head": {
+          "rotation": [
+            "math.clamp(q.target_x_rotation, -30, 30)",
+            "math.clamp(q.target_y_rotation, -60, 60)",
+            0
+          ]
+        }
+      }
+    },
+    "animation.ants.santa.idle": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "scale": [
+            "1 + math.sin(q.life_time * 80) * 0.02",
+            1,
+            "1 + math.sin(q.life_time * 80) * 0.04"
+          ]
+        },
+        "arm_l": {
+          "rotation": [
+            0,
+            0,
+            "-5 + math.sin(q.life_time * 80) * 2"
+          ]
+        },
+        "arm_r": {
+          "rotation": [
+            0,
+            0,
+            "5 - math.sin(q.life_time * 80) * 2"
+          ]
+        }
+      }
+    },
+    "animation.ants.santa.bump": {
+      "loop": true,
+      "animation_length": 1.0,
+      "bones": {
+        "body": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.35": [
+              -16,
+              0,
+              0
+            ],
+            "0.5": [
+              18,
+              0,
+              0
+            ],
+            "0.75": [
+              6,
+              0,
+              0
+            ],
+            "1.0": [
+              0,
+              0,
+              0
+            ]
+          },
+          "position": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.35": [
+              0,
+              0,
+              1.5
+            ],
+            "0.5": [
+              0,
+              0,
+              -4
+            ],
+            "1.0": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "arm_r": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.5": [
+              30,
+              0,
+              25
+            ],
+            "1.0": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "arm_l": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.5": [
+              30,
+              0,
+              -25
+            ],
+            "1.0": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "animation.ants.santa.throw": {
+      "loop": true,
+      "animation_length": 0.6,
+      "bones": {
+        "arm_r": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.18": [
+              -170,
+              0,
+              10
+            ],
+            "0.36": [
+              -50,
+              0,
+              0
+            ],
+            "0.6": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "body": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.18": [
+              -6,
+              0,
+              0
+            ],
+            "0.36": [
+              8,
+              0,
+              0
+            ],
+            "0.6": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "animation.ants.santa.elf_work": {
+      "loop": true,
+      "bones": {
+        "arm_r": {
+          "rotation": [
+            "-70 + math.sin(q.life_time * 560) * 38",
+            0,
+            0
+          ]
+        },
+        "arm_l": {
+          "rotation": [
+            -35,
+            0,
+            0
+          ]
+        },
+        "body": {
+          "rotation": [
+            "4 + math.sin(q.life_time * 560) * 2",
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.ants.santa.elf_alarm": {
+      "loop": true,
+      "bones": {
+        "arm_r": {
+          "rotation": [
+            "-160 + math.sin(q.life_time * 900) * 20",
+            0,
+            10
+          ]
+        },
+        "arm_l": {
+          "rotation": [
+            "-160 - math.sin(q.life_time * 900) * 20",
+            0,
+            -10
+          ]
+        },
+        "elf": {
+          "position": [
+            0,
+            "math.abs(math.sin(q.life_time * 500)) * 2",
+            0
+          ]
+        },
+        "hat_tip": {
+          "rotation": [
+            "math.sin(q.life_time * 900) * 25",
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.ants.santa.elf_throw": {
+      "loop": true,
+      "animation_length": 0.5,
+      "bones": {
+        "arm_l": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.2": [
+              -170,
+              0,
+              -10
+            ],
+            "0.35": [
+              -40,
+              0,
+              0
+            ],
+            "0.5": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "arm_r": {
+          "rotation": [
+            -30,
+            0,
+            0
+          ]
+        }
+      }
+    }
+  }
+}

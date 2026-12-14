@@ -1,0 +1,75 @@
+{
+  "format_version": "1.21.40",
+  "endx:voidwood_log": {
+    "sound": "wood"
+  },
+  "endx:voidwood_leaves": {
+    "sound": "grass"
+  },
+  "endx:voidwood_planks": {
+    "sound": "wood"
+  },
+  "endx:end_moss": {
+    "sound": "moss_block"
+  },
+  "endx:end_grass": {
+    "sound": "grass"
+  },
+  "endx:end_grass_tuft": {
+    "sound": "grass"
+  },
+  "endx:tall_end_grass": {
+    "sound": "grass"
+  },
+  "endx:starbloom": {
+    "sound": "grass"
+  },
+  "endx:void_vine": {
+    "sound": "vines"
+  },
+  "endx:endurn_ore": {
+    "sound": "stone"
+  },
+  "endx:endurn_block": {
+    "sound": "metal"
+  },
+  "endx:endurn_bricks": {
+    "sound": "stone"
+  },
+  "endx:villager_heart": {
+    "sound": "stone"
+  },
+  "endx:golem_heart": {
+    "sound": "stone"
+  },
+  "endx:enderite_ore": {
+    "sound": "stone"
+  },
+  "endx:celestial_gem_ore": {
+    "sound": "amethyst_block"
+  },
+  "endx:enderite_block": {
+    "sound": "metal"
+  },
+  "endx:celestial_gem_block": {
+    "sound": "amethyst_block"
+  },
+  "endx:void_stone": {
+    "sound": "stone"
+  },
+  "endx:polished_void_stone": {
+    "sound": "stone"
+  },
+  "endx:void_stone_bricks": {
+    "sound": "stone"
+  },
+  "endx:chiseled_void_stone_bricks": {
+    "sound": "stone"
+  },
+  "endx:void_crystal": {
+    "sound": "amethyst_cluster"
+  },
+  "endx:glimmer_sand": {
+    "sound": "sand"
+  }
+}

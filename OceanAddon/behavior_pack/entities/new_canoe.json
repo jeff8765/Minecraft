@@ -1,0 +1,177 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "ocean:new_canoe",
+      "is_spawnable": false,
+      "is_summonable": true
+    },
+    "component_groups": {
+      "ocean:speed_1_0": {
+        "minecraft:underwater_movement": {
+          "value": 0.0797
+        }
+      },
+      "ocean:speed_1_1": {
+        "minecraft:underwater_movement": {
+          "value": 0.0937
+        }
+      },
+      "ocean:speed_1_2": {
+        "minecraft:underwater_movement": {
+          "value": 0.1107
+        }
+      },
+      "ocean:speed_1_3": {
+        "minecraft:underwater_movement": {
+          "value": 0.1282
+        }
+      }
+    },
+    "events": {
+      "ocean:speed_1_0": {
+        "remove": {
+          "component_groups": [
+            "ocean:speed_1_1",
+            "ocean:speed_1_2",
+            "ocean:speed_1_3"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "ocean:speed_1_0"
+          ]
+        }
+      },
+      "ocean:speed_1_1": {
+        "remove": {
+          "component_groups": [
+            "ocean:speed_1_0",
+            "ocean:speed_1_2",
+            "ocean:speed_1_3"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "ocean:speed_1_1"
+          ]
+        }
+      },
+      "ocean:speed_1_2": {
+        "remove": {
+          "component_groups": [
+            "ocean:speed_1_0",
+            "ocean:speed_1_1",
+            "ocean:speed_1_3"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "ocean:speed_1_2"
+          ]
+        }
+      },
+      "ocean:speed_1_3": {
+        "remove": {
+          "component_groups": [
+            "ocean:speed_1_0",
+            "ocean:speed_1_1",
+            "ocean:speed_1_2"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "ocean:speed_1_3"
+          ]
+        }
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "ocean_boat",
+          "new_canoe",
+          "inanimate"
+        ]
+      },
+      "minecraft:collision_box": {
+        "width": 0.9,
+        "height": 0.5
+      },
+      "minecraft:physics": {},
+      "minecraft:buoyant": {
+        "liquid_blocks": [
+          "minecraft:water",
+          "minecraft:flowing_water"
+        ],
+        "simulate_waves": true,
+        "base_buoyancy": 1.0,
+        "apply_gravity": true
+      },
+      "minecraft:movement": {
+        "value": 0.012
+      },
+      "minecraft:underwater_movement": {
+        "value": 0.0797
+      },
+      "minecraft:movement.basic": {},
+      "minecraft:input_ground_controlled": {},
+      "minecraft:rideable": {
+        "seat_count": 2,
+        "family_types": [
+          "player",
+          "ocean_worker"
+        ],
+        "controlling_seat": 0,
+        "interact_text": "action.interact.ride.boat",
+        "pull_in_entities": false,
+        "crouching_skip_interact": true,
+        "seats": [
+          {
+            "position": [
+              0.0,
+              -0.1,
+              0.6
+            ],
+            "min_rider_count": 0,
+            "max_rider_count": 2
+          },
+          {
+            "position": [
+              0.0,
+              -0.1,
+              -0.6
+            ],
+            "min_rider_count": 0,
+            "max_rider_count": 2
+          }
+        ]
+      },
+      "minecraft:health": {
+        "value": 20,
+        "max": 20
+      },
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "cause": "void",
+            "deals_damage": "yes"
+          },
+          {
+            "cause": "all",
+            "deals_damage": "no"
+          }
+        ]
+      },
+      "minecraft:fire_immune": {},
+      "minecraft:knockback_resistance": {
+        "value": 1.0
+      },
+      "minecraft:pushable": {
+        "is_pushable": true,
+        "is_pushable_by_piston": false
+      },
+      "minecraft:conditional_bandwidth_optimization": {}
+    }
+  }
+}

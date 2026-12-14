@@ -1,0 +1,179 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.ants.block.tray_shrimp_fried_rice",
+        "texture_width": 64,
+        "texture_height": 64,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 2,
+        "visible_bounds_offset": [
+          0,
+          1.0,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "tray",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -6.0,
+                0.0,
+                -5.0
+              ],
+              "size": [
+                12.0,
+                1.0,
+                10.0
+              ],
+              "uv": [
+                0,
+                13
+              ]
+            }
+          ]
+        },
+        {
+          "name": "food",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -3.0,
+                1.0,
+                -3.0
+              ],
+              "size": [
+                6.0,
+                3.0,
+                6.0
+              ],
+              "uv": [
+                0,
+                24
+              ]
+            },
+            {
+              "origin": [
+                -2.5,
+                4.0,
+                -2.5
+              ],
+              "size": [
+                5.0,
+                1.5,
+                5.0
+              ],
+              "uv": [
+                24,
+                24
+              ]
+            },
+            {
+              "origin": [
+                -1.5,
+                5.5,
+                -1.5
+              ],
+              "size": [
+                3.0,
+                1.0,
+                3.0
+              ],
+              "uv": [
+                44,
+                24
+              ]
+            },
+            {
+              "origin": [
+                -1.0,
+                6.5,
+                -1.0
+              ],
+              "size": [
+                2.0,
+                1.0,
+                2.0
+              ],
+              "uv": [
+                56,
+                24
+              ]
+            },
+            {
+              "origin": [
+                1.0,
+                6.5,
+                -0.5
+              ],
+              "size": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "uv": [
+                8,
+                33
+              ]
+            }
+          ]
+        },
+        {
+          "name": "lid",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -5.0,
+                1.0,
+                -4.0
+              ],
+              "size": [
+                10.0,
+                5.0,
+                8.0
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -1.0,
+                6.0,
+                -1.0
+              ],
+              "size": [
+                2.0,
+                1.0,
+                2.0
+              ],
+              "uv": [
+                0,
+                33
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

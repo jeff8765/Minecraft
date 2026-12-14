@@ -1,0 +1,89 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.ocean.kitchen_food": {
+      "arrays": {
+        "textures": {
+          "Array.skins": [
+            "Texture.t0c0",
+            "Texture.t0c1",
+            "Texture.t0c2",
+            "Texture.t0c3",
+            "Texture.t1c0",
+            "Texture.t1c1",
+            "Texture.t1c2",
+            "Texture.t1c3",
+            "Texture.t2c0",
+            "Texture.t2c1",
+            "Texture.t2c2",
+            "Texture.t2c3",
+            "Texture.t3c0",
+            "Texture.t3c1",
+            "Texture.t3c2",
+            "Texture.t3c3",
+            "Texture.t4c0",
+            "Texture.t4c1",
+            "Texture.t4c2",
+            "Texture.t4c3",
+            "Texture.t5c0",
+            "Texture.t5c1",
+            "Texture.t5c2",
+            "Texture.t5c3",
+            "Texture.t6c0",
+            "Texture.t6c1",
+            "Texture.t6c2",
+            "Texture.t6c3",
+            "Texture.t7c0",
+            "Texture.t7c1",
+            "Texture.t7c2",
+            "Texture.t7c3"
+          ]
+        }
+      },
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.skins[math.clamp(q.property('ocean:tint'), 0, 7) * 4 + math.clamp(q.property('ocean:cook'), 0, 3)]"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "fish": "q.property('ocean:shape') == 1"
+        },
+        {
+          "flip": "q.property('ocean:shape') == 1"
+        },
+        {
+          "fish_head": "q.property('ocean:shape') == 1 && !(q.property('ocean:flat') > 0.9 && q.property('ocean:peel') >= 3)"
+        },
+        {
+          "fish_tail": "q.property('ocean:shape') == 1 && !(q.property('ocean:flat') > 0.9 && q.property('ocean:peel') >= 3)"
+        },
+        {
+          "strip_front": "q.property('ocean:shape') == 1 && q.property('ocean:peel') < 1"
+        },
+        {
+          "strip_mid": "q.property('ocean:shape') == 1 && q.property('ocean:peel') < 2"
+        },
+        {
+          "strip_back": "q.property('ocean:shape') == 1 && q.property('ocean:peel') < 3"
+        },
+        {
+          "sandwich": "q.property('ocean:shape') == 2"
+        },
+        {
+          "top_bun": "q.property('ocean:shape') == 2 && q.property('ocean:bun') >= 1"
+        },
+        {
+          "soup": "q.property('ocean:shape') == 3"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ocean:lions_mane",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/ocean/entity/lions_mane"
+      },
+      "geometry": {
+        "default": "geometry.ocean.lions_mane"
+      },
+      "render_controllers": [
+        "controller.render.ocean.swimmer"
+      ],
+      "animations": {
+        "drift": "animation.ocean.lions_mane.drift"
+      },
+      "scripts": {
+        "animate": [
+          "drift"
+        ]
+      },
+      "spawn_egg": {
+        "base_color": "#e8823a",
+        "overlay_color": "#b0501e"
+      }
+    }
+  }
+}

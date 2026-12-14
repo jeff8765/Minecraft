@@ -1,0 +1,12 @@
+{
+  "format_version": "1.21.10",
+  "minecraft:weighted_random_feature": {
+    "description": { "identifier": "endx:void_stone_decor" },
+    "features": [
+      ["endx:void_crystal_single", 2],
+      ["endx:void_stone_rock", 8],
+      ["endx:void_stone_boulder", 8],
+      ["endx:void_stone_spire", 3]
+    ]
+  }
+}

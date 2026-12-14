@@ -1,0 +1,24 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "End Adventures (Behavior)",
+    "description": "New stuff for The End!",
+    "uuid": "e3ff20da-8124-4c79-9c29-37e7871258ac",
+    "version": [1, 0, 0],
+    "min_engine_version": [1, 21, 40]
+  },
+  "modules": [
+    { "type": "data", "uuid": "0813d030-cacd-4f96-a72b-ae14e65c21aa", "version": [1, 0, 0] },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "5b0c1f7e-3d2a-4e58-9a61-2f4c8d7b9e10",
+      "version": [1, 0, 0],
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    { "uuid": "7a2a09a8-043a-4b1d-a1d8-fe5473809a58", "version": [1, 0, 0] },
+    { "module_name": "@minecraft/server", "version": "2.11.0" }
+  ]
+}

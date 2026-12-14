@@ -1,0 +1,34 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ants:santa",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/ants/santa"
+      },
+      "geometry": {
+        "default": "geometry.ants.santa"
+      },
+      "animations": {
+        "walk": "animation.ants.santa.walk",
+        "look": "animation.ants.santa.look",
+        "idle": "animation.ants.santa.idle",
+        "bump": "animation.ants.santa.bump",
+        "throw": "animation.ants.santa.throw",
+        "moves": "controller.animation.ants.santa"
+      },
+      "scripts": {
+        "animate": [
+          "look",
+          "moves"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.ants.santa"
+      ]
+    }
+  }
+}

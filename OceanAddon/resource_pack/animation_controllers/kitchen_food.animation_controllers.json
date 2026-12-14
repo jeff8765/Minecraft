@@ -1,0 +1,54 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.ocean.kitchen_food.flip": {
+      "initial_state": "start",
+      "states": {
+        "start": {
+          "transitions": [
+            {
+              "rest_even": "math.mod(q.property('ocean:flips'), 2) < 0.5"
+            },
+            {
+              "rest_odd": "math.mod(q.property('ocean:flips'), 2) >= 0.5"
+            }
+          ]
+        },
+        "rest_even": {
+          "transitions": [
+            {
+              "flip_odd": "math.mod(q.property('ocean:flips'), 2) >= 0.5"
+            }
+          ]
+        },
+        "rest_odd": {
+          "transitions": [
+            {
+              "flip_even": "math.mod(q.property('ocean:flips'), 2) < 0.5"
+            }
+          ]
+        },
+        "flip_even": {
+          "animations": [
+            "flip"
+          ],
+          "transitions": [
+            {
+              "flip_odd": "math.mod(q.property('ocean:flips'), 2) >= 0.5"
+            }
+          ]
+        },
+        "flip_odd": {
+          "animations": [
+            "flip"
+          ],
+          "transitions": [
+            {
+              "flip_even": "math.mod(q.property('ocean:flips'), 2) < 0.5"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

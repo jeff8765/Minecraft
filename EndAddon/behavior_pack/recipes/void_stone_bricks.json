@@ -1,0 +1,11 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": { "identifier": "endx:void_stone_bricks" },
+    "tags": ["crafting_table"],
+    "unlock": [{ "item": "endx:polished_void_stone" }],
+    "pattern": ["##", "##"],
+    "key": { "#": { "item": "endx:polished_void_stone" } },
+    "result": { "item": "endx:void_stone_bricks", "count": 4 }
+  }
+}

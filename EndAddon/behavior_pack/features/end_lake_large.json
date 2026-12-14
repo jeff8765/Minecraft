@@ -1,0 +1,22 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:weighted_random_feature": {
+    "description": {
+      "identifier": "endx:end_lake_large"
+    },
+    "features": [
+      [
+        "endx:end_lake_large_1",
+        1
+      ],
+      [
+        "endx:end_lake_large_2",
+        1
+      ],
+      [
+        "endx:end_lake_large_3",
+        1
+      ]
+    ]
+  }
+}

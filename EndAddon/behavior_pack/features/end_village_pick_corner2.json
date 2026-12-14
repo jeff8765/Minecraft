@@ -1,0 +1,30 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:weighted_random_feature": {
+    "description": {
+      "identifier": "endx:end_village_pick_corner2"
+    },
+    "features": [
+      [
+        "endx:end_village_endurn_hall_east",
+        3
+      ],
+      [
+        "endx:end_village_voidwood_manor_east",
+        3
+      ],
+      [
+        "endx:end_village_voidwood_house_east",
+        1
+      ],
+      [
+        "endx:end_village_endurn_forge_east",
+        2
+      ],
+      [
+        "endx:end_village_chorus_garden_east",
+        2
+      ]
+    ]
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "ants:antlion",
+      "spawn_category": "creature",
+      "is_spawnable": false,
+      "is_summonable": true
+    },
+    "component_groups": {
+      "ants:size_1": {
+        "minecraft:health": {
+          "value": 60,
+          "max": 60
+        }
+      },
+      "ants:size_2": {
+        "minecraft:health": {
+          "value": 90,
+          "max": 90
+        }
+      },
+      "ants:size_3": {
+        "minecraft:health": {
+          "value": 130,
+          "max": 130
+        }
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "antlion",
+          "ant_raider",
+          "monster",
+          "mob"
+        ]
+      },
+      "minecraft:collision_box": {
+        "width": 1.0,
+        "height": 0.5
+      },
+      "minecraft:health": {
+        "value": 60,
+        "max": 60
+      },
+      "minecraft:attack": {
+        "damage": 4
+      },
+      "minecraft:movement": {
+        "value": 0.0
+      },
+      "minecraft:knockback_resistance": {
+        "value": 1.0
+      },
+      "minecraft:physics": {},
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": false
+      },
+      "minecraft:movement.basic": {},
+      "minecraft:navigation.walk": {},
+      "minecraft:follow_range": {
+        "value": 8
+      },
+      "minecraft:persistent": {},
+      "minecraft:breathable": {
+        "total_supply": 15,
+        "suffocate_time": 0
+      },
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "cause": "fall",
+            "deals_damage": "no"
+          }
+        ]
+      },
+      "minecraft:boss": {
+        "hud_range": 40,
+        "should_darken_sky": false,
+        "name": "Antlion"
+      },
+      "minecraft:conditional_bandwidth_optimization": {},
+      "minecraft:behavior.nearest_attackable_target": {
+        "priority": 2,
+        "must_see": true,
+        "reselect_targets": true,
+        "within_radius": 6.0,
+        "entity_types": [
+          {
+            "filters": {
+              "any_of": [
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "ant_colony"
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "player"
+                }
+              ]
+            },
+            "max_dist": 4
+          }
+        ]
+      },
+      "minecraft:behavior.delayed_attack": {
+        "priority": 3,
+        "reach_multiplier": 2.0,
+        "attack_duration": 1.5,
+        "hit_delay_pct": 0.5,
+        "track_target": false,
+        "require_complete_path": false
+      },
+      "minecraft:behavior.look_at_target": {
+        "priority": 4,
+        "look_distance": 8.0
+      },
+      "minecraft:behavior.random_look_around": {
+        "priority": 8
+      }
+    },
+    "events": {
+      "ants:size_1": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "ants:size_2",
+                "ants:size_3"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "ants:size_1"
+              ]
+            }
+          }
+        ]
+      },
+      "ants:size_2": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "ants:size_1",
+                "ants:size_3"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "ants:size_2"
+              ]
+            }
+          }
+        ]
+      },
+      "ants:size_3": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": [
+                "ants:size_1",
+                "ants:size_2"
+              ]
+            }
+          },
+          {
+            "add": {
+              "component_groups": [
+                "ants:size_3"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}

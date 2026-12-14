@@ -1,0 +1,69 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:block": {
+    "description": {
+      "identifier": "ants:mess",
+      "menu_category": {
+        "category": "nature"
+      },
+      "states": {
+        "ants:look": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    "components": {
+      "minecraft:geometry": "geometry.ants.block.mess",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "ants_mess",
+          "render_method": "alpha_test"
+        }
+      },
+      "minecraft:collision_box": false,
+      "minecraft:selection_box": {
+        "origin": [
+          -7,
+          0,
+          -7
+        ],
+        "size": [
+          14,
+          2,
+          14
+        ]
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 1.0
+      },
+      "minecraft:loot": "loot_tables/ants/empty.json"
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('ants:look') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "ants_mess_1",
+              "render_method": "alpha_test"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('ants:look') == 2",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "ants_mess_2",
+              "render_method": "alpha_test"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

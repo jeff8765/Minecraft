@@ -1,0 +1,16 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_furnace": {
+    "description": {
+      "identifier": "endx:cooked_chorus_chicken_cooking"
+    },
+    "tags": [
+      "furnace",
+      "smoker",
+      "campfire",
+      "soul_campfire"
+    ],
+    "input": "endx:raw_chorus_chicken",
+    "output": "endx:cooked_chorus_chicken"
+  }
+}

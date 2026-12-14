@@ -1,0 +1,38 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ants:cockroach",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/ants/cockroach"
+      },
+      "geometry": {
+        "default": "geometry.ants.cockroach"
+      },
+      "spawn_egg": {
+        "base_color": "#6b3413",
+        "overlay_color": "#e0b070"
+      },
+      "scripts": {
+        "animate": [
+          "look",
+          "moves"
+        ]
+      },
+      "animations": {
+        "idle": "animation.ants.cockroach.idle",
+        "walk": "animation.ants.cockroach.walk",
+        "look": "animation.ants.cockroach.look",
+        "bite": "animation.ants.cockroach.bite",
+        "scared": "animation.ants.cockroach.scared",
+        "moves": "controller.animation.ants.cockroach"
+      },
+      "render_controllers": [
+        "controller.render.ants.cockroach"
+      ]
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ants:ant",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "ant_ghost": "textures/ants/ant_ghost",
+        "ant_bulldog": "textures/ants/ant_bulldog",
+        "ant_green": "textures/ants/ant_green",
+        "ant_army": "textures/ants/ant_army",
+        "ant_weaver": "textures/ants/ant_weaver",
+        "ant_dinosaur": "textures/ants/ant_dinosaur",
+        "ant_trapjaw": "textures/ants/ant_trapjaw",
+        "ant_bullet": "textures/ants/ant_bullet",
+        "ant_carpenter": "textures/ants/ant_carpenter",
+        "ant_honeypot": "textures/ants/ant_honeypot"
+      },
+      "geometry": {
+        "ant_ghost": "geometry.ants.ghost",
+        "ant_bulldog": "geometry.ants.bulldog",
+        "ant_green": "geometry.ants.green",
+        "ant_army": "geometry.ants.army",
+        "ant_weaver": "geometry.ants.weaver",
+        "ant_dinosaur": "geometry.ants.dinosaur",
+        "ant_trapjaw": "geometry.ants.trapjaw",
+        "ant_bullet": "geometry.ants.bullet",
+        "ant_carpenter": "geometry.ants.carpenter",
+        "ant_honeypot": "geometry.ants.honeypot"
+      },
+      "animations": {
+        "ants_walk": "animation.ants.walk",
+        "ants_look": "animation.ants.look",
+        "ants_idle": "animation.ants.idle",
+        "ants_climb": "animation.ants.climb",
+        "ants_sneak": "animation.ants.sneak",
+        "ants_bite": "animation.ants.bite_mob",
+        "ants_root": "controller.animation.ants.body",
+        "ants_queen": "animation.ants.queen",
+        "ants_work": "animation.ants.work"
+      },
+      "scripts": {
+        "animate": [
+          "ants_root",
+          {
+            "ants_work": "q.property('ants:working')"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.ants.ant"
+      ],
+      "spawn_egg": {
+        "base_color": "#3f1c15",
+        "overlay_color": "#e3b440"
+      }
+    }
+  }
+}

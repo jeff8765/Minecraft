@@ -1,0 +1,53 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ocean:visitor",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "look0": "textures/ocean/entity/visitor_0",
+        "look1": "textures/ocean/entity/visitor_1",
+        "look2": "textures/ocean/entity/visitor_2",
+        "look3": "textures/ocean/entity/visitor_3",
+        "look4": "textures/ocean/entity/visitor_4",
+        "look5": "textures/ocean/entity/visitor_5",
+        "look6": "textures/ocean/entity/visitor_6",
+        "look7": "textures/ocean/entity/visitor_7",
+        "look8": "textures/ocean/entity/visitor_8",
+        "look9": "textures/ocean/entity/visitor_9",
+        "look10": "textures/ocean/entity/visitor_10",
+        "look11": "textures/ocean/entity/visitor_11"
+      },
+      "geometry": {
+        "default": "geometry.ocean.visitor"
+      },
+      "render_controllers": [
+        "controller.render.ocean.visitor"
+      ],
+      "animations": {
+        "grow": "animation.ocean.visitor.grow",
+        "propeller": "animation.ocean.visitor.propeller",
+        "stand": "animation.ocean.visitor.stand",
+        "walk": "animation.ocean.visitor.walk",
+        "happy": "animation.ocean.visitor.happy",
+        "look": "animation.ocean.visitor.look",
+        "point": "animation.ocean.visitor.point",
+        "climb": "animation.ocean.visitor.climb",
+        "slide": "animation.ocean.visitor.slide",
+        "moves": "controller.animation.ocean.visitor"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.size = (q.property('ocean:look') == 8 || q.property('ocean:look') == 10) ? 0.72 : 1.0;"
+        ],
+        "animate": [
+          "grow",
+          "propeller",
+          "moves"
+        ]
+      }
+    }
+  }
+}

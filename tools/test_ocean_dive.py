@@ -112,7 +112,8 @@ def run(s):
             for item in ["ocean:harpoon", "ocean:diving_helmet", "ocean:flippers", "ocean:wetsuit"]:
                 check(f"item {item} exists", s.js(f"new mc.ItemStack('{item}').typeId") == item)
             HP, DP = UP["harpoon"]["prices"][0], UP["dive"]["prices"][0]      # (prices come from the table: they change)
-            check("the Harpoon and Diving Gear upgrades have one level each", len(UP["harpoon"]["prices"]) == 1 and len(UP["dive"]["prices"]) == 1,
+            check("the Diving Gear upgrade has one level, the Harpoon three (Harpoon, Quick Harpoon, Master Harpoon: one for each row of HARPOON 'better')",
+                  len(UP["harpoon"]["prices"]) == len(DG.HARPOON["better"]) == 3 and len(UP["dive"]["prices"]) == 1,
                   (UP["harpoon"]["prices"], UP["dive"]["prices"]))
             say = dbg(s, "take harpoon")
             check("no harpoon before the upgrade", "upgrade" in (say or "") and not s.js("count(P.Tester, 'ocean:harpoon')"), say)
@@ -300,7 +301,7 @@ def run(s):
                 check(f"harpoon hit on {etype} -> a {key} in the Catch Book, the creature is gone", ok,
                       (gone, last, rec1["kinds"].get(key), rec1["caught"], s.dump()["dive"]["stats"], r["ok"], r["cd"], list(r["bolts"].values())[:1]))
                 check(f"... the {key} is in the bag", inbag >= 1, inbag)
-                if inbag:      # (83 kinds don't fit in one bag: each goes out again)
+                if inbag:      # (120 kinds don't fit in one bag: each goes out again)
                     s.cmd(f"clear Tester {item}")
                 if not rec0["kinds"].get(key):
                     bonus = CT.NEW_BONUS[BY_KEY[key]["rarity"]]
@@ -453,9 +454,9 @@ def run(s):
             s.wait(1)
             spots = {}
             for i, k in enumerate(DG.SWIMMERS):
-                # (78 of them, 11 to a row: all inside the 36 x 48 test sea, and within 48 blocks of the Tester -
-                #  further off the game takes them away)
-                sx, sz = round(ux - 2 + (i % 11) * 2.8, 1), uz - 18 + (i // 11) * 5
+                # (115 of them, 11 to a row, 11 rows: all inside the 36 x 48 test sea, and within 48 blocks of the
+                #  Tester - further off the game takes them away)
+                sx, sz = round(ux - 2 + (i % 11) * 2.8, 1), uz - 20 + (i // 11) * 4
                 spots[k] = s.js(f"spawnAt('ocean:{k}', {sx}, {floor + 4}, {sz})"), (sx, floor + 4, sz)
             s.wait(1)
             start = {k: s.js(f"v3(E('{eid}').location)") for k, (eid, _) in spots.items()}
@@ -573,8 +574,13 @@ def run(s):
             check("with mob spawning on, our sea creatures turn up by themselves in the (normal-ocean) test sea", sum(counts.values()) > 0, counts)
             check("... no more of a kind than its limit (dive_gen SWIMMERS 'most')",
                   all(n <= DG.SWIMMERS[k]["most"] for k, n in counts.items()), counts)
-            check("... only the ones that live in normal seas (no warm-water or cold-water ones here)",
-                  all(DG.lives_in(DG.SWIMMERS[k], "normal") for k in ever), sorted(ever))
+            ocean_only = [{"test": "has_biome_tag", "operator": "==", "value": "ocean"}]
+            rules = {k: json.loads((Path(__file__).resolve().parent.parent / "OceanAddon/behavior_pack/spawn_rules" / f"{k}.json").read_text())["minecraft:spawn_rules"]
+                     ["conditions"][0]["minecraft:biome_filter"] for k in DG.SWIMMERS}
+            check("... every kind may turn up in every kind of ocean - warm, cold, frozen (no warm-sea or cold-sea creatures any more)",
+                  all(f == ocean_only for f in rules.values()) and all(DG.lives_in(sw, sea) for sw in DG.SWIMMERS.values() for sea in DG.SEAS)
+                  and not [k for k, sw in DG.SWIMMERS.items() if {"warm", "cold"} & set(sw["lives"].split("+"))],
+                  [k for k, f in rules.items() if f != ocean_only])
             check("... every one the game put there is marked wild (the spawn rule's event reached it)", tame == 0, tame)
             check("... and by day none of the night creatures stayed", not [k for k in ever if "night" in DG.SWIMMERS[k]["lives"]],
                   [k for k in ever if "night" in DG.SWIMMERS[k]["lives"]])
@@ -582,14 +588,22 @@ def run(s):
             # (the game's own cod, salmon and squid seldom spawn in this flat test world: none in 90 s even with ours all
             # taken away every tick, 2026-12-04; another run had 4 squid - so their share is checked from the weights)
             print(f"    the game's cod/squid seen in the test sea: {vanilla_seen} (they seldom spawn in this flat world)")
-            game = {"normal": 75 + 26, "lukewarm": 75 + 26, "warm": 75 + 25 + 25, "cold": 75 + 26}   # cod + salmon; tropical fish + pufferfish
-            share = {}
+            # (ours are the same in every sea now; a frozen sea has the cold sea's cod and salmon)
+            game = {"normal": 75 + 26, "lukewarm": 75 + 26, "warm": 75 + 25 + 25, "cold": 75 + 26, "frozen": 75 + 26}   # cod + salmon; tropical fish + pufferfish
+            # (2026-12-18, 120 creatures: every kind needs a spawn weight of at least 1, so 115 swimmers can't have
+            # less than half of the game's PICKS any more. What counts is who stays in the water: most of the
+            # super-rare ones the game picks vanish at once (dive_gen KEEP) and give their place straight back. So:
+            # of the creatures that stay, ours are at most half; and of the picks, at most 6 in 10.)
+            share, picks = {}, {}
             for sea in game:
                 for deep in (False, True):
-                    ours = sum(sw["weight"] for sw in DG.SWIMMERS.values() if DG.lives_in(sw, sea, deep))
-                    share[f"{sea}{' deep' if deep else ''}"] = round(ours / (ours + game[sea]), 2)
-            check("our sea creatures get at most half of the spawns in any sea (the game's fish keep the rest)",
+                    mine = [sw for sw in DG.SWIMMERS.values() if DG.lives_in(sw, sea, deep)]
+                    ours, raw = sum(DG.kept_weight(sw) for sw in mine), sum(sw["weight"] for sw in mine)
+                    share[f"{sea}{' deep' if deep else ''}"] = round(ours / (ours + game[sea]), 3)
+                    picks[f"{sea}{' deep' if deep else ''}"] = round(raw / (raw + game[sea]), 3)
+            check("of the sea creatures that stay in the water, ours are at most half in any sea (the game's fish keep the rest)",
                   max(share.values()) <= 0.5, share)
+            check("...and the game picks ours at most 6 times in 10", max(picks.values()) <= 0.6, picks)
             s.cmd("kill @e[family=ocean_swimmer]")
         bad = [line for line in s.ocean_errors() if any(w in line.lower() for w in ("spawn", "entity", "ocean:", "dive", "harpoon", "scripting", "json"))]
         check("no content-log errors (entities, spawn rules, scripts)", not bad, "\n".join(bad[:12]))
@@ -597,9 +611,11 @@ def run(s):
         # ------------------------------------------------------------ 8 catch rates
         if 8 in PARTS:
             print("---- 8 catch rates", flush=True)
+            # ("warm" / "cold" change nothing any more - every sea has every creature: those places must give the
+            # same shares as the plain ones)
             places = [("rod", "sea"), ("rod", "sea,warm"), ("rod", "sea,deep"), ("rod", "sea,deep,boat"), ("rod", "sea,deep,night"),
-                      ("rod", "sea,deep,night,boat"), ("rod", "sea,warm,deep,boat"), ("net", "sea"), ("net", "sea,warm"),
-                      ("trap", "sea"), ("trap", "sea,warm"), ("trap", "sea,warm,deep"), ("net", "sea,cold")]
+                      ("rod", "sea,deep,night,boat"), ("rod", "sea,cold,deep,boat"), ("net", "sea"), ("net", "sea,warm"),
+                      ("trap", "sea"), ("trap", "sea,cold"), ("trap", "sea,deep"), ("net", "sea,cold")]
             n = 20000
             seen = {}
             for tool, force in places:
@@ -608,7 +624,7 @@ def run(s):
                 dbg(s, "force " + ",".join(w if w in where else f"{w}=false" for w in ("sea", "deep", "warm", "cold", "night", "boat")))
                 got = script(s, "ocean:debug", f"roll {tool} {n} Tester")["counts"]
                 seen[(tool, force)] = got
-                want = CT.chances(tool, where)
+                want = CT.chances(tool, where - {"warm", "cold"})
                 worst = max(abs(got.get(k, 0) / n - p) - 4 * math.sqrt(p * (1 - p) / n) for k, p in want.items())
                 shown = {k: f"{got.get(k, 0) / n * 100:.1f}% (want {want[k] * 100:.1f}%)" for k in want
                          if k in DG.SWIMMERS or k in ("pistol_shrimp", "pearl_clam", "nautilus")}
@@ -617,13 +633,13 @@ def run(s):
             dbg(s, "force off")
             # the newer creatures turn up where they live, and not elsewhere
             g = lambda tool, force, key: seen[(tool, force)].get(key, 0)
-            check("Bumblebee Goby: rod and net in warm seas, not in ordinary seas",
-                  g("rod", "sea,warm", "bumblebee_goby") and g("net", "sea,warm", "bumblebee_goby") and not g("rod", "sea", "bumblebee_goby")
-                  and not g("net", "sea", "bumblebee_goby"))
-            check("Pistol Shrimp: net and trap in warm seas only",
-                  g("net", "sea,warm", "pistol_shrimp") and g("trap", "sea,warm", "pistol_shrimp") and not g("trap", "sea", "pistol_shrimp"))
-            check("Whale Shark: rod from a boat in warm deep seas only",
-                  g("rod", "sea,warm,deep,boat", "whale_shark") and not g("rod", "sea,deep,boat", "whale_shark"))
+            check("Bumblebee Goby: rod and net in any sea (once warm seas only)",
+                  g("rod", "sea,warm", "bumblebee_goby") and g("net", "sea,warm", "bumblebee_goby") and g("rod", "sea", "bumblebee_goby")
+                  and g("net", "sea,cold", "bumblebee_goby"))
+            check("Pistol Shrimp: net and trap in any sea",
+                  g("net", "sea", "pistol_shrimp") and g("trap", "sea", "pistol_shrimp") and g("trap", "sea,cold", "pistol_shrimp"))
+            check("Whale Shark: rod from a boat in any deep sea (a cold one too), not from the shore",
+                  g("rod", "sea,cold,deep,boat", "whale_shark") and g("rod", "sea,deep,boat", "whale_shark") and not g("rod", "sea,deep", "whale_shark"))
             check("Anglerfish only deep at night; Giant Squid only deep at night from a boat",
                   g("rod", "sea,deep,night", "anglerfish") and not g("rod", "sea,deep", "anglerfish")
                   and g("rod", "sea,deep,night,boat", "giant_squid") and not g("rod", "sea,deep,night", "giant_squid"))
@@ -634,19 +650,27 @@ def run(s):
                   boosts == {"octopus": 4, "anglerfish": 4, "giant_squid": 4, "lobster": 2, "whale_shark": 2,
                              "cuttlefish": 3, "whitetip_reef_shark": 3}, boosts)
             # batch 3 (2026-12-06): the new swimmers and a few of the new rows turn up where they live
-            check("Whitetip Reef Shark and Clownfish: rod in warm seas only (and the clownfish in the net)",
-                  g("rod", "sea,warm", "whitetip_reef_shark") and g("rod", "sea,warm", "clownfish") and g("net", "sea,warm", "clownfish")
-                  and not g("rod", "sea", "whitetip_reef_shark") and not g("rod", "sea", "clownfish"))
+            check("Whitetip Reef Shark and Clownfish: rod in any sea (and the clownfish in the net)",
+                  g("rod", "sea,warm", "whitetip_reef_shark") and g("rod", "sea", "clownfish") and g("net", "sea,cold", "clownfish")
+                  and g("rod", "sea", "whitetip_reef_shark"))
             check("Cuttlefish: rod in any sea", g("rod", "sea", "cuttlefish") and g("rod", "sea,deep", "cuttlefish"))
-            check("Nautilus: crab traps in warm deep seas only", g("trap", "sea,warm,deep", "nautilus") and not g("trap", "sea,warm", "nautilus"))
+            check("Nautilus: crab traps in deep seas only", g("trap", "sea,deep", "nautilus") and not g("trap", "sea", "nautilus"))
             check("Clam with a Pearl: net and traps", g("net", "sea", "pearl_clam") and g("trap", "sea", "pearl_clam"))
-            check("Lion's Mane and Herring: the net in cold seas only", g("net", "sea,cold", "lions_mane") and g("net", "sea,cold", "herring")
-                  and not g("net", "sea", "lions_mane"))
+            check("Lion's Mane and Herring: the net in any sea (once cold seas only)", g("net", "sea,cold", "lions_mane") and g("net", "sea,warm", "herring")
+                  and g("net", "sea", "lions_mane"))
             # (the rate checks above include the boosts: catches.chances uses them)
 
         # ------------------------------------------------------------ 9 sea friends
         if 9 in PARTS:
             print("---- 9 sea friends", flush=True)
+            # (2026-12-17: seals, sea lions and dugongs live by every kind of sea, like the seagulls always did)
+            rules = {k: json.dumps(json.loads((Path(__file__).resolve().parent.parent / "OceanAddon/behavior_pack/spawn_rules" / f"{k}.json")
+                                              .read_text(encoding="utf-8"))["minecraft:spawn_rules"]["conditions"][0]["minecraft:biome_filter"])
+                     for k in FG.FRIENDS}
+            check("no sea friend's spawn rule asks for a warm, cold or frozen sea (or keeps out of one)",
+                  not [k for k, r in rules.items() if any(w in r for w in ("warm", "cold", "frozen"))] and all('"ocean"' in r for r in rules.values()), rules)
+            check("...and the Catch Book has words for where each one lives", {f["lives"] for f in FG.FRIENDS.values()} == {"shore", "shallow", "coast"},
+                  {k: f["lives"] for k, f in FG.FRIENDS.items()})
             s.cmd("gamemode survival Tester")
             s.js("clearInv(P.Tester)")
             put(s, "Tester", x - 3.5, y, z + 0.5, yaw=90)

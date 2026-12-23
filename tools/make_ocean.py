@@ -31,6 +31,8 @@ FEATURES += ["aquarium_gen"]   # the Aquarium: tanks of your catches, visitors w
 FEATURES += ["rides_gen"]   # kids' rides at the Aquarium (tools/ocean/rides_gen.py)
 FEATURES += ["buildings_gen"]   # upgrades of the cabin, the Lighthouse and the Fish Restaurant
 FEATURES += ["boss_gen"]   # boss battles: Big Pinch the giant crab, Old Gnasher the giant shark, the Kraken
+FEATURES += ["cafe_gen"]   # the Aquarium Café: treats for visitors, open only while a hired worker works there
+FEATURES += ["waterpark_gen"]   # the Water Park: a Ferris wheel with sprinklers, a Dolphin Lagoon, guests who pay
 
 
 def manifests(pack):

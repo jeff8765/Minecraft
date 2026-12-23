@@ -135,7 +135,7 @@ export function placeWild(block, crop, stage) {
 
 /** A plant nobody wrote down (placed by a command, or its record got lost): it starts from the look it has now. */
 function adopt(block, crop) {
-  const rec = { t: 0, speed: speedAt(crop, block.dimension, block.location) };
+  const rec = { t: 0, speed: 1 };
   rec.t = clockNow() - STAGES[stateOf(block)] * secsToRipe(crop, rec);
   setRec(block.location, rec);
   return rec;
@@ -241,35 +241,25 @@ function seaNextTo(dim, at) {
   return false;
 }
 
-/** How fast a plant grows at a spot: faster in the kind of sea it likes. */
-function speedAt(crop, dim, at) {
-  if (!crop.likes) return 1;
-  const ctx = contextAt(dim, { x: at.x + 0.5, y: at.y + 0.5, z: at.z + 0.5 });
-  return ctx[crop.likes] ? FARM.likes : 1;
-}
+// (Every sea plant grows in every kind of sea, and as fast in one as in another. Until 2026-12-17 a few "liked" a
+// warm or a cold sea and grew faster there: a plant's saved record still has that `speed`, 1 for every new plant.)
 
-/** Where a plant grows, in words ("in any sea", "in cold seas" ...). */
+/** Where a plant grows, in words ("in any sea", "with at least 6 blocks of water above it" ...). */
 export function whereWords(crop) {
   if (crop.vanilla) return "it grows by itself under water, as tall as the sea is deep";
   const w = crop.where;
   if (w.includes("shore")) return "on the beach, right next to the sea water";
   const parts = ["under water on the sea floor"];
-  if (w.includes("cold")) parts.push("in a cold or frozen sea");
-  else if (w.includes("warm")) parts.push("in a warm sea");
-  else parts.push("in any sea");
+  parts.push("in any sea");
   if (w.includes("deep")) parts.push(`with at least ${FARM.deep} blocks of water above it`);
   if (w.includes("tall")) parts.push(`where the water is at least ${FARM.tall} blocks deep`);
-  let text = parts.join(", ");
-  if (crop.likes) text += ` (it grows faster in ${crop.likes} seas)`;
-  return text;
+  return parts.join(", ");
 }
 
-/** A few words for a button: "any sea", "cold seas only"... */
+/** A few words for a button: "any sea", "deep water (6+ blocks)"... */
 function shortWhere(crop) {
   const w = crop.where;
   if (w.includes("shore")) return "on the beach, by the sea";
-  if (w.includes("cold")) return "cold seas only";
-  if (w.includes("warm")) return "warm seas only";
   if (w.includes("deep")) return `deep water (${FARM.deep}+ blocks)`;
   if (w.includes("tall")) return `any sea, ${FARM.tall}+ blocks deep`;
   return "any sea";
@@ -295,8 +285,6 @@ export function checkSpot(crop, dim, at) {
   }
   const ctx = contextAt(dim, { x: at.x + 0.5, y: at.y + 0.5, z: at.z + 0.5 });
   if (!ctx.sea) return no(`§7${name} needs salty sea water. Rivers, lakes and ponds won't do - plant it in the sea!`);
-  if (crop.where.includes("cold") && !ctx.cold) return no(`§7${name} only grows in cold seas. Try a cold or frozen ocean!`);
-  if (crop.where.includes("warm") && !ctx.warm) return no(`§7${name} only grows in warm seas. Try a warm ocean!`);
   const deep = waterAbove(dim, at);
   if (crop.where.includes("deep") && deep < FARM.deep)
     return no(`§7${name} grows in deep water: plant it where there are at least ${FARM.deep} blocks of water above it (here: ${deep}).`);
@@ -306,7 +294,7 @@ export function checkSpot(crop, dim, at) {
   if (!allowed) return no("§7Buy the Sea Garden upgrade at the Shack Desk to plant sea plants.");
   if (plantsPlaced() >= allowed)
     return no(`§7Your Sea Garden is full: ${allowed} plants. Break one to move it${gardenLevel() < GARDEN.length - 1 ? ", or buy a bigger Sea Garden at the Shack Desk" : ""}.`);
-  return { ok: true, speed: speedAt(crop, dim, at) };
+  return { ok: true, speed: 1 };
 }
 
 // ------------------------------------------------------------------------------- planting, picking, breaking
@@ -346,7 +334,7 @@ export function plant(player, crop, at) {
   sound(dim, wet ? "bucket.empty_water" : "dig.grass", c, { volume: 0.6, pitch: 1.3 });
   particle(dim, "minecraft:villager_happy", c);
   const rec = getRec(at);
-  actionBar(player, `§aPlanted ${crop.name}!§r It will be ripe in ${timeLeft(crop, rec)}.${ok.speed > 1 ? " §b(It loves this sea: it grows faster here!)" : ""}`);
+  actionBar(player, `§aPlanted ${crop.name}!§r It will be ripe in ${timeLeft(crop, rec)}.`);
   return note("planted", { key: crop.key, at, speed: ok.speed });
 }
 

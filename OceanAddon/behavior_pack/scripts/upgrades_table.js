@@ -5,10 +5,14 @@ export const UPGRADES = [
   "name": "Fishing Net",
   "icon": "textures/ocean/items/fishing_net",
   "prices": [
-   40
+   40,
+   250,
+   700
   ],
   "says": [
-   "The Tool Stand gets a Fishing Net. Throw it into the sea to scoop up shrimp, starfish, seahorses and more!"
+   "The Tool Stand gets a Fishing Net. Throw it into the sea to scoop up shrimp, starfish, seahorses and more!",
+   "A Big Net: you can throw it half as far again, it comes up empty much less often, and it is ready to throw again sooner.",
+   "A Giant Net: it reaches twice as far as the first net, hardly ever comes up empty, is ready again in no time - and now and then it scoops up TWO creatures at once!"
   ]
  },
  {
@@ -24,6 +28,21 @@ export const UPGRADES = [
    "Rods from the Tool Stand get Lure I and Luck of the Sea I: faster bites, rarer fish.",
    "Lure II and Luck of the Sea II.",
    "Lure III and Luck of the Sea III: the best rod there is!"
+  ]
+ },
+ {
+  "key": "hooks",
+  "name": "Double Hooks",
+  "icon": "textures/ocean/items/up_hooks",
+  "prices": [
+   200,
+   600,
+   1500
+  ],
+  "says": [
+   "Two hooks on every fishing line: now and then (1 time in 5) you reel in TWO catches at once!",
+   "Sharper hooks: two at once about 1 time in 3.",
+   "The best hooks there are: two at once every other time you reel in!"
   ]
  },
  {
@@ -46,10 +65,14 @@ export const UPGRADES = [
   "name": "Harpoon",
   "icon": "textures/ocean/items/harpoon",
   "prices": [
-   120
+   120,
+   450,
+   1200
   ],
   "says": [
-   "The Tool Stand gets a Harpoon. Use it to shoot - even underwater! A tuna, shark or sardine school you hit is your catch."
+   "The Tool Stand gets a Harpoon. Use it to shoot - even underwater! A tuna, shark or sardine school you hit is your catch.",
+   "A Quick Harpoon: it is ready to shoot again sooner, the bolt flies faster, and a near miss counts - little fish are easier to hit.",
+   "A Master Harpoon: the quickest to shoot again, the fastest bolt, and it catches a creature the bolt only just brushes past."
   ]
  },
  {
@@ -64,6 +87,21 @@ export const UPGRADES = [
   ]
  },
  {
+  "key": "chum",
+  "name": "Chum Bucket",
+  "icon": "textures/ocean/items/up_chum",
+  "prices": [
+   300,
+   800,
+   2000
+  ],
+  "says": [
+   "Fish snacks for the sea! Every few minutes while you are by the sea or out on it, a RARE creature (Rare or better) swims up close to you - follow the sparkles and catch it with the harpoon, or just watch it.",
+   "Tastier snacks: a rare creature comes to see you much more often.",
+   "The tastiest snacks on the coast: a rare creature swims up about every minute and a half!"
+  ]
+ },
+ {
   "key": "crew_boat",
   "name": "Crew Boat",
   "icon": "textures/ocean/items/crew_boat",
@@ -72,6 +110,21 @@ export const UPGRADES = [
   ],
   "says": [
    "A blue rowing boat for your workers, tied up by the end of the dock. Tap a worker and send them out to sea in it: out there they catch the big ones that never come near the dock!"
+  ]
+ },
+ {
+  "key": "training",
+  "name": "Crew Training",
+  "icon": "textures/ocean/items/up_training",
+  "prices": [
+   200,
+   600,
+   1500
+  ],
+  "says": [
+   "Fishing lessons for your workers: every worker catches a quarter faster.",
+   "More lessons: every worker catches half as fast again.",
+   "Master fishers! Every worker catches three quarters faster than an untrained one."
   ]
  },
  {
@@ -120,6 +173,21 @@ export const UPGRADES = [
   ]
  },
  {
+  "key": "magnet",
+  "name": "Treasure Magnet",
+  "icon": "textures/ocean/items/up_magnet",
+  "prices": [
+   250,
+   700,
+   1800
+  ],
+  "says": [
+   "A strong magnet on your line, your net, your traps and your harpoon: now and then a catch comes up with TREASURE - an old coin, a message in a bottle, a lost coin purse, even a pirate's chest. The Sand Dollars go straight into the shack's money jar!",
+   "A stronger magnet: treasure comes up more often.",
+   "The strongest magnet: treasure with about every seventh catch!"
+  ]
+ },
+ {
   "key": "market",
   "name": "Market Stall",
   "icon": "textures/items/emerald",
@@ -153,8 +221,24 @@ export const UPGRADES = [
   "says": [
    "An aquarium next to the shack, with three big glass tanks and a slide for kids! Put the fish and sea creatures you catch in the tanks, and visitors come to look - the more they like it, the more they pay."
   ]
+ },
+ {
+  "key": "waterpark",
+  "name": "Water Park",
+  "icon": "textures/ocean/items/up_waterpark",
+  "prices": [
+   4000
+  ],
+  "says": [
+   "A water park on stilts off the end of the dock: a Ferris wheel with a sprinkler over every seat, and a Dolphin Lagoon where you can ride friendly dolphins. Guests come and pay - and the Water Park Desk has upgrades of its own."
+  ]
  }
 ];
 export const HIRE = {"price": 50, "more_each": 25, "kit": 30, "most": 6};
 export const MARKET = [1.0, 1.25, 1.5];
+// the upgrades of 2026-12-14 (scripts/perks.js, chum.js, workers.js): one number per level, level 0 first
+export const HOOKS = [0, 0.2, 0.35, 0.5];
+export const TRAINING = [1.0, 1.25, 1.5, 1.75];
+export const MAGNET = {"chance": [0, 0.06, 0.1, 0.15], "finds": [{"name": "an old coin", "weight": 50, "pay": [5, 10]}, {"name": "a message in a bottle", "weight": 30, "pay": [12, 25]}, {"name": "a lost coin purse", "weight": 15, "pay": [30, 60]}, {"name": "a pirate's treasure chest", "weight": 4, "pay": [150, 300], "big": true}]};
+export const CHUM = {"every": [0, 240, 150, 90], "rarity": 3, "near": [7, 13], "under": [1, 4], "most": 3, "sparkle": 30, "floor": 16, "retry": 10, "shack": 2};
 export const UPGRADE = Object.fromEntries(UPGRADES.map((u) => [u.key, u]));

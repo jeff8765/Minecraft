@@ -1,0 +1,28 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ocean:park_bucket",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/ocean/entity/park_bucket"
+      },
+      "geometry": {
+        "default": "geometry.ocean.park_bucket"
+      },
+      "render_controllers": [
+        "controller.render.ocean.park_plain"
+      ],
+      "animations": {
+        "tip": "animation.ocean.park_bucket.tip"
+      },
+      "scripts": {
+        "animate": [
+          "tip"
+        ]
+      }
+    }
+  }
+}

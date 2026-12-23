@@ -1,0 +1,28 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ocean:park_gondola",
+      "materials": {
+        "default": "entity_alphatest",
+        "glow": "entity_emissive_alpha"
+      },
+      "textures": {
+        "c0": "textures/ocean/entity/park_gondola_0",
+        "c1": "textures/ocean/entity/park_gondola_1",
+        "c2": "textures/ocean/entity/park_gondola_2",
+        "c3": "textures/ocean/entity/park_gondola_3",
+        "c4": "textures/ocean/entity/park_gondola_4",
+        "c5": "textures/ocean/entity/park_gondola_5",
+        "c6": "textures/ocean/entity/park_gondola_6",
+        "c7": "textures/ocean/entity/park_gondola_7"
+      },
+      "geometry": {
+        "default": "geometry.ocean.park_gondola"
+      },
+      "render_controllers": [
+        "controller.render.ocean.park_gondola"
+      ]
+    }
+  }
+}

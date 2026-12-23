@@ -69,7 +69,8 @@ SAYS = [
     "Shh... don't scare the fish!", "Best job in the world, this.", "One more cast, then a sandwich.",
     "I caught one THIS big yesterday!", "Watch out for the seagulls, they steal bait!", "What a lovely day for fishing!",
 ]
-MODES = {"walk": 0, "fish": 1, "reel": 2, "follow": 3, "stroll": 4}   # ocean:mode (the script sets it)
+MODES = {"walk": 0, "fish": 1, "reel": 2, "follow": 3, "stroll": 4,   # ocean:mode (the script sets it)
+         "serve": 5}                                               # (at the Aquarium Café's counter: cafe.js)
 
 # ---------------------------------------------------------------- tools: what a worker fishes with
 # ocean:tool on the worker (the script sets it). how: the "how" in catches.py their catch is rolled from.
@@ -158,6 +159,8 @@ def worker_bones():
     _bone(b, "hat_straw", "head", (0, 31, 0), cubes=[_cube((-7, 31, -7), (14, 0.75, 14), "straw"),
                                                     _cube((-4.3, 31.5, -4.3), (8.6, 3, 8.6), "straw"),
                                                     _cube((-4.4, 31.7, -4.4), (8.8, 1, 8.8), "ribbon")])
+    # an apron (only while serving at the Aquarium Café's counter)
+    _bone(b, "apron", "body", (0, 12, 0), cubes=[_cube((-3.5, 7.5, -2.7), (7, 13.5, 0.6), "apron")])
     # arms (3 pixels thin) and legs
     _bone(b, "arm_r", "body", ARM_PIVOT_R, cubes=[_cube((-7, 12, -1.5), (3, 12, 3), "arm")])
     _bone(b, "arm_l", "body", (5, 22, 0), cubes=[_cube((4, 12, -1.5), (3, 12, 3), "arm")])
@@ -464,6 +467,10 @@ def look_colour(look):
         if part == "ribbon":
             return lit(hexc("2b4f9e"), face, x, y, z, 9, 4)
         # the rod and what hangs from it
+        if part == "apron":
+            if face == "front" and (9 <= y <= 12 and ax < 2 or y > 19.5 or ax > 2.9):
+                return lit(hexc("f49ac1"), face, x, y, z, 5, 4)             # pink edges and a pocket
+            return lit(WHITE, face, x, y, z, 5, 4)
         if part == "rod":
             k = hexc("8a5a2b")
             if int(math.floor(-z)) % 5 == 0:
@@ -544,7 +551,9 @@ def render_controller():
     show = [
         {"*": True},
         {"hat_souwester": _looks_with(lambda lk: lk["hat"] == "souwester")},
+        {"souwester_flap": _looks_with(lambda lk: lk["hat"] == "souwester")},     # (not hidden with its hat)
         {"hat_captain": _looks_with(lambda lk: lk["hat"] == "captain")},
+        {"cap_visor": _looks_with(lambda lk: lk["hat"] == "captain")},
         {"hat_beanie": _looks_with(lambda lk: lk["hat"] == "beanie")},
         {"hat_sailor": _looks_with(lambda lk: lk["hat"] == "sailor")},
         {"hat_straw": _looks_with(lambda lk: lk["hat"] == "straw")},
@@ -555,20 +564,22 @@ def render_controller():
     tool = "q.property('ocean:tool')"
     rod, spear, trap = (f"{tool} == {TOOL_ID[k]}" for k in ("rod", "harpoon", "trap"))
     fishing, reeling = f"{mode} == {MODES['fish']}", f"{mode} == {MODES['reel']}"
+    serving = f"{mode} == {MODES['serve']}"                     # (no rod or harpoon at the café's counter)
     show += [
         # the rod and what hangs from it
-        {"rod": rod},
+        {"rod": f"{rod} && !({serving})"},
         {"line": f"{rod} && {fishing}"},
         {"bobber": f"{rod} && {fishing}"},
         {"fish": f"{rod} && {reeling}"},
         # the harpoon, and the fish on its point after a hit
-        {"harpoon": spear},
+        {"harpoon": f"{spear} && !({serving})"},
         {"speared": f"{spear} && {reeling}"},
         # the crab trap: the rope and float while it is down, the trap itself when it is pulled up; carried otherwise
         {"rope": f"{trap} && ({fishing} || {reeling})"},
         {"buoy": f"{trap} && {fishing}"},
         {"pot": f"{trap} && {reeling}"},
-        {"pot_carry": f"{trap} && !({fishing}) && !({reeling})"},
+        {"pot_carry": f"{trap} && !({fishing}) && !({reeling}) && !({serving})"},
+        {"apron": serving},
     ]
     return {"format_version": "1.8.0", "render_controllers": {"controller.render.ocean.worker": {
         "arrays": {"textures": {"Array.skins": [f"Texture.look{i}" for i in range(len(LOOKS))]}},
@@ -680,6 +691,12 @@ def animations():
             "head": {"rotation": [16, 0, 0]},
             "pot": {"position": _keys(reel_len, {0: [0, BOBBER_Y - POT_Y - 4, 0], 0.7: [0, 0, 0], 1: [0, 0, 0]}),
                     "rotation": [0, "math.sin(q.life_time * 500) * 6", 0]}}},
+        # serving at the café's counter: both hands forward on it, swaying a little, a small bounce
+        a + "serve": {"loop": True, "bones": {
+            "arm_r": {"rotation": ["-42 + math.sin(q.life_time * 160) * 6", 8, 0]},
+            "arm_l": {"rotation": ["-42 - math.sin(q.life_time * 160) * 6", -8, 0]},
+            "body": {"rotation": [f"{breathe} * 0.4", 0, 0]},
+            "worker": {"position": [0, "math.abs(math.sin(q.life_time * 90)) * 0.3", 0]}}},
         # sitting (in the Old Boat): legs forward, the whole worker lower so it sits on the bench
         a + "sit": {"loop": True, "bones": {
             "leg_r": {"rotation": [-85, 10, 0]}, "leg_l": {"rotation": [-85, -10, 0]},
@@ -693,7 +710,7 @@ def animation_controllers():
     rod, spear, trap = (f"q.property('ocean:tool') == {TOOL_ID[k]}" for k in ("rod", "harpoon", "trap"))
     to = lambda state, cond: {state: cond}
     trans = [to("fish", f"{m} == {MODES['fish']}"), to("reel", f"{m} == {MODES['reel']}"),
-             to("stroll", f"{m} == {MODES['stroll']}"), to("stand", f"{m} == {MODES['walk']} || {m} == {MODES['follow']}")]
+             to("stroll", f"{m} == {MODES['stroll']}"), to("serve", f"{m} == {MODES['serve']}"), to("stand", f"{m} == {MODES['walk']} || {m} == {MODES['follow']}")]
 
     def state(anims, me):
         return {"animations": anims, "transitions": [t for t in trans if list(t)[0] != me], "blend_transition": 0.2}
@@ -703,6 +720,7 @@ def animation_controllers():
             "stroll": state(["stroll"], "stroll"),
             "fish": state([{"fish": rod}, {"fish_harpoon": spear}, {"fish_trap": trap}], "fish"),
             "reel": state([{"reel": rod}, {"reel_harpoon": spear}, {"reel_trap": trap}], "reel"),
+            "serve": state(["serve"], "serve"),
         }}}}
 
 
@@ -718,7 +736,7 @@ def client_entity():
         "animations": {"look": a + "look", "idle": a + "idle", "walk_legs": a + "walk_legs", "stroll": a + "stroll",
                        "fish": a + "fish", "reel": a + "reel", "sit": a + "sit",
                        "fish_harpoon": a + "fish_harpoon", "reel_harpoon": a + "reel_harpoon",
-                       "fish_trap": a + "fish_trap", "reel_trap": a + "reel_trap",
+                       "fish_trap": a + "fish_trap", "reel_trap": a + "reel_trap", "serve": a + "serve",
                        "moves": "controller.animation.ocean.worker"},
         "scripts": {"animate": ["look", "moves", {"sit": "q.is_riding"}]}}}}
 

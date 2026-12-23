@@ -502,9 +502,9 @@ export function rareGuide(player, ctx) {
       const how = r.how.filter((h) => h !== "harpoon").map((h) => HOW_WORDS[h]).join(" or ");
       const spots = r.where.filter((w) => w !== "sea" || r.where.length === 1);
       const where = spots.length ? spots.map((w) => WHERE_WORDS[w]).join(", ") : "anywhere";
-      const away = (r.where.includes("warm") && !ctx.warm) || (r.where.includes("cold") && !ctx.cold);
+      // (every kind of sea has every creature: there is no "not your sea" any more)
       const tier = `${RARITY[r.rarity].colour}${RARITY[r.rarity].name}§r`;
-      return { key: r.key, text: `${tier} ${hidden ? "§5???§r" : nameOf(r)}: ${how} - ${where}${away ? " §7(not your sea: go and find one!)§r" : ""}${mine[r.key] ? " §a- caught!§r" : ""}`, away, hidden };
+      return { key: r.key, text: `${tier} ${hidden ? "§5???§r" : nameOf(r)}: ${how} - ${where}${mine[r.key] ? " §a- caught!§r" : ""}`, hidden };
     });
 }
 
@@ -533,7 +533,7 @@ async function telescopeMenu(player) {
   const guide = rareGuide(player, c);
   const f2 = new ActionFormData()
     .title("Super-rare creatures")
-    .body(["Each one lives in one special place. Go there, and be patient!", "", ...guide.map((g) => g.text)].join("\n"));
+    .body(["Every one of them lives in your own sea - each hides somewhere special. Fish there, and be patient!", "", ...guide.map((g) => g.text)].join("\n"));
   f2.button("Back");
   f2.button("Close");
   const r2 = await showForm(player, f2);
@@ -543,7 +543,7 @@ async function telescopeMenu(player) {
 // ------------------------------------------------------------------------------- Fog Horn
 let lastHorn = -1e9;
 let hornLog = null;
-/** Does a sea creature live in this sea? (dive_gen lives: "sea", "warm", "cold", "deep", "night" joined by +) */
+/** Does a sea creature turn up here right now? (dive_gen lives: "sea", "deep", "night" joined by +) */
 const livesHere = (sw, ctx) => ctx.sea && sw.lives.split("+").every((w) => w === "sea" || !!ctx[w]);
 /** Blow the horn: a shoal of creatures that live here swims up past the dock's end. -> what came */
 export function blowHorn(player) {
@@ -737,7 +737,7 @@ addDebugCommand("buildings", (player, words) => {
   }
   if (what === "telescope") {
     const rep = telescopeReport();
-    return reply({ ...rep, guide: rareGuide(player, rep.ctx).map((g) => ({ key: g.key, away: g.away, hidden: g.hidden })) });
+    return reply({ ...rep, guide: rareGuide(player, rep.ctx).map((g) => ({ key: g.key, hidden: g.hidden })) });
   }
   if (what === "rest") {
     if (a === "on") Object.assign(D().rest, { on: true, seenDay: true });

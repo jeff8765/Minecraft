@@ -1,0 +1,61 @@
+{
+  "format_version": "1.10.0",
+  "particle_effect": {
+    "description": {
+      "identifier": "ocean:park_spray",
+      "basic_render_parameters": {
+        "material": "particles_alpha",
+        "texture": "textures/ocean/particle/park_drop"
+      }
+    },
+    "components": {
+      "minecraft:emitter_rate_instant": {
+        "num_particles": 26
+      },
+      "minecraft:emitter_lifetime_once": {
+        "active_time": 0.1
+      },
+      "minecraft:emitter_shape_disc": {
+        "radius": 0.15,
+        "plane_normal": "y",
+        "direction": [
+          "math.random(-0.35, 0.35)",
+          -1,
+          "math.random(-0.35, 0.35)"
+        ]
+      },
+      "minecraft:particle_initial_speed": "math.random(1.5, 3.5)",
+      "minecraft:particle_motion_dynamic": {
+        "linear_acceleration": [
+          0,
+          -14,
+          0
+        ],
+        "linear_drag_coefficient": 0.5
+      },
+      "minecraft:particle_lifetime_expression": {
+        "max_lifetime": "math.random(0.5, 0.8)"
+      },
+      "minecraft:particle_appearance_billboard": {
+        "size": [
+          "0.09 * (0.7 + v.particle_random_1 * 0.6)",
+          "0.09 * (0.7 + v.particle_random_1 * 0.6)"
+        ],
+        "facing_camera_mode": "lookat_xyz",
+        "uv": {
+          "texture_width": 8,
+          "texture_height": 8,
+          "uv": [
+            0,
+            0
+          ],
+          "uv_size": [
+            8,
+            8
+          ]
+        }
+      },
+      "minecraft:particle_appearance_lighting": {}
+    }
+  }
+}

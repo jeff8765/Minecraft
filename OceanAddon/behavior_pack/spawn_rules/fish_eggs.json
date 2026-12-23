@@ -14,7 +14,7 @@
           "max": 32
         },
         "minecraft:weight": {
-          "default": 2
+          "default": 1
         },
         "minecraft:density_limit": {
           "surface": 4,
@@ -31,11 +31,6 @@
             "test": "has_biome_tag",
             "operator": "==",
             "value": "ocean"
-          },
-          {
-            "test": "has_biome_tag",
-            "operator": "!=",
-            "value": "frozen"
           }
         ]
       }

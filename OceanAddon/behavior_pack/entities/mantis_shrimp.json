@@ -1,0 +1,197 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "ocean:mantis_shrimp",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "properties": {
+        "ocean:scared": {
+          "type": "bool",
+          "default": false,
+          "client_sync": false
+        },
+        "ocean:wild": {
+          "type": "bool",
+          "default": false,
+          "client_sync": false
+        },
+        "ocean:maybe": {
+          "type": "bool",
+          "default": false,
+          "client_sync": false
+        }
+      }
+    },
+    "component_groups": {
+      "ocean:gone": {
+        "minecraft:instant_despawn": {}
+      },
+      "ocean:scared": {
+        "minecraft:behavior.avoid_mob_type": {
+          "priority": 1,
+          "entity_types": [
+            {
+              "filters": {
+                "test": "is_family",
+                "subject": "other",
+                "value": "player"
+              },
+              "max_dist": 12,
+              "walk_speed_multiplier": 1.6,
+              "sprint_speed_multiplier": 2.0
+            }
+          ]
+        },
+        "minecraft:timer": {
+          "time": 5,
+          "looping": false,
+          "time_down_event": {
+            "event": "ocean:calm"
+          }
+        }
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "ocean_swimmer",
+          "ocean_mantis_shrimp",
+          "ocean_fish",
+          "mob"
+        ]
+      },
+      "minecraft:collision_box": {
+        "width": 0.5,
+        "height": 0.35
+      },
+      "minecraft:health": {
+        "value": 10,
+        "max": 10
+      },
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "cause": "void",
+            "deals_damage": "yes"
+          },
+          {
+            "cause": "all",
+            "deals_damage": "no",
+            "on_damage": {
+              "event": "ocean:scared",
+              "target": "self"
+            }
+          }
+        ]
+      },
+      "minecraft:breathable": {
+        "breathes_air": false,
+        "breathes_water": true,
+        "suffocate_time": 0,
+        "total_supply": 15
+      },
+      "minecraft:navigation.generic": {
+        "can_walk": true,
+        "can_swim": false,
+        "can_sink": true,
+        "is_amphibious": true,
+        "can_path_over_water": false,
+        "avoid_water": false,
+        "can_breach": false
+      },
+      "minecraft:movement": {
+        "value": 0.05
+      },
+      "minecraft:underwater_movement": {
+        "value": 0.05
+      },
+      "minecraft:physics": {
+        "has_gravity": true
+      },
+      "minecraft:pushable": {
+        "is_pushable": true,
+        "is_pushable_by_piston": true
+      },
+      "minecraft:despawn": {
+        "filters": {
+          "all_of": [
+            {
+              "test": "is_persistent",
+              "value": false
+            },
+            {
+              "test": "distance_to_nearest_player",
+              "operator": ">",
+              "value": 48
+            }
+          ]
+        }
+      },
+      "minecraft:loot": {
+        "table": "loot_tables/empty.json"
+      },
+      "minecraft:nameable": {},
+      "minecraft:conditional_bandwidth_optimization": {},
+      "minecraft:movement.basic": {},
+      "minecraft:jump.static": {},
+      "minecraft:behavior.move_to_water": {
+        "priority": 1,
+        "search_range": 12,
+        "search_height": 5,
+        "goal_radius": 0.5
+      },
+      "minecraft:behavior.random_stroll": {
+        "priority": 3,
+        "speed_multiplier": 1.0,
+        "xz_dist": 6,
+        "y_dist": 2,
+        "interval": 40
+      }
+    },
+    "events": {
+      "ocean:wild": {
+        "sequence": [
+          {
+            "set_property": {
+              "ocean:wild": true
+            }
+          },
+          {
+            "randomize": [
+              {
+                "weight": 950
+              },
+              {
+                "weight": 50,
+                "set_property": {
+                  "ocean:maybe": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "ocean:scared": {
+        "add": {
+          "component_groups": [
+            "ocean:scared"
+          ]
+        },
+        "set_property": {
+          "ocean:scared": true
+        }
+      },
+      "ocean:calm": {
+        "remove": {
+          "component_groups": [
+            "ocean:scared"
+          ]
+        },
+        "set_property": {
+          "ocean:scared": false
+        }
+      }
+    }
+  }
+}

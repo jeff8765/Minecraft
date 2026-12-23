@@ -31,25 +31,6 @@
             "test": "has_biome_tag",
             "operator": "==",
             "value": "ocean"
-          },
-          {
-            "test": "has_biome_tag",
-            "operator": "!=",
-            "value": "frozen"
-          },
-          {
-            "any_of": [
-              {
-                "test": "has_biome_tag",
-                "operator": "==",
-                "value": "warm"
-              },
-              {
-                "test": "has_biome_tag",
-                "operator": "==",
-                "value": "lukewarm"
-              }
-            ]
           }
         ],
         "minecraft:height_filter": {

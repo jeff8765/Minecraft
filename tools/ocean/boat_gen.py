@@ -94,7 +94,7 @@ def water_value(speed):
 #   engine  every boat goes `faster[level - 1]` times as fast on water (each boat gets one component group per level:
 #           ocean:engine_0 .. ocean:engine_3, switched by the entity events of the same names; boat.js fires them)
 #   finder  fishing from a boat counts as `luck` more Luck of the Sea; a sonar ping when the captain stops over
-#           deep or warm water
+#           deep water
 #   nets    the fishing boats' nets catch `more[level - 1]` times as often (their `net` seconds divided)
 #   fixup   only the Old Boat (every Old Boat in the world): levels 2-6 (`base` 1 = the Old Boat as it comes); what
 #           each level looks like: boat_models.old_boat; its speeds: BOATS[0]["levels"]
@@ -115,7 +115,7 @@ BOAT_UPGRADES = [
     dict(key="boat_finder", short="finder", name="Fish Finder", icon="textures/ocean/items/fish_finder",
          prices=[500], luck=1,
          says=["Every boat gets a Fish Finder: fishing from a boat is luckier (rare fish bite more), and it goes "
-               "ping! when you stop over deep or warm water."]),
+               "ping! when you stop over deep water."]),
     dict(key="boat_nets", short="nets", name="Bigger Nets", icon="textures/ocean/items/fishing_net",
          prices=[400, 900], more=[1.5, 2.0],
          says=["The fishing boats' nets catch 1.5 times as often.",

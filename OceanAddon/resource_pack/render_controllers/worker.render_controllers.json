@@ -33,7 +33,13 @@
           "hat_souwester": "q.property('ocean:look') == 0 || q.property('ocean:look') == 5"
         },
         {
+          "souwester_flap": "q.property('ocean:look') == 0 || q.property('ocean:look') == 5"
+        },
+        {
           "hat_captain": "q.property('ocean:look') == 2 || q.property('ocean:look') == 7"
+        },
+        {
+          "cap_visor": "q.property('ocean:look') == 2 || q.property('ocean:look') == 7"
         },
         {
           "hat_beanie": "q.property('ocean:look') == 3 || q.property('ocean:look') == 4"
@@ -54,7 +60,7 @@
           "coat_skirt": "q.property('ocean:look') == 0 || q.property('ocean:look') == 2 || q.property('ocean:look') == 5 || q.property('ocean:look') == 7"
         },
         {
-          "rod": "q.property('ocean:tool') == 0"
+          "rod": "q.property('ocean:tool') == 0 && !(q.property('ocean:mode') == 5)"
         },
         {
           "line": "q.property('ocean:tool') == 0 && q.property('ocean:mode') == 1"
@@ -66,7 +72,7 @@
           "fish": "q.property('ocean:tool') == 0 && q.property('ocean:mode') == 2"
         },
         {
-          "harpoon": "q.property('ocean:tool') == 1"
+          "harpoon": "q.property('ocean:tool') == 1 && !(q.property('ocean:mode') == 5)"
         },
         {
           "speared": "q.property('ocean:tool') == 1 && q.property('ocean:mode') == 2"
@@ -81,7 +87,10 @@
           "pot": "q.property('ocean:tool') == 2 && q.property('ocean:mode') == 2"
         },
         {
-          "pot_carry": "q.property('ocean:tool') == 2 && !(q.property('ocean:mode') == 1) && !(q.property('ocean:mode') == 2)"
+          "pot_carry": "q.property('ocean:tool') == 2 && !(q.property('ocean:mode') == 1) && !(q.property('ocean:mode') == 2) && !(q.property('ocean:mode') == 5)"
+        },
+        {
+          "apron": "q.property('ocean:mode') == 5"
         }
       ]
     }

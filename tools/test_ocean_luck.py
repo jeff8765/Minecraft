@@ -137,7 +137,7 @@ with OceanServer(server=SERVER, port=PORT) as s:
     legend = lambda luck_, lv: sum(p for k, p in chances("rod", {"sea", "deep", "boat"}, luck_, lv).items() if BY_KEY[k]["rarity"] == 5)
     check("with a Luck III rod out on a boat, a full charm about doubles the Legendary bites (the table)",
           legend(3, 5) > legend(3, 0) * 1.8, (round(1 / legend(3, 0)), round(1 / legend(3, 5))))
-    for tool, where in (("net", {"sea", "warm"}), ("trap", {"sea", "deep"})):
+    for tool, where in (("net", {"sea"}), ("trap", {"sea", "deep"})):
         dbg(s, "uplevel luck 0")
         c0 = roll(s, tool, where, 8000)
         dbg(s, "uplevel luck 5")

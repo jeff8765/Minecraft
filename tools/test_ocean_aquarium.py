@@ -151,9 +151,18 @@ def real_suite():
         s.wait(12)
         dbg(s, "aquarium look")
         r = s.dump()["aquarium"]
-        check("real copy: the aquarium is bought and built: desk, water in every tank, the slide works",
+        mended = None
+        if had and not r["slideOk"]:
+            # the family's own aquarium with its slide broken in play (2026-12-18: its smooth slide's blocks were gone,
+            # and the landing mat, washed away by a broken tank wall): do what the desk's hint says - mend it
+            print("NOTE: the slide in this world is broken; mending the aquarium as the Aquarium Desk tells you to", flush=True)
+            mended = dbg(s, "aquarium mend")
+            s.wait(20)
+            dbg(s, "aquarium look")
+            r = s.dump()["aquarium"]
+        check("real copy: the aquarium is bought and built (or mended): desk, water in every tank, the slide works",
               r["has"] and s.js("block({x}, {y}, {z})".format(**W["desk"])) == M.DESK_ID and all(r["tankOk"].get(k) for k in TANKS) and r["slideOk"],
-              (bought, r["has"], r["tankOk"], r["slideOk"]))
+              (bought, mended, r["has"], r["tankOk"], r["slideOk"]))
         dbg(s, "aquarium set EVERY " + ";".join(["600,600"] * 5))
         dbg(s, "aquarium next 600")
         dbg(s, "aquarium set VIEW 1.5,1.5")
@@ -202,7 +211,8 @@ def real_suite():
         # the new floors on the family's real aquarium: the Play Floor and the Deep Sea Room
         s.cmd("scriptevent ocean:money 20000 Tester")
         s.wait(0.5)
-        print("aquarium upgrades there:", s.dump()["aquarium"]["up"], flush=True)
+        up0 = s.dump()["aquarium"]["up"]
+        print("aquarium upgrades there:", up0, flush=True)
         b2 = dbg(s, "aquarium buy floor2")
         s.wait(10)
         bb = dbg(s, "aquarium buy basement")
@@ -210,8 +220,10 @@ def real_suite():
         dbg(s, "aquarium look")
         r = s.dump()["aquarium"]
         W = dbg(s, "aquarium where")
-        check("real copy: the Play Floor and the Deep Sea Room are bought and built: their tanks full, the stairs whole",
-              b2 is None and bb is None and r["floors"]["floor2"] and r["floors"]["basement"]
+        # (a world that owns a floor already says so instead of selling it again: that is right too)
+        sold = lambda say, key: say is None or (up0.get(key, 0) >= 1 and "already" in str(say))  # noqa: E731
+        check("real copy: the Play Floor and the Deep Sea Room are bought (or were already) and built: their tanks full, the stairs whole",
+              sold(b2, "floor2") and sold(bb, "basement") and r["floors"]["floor2"] and r["floors"]["basement"]
               and all(r["tankOk"].get(k) for k in ("rainbow", "abyss", "glow")) and r["stairsOk"].get("ground") and r["stairsOk"].get("basement")
               and all(r["tankOk"].get(k) for k in TANKS) and r["slideOk"], (b2, bb, r["floors"], r["tankOk"], r["stairsOk"]))
         under = s.js("(() => { const o = {}; for (const w of %s) { const t = ow.getBlock(w)?.typeId; o[t] = (o[t] ?? 0) + 1; } return o; })()"

@@ -178,6 +178,17 @@ export function takeItem(player, id, n = 1) {
   return n === 0;
 }
 
+/** Start an item's cooldown for a player, `seconds` long (an upgrade can make it shorter than the item's own). */
+export function coolDown(player, item, category, seconds) {
+  try {
+    player.startItemCooldown(category, Math.max(1, Math.round(seconds * 20)));
+  } catch {
+    try {
+      item?.getComponent("minecraft:cooldown")?.startCooldown(player);
+    } catch {}
+  }
+}
+
 export const heldItem = (player) => {
   try {
     return player.getComponent("minecraft:inventory").container.getItem(player.selectedSlotIndex);

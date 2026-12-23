@@ -1,0 +1,32 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ocean:blue_ringed_octopus",
+      "materials": {
+        "default": "entity_emissive"
+      },
+      "textures": {
+        "default": "textures/ocean/entity/blue_ringed_octopus"
+      },
+      "geometry": {
+        "default": "geometry.ocean.blue_ringed_octopus"
+      },
+      "render_controllers": [
+        "controller.render.ocean.swimmer"
+      ],
+      "animations": {
+        "swim": "animation.ocean.blue_ringed_octopus.swim"
+      },
+      "scripts": {
+        "animate": [
+          "swim"
+        ]
+      },
+      "spawn_egg": {
+        "base_color": "#e8c84a",
+        "overlay_color": "#2a5af0"
+      }
+    }
+  }
+}

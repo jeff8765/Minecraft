@@ -225,7 +225,8 @@ const CUSTOM = new Map(); // step kind -> go(visitor, step)
 export const addAquariumButton = (b) => extraButtons.push(b);
 /** addLike(fn) - fn() -> {points, lines?, hints?}: added into the score (only while something is on show). */
 export const addLike = (fn) => likes.push(fn);
-/** addVisitorPlan(fn) - fn(visitor) -> extra steps [{k: kind, ...}] put into a new visitor's plan after their first tank. */
+/** addVisitorPlan(fn) - fn(visitor) -> extra steps [{k: kind, ...}] put into a new visitor's plan after their first tank
+ * (a step with last: true goes at the very end instead: after the Gift Shop, just before they go home). */
 export const addVisitorPlan = (fn) => planHooks.push(fn);
 /** addVisitorStep(kind, go) - go(visitor, step) starts a custom step. While it runs the visitor's state is "custom" and
  * v.until is the tick by which it must be over (30 s on, unless go changes it): the every-second check leaves the
@@ -944,8 +945,10 @@ export function newVisitor(kind, only, hook = false) {
     }
   }
   v.steps = v.steps.filter((q) => q && typeof q.k === "string" && (KNOWN.has(q.k) || CUSTOM.has(q.k)));
+  const last = v.steps.filter((q) => q.last); // (steps a hook wants at the very end, after the Gift Shop: the café)
+  v.steps = v.steps.filter((q) => !q.last);
   if (aqLevel("gift") > 0) v.steps.push({ k: "shop" });
-  v.steps.push({ k: "leave" });
+  v.steps.push(...last, { k: "leave" });
   visitors.push(v);
   say(v, kid ? "§7Kid visitor" : "§7Visitor");
   const inside = cell(PLAN.inside[0], PLAN.inside[1]);

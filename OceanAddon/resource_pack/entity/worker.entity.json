@@ -34,6 +34,7 @@
         "reel_harpoon": "animation.ocean.worker.reel_harpoon",
         "fish_trap": "animation.ocean.worker.fish_trap",
         "reel_trap": "animation.ocean.worker.reel_trap",
+        "serve": "animation.ocean.worker.serve",
         "moves": "controller.animation.ocean.worker"
       },
       "scripts": {

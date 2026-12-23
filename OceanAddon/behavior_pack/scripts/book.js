@@ -17,8 +17,6 @@ const TOOL = { rod: "Fishing Rod", net: "Fishing Net", trap: "Crab Trap", harpoo
 const WHERE = {
   sea: "in the sea",
   deep: "in deep water",
-  warm: "in warm water",
-  cold: "in cold or frozen water",
   night: "at night",
   boat: "only from the Old Boat",
 };
@@ -32,12 +30,11 @@ const PAGES = [
 // (the Harpoon catches whatever it hits, and every creature lives in the sea: its page has them all)
 const onPage = (row, tool) => tool === "harpoon" || row.how.includes(tool);
 
-const LIVES = { sea: "in the sea", warm: "in warm seas", cold: "in cold seas", deep: "deep down", night: "at night" };
+const LIVES = { sea: "in the sea", deep: "deep down", night: "at night" };
 const GAME_MOBS = new Set(Object.values(VANILLA_CATCH)); // cod, salmon...: the game's own creatures
 const FRIEND_LIVES = {
-  cool: "on beaches and rocks by cold and ordinary seas, and swimming there",
-  mild: "on beaches and rocks by ordinary seas (not frozen, not warm), and swimming there",
-  warm_shallow: "in warm, shallow seas",
+  shore: "on beaches and rocks by any sea, and swimming there",
+  shallow: "in shallow sea water, in any kind of sea",
   coast: "flying over beaches and the sea - and round your shack",
 };
 
@@ -181,7 +178,7 @@ async function helpPage(player) {
     "",
     "§bTool Stand§r: take a fishing rod (free). Cast it into the sea; when the bobber gets pulled under (you'll see §e! ! !§r), reel it in.",
     "§bFish Crate§r: sell your catch for Sand Dollars. Tap it holding a fish to sell that stack.",
-    "§bShack Desk§r: spend Sand Dollars on upgrades - a Fishing Net, Crab Traps, a Harpoon, Diving Gear, better rods, a Market Stall and a Lighthouse - and hire workers to fish for you (each new worker needs a Fishing Kit from the desk).",
+    "§bShack Desk§r: spend Sand Dollars on upgrades - a Fishing Net, Crab Traps, a Harpoon, Diving Gear, better rods, a Market Stall and a Lighthouse, and lots more - and hire workers to fish for you (each new worker needs a Fishing Kit from the desk).",
     "§bWorkers§r: tap one to talk. §lChange tool§r gives them a Harpoon or a Crab Trap instead of the rod (the shack needs that upgrade). With the §lCrew Boat§r upgrade, §lGo out on the Crew Boat§r sends them rowing out to sea, where the big ones bite.",
     "§bFish Restaurant§r (a Shack Desk upgrade): take the tools from the Kitchen Rack, flip the sign to OPEN, and cook what your customers order. Mash with the Masher (tap in the green), peel with the Shredder (drag your crosshair across the fish), flip on the grill with the Spatula, add the bread - or stir a soup with the Ladle. Tap a customer to serve them.",
     "§bAquarium§r (a Shack Desk upgrade): hold a fish or sea creature you caught and tap a tank's glass to put it in (tap with an empty hand to take one out). Visitors come to look and kids go down the slide - the Aquarium Desk shows how many stars they give it and how to get more. More stars, more Sand Dollars!",
@@ -191,15 +188,16 @@ async function helpPage(player) {
     "§bHarpoon§r: EVERY fish and sea creature in your Catch Book lives somewhere in the sea - fish swim, jellyfish drift, crabs, clams and starfish sit on the sea floor. Use the harpoon to shoot it - even underwater - and the creature you hit is your catch! The rarest ones hardly ever show themselves, so keep your eyes open.",
     "§bBoss Battles§r (Shack Desk): three sea bosses wait for a brave fisher - Big Pinch the giant crab, then Old Gnasher the giant shark, then the Kraken! Buy a boss's call at the desk, use it in the right kind of water, and fight with your Harpoon. Watch what the boss is about to do and get out of the way; when it is tired your hits count double. A boss can't really hurt you - lose your hearts and you are just tossed out of the fight - and near a boss everybody can breathe under water.",
     "§bThe deep sea§r: past the shallows the sea floor drops far, far down - 40 blocks, 80 in a deep ocean. It is dark down there: wear the Diving Helmet. (The sea gets deeper around you as you explore; near your shack it stays shallow.)",
+    "§bMore upgrades§r (Shack Desk): a §lBig Net§r and a §lGiant Net§r, a §lQuick§r and a §lMaster Harpoon§r, §lDouble Hooks§r (two catches at once), a §lChum Bucket§r (rare creatures swim up close to you - follow the sparkles!), a §lTreasure Magnet§r (treasure comes up with your catches) and §lCrew Training§r (your workers catch faster). If you had a net or a harpoon already, take it as it is - it gets better by itself.",
     "§bSea Friends§r: seals, sea lions, dugongs and seagulls can't be caught - tap one holding fish (dugongs: seagrass) to make friends!",
     "§bSea Garden§r (a Shack Desk upgrade): take cuttings from the Seed Box at the Tool Stand, swim down and tap the sea floor to plant them. They grow in a few minutes; tap a ripe one to pick it (it grows back) and sell the crop at the Fish Crate.",
     "§bWild sea gardens§r: out in the sea, where the water isn't too deep, old garden plots with a glowing lantern lie on the sea floor - sea plants already grow there. Anybody may pick the ripe ones (no upgrade needed) and they grow back! The Sea Garden page says where the nearest one is.",
     "§bOld Boat Port§r: craft one from 5 planks and 2 fence gates (gate, gap, gate / 3 planks / plank, gap, plank). Put it at the water's edge for a little dock and an old boat that seats four. Some creatures only bite out at sea in the Old Boat!",
     "",
-    "Different places have different fish: deep water, warm seas, cold seas, and the night all hide special ones. Your Catch Book has a hint for every creature you haven't found yet.",
+    "Every kind of sea - warm, cold, even frozen - has every fish and sea creature, so you can fill your whole Catch Book from your own shack. What matters is HOW you fish: deep water, the night and the Old Boat all hide special ones. Your Catch Book has a hint for every creature you haven't found yet.",
     "The first of each kind you catch pays a bonus, and so do big totals (10, 25, 50, 100...).",
     "",
-    "Above Legendary there are five super-rare tiers: §cMythical§r, §bCosmic§r, §5Secret§r, §eCelestial§r and §4§lGodly§r. Each one hides in one special place - deep water, cold or warm seas, the night, the Old Boat - and when somebody catches one, everybody hears about it! Secret ones don't even show in the Catch Book until you catch one.",
+    "Above Legendary there are five super-rare tiers: §cMythical§r, §bCosmic§r, §5Secret§r, §eCelestial§r and §4§lGodly§r. Each one hides somewhere special - deep water, the night, the Old Boat - and when somebody catches one, everybody hears about it! Secret ones don't even show in the Catch Book until you catch one.",
   ].join("\n");
   await showForm(player, new ActionFormData().title("How to play").body(text).button("Back"));
   return openBook(player);

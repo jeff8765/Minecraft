@@ -68,8 +68,9 @@ shrimp, whale shark, dewgong, seal, sea lion, and seagulls."*
 
 Choices:
 - Seals and sea lions swim, and every 30-60 s they head for land and rest on the beach for 25-50 s (turtle-style
-  `move_to_land` / `move_to_water`). Seals live by cold, frozen and ordinary seas (also on ice), sea lions by
-  ordinary seas. Dugongs stay in warm, shallow water (y 50+). Seagulls fly over every coast, float on the water, and
+  `move_to_land` / `move_to_water`). Since 2026-12-17 all of them live by every kind of sea, warm to frozen (before: seals by
+  cold, frozen and ordinary seas, sea lions by ordinary seas, dugongs in warm ones). Seals also rest on ice; dugongs
+  stay in shallow water (y 50+). Seagulls fly over every coast, float on the water, and
   like to land on fence posts (`move_to_block`); in the daytime one or two are kept flying round the shack.
 - Their calls are the game's own sounds at other pitches (sea lion: a deep dog bark; seal: a low whine; seagull: a
   high parrot call; dugong: a low turtle sound), played by the script now and then near a player - no new sound files.
@@ -112,7 +113,7 @@ swims / crawls, glows, shoal).
 
 | Thing | How |
 | --- | --- |
-| Where each lives | From its row in `catches.py` (`dive_gen.lives_of`): `warm` -> warm and lukewarm seas; `cold` -> cold and frozen seas (new); `deep` or "only from the Old Boat" -> 10+ blocks under the surface; `night` -> only turns up at night (new). |
+| Where each lives | (2026-12-14: EVERY creature lives in every kind of ocean, frozen ones too - there are no warm-sea or cold-sea creatures any more; only "deep" and "night" are left. What follows is how it was.) From its row in `catches.py` (`dive_gen.lives_of`): `warm` -> warm and lukewarm seas; `cold` -> cold and frozen seas (new); `deep` or "only from the Old Boat" -> 10+ blocks under the surface; `night` -> only turns up at night (new). |
 | How often | Spawn weight 2 (Common) or 1 (everything else) - a weight can't be less than 1, so rarer ones mostly **vanish again the moment the game picks them**: the spawn rule fires the entity event `ocean:wild`, which keeps a Rare one 8 times in 10, Epic 65 in 100, Legendary 3 in 10, Mythical 6 in 100 ... Godly 12 in 1000 (`KEEP`; all raised 2026-12-09, "make everything more common"; `MORE` raises the Snow Crab, King Crab and Golden Lobster further), and takes night creatures away by day. One from a spawn egg, a command or the aquarium doesn't get the event and always stays. |
 | Room for the game's own fish | The first 17 went down to about 4/10 of their old weights. All ours together are at most half of the picks in any sea (lukewarm deep is the tightest: 0.50) - checked by the test. |
 | Sea-floor creatures | Crabs, lobsters, shells, starfish, sea urchins, sea pigs... are "crawlers": they sink and walk (or just sit) on the floor. Wild ones are put on the floor at once when they spawn (`dive.js`); if the floor is more than 44 blocks from every player that spawn is dropped. |
@@ -145,3 +146,8 @@ They use the crab picture and model with `spider=True`: a small shell high up on
 one is twice as big, with pale blotches). 85 catches and 80 swimmers now; the tiers have 2-4 creatures each.
 To keep our creatures at no more than half of the spawns in a lukewarm deep sea, the two tunas' spawn weights went
 from 4 to 3. Neptune's Crown Crab's fact now points at its real cousin in the same cold, deep water.
+
+## Batch 6: 35 more (2026-12-18)
+35 more catches in every tier (design/fishing_shack.md has the list and the why): 120 catches, 115 swimmers. Their
+models are in `tools/ocean/dive_models_more.py`; `make_ocean.py` checks every creature's skin against its material
+(`dive_gen.bad_pixels`). Spawn weights: see "The sea doesn't fill up with ours" there.

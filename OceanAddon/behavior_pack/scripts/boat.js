@@ -10,7 +10,7 @@
 // Boat Upgrades (the post's menu, paid from the shack's money jar, for every boat and everyone): Fix Up the Old Boat
 // (levels 2-6 for every Old Boat: a rusty motor, a lamp that lights up at night with a real light block, a clean
 // propeller, a clean boat, two steel propellers and a net), Faster Engine (every boat faster on water), Fish Finder
-// (luckier fishing from a boat, and a sonar ping over deep or warm water) and Bigger Nets (the nets catch more
+// (luckier fishing from a boat, and a sonar ping over deep water) and Bigger Nets (the nets catch more
 // often). Speeds: entity events ocean:speed_<boat level>_<engine level>.
 // The Boat Port grows with the Old Boat: every Old Boat level also builds something new at every port (PORT_STEPS:
 // mended boards and a second lantern, a lamp post that lights itself at night, fresh boards and clean stilts, a
@@ -1033,16 +1033,17 @@ function netCatch(boat, kind, riders, m) {
   perks.nets.push({ tick: system.currentTick, key: row.key, player: p.name, boat: boat.id });
 }
 
-/** The Fish Finder: when the captain stops over deep or warm water, a sonar ping and a hint on the action bar.
+/** The Fish Finder: when the captain stops over deep water, a sonar ping and a hint on the action bar. (It used to
+ * ping over warm water too, for the warm-sea fish: every sea has every fish now, so only the depth matters.)
  * Gentle: once per stop, at most every FINDER_PAUSE ticks, and only after sailing FINDER_MOVE blocks on. */
 function fishFinder(boat, riders, m, now) {
   const l = boat.location;
   if (m.ping && (now - m.ping.tick < FINDER_PAUSE || flat2(l, m.ping) < FINDER_MOVE ** 2)) return;
   const ctx = contextAt(boat.dimension, l, riders[0]);
-  const what = ctx.deep && ctx.warm ? "deep, warm water" : ctx.deep ? "deep water" : ctx.warm ? "warm water" : null;
+  const what = ctx.deep ? "deep water" : null;
   if (!what) return;
   m.ping = { tick: now, x: l.x, z: l.z };
-  const hint = ctx.deep ? "Big fish swim down there." : "Colourful fish love it here.";
+  const hint = "Big fish swim down there.";
   for (const p of riders) {
     if (p.typeId !== "minecraft:player") continue;
     actionBar(p, `§bFish Finder:§r ${what} here! §7${hint}`);

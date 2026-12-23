@@ -20,16 +20,25 @@ Changed your mind about where a plant should be? **Break it**: you get the cutti
 if it was ripe). Breaking works on Giant Kelp's stem too: the base is what counts.
 
 ## The plants (`CROPS` in `tools/ocean/farm_gen.py`)
+**2026-12-17: every sea plant grows in every kind of sea.** The family asked for all the fish in every type of ocean
+(2026-12-14) and then said yes to the same for sea plants and sea friends. Before, Wakame needed a cold sea and
+Mermaid's Wineglass a warm one, and Sea Grapes (warm), Nori and Giant Kelp (cold) grew 1.5 times faster in the sea
+they "liked". Now no plant asks what kind of sea it is in, and so that nobody's garden got slower those three grow
+faster everywhere instead: 8 -> 6, 8 -> 6 and 12 -> 8 minutes (a little slower than they were in "their" sea, a
+quarter faster than anywhere else). What is left of "where": deep water (Dulse), water 4 deep (Giant Kelp), the
+beach (Sea Beans). A plant planted before the change keeps the speed it was planted with. Older lines below that
+talk about cold and warm seas are how it was.
+
 | Plant | Where it grows | Ripe after | One picking | Price each | About per minute* | Fact |
 | --- | --- | --- | --- | --- | --- | --- |
 | Seaweed | any sea | 5 min | 2-4 | 1 | 0.8 | no roots: a holdfast like a little hand; air bubbles float it up to the light |
 | Sea Lettuce | any sea | 6 min | 2-3 | 2 | 1.1 | each leaf is only two cells thick |
-| Sea Grapes | any sea (faster in warm seas) | 8 min | 2-3 | 3 | 1.25 (warm 1.9) | tiny bubbles that pop in your mouth: "green caviar" |
-| Nori | any sea (faster in cold seas) | 8 min | 1-3 | 3 | 1.0 (cold 1.5) | red-purple when it grows, dried into the green sushi sheets |
-| Giant Kelp | any sea 4+ blocks deep (faster in cold seas) | 12 min | 3-5 | 2 | 0.9 (cold 1.3) | grows half a metre in one day |
-| Wakame | cold seas only | 10 min | 2-3 | 4 | 1.3 | the silky seaweed in miso soup |
+| Sea Grapes | any sea | 6 min | 2-3 | 3 | 1.7 | tiny bubbles that pop in your mouth: "green caviar" |
+| Nori | any sea | 6 min | 1-3 | 3 | 1.3 | red-purple when it grows, dried into the green sushi sheets |
+| Giant Kelp | any sea 4+ blocks deep | 8 min | 3-5 | 2 | 1.3 | grows half a metre in one day |
+| Wakame | any sea | 10 min | 2-3 | 4 | 1.3 | the silky seaweed in miso soup |
 | Dulse | deep water (6+ blocks above it) | 10 min | 2-3 | 4 | 1.3 | red catches the blue light deep down; fried, it tastes a bit like bacon |
-| Mermaid's Wineglass | warm seas only | 12 min | 1-2 | 6 | 1.0 | each one is ONE giant cell, shaped like a tiny umbrella |
+| Mermaid's Wineglass | any sea | 12 min | 1-2 | 6 | 1.0 | each one is ONE giant cell, shaped like a tiny umbrella |
 | Sea Beans | on the beach, right by the sea | 9 min | 2-4 | 3 | 1.3 | samphire, "sea asparagus": grows on salty beaches |
 | Kelp (the game's own) | grows by itself | - | - | 1 for 4 | - | sea otters wrap themselves in kelp so they don't drift away while sleeping |
 
@@ -131,11 +140,9 @@ the surface). In the beds grow **7 to 10 plants of 2 or 3 kinds** (one kind per 
 rest young or growing. Everything except the plants is the game's own blocks, so the gardens stay if the add-on is
 taken away.
 
-| Sea | Kinds a garden may have |
-| --- | --- |
-| warm (warm, lukewarm) | Mermaid's Wineglass, Sea Grapes, Sea Lettuce |
-| cold (cold, frozen) | Wakame, Nori, Giant Kelp |
-| any other ocean | Seaweed, Sea Lettuce, Sea Grapes, Nori, Giant Kelp (4+ deep), Dulse (6+ water above) |
+Kinds a garden may have, in every kind of sea (`WILD["kinds"]`; until 2026-12-17 warm seas, cold seas and the
+others each had their own short list): Seaweed, Sea Lettuce, Sea Grapes, Nori, Giant Kelp (4+ deep), Wakame, Dulse
+(6+ water above), Mermaid's Wineglass.
 
 No Sea Beans (they are beach plants). **Picking is for everybody**, Sea Garden upgrade or not, exactly like a garden
 plant: the crop goes in the bag, it counts on the Sea Garden page, the first of a kind pays the bonus, and the plant

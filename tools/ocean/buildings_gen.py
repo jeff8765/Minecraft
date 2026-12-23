@@ -106,8 +106,7 @@ TROPHY = {
     "high": 0.62,
     "lift": 0.14,           # ...hanging this far above the bottom of its square
 }
-WHERE_WORDS = {"sea": "the sea", "deep": "deep water", "warm": "a warm sea", "cold": "a cold sea", "night": "at night",
-               "boat": "from a boat"}
+WHERE_WORDS = {"sea": "the sea", "deep": "deep water", "night": "at night", "boat": "from a boat"}
 HOW_WORDS = {"rod": "Fishing Rod", "net": "Fishing Net", "trap": "Crab Trap", "harpoon": "Harpoon"}
 
 

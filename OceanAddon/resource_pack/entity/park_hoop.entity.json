@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ocean:park_hoop",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/ocean/entity/park_hoop"
+      },
+      "geometry": {
+        "default": "geometry.ocean.park_hoop"
+      },
+      "render_controllers": [
+        "controller.render.ocean.park_plain"
+      ]
+    }
+  }
+}

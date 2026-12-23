@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ocean:park_slide",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/ocean/entity/park_slide"
+      },
+      "geometry": {
+        "default": "geometry.ocean.park_slide"
+      },
+      "render_controllers": [
+        "controller.render.ocean.park_plain"
+      ]
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ocean:megamouth_shark",
+      "menu_category": {
+        "category": "nature"
+      }
+    },
+    "components": {
+      "minecraft:icon": "ocean_megamouth_shark",
+      "minecraft:max_stack_size": 64,
+      "minecraft:tags": {
+        "tags": [
+          "ocean:catch",
+          "ocean:rarity_5"
+        ]
+      },
+      "minecraft:display_name": {
+        "value": "\u00a76Megamouth Shark"
+      },
+      "minecraft:glint": true
+    }
+  }
+}

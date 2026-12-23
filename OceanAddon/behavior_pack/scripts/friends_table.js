@@ -23,21 +23,26 @@ export const FRIENDS = [
    "ocean:eel",
    "ocean:fish_eggs",
    "ocean:flounder",
+   "ocean:flying_fish",
    "ocean:goliath_grouper",
    "ocean:herring",
    "ocean:king_crab",
+   "ocean:krill",
    "ocean:lobster",
    "ocean:mackerel",
    "ocean:mahi_mahi",
+   "ocean:mussel",
    "ocean:octopus",
    "ocean:oyster",
    "ocean:red_snapper",
    "ocean:sardine",
    "ocean:scallop",
+   "ocean:sea_bass",
    "ocean:shrimp",
    "ocean:snow_crab",
    "ocean:squid",
    "ocean:swordfish",
+   "ocean:triggerfish",
    "ocean:yellowfin_tuna"
   ],
   "eats": "fish",
@@ -51,7 +56,7 @@ export const FRIENDS = [
    0.6
   ],
   "fact": "Seals wiggle along on their tummies on land, but in the water they are fast swimmers - and some can hold their breath for over an hour!",
-  "lives": "cool"
+  "lives": "shore"
  },
  {
   "key": "sea_lion",
@@ -76,21 +81,26 @@ export const FRIENDS = [
    "ocean:eel",
    "ocean:fish_eggs",
    "ocean:flounder",
+   "ocean:flying_fish",
    "ocean:goliath_grouper",
    "ocean:herring",
    "ocean:king_crab",
+   "ocean:krill",
    "ocean:lobster",
    "ocean:mackerel",
    "ocean:mahi_mahi",
+   "ocean:mussel",
    "ocean:octopus",
    "ocean:oyster",
    "ocean:red_snapper",
    "ocean:sardine",
    "ocean:scallop",
+   "ocean:sea_bass",
    "ocean:shrimp",
    "ocean:snow_crab",
    "ocean:squid",
    "ocean:swordfish",
+   "ocean:triggerfish",
    "ocean:yellowfin_tuna"
   ],
   "eats": "fish",
@@ -104,7 +114,7 @@ export const FRIENDS = [
    0.55
   ],
   "fact": "Sea lions can walk on land by turning their back flippers forward - and they bark like dogs!",
-  "lives": "mild"
+  "lives": "shore"
  },
  {
   "key": "dugong",
@@ -125,7 +135,7 @@ export const FRIENDS = [
    0.6
   ],
   "fact": "The dugong is a gentle sea cow that grazes on seagrass all day. Its closest cousin on land is the elephant!",
-  "lives": "warm_shallow"
+  "lives": "shallow"
  },
  {
   "key": "seagull",
@@ -150,21 +160,26 @@ export const FRIENDS = [
    "ocean:eel",
    "ocean:fish_eggs",
    "ocean:flounder",
+   "ocean:flying_fish",
    "ocean:goliath_grouper",
    "ocean:herring",
    "ocean:king_crab",
+   "ocean:krill",
    "ocean:lobster",
    "ocean:mackerel",
    "ocean:mahi_mahi",
+   "ocean:mussel",
    "ocean:octopus",
    "ocean:oyster",
    "ocean:red_snapper",
    "ocean:sardine",
    "ocean:scallop",
+   "ocean:sea_bass",
    "ocean:shrimp",
    "ocean:snow_crab",
    "ocean:squid",
    "ocean:swordfish",
+   "ocean:triggerfish",
    "ocean:yellowfin_tuna"
   ],
   "eats": "fish",

@@ -48,6 +48,7 @@ Other numbers (`R` in rides_gen.py): the bounce (`BOUNCE` 0.55, about 2.5 blocks
 ## Where things are (plan coordinates, tools/ocean/rides_plan.py)
 
 - **Smooth slide** (part `ride_slide`): lanes along z 21.5 and z 22.5, from the tower's edge (x -12, y 3) to the mat's edge (x -15, y 1.06). A rider carries on over the mat to x -16.4. It fills the cells the old copper slide used, so the aquarium's own checks (`PLAN.slide`) still see a working slide.
+- **The smooth slide mends itself** (2026-12-18; the family's slide had all its blocks gone): if its squares are empty, or hold the old copper slide (a mend cut short when the game closed), for 8 looks in a row (about 8 s, with a player near), rides.js builds `ride_slide` again. It never builds over anything else, so a block somebody put there stays; it does this at most 3 times a session. The landing mat's carpets belong to the aquarium, so only the desk's Mend puts them back.
 - **Giant Slide** (part `ride_giant`):
   - the annex covers x -22..-14 in z 24..26, plus x -13..-12 in z 24..25 only (z 26 at x -13..-12 is the boats' waiting room);
   - the chute runs along z 24.5 from 7.0 down to 3.5, round a level U-turn (x -22..-20), back along z 26.5 down to 1.06, and level on to x -13;
@@ -71,6 +72,7 @@ The test server (BDS) uses a flat world and a simulated player. These things pas
 
 - **The smooth slide:**
   - it is built with the aquarium, once into an old world, and again after a mend;
+  - it mends itself when its blocks are gone or a mend was cut short, but not over a block somebody placed;
   - stepping on or tapping sits you down;
   - the ride, sampled every tick, always goes forward, never jumps (at most 0.27 a tick), and is faster in the middle than at both ends;
   - you get up on the mat and the seat goes;

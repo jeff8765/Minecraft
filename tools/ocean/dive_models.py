@@ -173,10 +173,11 @@ def shark(c, L, W, H, speed=300, sway=16):
     """A shark: long body, pointed snout, tall back fin, wide side fins, a tall crescent tail (upper lobe bigger)."""
     body, belly, fin_c = hexc(c["body"]), hexc(c["belly"]), hexc(c["fin"])
     tip = hexc(c["tip"]) if c.get("tip") else None
+    bars = hexc(c["bars"]) if c.get("bars") else None      # dark stripes down its sides (the tiger shark)
     m = Model()
     m.bone("body", None, (0, H / 2, 0))
     z0 = -L / 2
-    m.box("body", (-W / 2, 0, z0), (W, H, L), skin(body, belly, split=0.58, gills=(1, 3, 5)))
+    m.box("body", (-W / 2, 0, z0), (W, H, L), skin(body, belly, split=0.58, gills=(1, 3, 5), bars=bars))
     # head and snout
     hW, hH, hL = W - 1, H - 1, round(L * 0.2)
     m.box("body", (-hW / 2, 0.3, z0 - hL), (hW, hH, hL), skin(body, belly, split=0.55, eye=(2, max(1, int(hH * 0.35)))))
@@ -198,7 +199,7 @@ def shark(c, L, W, H, speed=300, sway=16):
     # the tail: a stalk, then the big upper lobe and a smaller lower one
     m.bone("tail", "body", (0, H / 2, L / 2))
     tW, tH, tL = max(2, W * 0.5), max(2, H * 0.5), round(L * 0.3)
-    m.box("tail", (-tW / 2, H * 0.35, L / 2), (tW, tH, tL), skin(body, belly, split=0.6))
+    m.box("tail", (-tW / 2, H * 0.35, L / 2), (tW, tH, tL), skin(body, belly, split=0.6, bars=bars))
     end = L / 2 + tL
     up, down = round(H * 1.25), round(H * 0.7)
     m.box("tail", (-0.5, H * 0.55, end - 2), (1, up, 3), fin(fin_c, tip), rotation=(-50, 0, 0), pivot=(0, H * 0.55, end - 1))

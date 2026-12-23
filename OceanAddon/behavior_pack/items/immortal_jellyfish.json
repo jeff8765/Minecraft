@@ -1,0 +1,25 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ocean:immortal_jellyfish",
+      "menu_category": {
+        "category": "nature"
+      }
+    },
+    "components": {
+      "minecraft:icon": "ocean_immortal_jellyfish",
+      "minecraft:max_stack_size": 64,
+      "minecraft:tags": {
+        "tags": [
+          "ocean:catch",
+          "ocean:rarity_5"
+        ]
+      },
+      "minecraft:display_name": {
+        "value": "\u00a76Immortal Jellyfish"
+      },
+      "minecraft:glint": true
+    }
+  }
+}

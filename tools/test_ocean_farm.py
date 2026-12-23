@@ -13,10 +13,10 @@ Usage: python tools/test_ocean_farm.py [server-folder] [port]            (defaul
     1  the upgrade: nothing without it (no cuttings, no planting); it costs what the table says
     2  the Seed Box: the right number of cuttings, only the kinds this level has
     3  planting: on sand, on seagrass, on an uneven floor (mound tops, beside a pillar), in a shallow pool; refused
-       on the beach (not under water), floating, not salty, wrong sea (cold / warm), not deep enough (dulse, giant
+       on the beach (not under water), floating, not salty, not deep enough (dulse, giant
        kelp), sea beans under water / inland / on stone; a tap on something else (glass) does nothing; the garden cap
        for each level; the cutting is used up only when it is planted
-    4  growing: every look at the right time, from the block's own tick too; faster in the sea it likes; the third
+    4  growing: every look at the right time, from the block's own tick too; no faster in a warm sea; the third
        Sea Garden level grows faster
     5  picking: unripe = nothing lost; ripe = crop in the table's range, back to "young", counted on the Sea Garden
        page, a new-kind bonus once; Giant Kelp's stalks grow, wear a crown, stop under a block, go when it is picked
@@ -231,20 +231,17 @@ def main_suite(s):
     check("not salty water (a river or lake): refused", refused(r, "salty"), r)
     for k in lv2:
         dbg(s, f"farm take {k}")
+    # (until 2026-12-17 wakame needed a cold sea, mermaid's wineglass a warm one, and sea grapes grew faster in a warm one)
+    check("no sea plant in the table needs a warm or a cold sea, or likes one better",
+          not [c["key"] for c in CROP.values() if {"warm", "cold"} & set(c["where"]) or "likes" in c] and "likes" not in FARM)
     r = plant("wakame", 80, FY, 100)
-    check("wakame in an ordinary sea: refused - cold seas only", refused(r, "cold"), r)
-    dbg(s, "force cold")
-    r = plant("wakame", 80, FY, 100)
-    dbg(s, "force off")
-    check("...in a cold sea it is planted", planted(r, "wakame"), r)
+    check("wakame in an ordinary sea: planted", planted(r, "wakame"), r)
     r = plant("mermaids_wineglass", 82, FY, 100)
-    check("mermaid's wineglass in an ordinary sea: refused - warm seas only", refused(r, "warm"), r)
+    check("mermaid's wineglass in an ordinary sea: planted", planted(r, "mermaids_wineglass"), r)
     dbg(s, "force warm")
-    r = plant("mermaids_wineglass", 82, FY, 100)
     r2 = plant("sea_grapes", 84, FY, 100)
     dbg(s, "force off")
-    check("...in a warm sea it is planted", planted(r, "mermaids_wineglass"), r)
-    check("sea grapes in a warm sea (the sea they like): planted, growing faster", planted(r2, "sea_grapes") and r2[0]["speed"] == FARM["likes"], r2)
+    check("sea grapes in a warm sea: planted, growing as fast as anywhere else", planted(r2, "sea_grapes") and r2[0]["speed"] == 1, r2)
     r = plant("dulse", 86, FY, 100)
     check(f"dulse with 10 blocks of water above: planted (needs {FARM['deep']})", planted(r, "dulse"), r)
     # a shallow pool in the beach (2 deep)
@@ -309,8 +306,8 @@ def main_suite(s):
     check("the plant's own block tick changes its look as the clock runs", i0["stage"] < 3 and i["stage"] == 3 and i["growth"] >= 1, (i0, i))
     g = info(s, 84, SPOT, 100)
     clock = farm(s)["clock"]
-    want = (clock - g["rec"]["t"]) * FARM["likes"] / secs("sea_grapes")
-    check("sea grapes in the warm sea grow 'likes' times faster", abs(g["growth"] - want) < 0.02, (g, want))
+    want = (clock - g["rec"]["t"]) / secs("sea_grapes")
+    check("sea grapes planted in a warm sea grow at their own pace, no faster", g["rec"]["speed"] == 1 and abs(g["growth"] - want) < 0.02, (g, want))
     g0 = info(s, 86, SPOT, 100)["growth"]
     dbg(s, "uplevel garden 3")
     g1 = info(s, 86, SPOT, 100)["growth"]
@@ -431,7 +428,7 @@ def main_suite(s):
     check("Sea Garden page: a plant you grew shows its name, how many and its fact", "Seaweed" in e["label"] and e["title"] == "Seaweed"
           and CROP["seaweed"]["fact"] in e["text"] and e["icon"].endswith("/seaweed"), e)
     e = dbg(s, "farm book mermaids_wineglass")
-    check("...one you haven't picked yet is a shadow with a hint", e["title"] == "???" and "warm" in e["text"] and "shadow_" in e["icon"], e)
+    check("...one you haven't picked yet is a shadow with a hint", e["title"] == "???" and "any sea" in e["text"] and "warm" not in e["text"] and "shadow_" in e["icon"], e)
     e = dbg(s, "farm book kelp")
     check("...the game's kelp is on the page too", e["title"] == "Kelp" and KELP["fact"] in e["text"], e)
     grown = farm(s)["grown"]

@@ -37,6 +37,8 @@ import { OW, tell, tellAll, actionBar, ding, particle, sound, load, save, blockA
 import { showForm } from "./ui.js";
 import { addDebug, addDebugCommand, reply } from "./commands.js";
 import { placeLuck } from "./luck.js";
+import { trainingPace } from "./perks.js";
+import { isChumVisitor } from "./chum.js";
 
 const WORKER = "ocean:worker";
 const KEY = "ocean:workers"; // world property: {list: [record], pending: [catch key], next, since}
@@ -76,6 +78,21 @@ export const hasCrewBoat = () => upgradeLevel(CREW_BOAT.upgrade) > 0;
 /** Should this worker be out in the Crew Boat? */
 const onBoatJob = (rec) => rec.mode === "work" && rec.place === "boat" && hasCrewBoat();
 
+// other places a worker can be sent to work instead of fishing (scripts/cafe.js: the Aquarium Café)
+const PLACES = new Map(); // key -> {name, stand, status, button, can?, sent?}
+/** addWorkerPlace(key, place) - a job away from the dock, saved as the worker's place (rec.place = key). place:
+ *   name                   what it is called ("Aquarium Café")
+ *   stand(rec)             -> {x, y, z, yaw, mode?} where they stand (mode: a MODES name, default "walk"), or
+ *                          undefined (no such place now: they fish from their spot on the dock instead)
+ *   status(rec, walking)   -> what their menu says they are doing
+ *   button(rec)            -> {label, icon} on the worker's menu (pressed: sent there, or back to the dock if
+ *                          they are there already), or null for no button
+ *   can?(rec)              -> why they can't go there (or null)
+ *   sent?(rec)             -> what to tell the player once sent (it may send others away) */
+export const addWorkerPlace = (key, place) => PLACES.set(key, place);
+/** The job place a worker is at (only while at work). */
+const jobOf = (rec) => (rec.mode === "work" ? PLACES.get(rec.place) : undefined);
+
 // ------------------------------------------------------------------------------- the saved list
 let data; // loaded on first use (world properties can't be read before the world has loaded)
 const D = () => (data ??= { list: [], pending: [], next: 1, since: newSince(), ...load(KEY, {}) });
@@ -84,6 +101,8 @@ function newSince() {
   return { n: 0, barrel: 0, sold: 0, cash: 0, best: null, noBarrel: false, tick: system.currentTick };
 }
 const workers = () => D().list;
+/** The crew's records (for other scripts: read them, change them only through the functions here). */
+export const crew = () => workers();
 
 // things only remembered while the world runs: walking, the next catch, missing since...
 const live = new Map(); // wid -> {next, walk, reelUntil, missingSince}
@@ -92,6 +111,8 @@ const liveOf = (rec) => {
   if (!lv) live.set(rec.wid, (lv = { next: 0, walk: null, reelUntil: 0, missingSince: 0 }));
   return lv;
 };
+/** Is this worker walking somewhere (to their spot, their job)? */
+export const workerWalking = (rec) => !!live.get(rec.wid)?.walk;
 const log = []; // the last catches, for tests: {wid, key, size, where, paid, boat, luck}
 let lastMenu = null;
 let lastSummary = null;
@@ -120,6 +141,9 @@ function entityOf(rec) {
     return undefined;
   }
 }
+
+/** A worker's mob (undefined: not loaded, or missing). */
+export const workerMob = (rec) => entityOf(rec);
 
 function setMode(e, name) {
   try {
@@ -264,8 +288,17 @@ export function findPath(dim, from, to, level) {
   return undefined;
 }
 
-/** Where a worker should stand: their fishing spot, or (for the Crew Boat) the end of the dock, looking out to sea. */
+/** Where a worker should stand: their fishing spot, or (for the Crew Boat) the end of the dock, looking out to sea,
+ * or their job's place (addWorkerPlace: job: true). */
 function standOf(rec) {
+  const job = jobOf(rec);
+  if (job) {
+    let s;
+    try {
+      s = job.stand(rec);
+    } catch {}
+    if (s) return { ...s, job: true }; // (no such place now: their own spot on the dock)
+  }
   if (onBoatJob(rec)) {
     const p = spot("dock_end");
     const plan = boatPlan();
@@ -367,7 +400,7 @@ function stepWalk(rec, e, lv) {
       lv.walk = null;
       const target = standOf(rec);
       e.teleport(target, { rotation: { x: 0, y: target.yaw } });
-      setMode(e, target.boarding ? "walk" : "fish"); // (at the dock's end they wait for the Crew Boat)
+      setMode(e, target.job ? (target.mode ?? "walk") : target.boarding ? "walk" : "fish"); // (at the dock's end they wait for the Crew Boat)
       return;
     }
     e.teleport(w.pos, yaw === undefined ? undefined : { rotation: { x: 0, y: yaw } });
@@ -570,25 +603,38 @@ export function setTool(rec, key, player) {
   return { ok: true, tool: key };
 }
 
-/** Send a worker out in the Crew Boat ("boat") or back to their spot on the dock ("dock"). -> {ok, why?} */
+/** Send a worker out in the Crew Boat ("boat"), back to their spot on the dock ("dock"), or to a job place
+ * (addWorkerPlace). -> {ok, why?} */
 export function setPlace(rec, place, player) {
-  if (place !== "boat" && place !== "dock") return { ok: false, why: `no such place: ${place}` };
+  const job = PLACES.get(place);
+  if (place !== "boat" && place !== "dock" && !job) return { ok: false, why: `no such place: ${place}` };
+  const not = job?.can?.(rec);
+  if (not) return { ok: false, why: not };
   if (place === "boat" && !hasCrewBoat()) {
     return { ok: false, why: `§eThe shack has no Crew Boat yet.§r Buy the §lCrew Boat§r upgrade at the Shack Desk first (${$(UPGRADE[CREW_BOAT.upgrade]?.prices[0] ?? 0)}).` };
   }
   rec.place = place;
   saveD();
   const how = backToWork(rec);
+  let said = null;
+  try {
+    said = job?.sent?.(rec) ?? null;
+  } catch (e) {
+    console.warn(`[ocean] worker place ${place}: ${e}`);
+  }
   if (player) {
     ding(player, "random.pop", 1.1);
-    if (place === "boat") tell(player, `§b${rec.name}§r heads for the §lCrew Boat§r: "Out to sea we go!" The boat rows out once everyone is aboard.`);
+    if (job) tell(player, said ?? `§b${rec.name}§r goes to the ${job.name}.`);
+    else if (place === "boat") tell(player, `§b${rec.name}§r heads for the §lCrew Boat§r: "Out to sea we go!" The boat rows out once everyone is aboard.`);
     else tell(player, `§b${rec.name}§r comes back to the dock${how === "in the boat" ? " - the Crew Boat is bringing them in" : ""}.`);
   }
   return { ok: true, place, how };
 }
 
 // ------------------------------------------------------------------------------- catching
-const baseInterval = (rec) => Math.max(1, Math.round((W.CATCH_EVERY * 20 * (rec ? toolOf(rec).pace : 1)) / (upgradeLevel("lighthouse") > 0 ? W.LIGHTHOUSE : 1)));
+// (the Lighthouse and Crew Training - perks.js - both make the workers faster)
+const baseInterval = (rec) =>
+  Math.max(1, Math.round((W.CATCH_EVERY * 20 * (rec ? toolOf(rec).pace : 1)) / (upgradeLevel("lighthouse") > 0 ? W.LIGHTHOUSE : 1) / trainingPace()));
 const interval = (rec) => Math.max(1, Math.round(baseInterval(rec) * rand(0.75, 1.25)));
 
 /** The Crew Barrel's inventory; undefined if the shack is not loaded, null if the barrel is gone. */
@@ -700,7 +746,7 @@ function swimmerNear(dim, where) {
   try {
     for (const m of dim.getEntities({ location: where, maxDistance: W.SPEAR })) {
       const key = harpoonKey(m);
-      if (!key || !BY_KEY[key] || m.nameTag || spearedNow.has(m.id)) continue;
+      if (!key || !BY_KEY[key] || m.nameTag || spearedNow.has(m.id) || isChumVisitor(m)) continue; // (a Chum Bucket visitor is the players')
       const l = m.location;
       const d = (l.x - where.x) ** 2 + (l.y - where.y) ** 2 + (l.z - where.z) ** 2;
       if (d < bestD) [best, bestD] = [m, d];
@@ -830,6 +876,10 @@ function workCheck(rec, e, lv) {
   try {
     if (Math.abs(angleDiff(e.getRotation().y, target.yaw)) > 4) e.setRotation({ x: 0, y: target.yaw });
   } catch {}
+  if (target.job) {
+    setMode(e, target.mode ?? "walk"); // at work somewhere else (the Aquarium Café): not fishing
+    return false;
+  }
   if (target.boarding) {
     setMode(e, "walk"); // at the dock's end, waiting for the Crew Boat
     return false;
@@ -1258,9 +1308,19 @@ function statusOf(rec, player) {
     if (!onBoatJob(rec)) return "coming back in the Crew Boat";
     return cb.fishing ? `${does} from the Crew Boat` : "rowing the Crew Boat";
   }
+  const job = jobOf(rec);
+  if (job) {
+    try {
+      const s = job.status?.(rec, !!liveOf(rec).walk);
+      if (s) return s;
+    } catch {}
+  }
   if (liveOf(rec).walk) return onBoatJob(rec) ? "walking to the Crew Boat" : "walking to the dock";
   return onBoatJob(rec) ? "waiting for the Crew Boat" : `${does} at the dock`;
 }
+
+/** What a worker is doing now, in words ("fishing at the dock", "serving treats at the Aquarium Café"...). */
+export const workerStatus = (rec, player) => statusOf(rec, player);
 
 const bestText = (rec) => {
   const row = rec.best && BY_KEY[rec.best.key];
@@ -1278,7 +1338,7 @@ async function workerMenu(player, rec) {
     acts.push(() => follow(rec, player));
   }
   if (rec.mode !== "work") {
-    form.button("Go back to fishing", "textures/items/fishing_rod_uncast");
+    form.button(PLACES.has(rec.place) ? `Go back to the ${PLACES.get(rec.place).name}` : "Go back to fishing", "textures/items/fishing_rod_uncast");
     acts.push(() => backToWork(rec));
   }
   form.button(`Change tool\n§8now: ${toolOf(rec).name}`, toolOf(rec).icon);
@@ -1290,6 +1350,18 @@ async function workerMenu(player, rec) {
     form.button(hasCrewBoat() ? "Go out on the Crew Boat" : "Go out on the Crew Boat\n§8needs the Crew Boat upgrade", "textures/ocean/items/crew_boat");
     acts.push(() => {
       const r = setPlace(rec, "boat", player);
+      if (!r.ok) tell(player, r.why);
+    });
+  }
+  for (const [key, job] of PLACES) {
+    let b = null;
+    try {
+      b = job.button?.(rec) ?? null;
+    } catch {}
+    if (!b) continue;
+    form.button(b.label, b.icon);
+    acts.push(() => {
+      const r = setPlace(rec, rec.place === key ? "dock" : key, player);
       if (!r.ok) tell(player, r.why);
     });
   }
@@ -1349,7 +1421,8 @@ async function kitAsk(player) {
   return r.ok;
 }
 
-async function hireAsk(player) {
+/** Ask a player to hire the next worker (a Fishing Kit first, if they have none). -> hire()'s answer, or undefined */
+export async function hireAsk(player) {
   if (isShackBuilt() && workers().length < most() && !kitsOf(player)) {
     if (!(await kitAsk(player))) return; // no kit yet: offer one first
   }
@@ -1373,6 +1446,7 @@ async function hireAsk(player) {
   if (!a || a.canceled || a.selection !== 0) return;
   const r = hire(player);
   if (!r.ok) tell(player, r.why === "money" ? hireBlocked(player) ?? "§cNot enough Sand Dollars." : r.why);
+  return r;
 }
 
 async function crewPage(player) {

@@ -178,10 +178,9 @@ function waterlog(block) {
   } catch {}
 }
 
-/** The kinds of plants that suit this sea and this depth. */
-function kindsFor(ctx, minDepth) {
-  const list = WILD.seas[ctx.warm ? "warm" : ctx.cold ? "cold" : "any"] ?? WILD.seas.any;
-  return list.filter((k) => {
+/** The kinds of plants that suit this depth (every kind of sea has the same ones). */
+function kindsFor(minDepth) {
+  return WILD.kinds.filter((k) => {
     const c = CROP_BY_KEY[k];
     if (!c) return false;
     if (c.where.includes("deep") && minDepth < FARM.deep) return false;
@@ -192,7 +191,7 @@ function kindsFor(ctx, minDepth) {
 
 /** Build the garden round (x, z) (survey says where the floor is). Returns the plants: [[key, x, y, z, look]]. */
 function build(dim, x, z, p, s, rnd) {
-  const { floors, minDepth, ctx } = s;
+  const { floors, minDepth } = s;
   const floorAt = (dx, dz) => floors[dx + R][dz + R];
   // the bed: a mossy border set into the floor, moss beds in rows, little paths between them
   for (let dx = -R; dx <= R; dx++) {
@@ -223,7 +222,7 @@ function build(dim, x, z, p, s, rnd) {
   }
   blockAt(dim, { x, y: y0 + tall + 1, z })?.setType("minecraft:sea_lantern");
   // the plants: 2 or 3 kinds that suit this sea, one kind per row (2 kinds: the first in the outer rows)
-  const fit = shuffle(kindsFor(ctx, minDepth), rnd);
+  const fit = shuffle(kindsFor(minDepth), rnd);
   const kinds = fit.slice(0, Math.min(fit.length, rnd() < 0.5 ? 3 : 2));
   if (!kinds.length) return [];
   const rowKind = { "-2": kinds[0], 0: kinds[1 % kinds.length], 2: kinds[kinds.length === 3 ? 2 : 0] };
@@ -323,7 +322,6 @@ function tryAt(dim, x, z, rnd, p = probe(dim, x, z)) {
     plants: plants.map((q) => q[0]),
     kinds: [...new Set(plants.map((q) => q[0]))],
     spots: plants,
-    sea: s.ctx.warm ? "warm" : s.ctx.cold ? "cold" : "any",
     depth: p.surf - at.y,
   };
 }

@@ -322,7 +322,7 @@ export const BOAT_UPGRADES = [
     ],
     "luck": 1,
     "says": [
-      "Every boat gets a Fish Finder: fishing from a boat is luckier (rare fish bite more), and it goes ping! when you stop over deep or warm water."
+      "Every boat gets a Fish Finder: fishing from a boat is luckier (rare fish bite more), and it goes ping! when you stop over deep water."
     ]
   },
   {

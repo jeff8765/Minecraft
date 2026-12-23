@@ -18,40 +18,21 @@
           "surface": 3
         },
         "minecraft:biome_filter": {
-          "all_of": [
+          "any_of": [
             {
-              "any_of": [
-                {
-                  "test": "has_biome_tag",
-                  "operator": "==",
-                  "value": "beach"
-                },
-                {
-                  "test": "has_biome_tag",
-                  "operator": "==",
-                  "value": "ocean"
-                },
-                {
-                  "test": "has_biome_tag",
-                  "operator": "==",
-                  "value": "stone_beach"
-                }
-              ]
+              "test": "has_biome_tag",
+              "operator": "==",
+              "value": "beach"
             },
             {
               "test": "has_biome_tag",
-              "operator": "!=",
-              "value": "warm"
+              "operator": "==",
+              "value": "ocean"
             },
             {
               "test": "has_biome_tag",
-              "operator": "!=",
-              "value": "lukewarm"
-            },
-            {
-              "test": "has_biome_tag",
-              "operator": "!=",
-              "value": "frozen"
+              "operator": "==",
+              "value": "stone_beach"
             }
           ]
         },

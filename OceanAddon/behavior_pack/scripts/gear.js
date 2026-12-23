@@ -2,14 +2,16 @@
 //
 // Fishing Net: use it while looking at water (up to NET.reach blocks away). Splash! A moment later you pull it
 //   in, and NET.chance of the time something small is in it (shrimp, starfish, seahorses...). Sea water only.
+//   The Fishing Net upgrade's levels 2 and 3 (Big Net, Giant Net; catches.py NET "better") make it reach farther,
+//   come up empty less often and be ready again sooner; the Giant Net sometimes scoops up two at once.
 // Crab Trap: put it IN the water (it fills with water). Every so often (TRAP.check seconds) it may catch something,
 //   up to TRAP.holds things; crabs show inside it. Tap it to empty it. Traps only work while someone is nearby,
 //   like crops. The Crab Traps upgrade makes them fill faster (and gives more of them at the Tool Stand).
 import { world, system } from "@minecraft/server";
 import { NET, TRAP } from "./catch_table.js";
-import { contextAt, rollCatch, landCatch } from "./catch.js";
+import { contextAt, rollCatch, landCatch, secondCatch } from "./catch.js";
 import { upgradeLevel } from "./state.js";
-import { actionBar, ding, particle, sound, blockAt, isWater, load, save, isNight } from "./util.js";
+import { actionBar, ding, particle, sound, blockAt, isWater, load, save, isNight, coolDown } from "./util.js";
 import { addDebug, addDebugCommand, reply } from "./commands.js";
 import { placeLuck } from "./luck.js";
 
@@ -17,18 +19,24 @@ export const G = {
   NET_CHANCE: NET.chance,
   NET_REACH: NET.reach,
   NET_PULL: 25, // ticks from the splash to pulling the net in
+  NET_TWO: null, // tests: the chance of two at once instead of the net's own (null = the net's own)
   TRAP_CHANCE: TRAP.chance,
   TRAP_FASTER: [1, 1, 1.5, 2], // how much faster traps fill at each level of the Crab Traps upgrade
   TRAP_DEEP: 6, // water above a trap for "deep water" catches (king crabs)
 };
 export const TRAPS_ALLOWED = [0, 3, 6, 10]; // how many traps the Tool Stand lets you have, by upgrade level
+export const NET_NAMES = ["Fishing Net", "Fishing Net", "Big Net", "Giant Net"]; // by level of the Fishing Net upgrade
+/** What the net the shack has bought adds to the first one: { reach, chance, cooldown, two } (catches.py NET "better").
+ * (A net from a cheat, with no upgrade bought, is a first net.) */
+export const netNow = () => NET.better[Math.max(0, Math.min(upgradeLevel("net"), NET.better.length) - 1)];
 
 // ------------------------------------------------------------------------------- the net
 /** The first water block along where the player looks, or undefined (blocked or too far). */
 function waterInView(player) {
   const head = player.getHeadLocation();
   const dir = player.getViewDirection();
-  for (let d = 0.5; d <= G.NET_REACH; d += 0.3) {
+  const reach = G.NET_REACH + netNow().reach;
+  for (let d = 0.5; d <= reach; d += 0.3) {
     const p = { x: head.x + dir.x * d, y: head.y + dir.y * d, z: head.z + dir.z * d };
     const b = blockAt(player.dimension, p);
     if (!b) return undefined;
@@ -46,9 +54,8 @@ export function throwNet(player, item) {
     actionBar(player, "§7Look at the water and throw the net in!");
     return false;
   }
-  try {
-    item?.getComponent("minecraft:cooldown")?.startCooldown(player);
-  } catch {}
+  const net = netNow();
+  coolDown(player, item, "ocean_net", net.cooldown);
   sound(player, "random.bow", undefined, { pitch: 0.6, volume: 0.6 });
   const dim = player.dimension;
   system.runTimeout(() => {
@@ -59,7 +66,7 @@ export function throwNet(player, item) {
     if (!player.isValid) return;
     const ctx = contextAt(dim, spot, player);
     ctx.luck += placeLuck(ctx);
-    if (Math.random() >= G.NET_CHANCE) {
+    if (Math.random() >= G.NET_CHANCE + net.chance) {
       actionBar(player, "§7The net came up empty. Try again!");
       ding(player, "random.splash", 1.4, 0.4);
       return;
@@ -70,6 +77,7 @@ export function throwNet(player, item) {
       return;
     }
     landCatch(player, row, "net");
+    if (Math.random() < (net.two ? G.NET_TWO ?? net.two : 0)) secondCatch(player, "net", ctx, "§b§lGiant Net!§r Two in one throw!");
   }, G.NET_PULL);
   return true;
 }
@@ -195,9 +203,10 @@ world.beforeEvents.playerInteractWithBlock.subscribe((ev) => {
 
 // ------------------------------------------------------------------------------- tests
 addDebugCommand("gearset", (player, words) => {
-  if (words[0] in G) G[words[0]] = Number(words[1]);
+  if (words[0] in G) G[words[0]] = words[1] === "off" ? null : Number(words[1]);
   reply(G);
 });
+addDebug("net", () => ({ ...netNow(), reach: G.NET_REACH + netNow().reach, chance: Math.min(1, G.NET_CHANCE + netNow().chance) }));
 addDebugCommand("traptick", (player, words) => {
   const [x, y, z] = words.map(Number);
   const b = blockAt(world.getDimension("overworld"), { x, y, z });

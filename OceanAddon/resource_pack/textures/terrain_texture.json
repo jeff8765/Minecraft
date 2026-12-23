@@ -204,6 +204,21 @@
     },
     "ocean_ice_cream_cart": {
       "textures": "textures/ocean/blocks/ice_cream_cart"
+    },
+    "ocean_cafe_counter": {
+      "textures": "textures/ocean/blocks/cafe_counter"
+    },
+    "ocean_cafe_sign": {
+      "textures": "textures/ocean/blocks/cafe_sign"
+    },
+    "ocean_cafe_sign_open": {
+      "textures": "textures/ocean/blocks/cafe_sign_open"
+    },
+    "ocean_waterpark_desk": {
+      "textures": "textures/ocean/blocks/waterpark_desk"
+    },
+    "ocean_park_nozzle": {
+      "textures": "textures/ocean/blocks/park_nozzle"
     }
   }
 }

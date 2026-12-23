@@ -194,5 +194,17 @@
   },
   "ocean:ice_cream_cart": {
     "sound": "wood"
+  },
+  "ocean:cafe_counter": {
+    "sound": "wood"
+  },
+  "ocean:cafe_sign": {
+    "sound": "wood"
+  },
+  "ocean:waterpark_desk": {
+    "sound": "wood"
+  },
+  "ocean:park_nozzle": {
+    "sound": "metal"
   }
 }

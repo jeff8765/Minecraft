@@ -75,6 +75,13 @@ def fish(c):
     # bill (swordfish, marlin)
     for i in range(1, bill + 1):
         px[x0 - i, int(cy) - 1] = shade(body, -20)
+    if c.get("trident"):                                  # the bill is a golden trident (Poseidon's Marlin)
+        gold = hexc(c["trident"])
+        for i in range(1, bill + 1):
+            px[x0 - i, int(cy) - 1] = gold
+        for i in range(max(1, bill - 1), bill + 1):
+            px[x0 - i, int(cy) - 3] = px[x0 - i, int(cy) + 1] = gold
+        px[x0 - max(1, bill - 1), int(cy) - 2] = px[x0 - max(1, bill - 1), int(cy)] = gold
     # eye
     ex = x0 + (2 if length > 9 else 1)
     px[ex, int(cy) - 1] = (250, 250, 250, 255)
@@ -84,6 +91,8 @@ def fish(c):
         px[ex, int(cy) - 2] = INK
     # mouth line
     px[x0, int(cy)] = shade(belly, -60)
+    if c.get("beak"):                                     # a pale beak (the parrotfish)
+        px[x0, int(cy)] = px[x0, int(cy) - 1] = hexc(c["beak"])
     img = outline(img, shade(body, -90))
     if c.get("shine"):
         _sparkle(img)
@@ -486,7 +495,7 @@ def lobster(c):
 def shark(c):
     """A shark seen from the side, nose to the left: tall back fin, crescent tail, white belly.
     Colours: body, belly, fin, and tip (fin tips, e.g. the reef shark's dark tips; default = fin)."""
-    return _art([
+    rows = [
         "................",
         "................",
         "......T.........",
@@ -503,9 +512,14 @@ def shark(c):
         "................",
         "................",
         "................",
-    ], {"B": c["body"], "W": c["belly"], "F": c["fin"], "T": c.get("tip", c["fin"]),
-        "g": "%02x%02x%02x" % shade(hexc(c["body"]), -35)[:3], "k": INK},
-        shade(hexc(c["fin"]), -70))
+    ]
+    if c.get("bars"):            # dark stripes down its back (the tiger shark)
+        rows[5] = "...BBsBBsBBs.FF."
+        rows[6] = "..BBBsBBsBBsBF.."
+        rows[7] = ".BkBgsBBsBBsB..."
+    return _art(rows, {"B": c["body"], "W": c["belly"], "F": c["fin"], "T": c.get("tip", c["fin"]),
+                       "g": "%02x%02x%02x" % shade(hexc(c["body"]), -35)[:3], "k": INK, "s": c.get("bars", c["body"])},
+                shade(hexc(c["fin"]), -70))
 
 
 def butterflyfish(c):
@@ -1213,6 +1227,98 @@ def leviathan(c):
     return serpent(dict(c, horns=True))
 
 
+# ---------------------------------------------------------------- added 2026-12-18 ("more fish in the higher tiers")
+def sawfish(c):
+    """A sawfish from the side, nose to the left: a long flat saw with teeth along both edges."""
+    return _art([
+        "................",
+        "................",
+        "................",
+        "..........F....T",
+        ".........FF...F.",
+        "t.t.t.BBBBBB.FF.",
+        "SSSSSSBkBBBBBF..",
+        "t.t.t.BBBBBBB...",
+        "......WWWWWBF...",
+        ".......WWWB.FF..",
+        ".........F...T..",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+    ], {"B": c["body"], "W": c["belly"], "F": c["fin"], "T": c["fin"], "S": c["saw"], "t": "f4f4ec", "k": INK},
+        shade(hexc(c["fin"]), -70))
+
+
+def goblin_shark(c):
+    """The goblin shark, nose to the left: pink, a long flat blade of a nose over jaws that stick out, full of teeth."""
+    return _art([
+        "................",
+        "................",
+        "................",
+        ".........FF....F",
+        "........FFF...F.",
+        "SSSSSBBBBBBB.FF.",
+        ".SSSBBBBBBBBBF..",
+        "...BkBBBBBBBB...",
+        ".tWWWBBBBBBBB...",
+        ".ttWWWWWWWBBF...",
+        "....WWWWWB..FF..",
+        ".....FF......F..",
+        "................",
+        "................",
+        "................",
+        "................",
+    ], {"B": c["body"], "W": c["belly"], "F": c["fin"], "S": c["body"], "t": "f4f4ec", "k": INK},
+        shade(hexc(c["fin"]), -70))
+
+
+def blobfish(c):
+    """A blobfish, face on: a saggy pink blob with a big droopy nose, little eyes and a wide sad mouth."""
+    return _art([
+        "................",
+        "................",
+        "....BBBBBBBB....",
+        "...BBBBBBBBBB...",
+        "..BBBBBBBBBBBB..",
+        "..BkBBBBBBBBkB..",
+        ".BBBBBNNNNBBBBB.",
+        ".BBBBNNNNNNBBBB.",
+        ".BBBBNNNNNNBBBB.",
+        ".BBBBBNNNNBBBBB.",
+        "..BBDDDDDDDDBB..",
+        "..BDBBBBBBBBDB..",
+        "...BBBBBBBBBB...",
+        "....BBBBBBBB....",
+        "................",
+        "................",
+    ], {"B": c["body"], "N": c["nose"], "D": c["dark"], "k": INK}, shade(hexc(c["dark"]), -50))
+
+
+def boxfish(c):
+    """A boxfish, facing left: a spotted yellow box with puckered lips and a little tail."""
+    return _art([
+        "................",
+        "................",
+        "................",
+        "...BBBBBBBBB....",
+        "..BBsBBsBBsBB...",
+        "..BBBBBBBBBBB.F.",
+        ".BEBBsBBsBBBBFF.",
+        "mBkBBBBBBBsBBFF.",
+        "mBBBsBBsBBBBBFF.",
+        ".BBBBBBBBBsBB.F.",
+        "..BBsBBsBBBBB...",
+        "...BBBBBBBBB....",
+        "....F....F......",
+        "................",
+        "................",
+        "................",
+    ], {"B": c["body"], "s": c["spots"], "F": c["fin"], "E": "fafafa", "k": INK,
+        "m": "%02x%02x%02x" % shade(hexc(c["body"]), -70)[:3]}, shade(hexc(c["body"]), -110))
+
+
 TIER_GLOW = {6: "ff6a6a", 7: "7af0ff", 8: "c07aff", 9: "fff07a", 10: "ffd84a"}
 
 
@@ -1244,7 +1350,8 @@ DRAWERS = {"fish": fish, "angelfish": angelfish, "squid": squid, "octopus": octo
            "oyster": oyster, "scallop": scallop, "urchin": urchin, "horseshoe_crab": horseshoe_crab,
            "nautilus": nautilus, "kraken": kraken, "serpent": serpent, "purse": purse, "comet": comet,
            "barreleye": barreleye, "sea_pig": sea_pig, "moonfish": moonfish, "flyingfish": flyingfish,
-           "sea_dragon": sea_dragon, "leviathan": leviathan}
+           "sea_dragon": sea_dragon, "leviathan": leviathan,
+           "sawfish": sawfish, "goblin_shark": goblin_shark, "blobfish": blobfish, "boxfish": boxfish}
 
 
 def draw(row):
@@ -1266,6 +1373,12 @@ def draw(row):
             px[x, y] = gold
         px[6, 4] = px[9, 4] = jewel
         px[7, 1] = px[8, 1] = jewel
+    if c.get("ears"):                                    # two big ear fins (the dumbo octopus)
+        ear, edge = hexc(c["ears"]), shade(hexc(c["dark"]), -60)
+        for sx in (1, -1):
+            for x, y, k in ((2, 2, edge), (1, 3, edge), (2, 3, ear), (0, 4, edge), (1, 4, ear), (2, 4, ear),
+                            (1, 5, edge), (2, 5, edge)):
+                px[x if sx > 0 else 15 - x, y] = k
     if row.get("rarity", 1) >= 6:
         img = _tier_magic(img, row)
     return img

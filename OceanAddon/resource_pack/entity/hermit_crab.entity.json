@@ -25,7 +25,7 @@
       },
       "spawn_egg": {
         "base_color": "#d2453a",
-        "overlay_color": "#None"
+        "overlay_color": "#d2453a"
       }
     }
   }

@@ -1,0 +1,36 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "park:lagoon_dolphin",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "k0": "textures/park/entity/lagoon_dolphin_0",
+        "k1": "textures/park/entity/lagoon_dolphin_1"
+      },
+      "geometry": {
+        "default": "geometry.park.lagoon_dolphin"
+      },
+      "render_controllers": [
+        "controller.render.park.lagoon_dolphin"
+      ],
+      "animations": {
+        "grow": "animation.park.lagoon_dolphin.grow",
+        "pitch": "animation.park.lagoon_dolphin.pitch",
+        "swim": "animation.park.lagoon_dolphin.swim"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.size = 1.0;"
+        ],
+        "animate": [
+          "grow",
+          "pitch",
+          "swim"
+        ]
+      }
+    }
+  }
+}

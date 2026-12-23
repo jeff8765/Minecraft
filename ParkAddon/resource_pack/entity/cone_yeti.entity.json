@@ -1,0 +1,29 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "park:cone_yeti",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "look0": "textures/park/entity/cone_yeti_0"
+      },
+      "geometry": {
+        "default": "geometry.park.cone_yeti"
+      },
+      "render_controllers": [
+        "controller.render.park.cone_yeti"
+      ],
+      "animations": {
+        "scooping": "animation.park.cone_yeti.scooping"
+      },
+      "scripts": {
+        "scale": "0.52",
+        "animate": [
+          "scooping"
+        ]
+      }
+    }
+  }
+}

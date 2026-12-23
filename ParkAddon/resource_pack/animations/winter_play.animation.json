@@ -1,0 +1,364 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.park.play_snowman.move": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "scale": "v.sz"
+        },
+        "heap": {
+          "scale": "v.h"
+        },
+        "low": {
+          "scale": "v.a"
+        },
+        "mid": {
+          "scale": "v.b"
+        },
+        "head": {
+          "scale": "v.c",
+          "rotation": [
+            "math.sin(q.life_time * 50) * 4 * v.aw",
+            "math.sin(q.life_time * 35) * 16 * v.aw",
+            "math.sin(q.life_time * 540) * 14 * v.d"
+          ]
+        },
+        "dance": {
+          "rotation": [
+            0,
+            "v.k == 1 ? q.life_time * 300 * v.d : 0",
+            "v.k == 0 ? math.sin(q.life_time * 540) * 13 * v.d : 0"
+          ],
+          "position": [
+            0,
+            "math.abs(math.sin(q.life_time * 540)) * (v.k == 2 ? 9 : 4) * v.d",
+            0
+          ]
+        },
+        "heart": {
+          "scale": "1 + 0.18 * math.sin(q.life_time * 420)"
+        },
+        "arm_l": {
+          "rotation": [
+            0,
+            0,
+            "-(8 + math.sin(q.life_time * 80) * 6) * v.aw - (18 + math.sin(q.life_time * 540) * 34) * v.d"
+          ]
+        },
+        "arm_r": {
+          "rotation": [
+            0,
+            0,
+            "(8 + math.sin(q.life_time * 80 + 60) * 6) * v.aw + (18 - math.sin(q.life_time * 540) * 34) * v.d"
+          ]
+        }
+      }
+    },
+    "animation.park.snow_choice.move": {
+      "loop": true,
+      "bones": {
+        "item": {
+          "rotation": [
+            0,
+            "math.sin(q.life_time * 60) * 35 + 180",
+            0
+          ],
+          "position": [
+            0,
+            "math.sin(q.life_time * 120) * 1.2",
+            0
+          ],
+          "scale": "1 + 0.06 * math.sin(q.life_time * 240)"
+        }
+      }
+    },
+    "animation.park.globe_flakes.move": {
+      "loop": true,
+      "bones": {
+        "whirl": {
+          "rotation": [
+            0,
+            "v.tw",
+            0
+          ]
+        },
+        "fly0": {
+          "position": [
+            0,
+            "16 * (0.5 + v.up * 0.275 + math.sin(q.life_time * 50 + 0) * 0.3)",
+            0
+          ],
+          "scale": "math.clamp(v.up * 0.8, 0, 1)"
+        },
+        "flake0": {
+          "rotation": [
+            0,
+            "q.life_time * 40 + 0",
+            "math.sin(q.life_time * 40 + 0) * 25"
+          ]
+        },
+        "fly1": {
+          "position": [
+            0,
+            "16 * (0.5 + v.up * 0.895 + math.sin(q.life_time * 50 + 47) * 0.3)",
+            0
+          ],
+          "scale": "math.clamp(v.up * 0.8, 0, 1)"
+        },
+        "flake1": {
+          "rotation": [
+            0,
+            "q.life_time * 49 + 60",
+            "math.sin(q.life_time * 40 + 80) * 25"
+          ]
+        },
+        "fly2": {
+          "position": [
+            0,
+            "16 * (0.5 + v.up * 0.452 + math.sin(q.life_time * 50 + 94) * 0.3)",
+            0
+          ],
+          "scale": "math.clamp(v.up * 0.8, 0, 1)"
+        },
+        "flake2": {
+          "rotation": [
+            0,
+            "q.life_time * 58 + 120",
+            "math.sin(q.life_time * 40 + 160) * 25"
+          ]
+        },
+        "fly3": {
+          "position": [
+            0,
+            "16 * (0.5 + v.up * 1.073 + math.sin(q.life_time * 50 + 141) * 0.3)",
+            0
+          ],
+          "scale": "math.clamp(v.up * 0.8, 0, 1)"
+        },
+        "flake3": {
+          "rotation": [
+            0,
+            "q.life_time * 67 + 180",
+            "math.sin(q.life_time * 40 + 240) * 25"
+          ]
+        },
+        "fly4": {
+          "position": [
+            0,
+            "16 * (0.5 + v.up * 0.63 + math.sin(q.life_time * 50 + 188) * 0.3)",
+            0
+          ],
+          "scale": "math.clamp(v.up * 0.8, 0, 1)"
+        },
+        "flake4": {
+          "rotation": [
+            0,
+            "q.life_time * 76 + 240",
+            "math.sin(q.life_time * 40 + 320) * 25"
+          ]
+        },
+        "fly5": {
+          "position": [
+            0,
+            "16 * (0.5 + v.up * 1.25 + math.sin(q.life_time * 50 + 235) * 0.3)",
+            0
+          ],
+          "scale": "math.clamp(v.up * 0.8, 0, 1)"
+        },
+        "flake5": {
+          "rotation": [
+            0,
+            "q.life_time * 40 + 300",
+            "math.sin(q.life_time * 40 + 400) * 25"
+          ]
+        },
+        "fly6": {
+          "position": [
+            0,
+            "16 * (0.5 + v.up * 0.807 + math.sin(q.life_time * 50 + 282) * 0.3)",
+            0
+          ],
+          "scale": "math.clamp(v.up * 0.8, 0, 1)"
+        },
+        "flake6": {
+          "rotation": [
+            0,
+            "q.life_time * 49 + 360",
+            "math.sin(q.life_time * 40 + 480) * 25"
+          ]
+        },
+        "fly7": {
+          "position": [
+            0,
+            "16 * (0.5 + v.up * 0.364 + math.sin(q.life_time * 50 + 329) * 0.3)",
+            0
+          ],
+          "scale": "math.clamp(v.up * 0.8, 0, 1)"
+        },
+        "flake7": {
+          "rotation": [
+            0,
+            "q.life_time * 58 + 420",
+            "math.sin(q.life_time * 40 + 560) * 25"
+          ]
+        },
+        "fly8": {
+          "position": [
+            0,
+            "16 * (0.5 + v.up * 0.984 + math.sin(q.life_time * 50 + 376) * 0.3)",
+            0
+          ],
+          "scale": "math.clamp(v.up * 0.8, 0, 1)"
+        },
+        "flake8": {
+          "rotation": [
+            0,
+            "q.life_time * 67 + 480",
+            "math.sin(q.life_time * 40 + 640) * 25"
+          ]
+        },
+        "fly9": {
+          "position": [
+            0,
+            "16 * (0.5 + v.up * 0.541 + math.sin(q.life_time * 50 + 423) * 0.3)",
+            0
+          ],
+          "scale": "math.clamp(v.up * 0.8, 0, 1)"
+        },
+        "flake9": {
+          "rotation": [
+            0,
+            "q.life_time * 76 + 540",
+            "math.sin(q.life_time * 40 + 720) * 25"
+          ]
+        },
+        "fly10": {
+          "position": [
+            0,
+            "16 * (0.5 + v.up * 1.161 + math.sin(q.life_time * 50 + 470) * 0.3)",
+            0
+          ],
+          "scale": "math.clamp(v.up * 0.8, 0, 1)"
+        },
+        "flake10": {
+          "rotation": [
+            0,
+            "q.life_time * 40 + 600",
+            "math.sin(q.life_time * 40 + 800) * 25"
+          ]
+        },
+        "fly11": {
+          "position": [
+            0,
+            "16 * (0.5 + v.up * 0.718 + math.sin(q.life_time * 50 + 517) * 0.3)",
+            0
+          ],
+          "scale": "math.clamp(v.up * 0.8, 0, 1)"
+        },
+        "flake11": {
+          "rotation": [
+            0,
+            "q.life_time * 49 + 660",
+            "math.sin(q.life_time * 40 + 880) * 25"
+          ]
+        }
+      }
+    },
+    "animation.park.yeti_socks.move": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "position": [
+            0,
+            "-16 * v.cr + math.sin(q.life_time * 90) * 0.6",
+            0
+          ]
+        },
+        "arm_l": {
+          "rotation": [
+            "v.ar",
+            0,
+            0
+          ]
+        },
+        "arm_r": {
+          "rotation": [
+            "v.ar",
+            0,
+            0
+          ]
+        },
+        "head": {
+          "rotation": [
+            "v.lo",
+            "math.sin(q.life_time * 40) * 9 * (1 - v.bz)",
+            "math.sin(q.life_time * 27) * 5 * (1 - v.bz)"
+          ]
+        },
+        "hat": {
+          "rotation": [
+            0,
+            0,
+            "math.sin(q.life_time * 70) * 2"
+          ]
+        }
+      }
+    },
+    "animation.park.teapot.move": {
+      "loop": true,
+      "bones": {
+        "pot": {
+          "rotation": [
+            0,
+            "v.sp",
+            0
+          ]
+        }
+      }
+    },
+    "animation.park.curl_arrow.move": {
+      "loop": true,
+      "bones": {
+        "arrow": {
+          "scale": [
+            1,
+            1,
+            "0.35 + 1.1 * v.pw"
+          ]
+        }
+      }
+    },
+    "animation.park.sweeper.move": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "rotation": [
+            0,
+            0,
+            "math.sin(q.life_time * (v.bz > 0.5 ? 900 : 160)) * (3 + 9 * v.bz)"
+          ],
+          "position": [
+            0,
+            "math.abs(math.sin(q.life_time * (v.bz > 0.5 ? 700 : 120))) * (0.4 + 1.6 * v.bz)",
+            0
+          ]
+        },
+        "head": {
+          "rotation": [
+            0,
+            "math.sin(q.life_time * 60) * 25 * (1 - v.bz)",
+            0
+          ]
+        },
+        "broom": {
+          "rotation": [
+            0,
+            "math.sin(q.life_time * 1100) * 38 * v.bz + math.sin(q.life_time * 80) * 6",
+            0
+          ]
+        }
+      }
+    }
+  }
+}

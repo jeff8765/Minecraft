@@ -1,0 +1,36 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "park:ride_octopus",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/park/entity/thrill"
+      },
+      "geometry": {
+        "default": "geometry.park.ride_octopus"
+      },
+      "render_controllers": [
+        "controller.render.park.thrill_plain"
+      ],
+      "animations": {
+        "move": "animation.park.ride_octopus.move"
+      },
+      "scripts": {
+        "initialize": [
+          "v.sp = 0; v.bl = 0; v.ph = 0;"
+        ],
+        "pre_animation": [
+          "v.sp = math.mod(v.sp + (math.mod(q.property('park:spin') - v.sp + 540, 360) - 180) * math.min(1, q.delta_time * 10) + 360, 360);",
+          "v.bl = v.bl + (q.property('park:lift') - v.bl) * math.min(1, q.delta_time * 10);",
+          "v.ph = math.mod(v.ph + (math.mod(q.property('park:wave') - v.ph + 540, 360) - 180) * math.min(1, q.delta_time * 10) + 360, 360);"
+        ],
+        "animate": [
+          "move"
+        ]
+      }
+    }
+  }
+}

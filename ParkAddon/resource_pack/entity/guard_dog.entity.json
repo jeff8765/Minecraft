@@ -1,0 +1,31 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "park:guard_dog",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/park/entity/guard_dog"
+      },
+      "geometry": {
+        "default": "geometry.park.guard_dog"
+      },
+      "render_controllers": [
+        "controller.render.park.guard_dog"
+      ],
+      "animations": {
+        "sit": "animation.park.guard_dog.sit",
+        "run": "animation.park.guard_dog.run",
+        "bark": "animation.park.guard_dog.bark",
+        "moves": "controller.animation.park.guard_dog"
+      },
+      "scripts": {
+        "animate": [
+          "moves"
+        ]
+      }
+    }
+  }
+}

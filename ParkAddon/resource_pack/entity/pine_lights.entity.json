@@ -1,0 +1,33 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "park:pine_lights",
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "textures": {
+        "look0": "textures/park/entity/pine_lights_0",
+        "look1": "textures/park/entity/pine_lights_1",
+        "look2": "textures/park/entity/pine_lights_2",
+        "look3": "textures/park/entity/pine_lights_3"
+      },
+      "geometry": {
+        "default": "geometry.park.pine_lights"
+      },
+      "render_controllers": [
+        "controller.render.park.pine_lights"
+      ],
+      "animations": {
+        "turn": "animation.park.pine_lights.turn"
+      },
+      "scripts": {
+        "animate": [
+          {
+            "turn": "q.property('park:lit') == 1"
+          }
+        ]
+      }
+    }
+  }
+}

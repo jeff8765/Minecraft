@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Water Park (Resources)",
+    "description": "Rides, pools, guests and everything else for the water park",
+    "uuid": "3b8130bf-f130-458a-9288-e4be45df679e",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      100
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "0e0d60e3-ab8b-4a74-84e1-a48c05296126",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

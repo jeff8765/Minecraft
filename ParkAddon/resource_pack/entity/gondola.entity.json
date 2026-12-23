@@ -1,0 +1,28 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "park:gondola",
+      "materials": {
+        "default": "entity_alphatest",
+        "glow": "entity_emissive_alpha"
+      },
+      "textures": {
+        "c0": "textures/park/entity/gondola_0",
+        "c1": "textures/park/entity/gondola_1",
+        "c2": "textures/park/entity/gondola_2",
+        "c3": "textures/park/entity/gondola_3",
+        "c4": "textures/park/entity/gondola_4",
+        "c5": "textures/park/entity/gondola_5",
+        "c6": "textures/park/entity/gondola_6",
+        "c7": "textures/park/entity/gondola_7"
+      },
+      "geometry": {
+        "default": "geometry.park.gondola"
+      },
+      "render_controllers": [
+        "controller.render.park.gondola"
+      ]
+    }
+  }
+}

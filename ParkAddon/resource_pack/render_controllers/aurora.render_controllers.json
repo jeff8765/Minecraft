@@ -1,0 +1,35 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.park.aurora": {
+      "arrays": {
+        "textures": {
+          "Array.skins": [
+            "Texture.look0",
+            "Texture.look1",
+            "Texture.look2",
+            "Texture.look3",
+            "Texture.look4",
+            "Texture.look5",
+            "Texture.look6",
+            "Texture.look7"
+          ]
+        }
+      },
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.skins[math.mod(math.floor(q.life_time * 6), 8)]"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        }
+      ]
+    }
+  }
+}

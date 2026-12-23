@@ -1,0 +1,27 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "park:car",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "c0": "textures/park/entity/car_0",
+        "c1": "textures/park/entity/car_1",
+        "c2": "textures/park/entity/car_2",
+        "c3": "textures/park/entity/car_3",
+        "c4": "textures/park/entity/car_4",
+        "c5": "textures/park/entity/car_5",
+        "c6": "textures/park/entity/car_6",
+        "c7": "textures/park/entity/car_7"
+      },
+      "geometry": {
+        "default": "geometry.park.car"
+      },
+      "render_controllers": [
+        "controller.render.park.car"
+      ]
+    }
+  }
+}

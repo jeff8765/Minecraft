@@ -1,0 +1,88 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.park.mittens": {
+      "arrays": {
+        "textures": {
+          "Array.skins": [
+            "Texture.look0"
+          ]
+        }
+      },
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.skins[0]"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "mound": "q.property('park:stage') < 2"
+        },
+        {
+          "peek_nose": "q.property('park:stage') == 0"
+        },
+        {
+          "peek_mitten": "q.property('park:stage') == 0"
+        },
+        {
+          "body": "q.property('park:stage') > 0"
+        },
+        {
+          "head": "q.property('park:stage') > 0"
+        },
+        {
+          "tuft_a": "q.property('park:stage') > 0"
+        },
+        {
+          "tuft_b": "q.property('park:stage') > 0"
+        },
+        {
+          "tuft_c": "q.property('park:stage') > 0"
+        },
+        {
+          "cap": "q.property('park:stage') == 1 || q.property('park:stage') == 2"
+        },
+        {
+          "arm_p": "q.property('park:stage') > 1"
+        },
+        {
+          "arm_m": "q.property('park:stage') > 1"
+        },
+        {
+          "mitten": "q.property('park:stage') > 1"
+        },
+        {
+          "leg_r": "q.property('park:stage') > 1"
+        },
+        {
+          "leg_l": "q.property('park:stage') > 1"
+        },
+        {
+          "eye_r": "q.property('park:stage') > 1 && !(math.mod(q.life_time, 4.7) > 4.5)"
+        },
+        {
+          "shut_r": "q.property('park:stage') == 1 || (q.property('park:stage') > 1 && math.mod(q.life_time, 4.7) > 4.5)"
+        },
+        {
+          "eye_l": "q.property('park:stage') > 0 && !(math.mod(q.life_time, 4.7) > 4.5)"
+        },
+        {
+          "shut_l": "q.property('park:stage') > 0 && (math.mod(q.life_time, 4.7) > 4.5)"
+        },
+        {
+          "paper_hat": false
+        },
+        {
+          "scoop": false
+        }
+      ]
+    }
+  }
+}

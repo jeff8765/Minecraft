@@ -1,0 +1,31 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "park:light_car",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "c0": "textures/park/entity/light_car_0",
+        "c1": "textures/park/entity/light_car_1",
+        "c2": "textures/park/entity/light_car_2",
+        "c3": "textures/park/entity/light_car_3"
+      },
+      "geometry": {
+        "default": "geometry.park.light_car"
+      },
+      "render_controllers": [
+        "controller.render.park.light_car"
+      ],
+      "animations": {
+        "tilt": "animation.park.light_car.tilt"
+      },
+      "scripts": {
+        "animate": [
+          "tilt"
+        ]
+      }
+    }
+  }
+}

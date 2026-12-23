@@ -1,0 +1,34 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "park:pirate_ship",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/park/entity/thrill"
+      },
+      "geometry": {
+        "default": "geometry.park.pirate_ship"
+      },
+      "render_controllers": [
+        "controller.render.park.thrill_plain"
+      ],
+      "animations": {
+        "move": "animation.park.pirate_ship.move"
+      },
+      "scripts": {
+        "initialize": [
+          "v.sw = 0;"
+        ],
+        "pre_animation": [
+          "v.sw = v.sw + (q.property('park:swing') - v.sw) * math.min(1, q.delta_time * 10);"
+        ],
+        "animate": [
+          "move"
+        ]
+      }
+    }
+  }
+}

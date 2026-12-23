@@ -1,0 +1,32 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "park:snowman_robber",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "look0": "textures/park/entity/snowman_robber_0"
+      },
+      "geometry": {
+        "default": "geometry.park.snowman_robber"
+      },
+      "render_controllers": [
+        "controller.render.park.snowman_robber"
+      ],
+      "animations": {
+        "still": "animation.park.snowman_robber.still",
+        "shuffle": "animation.park.snowman_robber.shuffle",
+        "run": "animation.park.snowman_robber.run",
+        "pop": "animation.park.snowman_robber.pop",
+        "c0": "controller.animation.park.snowman_robber.c0"
+      },
+      "scripts": {
+        "animate": [
+          "c0"
+        ]
+      }
+    }
+  }
+}

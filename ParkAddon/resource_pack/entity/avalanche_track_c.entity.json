@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "park:avalanche_track_c",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/park/entity/winter_hills"
+      },
+      "geometry": {
+        "default": "geometry.park.avalanche_track_c"
+      },
+      "render_controllers": [
+        "controller.render.park.hills_plain"
+      ]
+    }
+  }
+}

@@ -1,0 +1,197 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.park.winter_play": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ]
+    },
+    "controller.render.park.play_snowman": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "heap": "v.h > 0.02"
+        },
+        {
+          "heart": "q.property('park:mood') > 0"
+        },
+        {
+          "eyes_open": "q.property('park:mood') > 0"
+        },
+        {
+          "eyes_shut": "q.property('park:mood') == 0"
+        },
+        {
+          "hat1": "q.property('park:hat') == 1"
+        },
+        {
+          "hat2": "q.property('park:hat') == 2"
+        },
+        {
+          "hat3": "q.property('park:hat') == 3"
+        },
+        {
+          "hat4": "q.property('park:hat') == 4"
+        },
+        {
+          "hat5": "q.property('park:hat') == 5"
+        },
+        {
+          "nose1": "q.property('park:nose') == 1"
+        },
+        {
+          "nose2": "q.property('park:nose') == 2"
+        },
+        {
+          "nose3": "q.property('park:nose') == 3"
+        },
+        {
+          "nose4": "q.property('park:nose') == 4"
+        },
+        {
+          "nose5": "q.property('park:nose') == 5"
+        },
+        {
+          "nose6": "q.property('park:nose') == 6"
+        },
+        {
+          "scarf1": "q.property('park:scarf') == 1"
+        },
+        {
+          "scarf2": "q.property('park:scarf') == 2"
+        },
+        {
+          "scarf3": "q.property('park:scarf') == 3"
+        },
+        {
+          "scarf4": "q.property('park:scarf') == 4"
+        },
+        {
+          "scarf5": "q.property('park:scarf') == 5"
+        },
+        {
+          "arm_l1": "q.property('park:arms') == 1"
+        },
+        {
+          "arm_l2": "q.property('park:arms') == 2"
+        },
+        {
+          "arm_l3": "q.property('park:arms') == 3"
+        },
+        {
+          "arm_l4": "q.property('park:arms') == 4"
+        },
+        {
+          "arm_l5": "q.property('park:arms') == 5"
+        },
+        {
+          "arm_r1": "q.property('park:arms') == 1"
+        },
+        {
+          "arm_r2": "q.property('park:arms') == 2"
+        },
+        {
+          "arm_r3": "q.property('park:arms') == 3"
+        },
+        {
+          "arm_r4": "q.property('park:arms') == 4"
+        },
+        {
+          "arm_r5": "q.property('park:arms') == 5"
+        }
+      ]
+    },
+    "controller.render.park.snow_choice": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "item0": "q.property('park:kind') == 0"
+        },
+        {
+          "item1": "q.property('park:kind') == 1"
+        },
+        {
+          "item2": "q.property('park:kind') == 2"
+        },
+        {
+          "item3": "q.property('park:kind') == 3"
+        },
+        {
+          "item4": "q.property('park:kind') == 4"
+        }
+      ]
+    },
+    "controller.render.park.yeti_socks": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "face_happy": "q.property('park:face') == 0"
+        },
+        {
+          "face_oops": "q.property('park:face') == 1"
+        }
+      ]
+    },
+    "controller.render.park.teapot": {
+      "arrays": {
+        "textures": {
+          "Array.skins": [
+            "Texture.c0",
+            "Texture.c1",
+            "Texture.c2",
+            "Texture.c3",
+            "Texture.c4"
+          ]
+        }
+      },
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.skins[math.clamp(q.property('park:colour'), 0, 4)]"
+      ]
+    }
+  }
+}

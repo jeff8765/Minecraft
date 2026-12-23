@@ -1,0 +1,203 @@
+{
+  "resource_pack_name": "water_park",
+  "texture_name": "atlas.terrain",
+  "padding": 8,
+  "num_mip_levels": 4,
+  "texture_data": {
+    "park_checkin_desk": {
+      "textures": "textures/park/blocks/checkin_desk"
+    },
+    "park_ride_sign": {
+      "textures": "textures/park/blocks/ride_sign"
+    },
+    "park_sprinkler": {
+      "textures": "textures/park/blocks/sprinkler"
+    },
+    "park_lemonade_stand": {
+      "textures": "textures/park/blocks/lemonade_stand"
+    },
+    "park_ice_cream_stand": {
+      "textures": "textures/park/blocks/ice_cream_stand"
+    },
+    "park_giant_cone": {
+      "textures": "textures/park/blocks/giant_cone"
+    },
+    "park_snack_counter": {
+      "textures": "textures/park/blocks/snack_counter"
+    },
+    "park_jelly_pad": {
+      "textures": "textures/park/blocks/jelly_pad"
+    },
+    "park_carousel_pole": {
+      "textures": "textures/park/blocks/carousel_pole"
+    },
+    "park_pizza_counter": {
+      "textures": "textures/park/blocks/pizza_counter"
+    },
+    "park_burger_counter": {
+      "textures": "textures/park/blocks/burger_counter"
+    },
+    "park_sundae_counter": {
+      "textures": "textures/park/blocks/sundae_counter"
+    },
+    "park_fries_counter": {
+      "textures": "textures/park/blocks/fries_counter"
+    },
+    "park_soda_machine": {
+      "textures": "textures/park/blocks/soda_machine"
+    },
+    "park_snack_shack_counter": {
+      "textures": "textures/park/blocks/snack_shack_counter"
+    },
+    "park_cupcake_counter": {
+      "textures": "textures/park/blocks/cupcake_counter"
+    },
+    "park_chocolate_fountain": {
+      "textures": "textures/park/blocks/chocolate_fountain"
+    },
+    "park_cafe_table": {
+      "textures": "textures/park/blocks/cafe_table"
+    },
+    "park_dog_bowl": {
+      "textures": "textures/park/blocks/dog_bowl"
+    },
+    "park_xray_screen": {
+      "textures": "textures/park/blocks/xray_screen"
+    },
+    "park_xray_lamp": {
+      "textures": "textures/park/blocks/xray_lamp"
+    },
+    "park_searchlight": {
+      "textures": "textures/park/blocks/searchlight"
+    },
+    "park_neon_white": {
+      "textures": "textures/park/blocks/neon_white"
+    },
+    "park_neon_cyan": {
+      "textures": "textures/park/blocks/neon_cyan"
+    },
+    "park_neon_blue": {
+      "textures": "textures/park/blocks/neon_blue"
+    },
+    "park_neon_purple": {
+      "textures": "textures/park/blocks/neon_purple"
+    },
+    "park_neon_pink": {
+      "textures": "textures/park/blocks/neon_pink"
+    },
+    "park_popcorn_cart": {
+      "textures": "textures/park/blocks/popcorn_cart"
+    },
+    "park_cotton_candy_cart": {
+      "textures": "textures/park/blocks/cotton_candy_cart"
+    },
+    "park_smoothie_counter": {
+      "textures": "textures/park/blocks/smoothie_counter"
+    },
+    "park_donut_counter": {
+      "textures": "textures/park/blocks/donut_counter"
+    },
+    "park_foam_cannon": {
+      "textures": "textures/park/blocks/foam_cannon"
+    },
+    "park_bubble_machine": {
+      "textures": "textures/park/blocks/bubble_machine"
+    },
+    "park_shiny_gold": {
+      "textures": "textures/park/blocks/shiny_gold"
+    },
+    "park_hotel_bed_head_blue": {
+      "textures": "textures/park/blocks/hotel_bed_head_blue"
+    },
+    "park_hotel_bed_foot_blue": {
+      "textures": "textures/park/blocks/hotel_bed_foot_blue"
+    },
+    "park_hotel_bed_head_blue_messy": {
+      "textures": "textures/park/blocks/hotel_bed_head_blue_messy"
+    },
+    "park_hotel_bed_foot_blue_messy": {
+      "textures": "textures/park/blocks/hotel_bed_foot_blue_messy"
+    },
+    "park_hotel_bed_head_blue_full": {
+      "textures": "textures/park/blocks/hotel_bed_head_blue_full"
+    },
+    "park_hotel_bed_foot_blue_full": {
+      "textures": "textures/park/blocks/hotel_bed_foot_blue_full"
+    },
+    "park_hotel_bed_head_pink": {
+      "textures": "textures/park/blocks/hotel_bed_head_pink"
+    },
+    "park_hotel_bed_foot_pink": {
+      "textures": "textures/park/blocks/hotel_bed_foot_pink"
+    },
+    "park_hotel_bed_head_pink_messy": {
+      "textures": "textures/park/blocks/hotel_bed_head_pink_messy"
+    },
+    "park_hotel_bed_foot_pink_messy": {
+      "textures": "textures/park/blocks/hotel_bed_foot_pink_messy"
+    },
+    "park_hotel_bed_head_pink_full": {
+      "textures": "textures/park/blocks/hotel_bed_head_pink_full"
+    },
+    "park_hotel_bed_foot_pink_full": {
+      "textures": "textures/park/blocks/hotel_bed_foot_pink_full"
+    },
+    "park_hotel_desk": {
+      "textures": "textures/park/blocks/hotel_desk"
+    },
+    "park_hotel_bell": {
+      "textures": "textures/park/blocks/hotel_bell"
+    },
+    "park_hotel_keys": {
+      "textures": "textures/park/blocks/hotel_keys"
+    },
+    "park_hotel_phone": {
+      "textures": "textures/park/blocks/hotel_phone"
+    },
+    "park_hotel_lamp": {
+      "textures": "textures/park/blocks/hotel_lamp"
+    },
+    "park_hotel_pillows": {
+      "textures": "textures/park/blocks/hotel_pillows"
+    },
+    "park_hotel_luggage": {
+      "textures": "textures/park/blocks/hotel_luggage"
+    },
+    "park_globe_base": {
+      "textures": "textures/park/blocks/globe_base"
+    },
+    "park_globe_button": {
+      "textures": "textures/park/blocks/globe_button"
+    },
+    "park_lodge_desk": {
+      "textures": "textures/park/blocks/lodge_desk"
+    },
+    "park_snowball_pile": {
+      "textures": "textures/park/blocks/snowball_pile"
+    },
+    "park_log_seat": {
+      "textures": "textures/park/blocks/log_seat"
+    },
+    "park_cocoa_counter": {
+      "textures": "textures/park/blocks/cocoa_counter"
+    },
+    "park_snow_cone_counter": {
+      "textures": "textures/park/blocks/snow_cone_counter"
+    },
+    "park_pancake_counter": {
+      "textures": "textures/park/blocks/pancake_counter"
+    },
+    "park_snow_cannon": {
+      "textures": "textures/park/blocks/snow_cannon"
+    },
+    "park_penguin_signpost": {
+      "textures": "textures/park/blocks/penguin_signpost"
+    },
+    "park_cocoa_mugs": {
+      "textures": "textures/park/blocks/cocoa_mugs"
+    },
+    "park_pretend_fire": {
+      "textures": "textures/park/blocks/pretend_fire"
+    }
+  }
+}

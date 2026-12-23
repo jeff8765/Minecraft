@@ -1,0 +1,26 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "park:bumper_boat",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "c0": "textures/park/entity/bumper_boat_0",
+        "c1": "textures/park/entity/bumper_boat_1",
+        "c2": "textures/park/entity/bumper_boat_2",
+        "c3": "textures/park/entity/bumper_boat_3",
+        "c4": "textures/park/entity/bumper_boat_4",
+        "c5": "textures/park/entity/bumper_boat_5",
+        "c6": "textures/park/entity/bumper_boat_6"
+      },
+      "geometry": {
+        "default": "geometry.park.bumper_boat"
+      },
+      "render_controllers": [
+        "controller.render.park.bumper_boat"
+      ]
+    }
+  }
+}

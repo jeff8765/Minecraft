@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "park:ski_hill_snow",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/park/entity/winter_hills"
+      },
+      "geometry": {
+        "default": "geometry.park.ski_hill_snow"
+      },
+      "render_controllers": [
+        "controller.render.park.hills_plain"
+      ]
+    }
+  }
+}

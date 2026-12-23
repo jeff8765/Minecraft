@@ -1,0 +1,31 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "park:seahorse_ride",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "c0": "textures/park/entity/kids_seahorse_0",
+        "c1": "textures/park/entity/kids_seahorse_1",
+        "c2": "textures/park/entity/kids_seahorse_2",
+        "c3": "textures/park/entity/kids_seahorse_3"
+      },
+      "geometry": {
+        "default": "geometry.park.seahorse_ride"
+      },
+      "render_controllers": [
+        "controller.render.park.kids_seahorse"
+      ],
+      "animations": {
+        "alive": "animation.park.seahorse_ride.alive"
+      },
+      "scripts": {
+        "animate": [
+          "alive"
+        ]
+      }
+    }
+  }
+}

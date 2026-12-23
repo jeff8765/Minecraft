@@ -1,0 +1,393 @@
+{
+  "resource_pack_name": "water_park",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "park_kit_checkin1": {
+      "textures": "textures/park/items/kit_checkin1"
+    },
+    "park_kit_checkin2": {
+      "textures": "textures/park/items/kit_checkin2"
+    },
+    "park_kit_checkin3": {
+      "textures": "textures/park/items/kit_checkin3"
+    },
+    "park_kit_checkin4": {
+      "textures": "textures/park/items/kit_checkin4"
+    },
+    "park_kit_checkin5": {
+      "textures": "textures/park/items/kit_checkin5"
+    },
+    "park_kit_baby_pool": {
+      "textures": "textures/park/items/kit_baby_pool"
+    },
+    "park_kit_sprinkler": {
+      "textures": "textures/park/items/kit_sprinkler"
+    },
+    "park_kit_beach_chairs": {
+      "textures": "textures/park/items/kit_beach_chairs"
+    },
+    "park_kit_lemonade": {
+      "textures": "textures/park/items/kit_lemonade"
+    },
+    "park_kit_palm": {
+      "textures": "textures/park/items/kit_palm"
+    },
+    "park_kit_flowers": {
+      "textures": "textures/park/items/kit_flowers"
+    },
+    "park_kit_lamp": {
+      "textures": "textures/park/items/kit_lamp"
+    },
+    "park_kit_little_slide": {
+      "textures": "textures/park/items/kit_little_slide"
+    },
+    "park_kit_twister_slide": {
+      "textures": "textures/park/items/kit_twister_slide"
+    },
+    "park_kit_lazy_river": {
+      "textures": "textures/park/items/kit_lazy_river"
+    },
+    "park_kit_swimming_pool": {
+      "textures": "textures/park/items/kit_swimming_pool"
+    },
+    "park_kit_diving_pool": {
+      "textures": "textures/park/items/kit_diving_pool"
+    },
+    "park_kit_hot_tub": {
+      "textures": "textures/park/items/kit_hot_tub"
+    },
+    "park_kit_wave_pool": {
+      "textures": "textures/park/items/kit_wave_pool"
+    },
+    "park_kit_ice_cream": {
+      "textures": "textures/park/items/kit_ice_cream"
+    },
+    "park_kit_snack_bar": {
+      "textures": "textures/park/items/kit_snack_bar"
+    },
+    "park_kit_hedge": {
+      "textures": "textures/park/items/kit_hedge"
+    },
+    "park_kit_bench": {
+      "textures": "textures/park/items/kit_bench"
+    },
+    "park_kit_flags": {
+      "textures": "textures/park/items/kit_flags"
+    },
+    "park_kit_lifeguard": {
+      "textures": "textures/park/items/kit_lifeguard"
+    },
+    "park_kit_arch": {
+      "textures": "textures/park/items/kit_arch"
+    },
+    "park_kit_fountain": {
+      "textures": "textures/park/items/kit_fountain"
+    },
+    "park_kit_splash_pad": {
+      "textures": "textures/park/items/kit_splash_pad"
+    },
+    "park_kit_splash_bucket": {
+      "textures": "textures/park/items/kit_splash_bucket"
+    },
+    "park_kit_dolphin_lagoon": {
+      "textures": "textures/park/items/kit_dolphin_lagoon"
+    },
+    "park_kit_ferris_wheel": {
+      "textures": "textures/park/items/kit_ferris_wheel"
+    },
+    "park_kit_trampoline": {
+      "textures": "textures/park/items/kit_trampoline"
+    },
+    "park_kit_rocking_whales": {
+      "textures": "textures/park/items/kit_rocking_whales"
+    },
+    "park_kit_carousel": {
+      "textures": "textures/park/items/kit_carousel"
+    },
+    "park_kit_kiddie_slide": {
+      "textures": "textures/park/items/kit_kiddie_slide"
+    },
+    "park_kit_rainbow_slide": {
+      "textures": "textures/park/items/kit_rainbow_slide"
+    },
+    "park_kit_spiral_slide": {
+      "textures": "textures/park/items/kit_spiral_slide"
+    },
+    "park_kit_loop_coaster": {
+      "textures": "textures/park/items/kit_loop_coaster"
+    },
+    "park_kit_tall_coaster": {
+      "textures": "textures/park/items/kit_tall_coaster"
+    },
+    "park_kit_cafeteria1": {
+      "textures": "textures/park/items/kit_cafeteria1"
+    },
+    "park_kit_cafeteria2": {
+      "textures": "textures/park/items/kit_cafeteria2"
+    },
+    "park_kit_cafeteria3": {
+      "textures": "textures/park/items/kit_cafeteria3"
+    },
+    "park_kit_guard_dog": {
+      "textures": "textures/park/items/kit_guard_dog"
+    },
+    "park_kit_guard_post": {
+      "textures": "textures/park/items/kit_guard_post"
+    },
+    "park_kit_watch_tower": {
+      "textures": "textures/park/items/kit_watch_tower"
+    },
+    "park_kit_xray": {
+      "textures": "textures/park/items/kit_xray"
+    },
+    "park_kit_gate1": {
+      "textures": "textures/park/items/kit_gate1"
+    },
+    "park_kit_gate2": {
+      "textures": "textures/park/items/kit_gate2"
+    },
+    "park_kit_gate3": {
+      "textures": "textures/park/items/kit_gate3"
+    },
+    "park_kit_pirate_ship": {
+      "textures": "textures/park/items/kit_pirate_ship"
+    },
+    "park_kit_bumper_boats": {
+      "textures": "textures/park/items/kit_bumper_boats"
+    },
+    "park_kit_drop_tower": {
+      "textures": "textures/park/items/kit_drop_tower"
+    },
+    "park_kit_volcano_slide": {
+      "textures": "textures/park/items/kit_volcano_slide"
+    },
+    "park_kit_octopus_ride": {
+      "textures": "textures/park/items/kit_octopus_ride"
+    },
+    "park_kit_sky_coaster": {
+      "textures": "textures/park/items/kit_sky_coaster"
+    },
+    "park_kit_lightspeed": {
+      "textures": "textures/park/items/kit_lightspeed"
+    },
+    "park_kit_foam_party": {
+      "textures": "textures/park/items/kit_foam_party"
+    },
+    "park_kit_bubble_garden": {
+      "textures": "textures/park/items/kit_bubble_garden"
+    },
+    "park_kit_pirate_playground": {
+      "textures": "textures/park/items/kit_pirate_playground"
+    },
+    "park_kit_ice_world": {
+      "textures": "textures/park/items/kit_ice_world"
+    },
+    "park_kit_mermaid_grotto": {
+      "textures": "textures/park/items/kit_mermaid_grotto"
+    },
+    "park_kit_sea_tunnel": {
+      "textures": "textures/park/items/kit_sea_tunnel"
+    },
+    "park_kit_rainbow_castle": {
+      "textures": "textures/park/items/kit_rainbow_castle"
+    },
+    "park_kit_popcorn": {
+      "textures": "textures/park/items/kit_popcorn"
+    },
+    "park_kit_cotton_candy": {
+      "textures": "textures/park/items/kit_cotton_candy"
+    },
+    "park_kit_smoothie": {
+      "textures": "textures/park/items/kit_smoothie"
+    },
+    "park_kit_donuts": {
+      "textures": "textures/park/items/kit_donuts"
+    },
+    "park_kit_sandcastle": {
+      "textures": "textures/park/items/kit_sandcastle"
+    },
+    "park_kit_big_duck": {
+      "textures": "textures/park/items/kit_big_duck"
+    },
+    "park_kit_dolphin_statue": {
+      "textures": "textures/park/items/kit_dolphin_statue"
+    },
+    "park_kit_rainbow_arch": {
+      "textures": "textures/park/items/kit_rainbow_arch"
+    },
+    "park_kit_lighthouse": {
+      "textures": "textures/park/items/kit_lighthouse"
+    },
+    "park_kit_fireworks": {
+      "textures": "textures/park/items/kit_fireworks"
+    },
+    "park_kit_gold_statue": {
+      "textures": "textures/park/items/kit_gold_statue"
+    },
+    "park_kit_deep_sea": {
+      "textures": "textures/park/items/kit_deep_sea"
+    },
+    "park_kit_giant_slides": {
+      "textures": "textures/park/items/kit_giant_slides"
+    },
+    "park_kit_parking1": {
+      "textures": "textures/park/items/kit_parking1"
+    },
+    "park_kit_parking2": {
+      "textures": "textures/park/items/kit_parking2"
+    },
+    "park_kit_parking3": {
+      "textures": "textures/park/items/kit_parking3"
+    },
+    "park_kit_hotel1": {
+      "textures": "textures/park/items/kit_hotel1"
+    },
+    "park_kit_hotel2": {
+      "textures": "textures/park/items/kit_hotel2"
+    },
+    "park_kit_hotel3": {
+      "textures": "textures/park/items/kit_hotel3"
+    },
+    "park_kit_tube_hill": {
+      "textures": "textures/park/items/kit_tube_hill"
+    },
+    "park_kit_ski_slalom": {
+      "textures": "textures/park/items/kit_ski_slalom"
+    },
+    "park_kit_avalanche": {
+      "textures": "textures/park/items/kit_avalanche"
+    },
+    "park_kit_snowman_yard": {
+      "textures": "textures/park/items/kit_snowman_yard"
+    },
+    "park_kit_curling": {
+      "textures": "textures/park/items/kit_curling"
+    },
+    "park_kit_snow_globe": {
+      "textures": "textures/park/items/kit_snow_globe"
+    },
+    "park_kit_yeti_toss": {
+      "textures": "textures/park/items/kit_yeti_toss"
+    },
+    "park_kit_lodge1": {
+      "textures": "textures/park/items/kit_lodge1"
+    },
+    "park_kit_lodge2": {
+      "textures": "textures/park/items/kit_lodge2"
+    },
+    "park_kit_lodge3": {
+      "textures": "textures/park/items/kit_lodge3"
+    },
+    "park_kit_cocoa_cabin": {
+      "textures": "textures/park/items/kit_cocoa_cabin"
+    },
+    "park_kit_snow_cone": {
+      "textures": "textures/park/items/kit_snow_cone"
+    },
+    "park_kit_pancakes": {
+      "textures": "textures/park/items/kit_pancakes"
+    },
+    "park_kit_singing_pine": {
+      "textures": "textures/park/items/kit_singing_pine"
+    },
+    "park_kit_penguin_sign": {
+      "textures": "textures/park/items/kit_penguin_sign"
+    },
+    "park_kit_campfire": {
+      "textures": "textures/park/items/kit_campfire"
+    },
+    "park_kit_snow_cannon": {
+      "textures": "textures/park/items/kit_snow_cannon"
+    },
+    "park_kit_ice_dragon": {
+      "textures": "textures/park/items/kit_ice_dragon"
+    },
+    "park_kit_aurora_arch": {
+      "textures": "textures/park/items/kit_aurora_arch"
+    },
+    "park_guide": {
+      "textures": "textures/park/items/guide"
+    },
+    "park_birthday_cake": {
+      "textures": "textures/park/items/birthday_cake"
+    },
+    "park_lemonade": {
+      "textures": "textures/park/items/lemonade"
+    },
+    "park_ice_cream": {
+      "textures": "textures/park/items/ice_cream"
+    },
+    "park_hot_dog": {
+      "textures": "textures/park/items/hot_dog"
+    },
+    "park_fries": {
+      "textures": "textures/park/items/fries"
+    },
+    "park_soda": {
+      "textures": "textures/park/items/soda"
+    },
+    "park_chips": {
+      "textures": "textures/park/items/chips"
+    },
+    "park_cupcake": {
+      "textures": "textures/park/items/cupcake"
+    },
+    "park_choc_strawberry": {
+      "textures": "textures/park/items/choc_strawberry"
+    },
+    "park_pizza": {
+      "textures": "textures/park/items/pizza"
+    },
+    "park_burger": {
+      "textures": "textures/park/items/burger"
+    },
+    "park_sundae": {
+      "textures": "textures/park/items/sundae"
+    },
+    "park_popcorn": {
+      "textures": "textures/park/items/popcorn"
+    },
+    "park_cotton_candy": {
+      "textures": "textures/park/items/cotton_candy"
+    },
+    "park_smoothie": {
+      "textures": "textures/park/items/smoothie"
+    },
+    "park_donut": {
+      "textures": "textures/park/items/donut"
+    },
+    "park_pillow": {
+      "textures": "textures/park/items/pillow"
+    },
+    "park_room_pancakes": {
+      "textures": "textures/park/items/room_pancakes"
+    },
+    "park_room_cocoa": {
+      "textures": "textures/park/items/room_cocoa"
+    },
+    "park_duck_cookie": {
+      "textures": "textures/park/items/duck_cookie"
+    },
+    "park_cocoa_marshmallow": {
+      "textures": "textures/park/items/cocoa_marshmallow"
+    },
+    "park_cocoa_rainbow": {
+      "textures": "textures/park/items/cocoa_rainbow"
+    },
+    "park_cocoa_snowman": {
+      "textures": "textures/park/items/cocoa_snowman"
+    },
+    "park_snow_cone_red": {
+      "textures": "textures/park/items/snow_cone_red"
+    },
+    "park_snow_cone_yellow": {
+      "textures": "textures/park/items/snow_cone_yellow"
+    },
+    "park_snow_cone_blue": {
+      "textures": "textures/park/items/snow_cone_blue"
+    },
+    "park_pancakes": {
+      "textures": "textures/park/items/pancakes"
+    }
+  }
+}

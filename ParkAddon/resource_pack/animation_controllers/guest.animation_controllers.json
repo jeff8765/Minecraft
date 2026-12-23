@@ -1,0 +1,762 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.park.guest": {
+      "initial_state": "stand",
+      "states": {
+        "stand": {
+          "animations": [
+            "stand"
+          ],
+          "blend_transition": 0.2,
+          "transitions": [
+            {
+              "walk": "q.property('park:pose') == 1"
+            },
+            {
+              "look": "q.property('park:pose') == 2"
+            },
+            {
+              "point": "q.property('park:pose') == 3"
+            },
+            {
+              "climb": "q.property('park:pose') == 4"
+            },
+            {
+              "slide": "q.property('park:pose') == 5"
+            },
+            {
+              "happy": "q.property('park:pose') == 6"
+            },
+            {
+              "ride": "q.property('park:pose') == 7"
+            },
+            {
+              "sit": "q.property('park:pose') == 8"
+            },
+            {
+              "eat": "q.property('park:pose') == 9"
+            },
+            {
+              "splash": "q.property('park:pose') == 10"
+            },
+            {
+              "sad": "q.property('park:pose') == 11"
+            },
+            {
+              "swim": "q.property('park:pose') == 12"
+            },
+            {
+              "munch": "q.property('park:pose') == 13"
+            },
+            {
+              "sleep": "q.property('park:pose') == 14"
+            }
+          ]
+        },
+        "walk": {
+          "animations": [
+            "walk"
+          ],
+          "blend_transition": 0.2,
+          "transitions": [
+            {
+              "stand": "q.property('park:pose') == 0"
+            },
+            {
+              "look": "q.property('park:pose') == 2"
+            },
+            {
+              "point": "q.property('park:pose') == 3"
+            },
+            {
+              "climb": "q.property('park:pose') == 4"
+            },
+            {
+              "slide": "q.property('park:pose') == 5"
+            },
+            {
+              "happy": "q.property('park:pose') == 6"
+            },
+            {
+              "ride": "q.property('park:pose') == 7"
+            },
+            {
+              "sit": "q.property('park:pose') == 8"
+            },
+            {
+              "eat": "q.property('park:pose') == 9"
+            },
+            {
+              "splash": "q.property('park:pose') == 10"
+            },
+            {
+              "sad": "q.property('park:pose') == 11"
+            },
+            {
+              "swim": "q.property('park:pose') == 12"
+            },
+            {
+              "munch": "q.property('park:pose') == 13"
+            },
+            {
+              "sleep": "q.property('park:pose') == 14"
+            }
+          ]
+        },
+        "look": {
+          "animations": [
+            "look"
+          ],
+          "blend_transition": 0.2,
+          "transitions": [
+            {
+              "stand": "q.property('park:pose') == 0"
+            },
+            {
+              "walk": "q.property('park:pose') == 1"
+            },
+            {
+              "point": "q.property('park:pose') == 3"
+            },
+            {
+              "climb": "q.property('park:pose') == 4"
+            },
+            {
+              "slide": "q.property('park:pose') == 5"
+            },
+            {
+              "happy": "q.property('park:pose') == 6"
+            },
+            {
+              "ride": "q.property('park:pose') == 7"
+            },
+            {
+              "sit": "q.property('park:pose') == 8"
+            },
+            {
+              "eat": "q.property('park:pose') == 9"
+            },
+            {
+              "splash": "q.property('park:pose') == 10"
+            },
+            {
+              "sad": "q.property('park:pose') == 11"
+            },
+            {
+              "swim": "q.property('park:pose') == 12"
+            },
+            {
+              "munch": "q.property('park:pose') == 13"
+            },
+            {
+              "sleep": "q.property('park:pose') == 14"
+            }
+          ]
+        },
+        "point": {
+          "animations": [
+            "point"
+          ],
+          "blend_transition": 0.2,
+          "transitions": [
+            {
+              "stand": "q.property('park:pose') == 0"
+            },
+            {
+              "walk": "q.property('park:pose') == 1"
+            },
+            {
+              "look": "q.property('park:pose') == 2"
+            },
+            {
+              "climb": "q.property('park:pose') == 4"
+            },
+            {
+              "slide": "q.property('park:pose') == 5"
+            },
+            {
+              "happy": "q.property('park:pose') == 6"
+            },
+            {
+              "ride": "q.property('park:pose') == 7"
+            },
+            {
+              "sit": "q.property('park:pose') == 8"
+            },
+            {
+              "eat": "q.property('park:pose') == 9"
+            },
+            {
+              "splash": "q.property('park:pose') == 10"
+            },
+            {
+              "sad": "q.property('park:pose') == 11"
+            },
+            {
+              "swim": "q.property('park:pose') == 12"
+            },
+            {
+              "munch": "q.property('park:pose') == 13"
+            },
+            {
+              "sleep": "q.property('park:pose') == 14"
+            }
+          ]
+        },
+        "climb": {
+          "animations": [
+            "climb"
+          ],
+          "blend_transition": 0.2,
+          "transitions": [
+            {
+              "stand": "q.property('park:pose') == 0"
+            },
+            {
+              "walk": "q.property('park:pose') == 1"
+            },
+            {
+              "look": "q.property('park:pose') == 2"
+            },
+            {
+              "point": "q.property('park:pose') == 3"
+            },
+            {
+              "slide": "q.property('park:pose') == 5"
+            },
+            {
+              "happy": "q.property('park:pose') == 6"
+            },
+            {
+              "ride": "q.property('park:pose') == 7"
+            },
+            {
+              "sit": "q.property('park:pose') == 8"
+            },
+            {
+              "eat": "q.property('park:pose') == 9"
+            },
+            {
+              "splash": "q.property('park:pose') == 10"
+            },
+            {
+              "sad": "q.property('park:pose') == 11"
+            },
+            {
+              "swim": "q.property('park:pose') == 12"
+            },
+            {
+              "munch": "q.property('park:pose') == 13"
+            },
+            {
+              "sleep": "q.property('park:pose') == 14"
+            }
+          ]
+        },
+        "slide": {
+          "animations": [
+            "slide"
+          ],
+          "blend_transition": 0.2,
+          "transitions": [
+            {
+              "stand": "q.property('park:pose') == 0"
+            },
+            {
+              "walk": "q.property('park:pose') == 1"
+            },
+            {
+              "look": "q.property('park:pose') == 2"
+            },
+            {
+              "point": "q.property('park:pose') == 3"
+            },
+            {
+              "climb": "q.property('park:pose') == 4"
+            },
+            {
+              "happy": "q.property('park:pose') == 6"
+            },
+            {
+              "ride": "q.property('park:pose') == 7"
+            },
+            {
+              "sit": "q.property('park:pose') == 8"
+            },
+            {
+              "eat": "q.property('park:pose') == 9"
+            },
+            {
+              "splash": "q.property('park:pose') == 10"
+            },
+            {
+              "sad": "q.property('park:pose') == 11"
+            },
+            {
+              "swim": "q.property('park:pose') == 12"
+            },
+            {
+              "munch": "q.property('park:pose') == 13"
+            },
+            {
+              "sleep": "q.property('park:pose') == 14"
+            }
+          ]
+        },
+        "happy": {
+          "animations": [
+            "happy"
+          ],
+          "blend_transition": 0.2,
+          "transitions": [
+            {
+              "stand": "q.property('park:pose') == 0"
+            },
+            {
+              "walk": "q.property('park:pose') == 1"
+            },
+            {
+              "look": "q.property('park:pose') == 2"
+            },
+            {
+              "point": "q.property('park:pose') == 3"
+            },
+            {
+              "climb": "q.property('park:pose') == 4"
+            },
+            {
+              "slide": "q.property('park:pose') == 5"
+            },
+            {
+              "ride": "q.property('park:pose') == 7"
+            },
+            {
+              "sit": "q.property('park:pose') == 8"
+            },
+            {
+              "eat": "q.property('park:pose') == 9"
+            },
+            {
+              "splash": "q.property('park:pose') == 10"
+            },
+            {
+              "sad": "q.property('park:pose') == 11"
+            },
+            {
+              "swim": "q.property('park:pose') == 12"
+            },
+            {
+              "munch": "q.property('park:pose') == 13"
+            },
+            {
+              "sleep": "q.property('park:pose') == 14"
+            }
+          ]
+        },
+        "ride": {
+          "animations": [
+            "ride"
+          ],
+          "blend_transition": 0.2,
+          "transitions": [
+            {
+              "stand": "q.property('park:pose') == 0"
+            },
+            {
+              "walk": "q.property('park:pose') == 1"
+            },
+            {
+              "look": "q.property('park:pose') == 2"
+            },
+            {
+              "point": "q.property('park:pose') == 3"
+            },
+            {
+              "climb": "q.property('park:pose') == 4"
+            },
+            {
+              "slide": "q.property('park:pose') == 5"
+            },
+            {
+              "happy": "q.property('park:pose') == 6"
+            },
+            {
+              "sit": "q.property('park:pose') == 8"
+            },
+            {
+              "eat": "q.property('park:pose') == 9"
+            },
+            {
+              "splash": "q.property('park:pose') == 10"
+            },
+            {
+              "sad": "q.property('park:pose') == 11"
+            },
+            {
+              "swim": "q.property('park:pose') == 12"
+            },
+            {
+              "munch": "q.property('park:pose') == 13"
+            },
+            {
+              "sleep": "q.property('park:pose') == 14"
+            }
+          ]
+        },
+        "sit": {
+          "animations": [
+            "seated",
+            "sit_idle"
+          ],
+          "blend_transition": 0.2,
+          "transitions": [
+            {
+              "stand": "q.property('park:pose') == 0"
+            },
+            {
+              "walk": "q.property('park:pose') == 1"
+            },
+            {
+              "look": "q.property('park:pose') == 2"
+            },
+            {
+              "point": "q.property('park:pose') == 3"
+            },
+            {
+              "climb": "q.property('park:pose') == 4"
+            },
+            {
+              "slide": "q.property('park:pose') == 5"
+            },
+            {
+              "happy": "q.property('park:pose') == 6"
+            },
+            {
+              "ride": "q.property('park:pose') == 7"
+            },
+            {
+              "eat": "q.property('park:pose') == 9"
+            },
+            {
+              "splash": "q.property('park:pose') == 10"
+            },
+            {
+              "sad": "q.property('park:pose') == 11"
+            },
+            {
+              "swim": "q.property('park:pose') == 12"
+            },
+            {
+              "munch": "q.property('park:pose') == 13"
+            },
+            {
+              "sleep": "q.property('park:pose') == 14"
+            }
+          ]
+        },
+        "eat": {
+          "animations": [
+            "eat"
+          ],
+          "blend_transition": 0.2,
+          "transitions": [
+            {
+              "stand": "q.property('park:pose') == 0"
+            },
+            {
+              "walk": "q.property('park:pose') == 1"
+            },
+            {
+              "look": "q.property('park:pose') == 2"
+            },
+            {
+              "point": "q.property('park:pose') == 3"
+            },
+            {
+              "climb": "q.property('park:pose') == 4"
+            },
+            {
+              "slide": "q.property('park:pose') == 5"
+            },
+            {
+              "happy": "q.property('park:pose') == 6"
+            },
+            {
+              "ride": "q.property('park:pose') == 7"
+            },
+            {
+              "sit": "q.property('park:pose') == 8"
+            },
+            {
+              "splash": "q.property('park:pose') == 10"
+            },
+            {
+              "sad": "q.property('park:pose') == 11"
+            },
+            {
+              "swim": "q.property('park:pose') == 12"
+            },
+            {
+              "munch": "q.property('park:pose') == 13"
+            },
+            {
+              "sleep": "q.property('park:pose') == 14"
+            }
+          ]
+        },
+        "splash": {
+          "animations": [
+            "splash"
+          ],
+          "blend_transition": 0.2,
+          "transitions": [
+            {
+              "stand": "q.property('park:pose') == 0"
+            },
+            {
+              "walk": "q.property('park:pose') == 1"
+            },
+            {
+              "look": "q.property('park:pose') == 2"
+            },
+            {
+              "point": "q.property('park:pose') == 3"
+            },
+            {
+              "climb": "q.property('park:pose') == 4"
+            },
+            {
+              "slide": "q.property('park:pose') == 5"
+            },
+            {
+              "happy": "q.property('park:pose') == 6"
+            },
+            {
+              "ride": "q.property('park:pose') == 7"
+            },
+            {
+              "sit": "q.property('park:pose') == 8"
+            },
+            {
+              "eat": "q.property('park:pose') == 9"
+            },
+            {
+              "sad": "q.property('park:pose') == 11"
+            },
+            {
+              "swim": "q.property('park:pose') == 12"
+            },
+            {
+              "munch": "q.property('park:pose') == 13"
+            },
+            {
+              "sleep": "q.property('park:pose') == 14"
+            }
+          ]
+        },
+        "sad": {
+          "animations": [
+            "sad"
+          ],
+          "blend_transition": 0.2,
+          "transitions": [
+            {
+              "stand": "q.property('park:pose') == 0"
+            },
+            {
+              "walk": "q.property('park:pose') == 1"
+            },
+            {
+              "look": "q.property('park:pose') == 2"
+            },
+            {
+              "point": "q.property('park:pose') == 3"
+            },
+            {
+              "climb": "q.property('park:pose') == 4"
+            },
+            {
+              "slide": "q.property('park:pose') == 5"
+            },
+            {
+              "happy": "q.property('park:pose') == 6"
+            },
+            {
+              "ride": "q.property('park:pose') == 7"
+            },
+            {
+              "sit": "q.property('park:pose') == 8"
+            },
+            {
+              "eat": "q.property('park:pose') == 9"
+            },
+            {
+              "splash": "q.property('park:pose') == 10"
+            },
+            {
+              "swim": "q.property('park:pose') == 12"
+            },
+            {
+              "munch": "q.property('park:pose') == 13"
+            },
+            {
+              "sleep": "q.property('park:pose') == 14"
+            }
+          ]
+        },
+        "swim": {
+          "animations": [
+            "swim"
+          ],
+          "blend_transition": 0.2,
+          "transitions": [
+            {
+              "stand": "q.property('park:pose') == 0"
+            },
+            {
+              "walk": "q.property('park:pose') == 1"
+            },
+            {
+              "look": "q.property('park:pose') == 2"
+            },
+            {
+              "point": "q.property('park:pose') == 3"
+            },
+            {
+              "climb": "q.property('park:pose') == 4"
+            },
+            {
+              "slide": "q.property('park:pose') == 5"
+            },
+            {
+              "happy": "q.property('park:pose') == 6"
+            },
+            {
+              "ride": "q.property('park:pose') == 7"
+            },
+            {
+              "sit": "q.property('park:pose') == 8"
+            },
+            {
+              "eat": "q.property('park:pose') == 9"
+            },
+            {
+              "splash": "q.property('park:pose') == 10"
+            },
+            {
+              "sad": "q.property('park:pose') == 11"
+            },
+            {
+              "munch": "q.property('park:pose') == 13"
+            },
+            {
+              "sleep": "q.property('park:pose') == 14"
+            }
+          ]
+        },
+        "munch": {
+          "animations": [
+            "seated",
+            "munch"
+          ],
+          "blend_transition": 0.2,
+          "transitions": [
+            {
+              "stand": "q.property('park:pose') == 0"
+            },
+            {
+              "walk": "q.property('park:pose') == 1"
+            },
+            {
+              "look": "q.property('park:pose') == 2"
+            },
+            {
+              "point": "q.property('park:pose') == 3"
+            },
+            {
+              "climb": "q.property('park:pose') == 4"
+            },
+            {
+              "slide": "q.property('park:pose') == 5"
+            },
+            {
+              "happy": "q.property('park:pose') == 6"
+            },
+            {
+              "ride": "q.property('park:pose') == 7"
+            },
+            {
+              "sit": "q.property('park:pose') == 8"
+            },
+            {
+              "eat": "q.property('park:pose') == 9"
+            },
+            {
+              "splash": "q.property('park:pose') == 10"
+            },
+            {
+              "sad": "q.property('park:pose') == 11"
+            },
+            {
+              "swim": "q.property('park:pose') == 12"
+            },
+            {
+              "sleep": "q.property('park:pose') == 14"
+            }
+          ]
+        },
+        "sleep": {
+          "animations": [
+            "sleep"
+          ],
+          "blend_transition": 0.2,
+          "transitions": [
+            {
+              "stand": "q.property('park:pose') == 0"
+            },
+            {
+              "walk": "q.property('park:pose') == 1"
+            },
+            {
+              "look": "q.property('park:pose') == 2"
+            },
+            {
+              "point": "q.property('park:pose') == 3"
+            },
+            {
+              "climb": "q.property('park:pose') == 4"
+            },
+            {
+              "slide": "q.property('park:pose') == 5"
+            },
+            {
+              "happy": "q.property('park:pose') == 6"
+            },
+            {
+              "ride": "q.property('park:pose') == 7"
+            },
+            {
+              "sit": "q.property('park:pose') == 8"
+            },
+            {
+              "eat": "q.property('park:pose') == 9"
+            },
+            {
+              "splash": "q.property('park:pose') == 10"
+            },
+            {
+              "sad": "q.property('park:pose') == 11"
+            },
+            {
+              "swim": "q.property('park:pose') == 12"
+            },
+            {
+              "munch": "q.property('park:pose') == 13"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

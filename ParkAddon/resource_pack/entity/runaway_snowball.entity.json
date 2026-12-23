@@ -1,0 +1,31 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "park:runaway_snowball",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "look0": "textures/park/entity/runaway_snowball_0"
+      },
+      "geometry": {
+        "default": "geometry.park.runaway_snowball"
+      },
+      "render_controllers": [
+        "controller.render.park.runaway_snowball"
+      ],
+      "animations": {
+        "roll": "animation.park.runaway_snowball.roll",
+        "kick": "animation.park.runaway_snowball.kick"
+      },
+      "scripts": {
+        "scale": "1.7",
+        "animate": [
+          "roll",
+          "kick"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.park.penguin.move": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "rotation": [
+            0,
+            0,
+            "math.sin(q.life_time * 420) * 6"
+          ]
+        },
+        "head": {
+          "rotation": [
+            "math.sin(q.life_time * 90) * 5",
+            "math.sin(q.life_time * 50) * 22",
+            0
+          ]
+        },
+        "wing_r": {
+          "rotation": [
+            0,
+            0,
+            "18 + math.sin(q.life_time * 420) * 16"
+          ]
+        },
+        "wing_l": {
+          "rotation": [
+            0,
+            0,
+            "-18 - math.sin(q.life_time * 420) * 16"
+          ]
+        }
+      }
+    }
+  }
+}

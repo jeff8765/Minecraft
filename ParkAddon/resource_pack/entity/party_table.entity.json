@@ -1,0 +1,28 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "park:party_table",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/park/entity/party_table"
+      },
+      "geometry": {
+        "default": "geometry.park.party_table"
+      },
+      "render_controllers": [
+        "controller.render.park.party_table"
+      ],
+      "animations": {
+        "sway": "animation.park.party_table.sway"
+      },
+      "scripts": {
+        "animate": [
+          "sway"
+        ]
+      }
+    }
+  }
+}

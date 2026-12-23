@@ -1,0 +1,55 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.park.town_penguin": {
+      "arrays": {
+        "textures": {
+          "Array.skins": [
+            "Texture.look0",
+            "Texture.look1",
+            "Texture.look2",
+            "Texture.look3"
+          ]
+        }
+      },
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.skins[math.clamp(q.property('park:look'), 0, 3)]"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "scarf": "q.property('park:look') == 0 || q.property('park:look') == 2"
+        },
+        {
+          "captain": "q.property('park:look') == 0"
+        },
+        {
+          "granny": "q.property('park:look') == 1"
+        },
+        {
+          "pan": "q.property('park:look') == 1"
+        },
+        {
+          "cake": "q.property('park:look') == 1"
+        },
+        {
+          "apron": "q.property('park:look') == 1 || q.property('park:look') == 3"
+        },
+        {
+          "bellhop": "q.property('park:look') == 2"
+        },
+        {
+          "cook": "q.property('park:look') == 3"
+        }
+      ]
+    }
+  }
+}

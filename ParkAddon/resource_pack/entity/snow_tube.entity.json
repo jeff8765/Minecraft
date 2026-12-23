@@ -1,0 +1,39 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "park:snow_tube",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "c0": "textures/park/entity/snow_tube_0",
+        "c1": "textures/park/entity/snow_tube_1",
+        "c2": "textures/park/entity/snow_tube_2",
+        "c3": "textures/park/entity/snow_tube_3",
+        "c4": "textures/park/entity/snow_tube_4"
+      },
+      "geometry": {
+        "default": "geometry.park.snow_tube"
+      },
+      "render_controllers": [
+        "controller.render.park.snow_tube"
+      ],
+      "animations": {
+        "move": "animation.park.snow_tube.move"
+      },
+      "scripts": {
+        "initialize": [
+          "v.pt = 0; v.sp = 0;"
+        ],
+        "pre_animation": [
+          "v.pt = v.pt + (q.property('park:pitch') - v.pt) * math.min(1, q.delta_time * 12);",
+          "v.sp = math.mod(v.sp + (math.mod(q.property('park:spin') - v.sp + 540, 360) - 180) * math.min(1, q.delta_time * 12) + 360, 360);"
+        ],
+        "animate": [
+          "move"
+        ]
+      }
+    }
+  }
+}

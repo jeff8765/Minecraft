@@ -1,0 +1,30 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "park:rocking_whale",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/park/entity/kids_whale"
+      },
+      "geometry": {
+        "default": "geometry.park.rocking_whale"
+      },
+      "render_controllers": [
+        "controller.render.park.kids_plain"
+      ],
+      "animations": {
+        "rock": "animation.park.rocking_whale.rock",
+        "alive": "animation.park.rocking_whale.alive"
+      },
+      "scripts": {
+        "animate": [
+          "rock",
+          "alive"
+        ]
+      }
+    }
+  }
+}

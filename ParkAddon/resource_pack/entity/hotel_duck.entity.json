@@ -1,0 +1,31 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "park:hotel_duck",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/park/entity/hotel_duck"
+      },
+      "geometry": {
+        "default": "geometry.park.hotel_duck"
+      },
+      "render_controllers": [
+        "controller.render.park.hotel_duck"
+      ],
+      "animations": {
+        "idle": "animation.park.hotel_duck.idle",
+        "roll": "animation.park.hotel_duck.roll",
+        "quack": "animation.park.hotel_duck.quack",
+        "moves": "controller.animation.park.hotel_duck"
+      },
+      "scripts": {
+        "animate": [
+          "moves"
+        ]
+      }
+    }
+  }
+}

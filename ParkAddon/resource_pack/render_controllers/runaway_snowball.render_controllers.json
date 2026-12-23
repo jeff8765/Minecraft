@@ -1,0 +1,76 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.park.runaway_snowball": {
+      "arrays": {
+        "textures": {
+          "Array.skins": [
+            "Texture.look0"
+          ]
+        }
+      },
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.skins[0]"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "leg0a": "q.property('park:legs') > 0"
+        },
+        {
+          "leg0b": "q.property('park:legs') > 0"
+        },
+        {
+          "leg1a": "q.property('park:legs') > 1"
+        },
+        {
+          "leg1b": "q.property('park:legs') > 1"
+        },
+        {
+          "leg2a": "q.property('park:legs') > 2"
+        },
+        {
+          "leg2b": "q.property('park:legs') > 2"
+        },
+        {
+          "leg3a": "q.property('park:legs') > 3"
+        },
+        {
+          "leg3b": "q.property('park:legs') > 3"
+        },
+        {
+          "leg4a": "q.property('park:legs') > 4"
+        },
+        {
+          "leg4b": "q.property('park:legs') > 4"
+        },
+        {
+          "leg5a": "q.property('park:legs') > 5"
+        },
+        {
+          "leg5b": "q.property('park:legs') > 5"
+        },
+        {
+          "leg6a": "q.property('park:legs') > 6"
+        },
+        {
+          "leg6b": "q.property('park:legs') > 6"
+        },
+        {
+          "leg7a": "q.property('park:legs') > 7"
+        },
+        {
+          "leg7b": "q.property('park:legs') > 7"
+        }
+      ]
+    }
+  }
+}

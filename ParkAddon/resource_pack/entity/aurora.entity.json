@@ -1,0 +1,35 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "park:aurora",
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "textures": {
+        "look0": "textures/park/entity/aurora_0",
+        "look1": "textures/park/entity/aurora_1",
+        "look2": "textures/park/entity/aurora_2",
+        "look3": "textures/park/entity/aurora_3",
+        "look4": "textures/park/entity/aurora_4",
+        "look5": "textures/park/entity/aurora_5",
+        "look6": "textures/park/entity/aurora_6",
+        "look7": "textures/park/entity/aurora_7"
+      },
+      "geometry": {
+        "default": "geometry.park.aurora"
+      },
+      "render_controllers": [
+        "controller.render.park.aurora"
+      ],
+      "animations": {
+        "ripple": "animation.park.aurora.ripple"
+      },
+      "scripts": {
+        "animate": [
+          "ripple"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "park:teapot",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "c0": "textures/park/entity/teapot_0",
+        "c1": "textures/park/entity/teapot_1",
+        "c2": "textures/park/entity/teapot_2",
+        "c3": "textures/park/entity/teapot_3",
+        "c4": "textures/park/entity/teapot_4"
+      },
+      "geometry": {
+        "default": "geometry.park.teapot"
+      },
+      "render_controllers": [
+        "controller.render.park.teapot"
+      ],
+      "animations": {
+        "move": "animation.park.teapot.move"
+      },
+      "scripts": {
+        "animate": [
+          "move"
+        ],
+        "initialize": [
+          "v.sp = 0;"
+        ],
+        "pre_animation": [
+          "v.sp = math.mod(v.sp + (math.mod(q.property('park:spin') - v.sp + 540, 360) - 180) * math.min(1, q.delta_time * 10) + 360, 360);"
+        ]
+      }
+    }
+  }
+}

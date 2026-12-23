@@ -72,6 +72,8 @@ class Server:
             except queue.Empty:
                 if self.proc.poll() is not None:
                     break
+        if self.proc.poll() is None:
+            self.proc.kill()                    # (or it would keep the folder and the port from the next test)
         raise RuntimeError("server did not start")
 
     def __exit__(self, *exc):

@@ -1,0 +1,71 @@
+{
+  "format_version": "1.10.0",
+  "particle_effect": {
+    "description": {
+      "identifier": "park:town_drift",
+      "basic_render_parameters": {
+        "material": "particles_alpha",
+        "texture": "textures/park/particle/town_puff"
+      }
+    },
+    "components": {
+      "minecraft:emitter_lifetime_once": {
+        "active_time": 0.1
+      },
+      "minecraft:emitter_rate_instant": {
+        "num_particles": 12
+      },
+      "minecraft:emitter_shape_sphere": {
+        "radius": 0.2,
+        "direction": [
+          "v.dx + math.random(-0.3, 0.3)",
+          "1.0 + math.random(-0.2, 0.3)",
+          "v.dz + math.random(-0.3, 0.3)"
+        ]
+      },
+      "minecraft:particle_initial_speed": "math.random(4.5, 7.5)",
+      "minecraft:particle_motion_dynamic": {
+        "linear_acceleration": [
+          0,
+          -2.4,
+          0
+        ],
+        "linear_drag_coefficient": 0.9
+      },
+      "minecraft:particle_lifetime_expression": {
+        "max_lifetime": "math.random(2.4, 4.2)"
+      },
+      "minecraft:particle_motion_collision": {
+        "collision_radius": 0.05,
+        "expire_on_contact": true
+      },
+      "minecraft:particle_appearance_billboard": {
+        "size": [
+          "0.08 + v.particle_random_1 * 0.12",
+          "0.08 + v.particle_random_1 * 0.12"
+        ],
+        "facing_camera_mode": "lookat_xyz",
+        "uv": {
+          "texture_width": 8,
+          "texture_height": 8,
+          "uv": [
+            0,
+            0
+          ],
+          "uv_size": [
+            8,
+            8
+          ]
+        }
+      },
+      "minecraft:particle_appearance_tinting": {
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          0.95
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "park:spiral_chute",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/park/entity/coaster_tracks"
+      },
+      "geometry": {
+        "default": "geometry.park.spiral_chute"
+      },
+      "render_controllers": [
+        "controller.render.park.coaster_plain"
+      ]
+    }
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "park:staff",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "look0": "textures/park/entity/guest_0",
+        "look1": "textures/park/entity/guest_1",
+        "look2": "textures/park/entity/guest_2",
+        "look3": "textures/park/entity/guest_3",
+        "look4": "textures/park/entity/guest_4",
+        "look5": "textures/park/entity/guest_5",
+        "look6": "textures/park/entity/guest_6",
+        "look7": "textures/park/entity/guest_7",
+        "look8": "textures/park/entity/guest_8",
+        "look9": "textures/park/entity/guest_9",
+        "look10": "textures/park/entity/guest_10",
+        "look11": "textures/park/entity/guest_11",
+        "look12": "textures/park/entity/guest_12",
+        "look13": "textures/park/entity/guest_13",
+        "look14": "textures/park/entity/guest_14",
+        "look15": "textures/park/entity/guest_15",
+        "look16": "textures/park/entity/guest_16",
+        "look17": "textures/park/entity/guest_17",
+        "look18": "textures/park/entity/guest_18",
+        "look19": "textures/park/entity/guest_19",
+        "look20": "textures/park/entity/guest_20",
+        "look21": "textures/park/entity/guest_21",
+        "look22": "textures/park/entity/guest_22",
+        "look23": "textures/park/entity/guest_23",
+        "look24": "textures/park/entity/guest_24",
+        "look25": "textures/park/entity/guest_25",
+        "look26": "textures/park/entity/guest_26",
+        "look27": "textures/park/entity/guest_27",
+        "look28": "textures/park/entity/guest_28",
+        "look29": "textures/park/entity/guest_29",
+        "look30": "textures/park/entity/guest_30",
+        "look31": "textures/park/entity/guest_31",
+        "look32": "textures/park/entity/guest_32",
+        "look33": "textures/park/entity/guest_33",
+        "look34": "textures/park/entity/guest_34",
+        "look35": "textures/park/entity/guest_35",
+        "look36": "textures/park/entity/guest_36"
+      },
+      "geometry": {
+        "default": "geometry.park.guest"
+      },
+      "render_controllers": [
+        "controller.render.park.guest"
+      ],
+      "animations": {
+        "grow": "animation.park.guest.grow",
+        "propeller": "animation.park.guest.propeller",
+        "stand": "animation.park.guest.stand",
+        "walk": "animation.park.guest.walk",
+        "happy": "animation.park.guest.happy",
+        "look": "animation.park.guest.look",
+        "point": "animation.park.guest.point",
+        "climb": "animation.park.guest.climb",
+        "slide": "animation.park.guest.slide",
+        "ride": "animation.park.guest.ride",
+        "seated": "animation.park.guest.seated",
+        "sad": "animation.park.guest.sad",
+        "sit_idle": "animation.park.guest.sit_idle",
+        "eat": "animation.park.guest.eat",
+        "munch": "animation.park.guest.munch",
+        "splash": "animation.park.guest.splash",
+        "sleep": "animation.park.guest.sleep",
+        "swim": "animation.park.guest.swim",
+        "moves": "controller.animation.park.staff"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.size = (q.property('park:look') == 1 || q.property('park:look') == 2 || q.property('park:look') == 3 || q.property('park:look') == 4 || q.property('park:look') == 5 || q.property('park:look') == 6 || q.property('park:look') == 7 || q.property('park:look') == 8 || q.property('park:look') == 29 || q.property('park:look') == 30 || q.property('park:look') == 31 || q.property('park:look') == 32) ? 0.72 : 1.0;",
+          "v.lift = 0.0;"
+        ],
+        "animate": [
+          "grow",
+          "propeller",
+          "moves"
+        ]
+      }
+    }
+  }
+}

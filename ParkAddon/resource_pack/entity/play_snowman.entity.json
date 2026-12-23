@@ -1,0 +1,41 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "park:play_snowman",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/park/entity/winter_play"
+      },
+      "geometry": {
+        "default": "geometry.park.play_snowman"
+      },
+      "render_controllers": [
+        "controller.render.park.play_snowman"
+      ],
+      "animations": {
+        "move": "animation.park.play_snowman.move"
+      },
+      "scripts": {
+        "animate": [
+          "move"
+        ],
+        "initialize": [
+          "v.a = 0; v.b = 0; v.c = 0; v.h = 1; v.d = 0; v.k = 0; v.aw = 0; v.sz = 1;"
+        ],
+        "pre_animation": [
+          "v.a = v.a + ((q.property('park:stage') > 0) - v.a) * math.min(1, q.delta_time * 7);",
+          "v.b = v.b + ((q.property('park:stage') > 1) - v.b) * math.min(1, q.delta_time * 7);",
+          "v.c = v.c + ((q.property('park:stage') > 2) - v.c) * math.min(1, q.delta_time * 7);",
+          "v.h = v.h + ((q.property('park:stage') < 3) * (1 - 0.25 * q.property('park:stage')) - v.h) * math.min(1, q.delta_time * 7);",
+          "v.d = v.d + ((q.property('park:mood') == 2) - v.d) * math.min(1, q.delta_time * 7);",
+          "v.aw = q.property('park:mood') > 0;",
+          "v.k = q.property('park:dance');",
+          "v.sz = q.property('park:size');"
+        ]
+      }
+    }
+  }
+}

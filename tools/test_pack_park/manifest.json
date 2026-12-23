@@ -1,0 +1,19 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Water Park TEST helper (server tests only)",
+    "description": "Lets tools/test_park*.py run script snippets and simulated players. Needs the Beta APIs experiment. Don't add this to a real world.",
+    "uuid": "ccb99529-0873-4cd3-9c41-23a500569515",
+    "version": [1, 0, 0],
+    "min_engine_version": [1, 21, 100]
+  },
+  "modules": [
+    { "type": "script", "language": "javascript", "uuid": "3a4863eb-35be-435f-8a1b-75da21cfd7ca",
+      "version": [1, 0, 0], "entry": "scripts/park_test.js" }
+  ],
+  "capabilities": ["script_eval"],
+  "dependencies": [
+    { "module_name": "@minecraft/server", "version": "2.12.0-beta" },
+    { "module_name": "@minecraft/server-gametest", "version": "1.0.0-beta" }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.park.coaster_raft.tilt": {
+      "loop": true,
+      "bones": {
+        "tilt": {
+          "rotation": [
+            "-q.property('park:pitch')",
+            0,
+            0
+          ]
+        },
+        "bank": {
+          "rotation": [
+            0,
+            0,
+            "q.property('park:roll')"
+          ]
+        }
+      }
+    },
+    "animation.park.coaster_car.tilt": {
+      "loop": true,
+      "bones": {
+        "tilt": {
+          "rotation": [
+            "-q.property('park:pitch')",
+            0,
+            0
+          ]
+        },
+        "bank": {
+          "rotation": [
+            0,
+            0,
+            "q.property('park:roll')"
+          ]
+        }
+      }
+    }
+  }
+}

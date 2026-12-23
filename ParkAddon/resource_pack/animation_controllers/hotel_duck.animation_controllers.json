@@ -1,0 +1,52 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.park.hotel_duck": {
+      "initial_state": "idle",
+      "states": {
+        "idle": {
+          "animations": [
+            "idle"
+          ],
+          "blend_transition": 0.15,
+          "transitions": [
+            {
+              "roll": "q.property('park:pose') == 1"
+            },
+            {
+              "quack": "q.property('park:pose') == 2"
+            }
+          ]
+        },
+        "roll": {
+          "animations": [
+            "roll"
+          ],
+          "blend_transition": 0.15,
+          "transitions": [
+            {
+              "idle": "q.property('park:pose') == 0"
+            },
+            {
+              "quack": "q.property('park:pose') == 2"
+            }
+          ]
+        },
+        "quack": {
+          "animations": [
+            "quack"
+          ],
+          "blend_transition": 0.15,
+          "transitions": [
+            {
+              "idle": "q.property('park:pose') == 0"
+            },
+            {
+              "roll": "q.property('park:pose') == 1"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

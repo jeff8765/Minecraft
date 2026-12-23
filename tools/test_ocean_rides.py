@@ -9,7 +9,8 @@ Usage: python tools/test_ocean_rides.py [server-folder] [port]
     1  the smooth slide is built with the aquarium (its pieces where the plan says; the aquarium still counts the slide)
     2  stepping onto its top sits you down: you go down a smooth path (every tick: always forward, no jumps, faster
        then slower), get up on the mat, the seat goes; you can get off on the way; tapping the slide works too
-    3  an old world: the old slide is put right once by itself; mending the aquarium keeps the smooth slide
+    3  an old world: the old slide is put right once by itself; mending the aquarium keeps the smooth slide; the slide
+       mends itself: (a) its blocks gone, (b) not while something of somebody's is in a square, (c) a mend cut short
     4  the rides: none without the Play Floor; each costs what the table says, once; it is built; the ride mobs come
     5  Jelly Trampoline: you bounce up high and land unhurt; sneaking stops it; a kid hops
     6  Seahorse Carousel: tap a seahorse, you ride round the pole, bobbing; a kid rides round and gets off
@@ -212,6 +213,47 @@ with OceanServer(server=SERVER, port=PORT) as s:
     ok = wait_until(lambda: not pieces_ok(W["little"]), 15, 1.0)
     check("mending the aquarium (which builds the old slide's blocks) puts the smooth slide back after it", ok, pieces_ok(W["little"])[:3])
 
+    # the slide mends itself (2026-12-18: the family's slide had all its blocks gone and stayed so): (a) blocks gone
+    heals0 = rides().get("slideHeals", 0)
+    for p in W["little"]:
+        s.cmd(f"setblock {p['x']} {p['y']} {p['z']} air")
+    ok = wait_until(lambda: not pieces_ok(W["little"]), 25, 1.0)
+    s.wait(1)
+    look = dbg(s, "aquarium look")
+    check("(a) the slide's blocks gone (a kid mined them): they come back by themselves after a little while",
+          ok and rides()["slideHeals"] == heals0 + 1 and rides()["works"].get("slide") and look["slideOk"],
+          (pieces_ok(W["little"])[:3], rides()["slideHeals"], look and look["slideOk"]))
+    # (b) something of somebody's in one square: nothing is put back (nothing anybody built is ever taken)
+    first = W["little"][0]
+    for p in W["little"]:
+        s.cmd(f"setblock {p['x']} {p['y']} {p['z']} {'stone' if p is first else 'air'}")
+    s.wait(14)
+    left = pieces_ok(W["little"])
+    check("(b) a stone in one of its squares: the slide is left as it is (the stone stays, nothing rebuilt)",
+          blk(first) == "minecraft:stone" and sum(1 for n, b in left if b == "minecraft:air") == len(W["little"]) - 1
+          and rides()["slideHeals"] == heals0 + 1, (left[:4], rides()["slideHeals"]))
+    s.cmd(f"setblock {first['x']} {first['y']} {first['z']} air")
+    ok = wait_until(lambda: not pieces_ok(W["little"]), 25, 1.0)
+    check("...the stone taken away: now it comes back", ok, pieces_ok(W["little"])[:3])
+    # (c) a mend of the aquarium cut short (the game closed while it built) leaves the old copper slide and no smooth
+    # slide (seen with /reload on the test server; a /reload here would lose the test's simulated player, so the
+    # squares are set as such a mend leaves them)
+    OLD = {"slide_s6": "waxed_cut_copper_slab", "slide_s4": "waxed_cut_copper", "slide_s1": "waxed_cut_copper",
+           "slide_s2": "waxed_cut_copper_slab", "slide_s5": "air", "slide_s3": "air"}
+    for p in W["little"]:
+        s.cmd(f"setblock {p['x']} {p['y']} {p['z']} {OLD[p['n']]}")
+    s.wait(1)
+    cut = pieces_ok(W["little"])
+    ok = wait_until(lambda: not pieces_ok(W["little"]), 30, 1.0)
+    check("(c) a mend cut short (the old copper slide left, no smooth slide): it comes back by itself", cut and ok,
+          (cut[:4], pieces_ok(W["little"])[:3]))
+    dbg(s, "aquarium mend")                                      # (the rest of the aquarium the cut-short mend left out)
+    s.wait(4)
+    ok = wait_until(lambda: not pieces_ok(W["little"]), 20, 1.0)
+    look = dbg(s, "aquarium look")
+    check("...and a whole mend after it leaves everything as it was (every tank, the slide)", ok and look["slideOk"]
+          and all(look["tankOk"].values()), look)
+
     # ------------------------------------------------------------------ 4. buying the rides
     m0 = money()
     say = dbg(s, "rides buy trampoline")
@@ -380,8 +422,9 @@ with OceanServer(server=SERVER, port=PORT) as s:
     gone = wait_until(lambda: not any(q["no"] == kid["no"] for q in s.dump()["aquarium"]["visitors"]), 120, 2.0)
     check("...then goes home (back in at the back door, out through the aquarium)", gone)
     # a broken slide: the kid skips it (the step always ends) and goes home all the same
+    # (something of somebody's in a slide square: a hole would be filled again by itself, see "the slide mends itself")
     bp = W["little"][0]
-    s.cmd(f"setblock {bp['x']} {bp['y']} {bp['z']} air")
+    s.cmd(f"setblock {bp['x']} {bp['y']} {bp['z']} stone")
     s.wait(3)
     kid2 = dbg(s, "aquarium visitor kid")
     t0 = time.time()

@@ -391,11 +391,13 @@ def sailfish(c):
     return finish(swim(m, 520, 16))
 
 
-def sunrise_flyingfish(c):
-    """A flying fish with its big wing fins spread wide; the wings' back edges glow like the sunrise."""
+def flyingfish_model(c, glow=True):
+    """A flying fish with its big wing fins spread wide. glow: the wings' back edges glow like the sunrise (the
+    Sunrise Flying Fish - a glow model); without it they are only pale (the ordinary Flying Fish)."""
     c2 = dict(c, tail="fork")
     m, s = finfish(c2, L=14, H=3.6, W=3, head=0.26)
-    wing, glow = s["fin"], glowing(hexc(c["glow"]))
+    wing = s["fin"]
+    glow = glowing(hexc(c["glow"])) if glow else shade(wing, 45)
 
     def wing_p(face, x, y, w, h):
         if face in ("top", "bottom"):          # (rows run front to back, columns out to the tip)
@@ -417,6 +419,10 @@ def sunrise_flyingfish(c):
               pivot=(side * (s["W"] / 2 - 0.5), 0.4, s["zr"]))
         anims[name] = {"rotation": [0, 0, f"{side} * ({wave(400, 6)})"]}
     return finish(swim(m, 800, 14, anims))
+
+
+def sunrise_flyingfish(c):
+    return flyingfish_model(c)
 
 
 # ---------------------------------------------------------------- reef fish

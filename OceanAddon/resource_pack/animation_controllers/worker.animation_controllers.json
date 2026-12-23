@@ -20,6 +20,9 @@
             },
             {
               "stroll": "q.property('ocean:mode') == 4"
+            },
+            {
+              "serve": "q.property('ocean:mode') == 5"
             }
           ],
           "blend_transition": 0.2
@@ -34,6 +37,9 @@
             },
             {
               "reel": "q.property('ocean:mode') == 2"
+            },
+            {
+              "serve": "q.property('ocean:mode') == 5"
             },
             {
               "stand": "q.property('ocean:mode') == 0 || q.property('ocean:mode') == 3"
@@ -61,6 +67,9 @@
               "stroll": "q.property('ocean:mode') == 4"
             },
             {
+              "serve": "q.property('ocean:mode') == 5"
+            },
+            {
               "stand": "q.property('ocean:mode') == 0 || q.property('ocean:mode') == 3"
             }
           ],
@@ -81,6 +90,29 @@
           "transitions": [
             {
               "fish": "q.property('ocean:mode') == 1"
+            },
+            {
+              "stroll": "q.property('ocean:mode') == 4"
+            },
+            {
+              "serve": "q.property('ocean:mode') == 5"
+            },
+            {
+              "stand": "q.property('ocean:mode') == 0 || q.property('ocean:mode') == 3"
+            }
+          ],
+          "blend_transition": 0.2
+        },
+        "serve": {
+          "animations": [
+            "serve"
+          ],
+          "transitions": [
+            {
+              "fish": "q.property('ocean:mode') == 1"
+            },
+            {
+              "reel": "q.property('ocean:mode') == 2"
             },
             {
               "stroll": "q.property('ocean:mode') == 4"

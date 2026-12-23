@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "park:globe_village",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/park/entity/winter_play"
+      },
+      "geometry": {
+        "default": "geometry.park.globe_village"
+      },
+      "render_controllers": [
+        "controller.render.park.winter_play"
+      ]
+    }
+  }
+}

@@ -1,0 +1,231 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "ocean:goblin_shark",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "properties": {
+        "ocean:scared": {
+          "type": "bool",
+          "default": false,
+          "client_sync": false
+        },
+        "ocean:wild": {
+          "type": "bool",
+          "default": false,
+          "client_sync": false
+        },
+        "ocean:maybe": {
+          "type": "bool",
+          "default": false,
+          "client_sync": false
+        }
+      }
+    },
+    "component_groups": {
+      "ocean:gone": {
+        "minecraft:instant_despawn": {}
+      },
+      "ocean:scared": {
+        "minecraft:behavior.avoid_mob_type": {
+          "priority": 1,
+          "entity_types": [
+            {
+              "filters": {
+                "test": "is_family",
+                "subject": "other",
+                "value": "player"
+              },
+              "max_dist": 12,
+              "walk_speed_multiplier": 1.6,
+              "sprint_speed_multiplier": 2.0
+            }
+          ]
+        },
+        "minecraft:timer": {
+          "time": 5,
+          "looping": false,
+          "time_down_event": {
+            "event": "ocean:calm"
+          }
+        }
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "ocean_swimmer",
+          "ocean_goblin_shark",
+          "ocean_shark",
+          "mob"
+        ]
+      },
+      "minecraft:collision_box": {
+        "width": 1.2,
+        "height": 0.7
+      },
+      "minecraft:health": {
+        "value": 10,
+        "max": 10
+      },
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "cause": "void",
+            "deals_damage": "yes"
+          },
+          {
+            "cause": "all",
+            "deals_damage": "no",
+            "on_damage": {
+              "event": "ocean:scared",
+              "target": "self"
+            }
+          }
+        ]
+      },
+      "minecraft:breathable": {
+        "breathes_air": false,
+        "breathes_water": true,
+        "suffocate_time": 0,
+        "total_supply": 15
+      },
+      "minecraft:navigation.generic": {
+        "can_breach": false,
+        "can_walk": false,
+        "can_path_over_water": false,
+        "can_sink": false,
+        "can_swim": true,
+        "is_amphibious": false
+      },
+      "minecraft:movement": {
+        "value": 0.1
+      },
+      "minecraft:underwater_movement": {
+        "value": 0.06
+      },
+      "minecraft:movement.sway": {
+        "sway_amplitude": 0
+      },
+      "minecraft:physics": {
+        "has_gravity": false
+      },
+      "minecraft:pushable": {
+        "is_pushable": true,
+        "is_pushable_by_piston": true
+      },
+      "minecraft:behavior.random_swim": {
+        "priority": 3,
+        "speed_multiplier": 1.0,
+        "xz_dist": 16,
+        "y_dist": 4,
+        "interval": 0
+      },
+      "minecraft:behavior.swim_wander": {
+        "priority": 4,
+        "interval": 0.1,
+        "look_ahead": 2
+      },
+      "minecraft:behavior.swim_idle": {
+        "priority": 5
+      },
+      "minecraft:despawn": {
+        "filters": {
+          "all_of": [
+            {
+              "test": "is_persistent",
+              "value": false
+            },
+            {
+              "test": "distance_to_nearest_player",
+              "operator": ">",
+              "value": 48
+            }
+          ]
+        }
+      },
+      "minecraft:loot": {
+        "table": "loot_tables/empty.json"
+      },
+      "minecraft:nameable": {},
+      "minecraft:conditional_bandwidth_optimization": {},
+      "minecraft:behavior.swim_with_entity": {
+        "priority": 4,
+        "success_rate": 0.05,
+        "chance_to_stop": 0.04,
+        "state_check_interval": 1.0,
+        "catch_up_threshold": 12,
+        "match_direction_threshold": 2,
+        "catch_up_multiplier": 1.4,
+        "speed_multiplier": 1.1,
+        "search_range": 16,
+        "stop_distance": 4,
+        "entity_types": [
+          {
+            "filters": {
+              "test": "is_family",
+              "subject": "other",
+              "value": "player"
+            }
+          }
+        ]
+      },
+      "minecraft:knockback_resistance": {
+        "value": 0.6
+      }
+    },
+    "events": {
+      "ocean:wild": {
+        "sequence": [
+          {
+            "set_property": {
+              "ocean:wild": true
+            }
+          },
+          {
+            "randomize": [
+              {
+                "weight": 80
+              },
+              {
+                "weight": 320,
+                "set_property": {
+                  "ocean:maybe": true
+                }
+              },
+              {
+                "weight": 600,
+                "add": {
+                  "component_groups": [
+                    "ocean:gone"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "ocean:scared": {
+        "add": {
+          "component_groups": [
+            "ocean:scared"
+          ]
+        },
+        "set_property": {
+          "ocean:scared": true
+        }
+      },
+      "ocean:calm": {
+        "remove": {
+          "component_groups": [
+            "ocean:scared"
+          ]
+        },
+        "set_property": {
+          "ocean:scared": false
+        }
+      }
+    }
+  }
+}

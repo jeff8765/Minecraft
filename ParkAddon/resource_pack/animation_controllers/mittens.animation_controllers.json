@@ -1,0 +1,212 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.park.mittens.c0": {
+      "initial_state": "sleep",
+      "states": {
+        "sleep": {
+          "animations": [
+            "sleep"
+          ],
+          "blend_transition": 0.25,
+          "transitions": [
+            {
+              "peek": "q.property('park:stage') == 1"
+            },
+            {
+              "sit": "q.property('park:stage') == 2"
+            },
+            {
+              "dance": "q.property('park:stage') == 3"
+            },
+            {
+              "stand": "q.property('park:stage') == 4 || q.property('park:stage') == 5"
+            }
+          ]
+        },
+        "peek": {
+          "animations": [
+            "peek"
+          ],
+          "blend_transition": 0.25,
+          "transitions": [
+            {
+              "sleep": "q.property('park:stage') == 0"
+            },
+            {
+              "sit": "q.property('park:stage') == 2"
+            },
+            {
+              "dance": "q.property('park:stage') == 3"
+            },
+            {
+              "stand": "q.property('park:stage') == 4 || q.property('park:stage') == 5"
+            }
+          ]
+        },
+        "sit": {
+          "animations": [
+            "sit"
+          ],
+          "blend_transition": 0.25,
+          "transitions": [
+            {
+              "sleep": "q.property('park:stage') == 0"
+            },
+            {
+              "peek": "q.property('park:stage') == 1"
+            },
+            {
+              "dance": "q.property('park:stage') == 3"
+            },
+            {
+              "stand": "q.property('park:stage') == 4 || q.property('park:stage') == 5"
+            }
+          ]
+        },
+        "dance": {
+          "animations": [
+            "dance"
+          ],
+          "blend_transition": 0.25,
+          "transitions": [
+            {
+              "sleep": "q.property('park:stage') == 0"
+            },
+            {
+              "peek": "q.property('park:stage') == 1"
+            },
+            {
+              "sit": "q.property('park:stage') == 2"
+            },
+            {
+              "stand": "q.property('park:stage') == 4 || q.property('park:stage') == 5"
+            }
+          ]
+        },
+        "stand": {
+          "animations": [
+            "stand"
+          ],
+          "blend_transition": 0.25,
+          "transitions": [
+            {
+              "sleep": "q.property('park:stage') == 0"
+            },
+            {
+              "peek": "q.property('park:stage') == 1"
+            },
+            {
+              "sit": "q.property('park:stage') == 2"
+            },
+            {
+              "dance": "q.property('park:stage') == 3"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.park.mittens.c1": {
+      "initial_state": "nothing",
+      "states": {
+        "nothing": {
+          "blend_transition": 0.25,
+          "transitions": [
+            {
+              "bow": "q.property('park:do') == 1"
+            },
+            {
+              "walk": "q.property('park:do') == 2"
+            },
+            {
+              "sneeze": "q.property('park:do') == 3"
+            },
+            {
+              "giggle": "q.property('park:do') == 4"
+            }
+          ]
+        },
+        "bow": {
+          "animations": [
+            "bow"
+          ],
+          "blend_transition": 0.25,
+          "transitions": [
+            {
+              "nothing": "q.property('park:do') == 0"
+            },
+            {
+              "walk": "q.property('park:do') == 2"
+            },
+            {
+              "sneeze": "q.property('park:do') == 3"
+            },
+            {
+              "giggle": "q.property('park:do') == 4"
+            }
+          ]
+        },
+        "walk": {
+          "animations": [
+            "walk"
+          ],
+          "blend_transition": 0.25,
+          "transitions": [
+            {
+              "nothing": "q.property('park:do') == 0"
+            },
+            {
+              "bow": "q.property('park:do') == 1"
+            },
+            {
+              "sneeze": "q.property('park:do') == 3"
+            },
+            {
+              "giggle": "q.property('park:do') == 4"
+            }
+          ]
+        },
+        "sneeze": {
+          "animations": [
+            "sneeze"
+          ],
+          "blend_transition": 0.25,
+          "transitions": [
+            {
+              "nothing": "q.property('park:do') == 0"
+            },
+            {
+              "bow": "q.property('park:do') == 1"
+            },
+            {
+              "walk": "q.property('park:do') == 2"
+            },
+            {
+              "giggle": "q.property('park:do') == 4"
+            }
+          ]
+        },
+        "giggle": {
+          "animations": [
+            "giggle"
+          ],
+          "blend_transition": 0.25,
+          "transitions": [
+            {
+              "nothing": "q.property('park:do') == 0"
+            },
+            {
+              "bow": "q.property('park:do') == 1"
+            },
+            {
+              "walk": "q.property('park:do') == 2"
+            },
+            {
+              "sneeze": "q.property('park:do') == 3"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

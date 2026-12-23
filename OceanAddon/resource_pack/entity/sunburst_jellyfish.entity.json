@@ -1,0 +1,32 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ocean:sunburst_jellyfish",
+      "materials": {
+        "default": "entity_emissive"
+      },
+      "textures": {
+        "default": "textures/ocean/entity/sunburst_jellyfish"
+      },
+      "geometry": {
+        "default": "geometry.ocean.sunburst_jellyfish"
+      },
+      "render_controllers": [
+        "controller.render.ocean.swimmer"
+      ],
+      "animations": {
+        "drift": "animation.ocean.sunburst_jellyfish.drift"
+      },
+      "scripts": {
+        "animate": [
+          "drift"
+        ]
+      },
+      "spawn_egg": {
+        "base_color": "#ffc83a",
+        "overlay_color": "#f08a1a"
+      }
+    }
+  }
+}

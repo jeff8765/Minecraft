@@ -1,0 +1,242 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.ocean.park_guest": {
+      "initial_state": "stand",
+      "states": {
+        "stand": {
+          "animations": [
+            "stand"
+          ],
+          "blend_transition": 0.2,
+          "transitions": [
+            {
+              "walk": "q.property('ocean:pose') == 1"
+            },
+            {
+              "look": "q.property('ocean:pose') == 2"
+            },
+            {
+              "point": "q.property('ocean:pose') == 3"
+            },
+            {
+              "climb": "q.property('ocean:pose') == 4"
+            },
+            {
+              "slide": "q.property('ocean:pose') == 5"
+            },
+            {
+              "happy": "q.property('ocean:pose') == 6"
+            },
+            {
+              "ride": "q.property('ocean:pose') == 7"
+            }
+          ]
+        },
+        "walk": {
+          "animations": [
+            "walk"
+          ],
+          "blend_transition": 0.2,
+          "transitions": [
+            {
+              "stand": "q.property('ocean:pose') == 0"
+            },
+            {
+              "look": "q.property('ocean:pose') == 2"
+            },
+            {
+              "point": "q.property('ocean:pose') == 3"
+            },
+            {
+              "climb": "q.property('ocean:pose') == 4"
+            },
+            {
+              "slide": "q.property('ocean:pose') == 5"
+            },
+            {
+              "happy": "q.property('ocean:pose') == 6"
+            },
+            {
+              "ride": "q.property('ocean:pose') == 7"
+            }
+          ]
+        },
+        "look": {
+          "animations": [
+            "look"
+          ],
+          "blend_transition": 0.2,
+          "transitions": [
+            {
+              "stand": "q.property('ocean:pose') == 0"
+            },
+            {
+              "walk": "q.property('ocean:pose') == 1"
+            },
+            {
+              "point": "q.property('ocean:pose') == 3"
+            },
+            {
+              "climb": "q.property('ocean:pose') == 4"
+            },
+            {
+              "slide": "q.property('ocean:pose') == 5"
+            },
+            {
+              "happy": "q.property('ocean:pose') == 6"
+            },
+            {
+              "ride": "q.property('ocean:pose') == 7"
+            }
+          ]
+        },
+        "point": {
+          "animations": [
+            "point"
+          ],
+          "blend_transition": 0.2,
+          "transitions": [
+            {
+              "stand": "q.property('ocean:pose') == 0"
+            },
+            {
+              "walk": "q.property('ocean:pose') == 1"
+            },
+            {
+              "look": "q.property('ocean:pose') == 2"
+            },
+            {
+              "climb": "q.property('ocean:pose') == 4"
+            },
+            {
+              "slide": "q.property('ocean:pose') == 5"
+            },
+            {
+              "happy": "q.property('ocean:pose') == 6"
+            },
+            {
+              "ride": "q.property('ocean:pose') == 7"
+            }
+          ]
+        },
+        "climb": {
+          "animations": [
+            "climb"
+          ],
+          "blend_transition": 0.2,
+          "transitions": [
+            {
+              "stand": "q.property('ocean:pose') == 0"
+            },
+            {
+              "walk": "q.property('ocean:pose') == 1"
+            },
+            {
+              "look": "q.property('ocean:pose') == 2"
+            },
+            {
+              "point": "q.property('ocean:pose') == 3"
+            },
+            {
+              "slide": "q.property('ocean:pose') == 5"
+            },
+            {
+              "happy": "q.property('ocean:pose') == 6"
+            },
+            {
+              "ride": "q.property('ocean:pose') == 7"
+            }
+          ]
+        },
+        "slide": {
+          "animations": [
+            "slide"
+          ],
+          "blend_transition": 0.2,
+          "transitions": [
+            {
+              "stand": "q.property('ocean:pose') == 0"
+            },
+            {
+              "walk": "q.property('ocean:pose') == 1"
+            },
+            {
+              "look": "q.property('ocean:pose') == 2"
+            },
+            {
+              "point": "q.property('ocean:pose') == 3"
+            },
+            {
+              "climb": "q.property('ocean:pose') == 4"
+            },
+            {
+              "happy": "q.property('ocean:pose') == 6"
+            },
+            {
+              "ride": "q.property('ocean:pose') == 7"
+            }
+          ]
+        },
+        "happy": {
+          "animations": [
+            "happy"
+          ],
+          "blend_transition": 0.2,
+          "transitions": [
+            {
+              "stand": "q.property('ocean:pose') == 0"
+            },
+            {
+              "walk": "q.property('ocean:pose') == 1"
+            },
+            {
+              "look": "q.property('ocean:pose') == 2"
+            },
+            {
+              "point": "q.property('ocean:pose') == 3"
+            },
+            {
+              "climb": "q.property('ocean:pose') == 4"
+            },
+            {
+              "slide": "q.property('ocean:pose') == 5"
+            },
+            {
+              "ride": "q.property('ocean:pose') == 7"
+            }
+          ]
+        },
+        "ride": {
+          "animations": [
+            "ride"
+          ],
+          "blend_transition": 0.2,
+          "transitions": [
+            {
+              "stand": "q.property('ocean:pose') == 0"
+            },
+            {
+              "walk": "q.property('ocean:pose') == 1"
+            },
+            {
+              "look": "q.property('ocean:pose') == 2"
+            },
+            {
+              "point": "q.property('ocean:pose') == 3"
+            },
+            {
+              "climb": "q.property('ocean:pose') == 4"
+            },
+            {
+              "slide": "q.property('ocean:pose') == 5"
+            },
+            {
+              "happy": "q.property('ocean:pose') == 6"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

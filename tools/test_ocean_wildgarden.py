@@ -10,7 +10,7 @@ Usage: python tools/test_ocean_wildgarden.py [server-folder] [port]            (
     1  the hash: about 1 chunk in 10; the same as the Python copy; "no" chunks are left alone at once
     2  tryWildGarden on candidate chunks: a 7 x 7 garden inside the chunk (a block from its edges): mossy border set
        into the floor, moss beds, paths, a waterlogged post with a sea lantern; 7-10 wild, waterlogged plants of 2-3
-       kinds that suit the sea (any / warm / cold, depth for dulse), at least half ripe; no saved records
+       kinds that suit the depth (dulse), the same in every kind of sea, at least half ripe; no saved records
     3  picking without the upgrade: ripe = crop, bonus, Sea Garden page, back to young (still wild); unripe = a
        friendly word, nothing lost; breaking = cutting (+ crop if ripe); the "garden grow" cheat leaves them alone
     4  regrowth by the block tick (sped up), the chance per tick fits 4-6 minutes; Giant Kelp's stalks follow
@@ -182,7 +182,8 @@ def main_suite(s):
     infos = [info(px, py, pz) for _, px, py, pz, _ in spots]
     check("...7 to 10 plants of 2 or 3 kinds, each kind in its own row", 7 <= len(spots) <= 10 and 2 <= len(kinds) <= 3
           and all(len({k for k, _, _, pz, _ in spots if pz == az + dz}) <= 1 for dz in (-2, 0, 2)), spots)
-    check("...kinds that grow in an ordinary sea (not warm- or cold-only, no Sea Beans)", g["sea"] == "any" and kinds <= set(WILD["seas"]["any"]), kinds)
+    check("...kinds from the list of wild plants (no Sea Beans)", "sea" not in g and kinds <= set(WILD["kinds"]) and "sea_beans" not in WILD["kinds"], kinds)
+    check("the list has the plants that once needed a cold or a warm sea", {"wakame", "mermaids_wineglass"} <= set(WILD["kinds"]), WILD["kinds"])
     check("...every plant is wild, waterlogged, on the floor, with its look; NO saved record",
           all(i["type"] == f"ocean:crop_{k}" and i["wild"] is True and i["wet"] is True and i["stage"] == lk and i["rec"] is None and py == FY + 1
               for i, (k, px, py, pz, lk) in zip(infos, spots)), list(zip(spots, infos)))
@@ -209,8 +210,8 @@ def main_suite(s):
         r = dbg(s, f"wildgarden at {mid(ch)[0]} {mid(ch)[1]}")
         dbg(s, "force off")
         seas[name] = r
-        check(f"a garden in a {name} sea has only {name}-sea kinds", r and r["built"] and r["sea"] == name and set(r["kinds"]) <= set(WILD["seas"][name])
-              and 2 <= len(r["kinds"]), r and (r.get("kinds"), r.get("why")))
+        check(f"a garden in a {name} sea is like any other: 2 or 3 kinds from the same list", r and r["built"] and set(r["kinds"]) <= set(WILD["kinds"])
+              and 2 <= len(r["kinds"]) <= 3, r and (r.get("kinds"), r.get("why")))
     # a garden on a mound 5 deep: no dulse (it needs 6 above it)
     ch = NONS[3]
     mx, mz = mid(ch)

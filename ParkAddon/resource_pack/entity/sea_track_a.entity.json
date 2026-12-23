@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "park:sea_track_a",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/park/entity/sea_track"
+      },
+      "geometry": {
+        "default": "geometry.park.sea_track_a"
+      },
+      "render_controllers": [
+        "controller.render.park.sea_plain"
+      ]
+    }
+  }
+}

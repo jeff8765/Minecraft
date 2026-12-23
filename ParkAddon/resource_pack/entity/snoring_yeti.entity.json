@@ -1,0 +1,32 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "park:snoring_yeti",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/park/entity/winter_hills"
+      },
+      "geometry": {
+        "default": "geometry.park.snoring_yeti"
+      },
+      "render_controllers": [
+        "controller.render.park.hills_plain"
+      ],
+      "animations": {
+        "sleep": "animation.park.snoring_yeti.sleep",
+        "tickle": "animation.park.snoring_yeti.tickle",
+        "sneeze": "animation.park.snoring_yeti.sneeze",
+        "oops": "animation.park.snoring_yeti.oops",
+        "moves": "controller.animation.park.snoring_yeti"
+      },
+      "scripts": {
+        "animate": [
+          "moves"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ocean:park_guest",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "look0": "textures/ocean/entity/park_guest_0",
+        "look1": "textures/ocean/entity/park_guest_1",
+        "look2": "textures/ocean/entity/park_guest_2",
+        "look3": "textures/ocean/entity/park_guest_3",
+        "look4": "textures/ocean/entity/park_guest_4",
+        "look5": "textures/ocean/entity/park_guest_5",
+        "look6": "textures/ocean/entity/park_guest_6",
+        "look7": "textures/ocean/entity/park_guest_7",
+        "look8": "textures/ocean/entity/park_guest_8",
+        "look9": "textures/ocean/entity/park_guest_9",
+        "look10": "textures/ocean/entity/park_guest_10",
+        "look11": "textures/ocean/entity/park_guest_11"
+      },
+      "geometry": {
+        "default": "geometry.ocean.park_guest"
+      },
+      "render_controllers": [
+        "controller.render.ocean.park_guest"
+      ],
+      "animations": {
+        "grow": "animation.ocean.park_guest.grow",
+        "propeller": "animation.ocean.park_guest.propeller",
+        "stand": "animation.ocean.park_guest.stand",
+        "walk": "animation.ocean.park_guest.walk",
+        "happy": "animation.ocean.park_guest.happy",
+        "look": "animation.ocean.park_guest.look",
+        "point": "animation.ocean.park_guest.point",
+        "climb": "animation.ocean.park_guest.climb",
+        "slide": "animation.ocean.park_guest.slide",
+        "ride": "animation.ocean.park_guest.ride",
+        "moves": "controller.animation.ocean.park_guest"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.size = (q.property('ocean:look') == 8 || q.property('ocean:look') == 10) ? 0.72 : 1.0;",
+          "v.lift = 0.0;"
+        ],
+        "animate": [
+          "grow",
+          "propeller",
+          "moves"
+        ]
+      }
+    }
+  }
+}

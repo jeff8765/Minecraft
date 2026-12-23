@@ -8,8 +8,8 @@
 import { world, ItemStack, EnchantmentTypes } from "@minecraft/server";
 import { ActionFormData } from "@minecraft/server-ui";
 import { upgradeLevel } from "./state.js";
-import { trapsPlaced, TRAPS_ALLOWED } from "./gear.js";
-import { giveMissingGear } from "./dive.js";
+import { trapsPlaced, TRAPS_ALLOWED, NET_NAMES } from "./gear.js";
+import { giveMissingGear, HARPOON_NAMES } from "./dive.js";
 import { openSeedBox } from "./farm.js";
 import { tell, actionBar, ding, giveItem, countItem } from "./util.js";
 import { showForm, onTap } from "./ui.js";
@@ -94,9 +94,9 @@ async function openStand(player) {
   const level = upgradeLevel("rod");
   const rows = [
     ["rod", `Fishing Rod${level ? ` (Lure ${level}, Luck ${level})` : ""}`, "textures/items/fishing_rod_uncast"],
-    ["net", upgradeLevel("net") ? "Fishing Net" : "§8Fishing Net (upgrade needed)", "textures/ocean/items/fishing_net"],
+    ["net", upgradeLevel("net") ? NET_NAMES[upgradeLevel("net")] ?? "Fishing Net" : "§8Fishing Net (upgrade needed)", "textures/ocean/items/fishing_net"],
     ["traps", upgradeLevel("traps") ? `Crab Traps (up to ${TRAPS_ALLOWED[upgradeLevel("traps")]})` : "§8Crab Traps (upgrade needed)", "textures/ocean/items/crab_trap"],
-    ["harpoon", upgradeLevel("harpoon") ? "Harpoon" : "§8Harpoon (upgrade needed)", "textures/ocean/items/harpoon"],
+    ["harpoon", upgradeLevel("harpoon") ? HARPOON_NAMES[upgradeLevel("harpoon")] ?? "Harpoon" : "§8Harpoon (upgrade needed)", "textures/ocean/items/harpoon"],
     ["dive", upgradeLevel("dive") ? "Diving Gear" : "§8Diving Gear (upgrade needed)", "textures/ocean/items/diving_helmet"],
     ["garden", upgradeLevel("garden") ? "Sea Garden Seed Box" : "§8Sea Garden Seed Box (upgrade needed)", "textures/ocean/items/seed_box"],
     ["book", "Catch Book", "textures/ocean/items/catch_book"],

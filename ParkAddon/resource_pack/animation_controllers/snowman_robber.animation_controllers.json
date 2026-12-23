@@ -1,0 +1,78 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.park.snowman_robber.c0": {
+      "initial_state": "still",
+      "states": {
+        "still": {
+          "animations": [
+            "still"
+          ],
+          "blend_transition": 0.25,
+          "transitions": [
+            {
+              "shuffle": "q.property('park:do') == 1"
+            },
+            {
+              "run": "q.property('park:do') == 2"
+            },
+            {
+              "pop": "q.property('park:do') == 3"
+            }
+          ]
+        },
+        "shuffle": {
+          "animations": [
+            "shuffle"
+          ],
+          "blend_transition": 0.25,
+          "transitions": [
+            {
+              "still": "q.property('park:do') == 0"
+            },
+            {
+              "run": "q.property('park:do') == 2"
+            },
+            {
+              "pop": "q.property('park:do') == 3"
+            }
+          ]
+        },
+        "run": {
+          "animations": [
+            "run"
+          ],
+          "blend_transition": 0.25,
+          "transitions": [
+            {
+              "still": "q.property('park:do') == 0"
+            },
+            {
+              "shuffle": "q.property('park:do') == 1"
+            },
+            {
+              "pop": "q.property('park:do') == 3"
+            }
+          ]
+        },
+        "pop": {
+          "animations": [
+            "pop"
+          ],
+          "blend_transition": 0.25,
+          "transitions": [
+            {
+              "still": "q.property('park:do') == 0"
+            },
+            {
+              "shuffle": "q.property('park:do') == 1"
+            },
+            {
+              "run": "q.property('park:do') == 2"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

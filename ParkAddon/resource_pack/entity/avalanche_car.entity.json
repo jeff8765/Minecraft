@@ -1,0 +1,31 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "park:avalanche_car",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "c0": "textures/park/entity/avalanche_car_0",
+        "c1": "textures/park/entity/avalanche_car_1",
+        "c2": "textures/park/entity/avalanche_car_2",
+        "c3": "textures/park/entity/avalanche_car_3"
+      },
+      "geometry": {
+        "default": "geometry.park.avalanche_car"
+      },
+      "render_controllers": [
+        "controller.render.park.avalanche_car"
+      ],
+      "animations": {
+        "tilt": "animation.park.avalanche_car.tilt"
+      },
+      "scripts": {
+        "animate": [
+          "tilt"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "park:ski_set",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/park/entity/winter_hills"
+      },
+      "geometry": {
+        "default": "geometry.park.ski_set"
+      },
+      "render_controllers": [
+        "controller.render.park.ski_set"
+      ],
+      "animations": {
+        "move": "animation.park.ski_set.move"
+      },
+      "scripts": {
+        "initialize": [
+          "v.pt = 0; v.ln = 0;"
+        ],
+        "pre_animation": [
+          "v.pt = v.pt + (q.property('park:pitch') - v.pt) * math.min(1, q.delta_time * 12);",
+          "v.ln = v.ln + (q.property('park:lean') - v.ln) * math.min(1, q.delta_time * 12);"
+        ],
+        "animate": [
+          "move"
+        ]
+      }
+    }
+  }
+}

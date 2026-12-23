@@ -1,0 +1,50 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:block": {
+    "description": {
+      "identifier": "park:cafe_table",
+      "menu_category": {
+        "category": "none"
+      }
+    },
+    "components": {
+      "minecraft:geometry": "geometry.park.cafe_table",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "park_cafe_table",
+          "render_method": "alpha_test"
+        }
+      },
+      "minecraft:collision_box": {
+        "origin": [
+          -7,
+          0.0,
+          -7
+        ],
+        "size": [
+          14,
+          16.0,
+          14
+        ]
+      },
+      "minecraft:selection_box": {
+        "origin": [
+          -7,
+          0.0,
+          -7
+        ],
+        "size": [
+          14,
+          16.0,
+          14
+        ]
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 1.5
+      },
+      "minecraft:destructible_by_explosion": false,
+      "minecraft:loot": "loot_tables/park/empty.json"
+    }
+  }
+}

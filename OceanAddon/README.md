@@ -49,18 +49,30 @@ The Sand Dollars are shared: everybody at the shack puts money in the same jar a
 - **Harpoon** (upgrade): right-click (tap) and it shoots at once, straight and fast, where you look - under water too.
   It isn't used up. Hit a swimming sea creature and it's your catch (see Diving below).
 
-There are **83 fish and sea creatures** (sharks too!). Where you fish matters: rivers and ponds only have cod and salmon;
-the sea has much more. Deep water, warm seas, cold seas and night time each hide special ones, and the rarest
+There are **120 fish and sea creatures** (sharks too!). Where you fish matters: rivers and ponds only have cod and salmon;
+the sea has much more - and every kind of sea (warm, cold, even frozen) has every creature, so you can fill the
+whole Catch Book from your own shack. Deep water and night time each hide special ones, and the rarest
 only bite from a boat. The Catch Book shows a shadow and a hint for every creature you haven't found yet,
 plus a true fact about each real animal once you catch it.
 
 New on 2026-12-06 (the son asked for "more fish: fish eggs, baby fish, clams, oysters, cuttlefish, white tipped reef
 shark, Caribbean reef shark, clam with pearl, and a bunch of other fish"): Fish Eggs, Baby Fish, Clam, Oyster, Scallop,
-Sea Urchin, Horseshoe Crab, Lion's Mane Jellyfish (cold seas) and the Clam with a Pearl (Epic) in the net (most of the
-shellfish in crab traps too); Blue Crab (warm) and Nautilus (warm, deep) in crab traps; Herring (cold), Barracuda,
+Sea Urchin, Horseshoe Crab, Lion's Mane Jellyfish and the Clam with a Pearl (Epic) in the net (most of the
+shellfish in crab traps too); Blue Crab and Nautilus (deep) in crab traps; Herring, Barracuda,
 Flounder, Red Snapper (deep), Clownfish, Blue Tang, Lionfish, Moray Eel (night), Cuttlefish, Whitetip Reef Shark,
-Goliath Grouper (warm, deep), Mahi-Mahi (warm, boat), Ocean Sunfish (boat), Manta Ray (warm, deep), Sailfish (warm,
-boat) and the legendary Coelacanth (deep, at night) on the rod. (The Caribbean Reef Shark was already there.)
+Goliath Grouper (deep), Mahi-Mahi (boat), Ocean Sunfish (boat), Manta Ray (deep), Sailfish (boat) and the legendary
+Coelacanth (deep, at night) on the rod. (The Caribbean Reef Shark was already there. Some of these needed a warm or a
+cold sea until 2026-12-14.)
+
+New on 2026-12-18 ("more fish through all the different tiers, especially more in the higher tiers"): 35 more.
+Common: Sea Bass, Mussel, Krill. Uncommon: Parrotfish, Triggerfish, Garden Eel. Rare: Flying Fish, Boxfish,
+Blue-Spotted Ray, Mantis Shrimp. Epic: Tiger Shark (deep), Blue Lobster (trap), Blue-Ringed Octopus, Sawfish, Firefly
+Squid (night). Legendary: Oarfish, Megamouth Shark, Blobfish and Dumbo Octopus (all in deep water) and the Immortal
+Jellyfish (net, any sea). And three more in every super-rare tier - Mythical: Hippocampus (boat), Wishing Flounder
+(night), Ammonite (deep trap); Cosmic: Galaxy Shark, Aurora Eel, Black Hole Anglerfish; Secret: three more real
+deep-sea oddities to find out for yourself; Celestial: Sunburst Jellyfish, Eclipse Ray, Moonlight Nautilus; Godly:
+Megalodon, the Sea Queen's Pearl and Poseidon's Marlin. Every one swims, crawls or drifts in the sea too, so the
+Harpoon catches them, and they can go in the Aquarium and on the trophy wall.
 
 Rarity: Common (white), Uncommon (green), Rare (blue), Epic (purple), Legendary (gold) - and five super-rare tiers
 above Legendary: **Mythical** (red), **Cosmic** (aqua), **Secret** (dark purple), **Celestial** (yellow) and
@@ -71,21 +83,23 @@ Luck of the Sea helps them only as much as it helps a Legendary (`LUCK_TOP` in `
 
 | Tier | Weight | Creature | Tool | Where | Price | 1 in ... catches there (Luck 0 / Luck III) |
 | --- | --- | --- | --- | --- | --- | --- |
-| Mythical | 0.4 | Baby Kraken | rod | deep, night, Old Boat | 600 | 2,600 / 860 |
-| | | Sea Serpent | rod | cold, deep | 650 | 2,600 / 770 |
-| | | Glowing Mermaid's Purse | net, trap | night | 550 | net 2,700 / 720 |
-| Cosmic | 0.25 | Comet Fish | rod | warm, night | 1100 | 5,800 / 2,000 |
-| | | Nebula Ray | rod | warm, deep, Old Boat | 1200 | 6,300 / 2,300 |
-| | | Starlight Jellyfish | net | cold, night | 1000 | 4,800 / 1,250 |
-| Secret | 0.15 | Barreleye | rod | cold, deep, night | 2000 | 7,600 / 2,350 |
-| | | Ghost Octopus | trap | deep, night | 2100 | 3,200 |
-| | | Sea Pig | net | cold, deep | 1900 | 8,000 / 2,100 |
-| Celestial | 0.09 | Moonfish | rod | deep, night, Old Boat | 3500 | 11,500 / 3,800 |
-| | | Sunrise Flying Fish | rod | warm, Old Boat | 3200 | 15,600 / 5,200 |
-| | | Constellation Starfish | trap | warm, night | 3000 | 5,700 |
-| Godly | 0.05 | Leviathan | rod | deep, night, Old Boat | 7500 | 20,800 / 6,900 |
-| | | Neptune's Crown Crab | trap | cold, deep | 7000 | 9,400 |
-| | | Golden Sea Dragon | net | warm, night | 6500 | 28,900 / 8,600 |
+| Mythical | 1.5 | Baby Kraken | rod | deep water, night, Old Boat | 600 | 2,200 / 1,000 |
+|  |  | Sea Serpent | rod | deep water | 650 | 1,800 / 750 |
+|  |  | Glowing Mermaid's Purse | net, trap | night | 550 | net 1,400, trap 740 |
+|  |  | Spider Crab | trap | deep water | 580 | 760 |
+| Cosmic | 1 | Japanese Spider Crab | trap | deep water | 1150 | 1,100 |
+|  |  | Comet Fish | rod | night | 1100 | 2,300 / 900 |
+|  |  | Nebula Ray | rod | deep water, Old Boat | 1200 | 2,900 / 1,300 |
+|  |  | Starlight Jellyfish | net | night | 1000 | 2,100 |
+| Secret | 0.6 | Barreleye | rod | deep water, night | 2000 | 4,900 / 2,100 |
+|  |  | Ghost Octopus | trap | deep water, night | 2100 | 2,100 |
+|  |  | Sea Pig | net | deep water | 1900 | 3,500 |
+| Celestial | 0.4 | Moonfish | rod | deep water, night, Old Boat | 3500 | 8,100 / 3,800 |
+|  |  | Sunrise Flying Fish | rod | Old Boat | 3200 | 5,700 / 2,300 |
+|  |  | Constellation Starfish | trap | night | 3000 | 2,800 |
+| Godly | 0.22 | Leviathan | rod | deep water, night, Old Boat | 7500 | 14,700 / 6,900 |
+|  |  | Neptune's Crown Crab | trap | deep water | 7000 | 5,200 |
+|  |  | Golden Sea Dragon | net | night | 6500 | 9,700 |
 
 (Luck only comes with the rod. A rod bite comes every 20-30 s, so a Godly is many hours of fishing even with Luck III.)
 The first of each kind pays a bonus (Common 5 ... Legendary 150, Mythical 300, Cosmic 500, Secret 800, Celestial 1200,
@@ -94,34 +108,26 @@ Godly 2000), and so do big totals (10, 25, 50, 100, 250, 500, 1000 catches).
 The creatures that also swim in the sea bite **much more often** than others of the same rarity (`boost` in
 `catches.py`): anchovy 2x (it is common anyway), School of Sardines, yellowfin and bluefin tuna, butterflyfish,
 Caribbean reef shark and mako shark 5x, great white, octopus, anglerfish and giant squid 4x, the (red!) lobster and
-the whale shark 2x; cuttlefish and whitetip reef shark 3x. With a plain rod (or net / trap) - the "Now" column
-counts the 27 creatures added on 2026-12-06 too, so every chance is a little smaller than when the boosts came in:
+the whale shark 2x; cuttlefish and whitetip reef shark 3x (yellowfin and butterflyfish 3x since 2026-12-14, when
+every creature moved into every sea). What that comes to today, with no luck:
 
-| Where | Before | Now |
-| --- | --- | --- |
-| Normal sea | anchovy 18% | anchovy 26% |
-| Warm sea | yellowfin 4.9%, butterflyfish 4.9%, reef shark 1.4% | yellowfin 12%, butterflyfish 12%, reef shark 3.6% |
-| Deep sea | bluefin 1.7%, mako 1.7% | bluefin 5.5%, mako 5.5% |
-| Deep sea from a boat | great white 0.5% | great white 1.3% (still the rarest of them) |
-| Net, normal sea | School of Sardines 2.0% | School of Sardines 4.6% |
-| Normal sea | octopus 1.6% | octopus 5.2% |
-| Deep sea at night | anglerfish 0.4% | anglerfish 1.2% |
-| Deep sea at night from a boat | giant squid 0.4% | giant squid 1.2% |
-| Crab trap, normal sea | octopus 5.6%, lobster 19% | octopus 9.4%, lobster 16% (clams, oysters and urchins share the trap now) |
-| Warm sea | (new) | Bumblebee Goby 2.5% (net: 2.4%) |
-| Warm sea, net / trap | (new) | Pistol Shrimp 0.7% / 2.1% |
-| Warm deep sea from a boat | (new) | Whale Shark 0.4% (the rarest of them) |
-| Normal sea | (new 2026-12-06) | Cuttlefish 3.9% |
-| Warm sea | (new 2026-12-06) | Whitetip Reef Shark 2.2%, Clownfish 2.5% (net: 2.4%) |
+| Where (plain rod unless it says so) | Chance of each |
+| --- | --- |
+| Any sea | anchovy 9.2%, yellowfin tuna 8.3%, butterflyfish 8.3%, octopus 6.2%, cuttlefish 4.7%, Caribbean reef shark 7.8%, whitetip reef shark 4.7%, clownfish 2.8%, bumblebee goby 2.8% |
+| Deep water | bluefin tuna 6.4%, mako shark 6.4% |
+| Deep water from a boat | great white 2.8%, whale shark 1.4% |
+| Deep water at night (from a boat) | anglerfish 2.7%, giant squid 2.5% |
+| Net, any sea | School of Sardines 8.0%, pistol shrimp 1.6% |
+| Crab trap, any sea | lobster 11.8%, octopus 13.4%, pistol shrimp 3.3% |
 
 ## Diving
 Seventeen creatures also **swim in the sea** where you can see them:
-- any sea that isn't frozen: little anchovy shoals, sardine balls, striped cuttlefish with rippling fins, and on the
-  sea floor octopuses and red lobsters crawling about;
-- warm seas: butterflyfish, bumblebee gobies, clownfish, yellowfin tuna, Caribbean reef sharks and whitetip reef sharks;
+- every sea - warm, cold, even frozen: little anchovy shoals, sardine balls, striped cuttlefish with rippling fins,
+  butterflyfish, bumblebee gobies, clownfish, yellowfin tuna, Caribbean reef sharks and whitetip reef sharks, and on
+  the sea floor octopuses and red lobsters crawling about;
 - deep water (10 or more blocks down): bluefin tuna, mako and great white sharks, the little anglerfish with its
-  glowing lure, and the giant squid with its long tentacles (only one at a time);
-- warm AND deep water: the huge, slow, spotted whale shark (only one at a time).
+  glowing lure, the giant squid with its long tentacles and the huge, slow, spotted whale shark (only one of each
+  of those two at a time).
 
 They are all gentle: nothing can hurt them, sharks never attack (a curious one may swim along with you for a bit),
 and anything that bumps or hits them makes them swim away. One that ends up on land splashes back to the sea.
@@ -151,9 +157,8 @@ It eats one, hearts pop up, it makes a happy sound, and it goes on the **Sea Fri
 (how many times you fed it, and a true fact). The first friend of each kind pays **15 Sand Dollars**. A friend stays
 around instead of wandering off.
 
-Where to find them: seals on beaches, rocks and ice by cold and ordinary seas (and swimming there), sea lions on
-beaches and rocks by ordinary seas (they bark!), dugongs grazing in warm, shallow seas, seagulls flying over every
-coast. In the daytime a seagull or two flies round your shack and likes to perch on its fence posts.
+Where to find them, by every kind of sea: seals on beaches, rocks and ice (and swimming there), sea lions on
+beaches and rocks (they bark!), dugongs grazing in shallow sea water, seagulls flying over every coast. In the daytime a seagull or two flies round your shack and likes to perch on its fence posts.
 
 ## Sea Garden
 Buy **Sea Garden** at the Shack Desk and the **Tool Stand** gets a **Seed Box** full of free cuttings. Swim down and
@@ -165,9 +170,9 @@ get its cutting back. Sell the crop at the **Fish Crate**; the Catch Book has a 
 | Plant | Where | Ripe after | Sells for |
 | --- | --- | --- | --- |
 | Seaweed, Sea Lettuce | any sea | 5 / 6 min | 1 / 2 each |
-| Sea Grapes, Nori | any sea (sea grapes grow faster in warm seas, nori in cold) | 8 min | 3 each |
-| Giant Kelp | any sea at least 4 deep: it grows 4 blocks tall! | 12 min | 2 each |
-| Wakame / Dulse / Mermaid's Wineglass (Sea Garden 2) | cold seas / deep water / warm seas | 10 / 10 / 12 min | 4 / 4 / 6 each |
+| Sea Grapes, Nori | any sea | 6 min | 3 each |
+| Giant Kelp | any sea at least 4 deep: it grows 4 blocks tall! | 8 min | 2 each |
+| Wakame / Dulse / Mermaid's Wineglass (Sea Garden 2) | any sea / deep water / any sea | 10 / 10 / 12 min | 4 / 4 / 6 each |
 | Sea Beans (Sea Garden 2) | on the beach, at the water's edge | 9 min | 3 each |
 | Kelp (the game's own) | it grows by itself | - | 1 for every 4 |
 
@@ -177,17 +182,22 @@ the details: `design/farm.md`.
 ## Upgrades (at the Shack Desk)
 | Upgrade | Levels | Price | What it does |
 | --- | --- | --- | --- |
-| Fishing Net | 1 | 40 | The Tool Stand gets a Fishing Net |
+| Fishing Net | 3 | 40 / 250 / 700 | The Tool Stand gets a Fishing Net; then a Big Net and a Giant Net: farther, fuller, sooner ready - the Giant Net sometimes scoops up two |
 | Better Rod | 3 | 60 / 250 / 800 | The stand's rods get Lure + Luck of the Sea (faster bites, rarer fish) |
+| Double Hooks | 3 | 200 / 600 / 1500 | A rod catch is sometimes TWO at once: 1 time in 5, 1 in 3, then every other time |
 | Crab Traps | 3 | 75 / 300 / 800 | 3 / 6 / 10 crab traps, filling faster each level |
-| Harpoon | 1 | 120 | The Tool Stand gets a Harpoon |
+| Harpoon | 3 | 120 / 450 / 1200 | The Tool Stand gets a Harpoon; then a Quick Harpoon and a Master Harpoon: ready sooner, a faster bolt, and a near miss still catches |
 | Diving Gear | 1 | 200 | The Tool Stand gets a Diving Helmet, Flippers and a Wetsuit |
+| Chum Bucket | 3 | 300 / 800 / 2000 | Every few minutes a RARE creature swims up close to you by the sea - follow the sparkles |
 | Crew Boat | 1 | 300 | A blue rowing boat for your workers: send them out to sea in it |
+| Crew Training | 3 | 200 / 600 / 1500 | Your workers catch a quarter, a half, then three quarters faster |
 | Fish Restaurant | 1 | 400 | A restaurant next to the shack: cook for customers (see below) |
 | Sea Garden | 3 | 150 / 500 / 1200 | A Seed Box at the Tool Stand: grow sea plants on the sea floor (8 / 16 / 24 plants; more kinds at level 2, faster at 3) |
+| Treasure Magnet | 3 | 250 / 700 / 1800 | Now and then a catch brings treasure up with it: Sand Dollars for the money jar |
 | Market Stall | 2 | 400 / 1200 | Fish and sea plants sell for 25% / 50% more |
 | Lighthouse | 1 | 2000 | A tall lighthouse! Workers catch 50% more, rare fish bite more at night |
 | Aquarium | 1 | 2500 | Glass tanks for your catches and a kids' slide: visitors come and pay, more the more they like it (see below) |
+| Water Park | 1 | 4000 | A park off the end of the dock: a Ferris wheel with a sprinkler over every seat and a Dolphin Lagoon (see below) |
 
 ## Boats
 Craft an **Old Boat Port** from 5 planks + 2 fence gates of the same wood:
@@ -230,7 +240,7 @@ Paid from the shack's money jar, and they work on **every** boat, for everyone:
 | --- | --- | --- |
 | Fix Up the Old Boat | 80, 200, 400, 700, 1200 | levels 2-6 for every Old Boat (see below) |
 | Faster Engine | 200, 500, 1000 | every boat goes 20%, 40%, then 60% faster on the water (the New Canoe: 7 -> 11 blocks a second) |
-| Fish Finder | 500 | fishing from a boat is luckier (rare fish bite more), and it goes *ping!* when you stop over deep or warm water |
+| Fish Finder | 500 | fishing from a boat is luckier (rare fish bite more), and it goes *ping!* when you stop over deep water |
 | Bigger Nets | 400, 900 | the fishing boats' nets catch 1.5 times, then twice as often (the New Fishing Boat: every 10 s) |
 
 **Fix Up the Old Boat**, level by level (each level keeps everything from the ones before):
@@ -313,11 +323,28 @@ the shack, through a gap in the railing.
   More stars, more visitors, and each one pays more (3 Sand Dollars at one star, 25 at five).
 - Something broken (a tank lost its water, the slide is gone)? The desk has a **Mend the aquarium** button.
 All of it is explained in `design/aquarium.md`.
+- **Aquarium Café** (Aquarium Upgrades, 1300 Sand Dollars): a little pink café next to the Lighthouse, on a walkway
+  from the deck. Visitors buy a Fish Cookie, Sea Ice Cream or Sea-Foam Lemonade (the **Bigger Menu** adds Jellyfish
+  Jelly and Octopus Pancakes), but only while a worker serves there: with nobody behind the counter the shutters
+  are down and it is closed. Send a worker from their own menu, or from the café's board. More in `design/cafe.md`.
+
+## The Water Park
+Buy **Water Park** at the Shack Desk (4000 Sand Dollars): the builders build a park on stilts off the end of the
+dock - walk along the boardwalk from the dock to its gate.
+- **Ferris wheel:** tap the gondola at the bottom to get in. The wheel turns while you ride, and the sprinkler over
+  your seat sprays you (a big shower at the top!). Sneak to get off: you float down onto the platform.
+- **Dolphin Lagoon:** Bubbles the dolphin swims round and leaps. Jump in (you can breathe in the lagoon) and tap a
+  dolphin to ride it; sneak to get off onto the edge.
+- **Water Park Desk** (at the gate): how much guests like it (one to five stars), the park's own upgrades - Wheel
+  Lights, Splash Pad, More Dolphins, Dolphin Hoops, Water Slide, Big Splash Bucket - and **Mend the park**.
+- **Guests** come while you are near: they watch the dolphins, ride the wheel, splash about, and kids go down the
+  slide. They pay on the way out. No boss can be called at the park. More in `design/waterpark.md`.
 
 ## Changing things
 Almost everything is in tables — change a number, run `python tools/make_ocean.py`, then deploy:
 - `tools/ocean/catches.py` — every fish and sea creature: name, rarity, where it lives, size, price, colours, fun fact.
-- `tools/ocean/upgrades.py` — upgrade prices and what they say; worker and Fishing Kit prices.
+- `tools/ocean/upgrades.py` — upgrade prices and what they say; worker and Fishing Kit prices; how much Double Hooks,
+  Crew Training, the Treasure Magnet and the Chum Bucket do (`HOOKS`, `TRAINING`, `MAGNET`, `CHUM`).
 - `tools/ocean/shack.py` — the shack's building plan (and the Lighthouse).
   `python tools/preview_ocean_shack.py out.png` draws it so you can see a change without the game.
 - `tools/ocean/fish_art.py` — the pictures of the fish (drawn by code from the colours in catches.py).
@@ -336,6 +363,10 @@ Almost everything is in tables — change a number, run `python tools/make_ocean
 - `tools/ocean/aquarium_gen.py` — the Aquarium: how often visitors come and what they pay (`A`), what makes them
   like it (`LIKE`, `STARS`), how many creatures each tank holds, how creatures move in a tank, what visitors say;
   `aquarium_models.py` draws the visitors, the tank creatures and the desk. The building is `AQUARIUM` in `shack.py`.
+- `tools/ocean/cafe_gen.py` — the Aquarium Café: price, menu (treats, prices, who buys what), what visitors say;
+  `cafe_plan.py` is the café building.
+- `tools/ocean/waterpark_gen.py` — the Water Park: guests, the wheel, the dolphins, the upgrades and their prices,
+  what guests say; `waterpark_plan.py` is where everything is built, `waterpark_models.py` draws it.
 
 ## Cheats (cheats on; type in chat)
 - `/scriptevent ocean:money 500` — put 500 Sand Dollars in the money jar
@@ -366,6 +397,8 @@ Almost everything is in tables — change a number, run `python tools/make_ocean
   of every kind; `/scriptevent ocean:garden list` — your Sea Garden
 - `/scriptevent ocean:aquarium visitor` (or `visitor kid`, `visitor adult`) — a visitor walks up now;
   `/scriptevent ocean:aquarium stars` — the points and stars; `/scriptevent ocean:aquarium mend` — rebuild it as it was
+- `/scriptevent ocean:park guest` (or `guest kid`, `guest adult`) — a Water Park guest walks up now;
+  `/scriptevent ocean:park stars`; `/scriptevent ocean:park mend` — rebuild the park as it was
 
 ## For grown-ups: how it's built
 - `OceanAddon/behavior_pack` + `OceanAddon/resource_pack`, namespace `ocean:`.
@@ -378,7 +411,8 @@ Almost everything is in tables — change a number, run `python tools/make_ocean
   `tools/test_ocean_dive.py` (harpoon, diving gear, swimming creatures, catch rates, sea friends),
   `tools/test_ocean_farm.py` (the Sea Garden: planting, growing, picking, selling sea plants),
   `tools/test_ocean_aquarium.py` (the Aquarium: tanks, stars, visitors, the slide, wrecking and mending; `--real`
-  also buys it in a copy of the newest real world),
+  also buys it in a copy of the newest real world), `tools/test_ocean_cafe.py` (the Aquarium Café),
+  `tools/test_ocean_waterpark.py` (the Water Park: the wheel, the dolphins, the upgrades, guests, mending, reloads),
   `tools/test_ocean_wild.py` (a real generated world: a player who joins far from the sea gets the shack)
   (a local Bedrock Dedicated Server with simulated players; see `tools/ocean_bds.py`).
 - Design notes: `OceanAddon/design/`.

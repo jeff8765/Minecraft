@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "park:mittens",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "look0": "textures/park/entity/mittens_0"
+      },
+      "geometry": {
+        "default": "geometry.park.mittens"
+      },
+      "render_controllers": [
+        "controller.render.park.mittens"
+      ],
+      "animations": {
+        "sleep": "animation.park.mittens.sleep",
+        "peek": "animation.park.mittens.peek",
+        "sit": "animation.park.mittens.sit",
+        "dance": "animation.park.mittens.dance",
+        "stand": "animation.park.mittens.stand",
+        "bow": "animation.park.mittens.bow",
+        "walk": "animation.park.mittens.walk",
+        "sneeze": "animation.park.mittens.sneeze",
+        "giggle": "animation.park.mittens.giggle",
+        "scooping": "animation.park.mittens.scooping",
+        "c0": "controller.animation.park.mittens.c0",
+        "c1": "controller.animation.park.mittens.c1"
+      },
+      "scripts": {
+        "animate": [
+          "c0",
+          "c1"
+        ]
+      }
+    }
+  }
+}

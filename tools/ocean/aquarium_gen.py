@@ -86,6 +86,9 @@ AQ_UPGRADES = [
      "says": ["A dark, glowing room UNDER the water, down the stairs: the Abyss Tank, the Glow Tank, and glass walls "
               "to look out at the real sea!"]},
 ]
+# The Aquarium Café and its Bigger Menu (2026-12-18): their numbers and words are in cafe_gen.py
+from .cafe_gen import UPGRADES as _CAFE_UPGRADES  # noqa: E402
+AQ_UPGRADES += _CAFE_UPGRADES
 MORE_ROOM = {"big": 2, "coral": 1, "window": 1}     # Bigger Tanks: more room in each tank, for every level
 DECOR_POINTS = 8                                    # Sea Decorations: this many points more (when something is on show)
 GIFT = [3, 6]                                       # Gift Shop: what a visitor spends there, by its level

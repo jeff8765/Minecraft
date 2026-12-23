@@ -1,0 +1,52 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.park.mermaid.move": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "rotation": [
+            "math.sin(q.life_time * 60) * 2",
+            0,
+            0
+          ]
+        },
+        "head": {
+          "rotation": [
+            0,
+            "math.sin(q.life_time * 40) * 25",
+            0
+          ]
+        },
+        "arm_r": {
+          "rotation": [
+            -20,
+            0,
+            8
+          ]
+        },
+        "arm_l": {
+          "rotation": [
+            0,
+            0,
+            "-140 + math.sin(q.life_time * 260) * 18"
+          ]
+        },
+        "tail": {
+          "rotation": [
+            "6 + math.sin(q.life_time * 80) * 8",
+            0,
+            0
+          ]
+        },
+        "fin": {
+          "rotation": [
+            "math.sin(q.life_time * 80 + 60) * 22",
+            0,
+            0
+          ]
+        }
+      }
+    }
+  }
+}

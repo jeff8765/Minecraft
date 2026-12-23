@@ -1,0 +1,55 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.park.seahorse_ride.alive": {
+      "loop": true,
+      "bones": {
+        "head": {
+          "rotation": [
+            "math.sin(q.life_time * 150) * 6",
+            0,
+            0
+          ]
+        },
+        "tail": {
+          "rotation": [
+            "math.sin(q.life_time * 150 + 60) * 8",
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.park.rocking_whale.rock": {
+      "loop": true,
+      "bones": {
+        "pitch": {
+          "rotation": [
+            "q.target_x_rotation",
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.park.rocking_whale.alive": {
+      "loop": true,
+      "bones": {
+        "fluke": {
+          "rotation": [
+            "math.sin(q.life_time * 120) * 10",
+            0,
+            0
+          ]
+        },
+        "spout": {
+          "scale": [
+            1,
+            "1 + math.sin(q.life_time * 240) * 0.15",
+            1
+          ]
+        }
+      }
+    }
+  }
+}

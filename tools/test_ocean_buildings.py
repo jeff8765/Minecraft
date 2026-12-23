@@ -383,9 +383,9 @@ def suite(s, site, me, real=False):
           rep["biting"] and 0 < tot <= 100.01 and all(a[1] >= b[1] for a, b in zip(rep["biting"], rep["biting"][1:])) and isinstance(rep["seen"], dict),
           (rep["biting"], rep["rare"], rep["seen"]))
     if not real:
-        check("...and where every super-rare creature lives (a Secret one nobody caught is '???'; warm / cold ones say 'not your sea')",
+        check("...and where every super-rare creature lives (a Secret one nobody caught is '???'; none is 'not your sea' any more)",
               len(guide) == len(rare6) and any(g["hidden"] for g in guide) and not next(g for g in guide if g["key"] == "sea_pig")["hidden"]
-              and all(g["away"] for g in guide if any(w in ("warm", "cold") for w in BY_KEY[g["key"]]["where"])), guide)
+              and not any("away" in g for g in guide) and not [r["key"] for r in rare6 if {"warm", "cold"} & set(r["where"])], guide)
 
     say, ok, paid, price = buy("lh_horn")
     s.wait(3)

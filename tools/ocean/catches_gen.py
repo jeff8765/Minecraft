@@ -90,7 +90,8 @@ def build(pack):
     assert len(keys) == len(set(keys)), "two catches with the same key"
     for r in CATCHES:
         assert r["rarity"] in RARITY and r["how"] and set(r["how"]) <= {"rod", "net", "trap", "harpoon"}, r["key"]
-        assert set(r["where"]) <= {"sea", "deep", "warm", "cold", "night", "boat"}, r["key"]
+        # (no "warm" / "cold": every creature lives in every kind of sea - see the top of catches.py)
+        assert set(r["where"]) <= {"sea", "deep", "night", "boat"}, r["key"]
         if "item" in r:
             continue          # a game item (cod, salmon...): nothing to make
         comp = {"minecraft:display_name": {"value": f"{RARITY[r['rarity']]['colour']}{r['name']}"}}

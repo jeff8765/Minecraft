@@ -89,6 +89,41 @@
         "m82": "entity_emissive",
         "m83": "entity_alphatest",
         "m84": "entity_alphatest",
+        "m85": "entity_alphatest",
+        "m86": "entity_alphatest",
+        "m87": "entity_alphatest",
+        "m88": "entity_alphatest",
+        "m89": "entity_alphatest",
+        "m90": "entity_alphatest",
+        "m91": "entity_alphatest",
+        "m92": "entity_alphatest",
+        "m93": "entity_alphatest",
+        "m94": "entity_alphatest",
+        "m95": "entity_alphatest",
+        "m96": "entity_alphatest",
+        "m97": "entity_emissive",
+        "m98": "entity_alphatest",
+        "m99": "entity_emissive",
+        "m100": "entity_alphatest",
+        "m101": "entity_alphatest",
+        "m102": "entity_alphatest",
+        "m103": "entity_alphatest",
+        "m104": "entity_alphatest",
+        "m105": "entity_alphatest",
+        "m106": "entity_alphatest",
+        "m107": "entity_alphatest",
+        "m108": "entity_emissive",
+        "m109": "entity_emissive",
+        "m110": "entity_emissive",
+        "m111": "entity_emissive",
+        "m112": "entity_alphatest",
+        "m113": "entity_alphatest",
+        "m114": "entity_emissive",
+        "m115": "entity_emissive",
+        "m116": "entity_emissive",
+        "m117": "entity_alphatest",
+        "m118": "entity_emissive",
+        "m119": "entity_alphatest",
         "tropical": "tropicalfish"
       },
       "textures": {
@@ -177,6 +212,41 @@
         "k82": "textures/ocean/entity/leviathan",
         "k83": "textures/ocean/entity/neptunes_crab",
         "k84": "textures/ocean/entity/golden_sea_dragon",
+        "k85": "textures/ocean/entity/sea_bass",
+        "k86": "textures/ocean/entity/mussel",
+        "k87": "textures/ocean/entity/krill",
+        "k88": "textures/ocean/entity/parrotfish",
+        "k89": "textures/ocean/entity/triggerfish",
+        "k90": "textures/ocean/entity/garden_eel",
+        "k91": "textures/ocean/entity/flying_fish",
+        "k92": "textures/ocean/entity/boxfish",
+        "k93": "textures/ocean/entity/blue_spotted_ray",
+        "k94": "textures/ocean/entity/mantis_shrimp",
+        "k95": "textures/ocean/entity/tiger_shark",
+        "k96": "textures/ocean/entity/blue_lobster",
+        "k97": "textures/ocean/entity/blue_ringed_octopus",
+        "k98": "textures/ocean/entity/sawfish",
+        "k99": "textures/ocean/entity/firefly_squid",
+        "k100": "textures/ocean/entity/oarfish",
+        "k101": "textures/ocean/entity/megamouth_shark",
+        "k102": "textures/ocean/entity/blobfish",
+        "k103": "textures/ocean/entity/dumbo_octopus",
+        "k104": "textures/ocean/entity/immortal_jellyfish",
+        "k105": "textures/ocean/entity/hippocampus",
+        "k106": "textures/ocean/entity/wishing_flounder",
+        "k107": "textures/ocean/entity/ammonite",
+        "k108": "textures/ocean/entity/galaxy_shark",
+        "k109": "textures/ocean/entity/aurora_eel",
+        "k110": "textures/ocean/entity/black_hole_angler",
+        "k111": "textures/ocean/entity/vampire_squid",
+        "k112": "textures/ocean/entity/yeti_crab",
+        "k113": "textures/ocean/entity/goblin_shark",
+        "k114": "textures/ocean/entity/sunburst_jellyfish",
+        "k115": "textures/ocean/entity/eclipse_ray",
+        "k116": "textures/ocean/entity/moonlight_nautilus",
+        "k117": "textures/ocean/entity/megalodon",
+        "k118": "textures/ocean/entity/sea_queens_pearl",
+        "k119": "textures/ocean/entity/poseidons_marlin",
         "tropical_pattern": "textures/entity/fish/tropical_a_pattern_1"
       },
       "geometry": {
@@ -264,7 +334,42 @@
         "k81": "geometry.ocean.tank.constellation_starfish",
         "k82": "geometry.ocean.tank.leviathan",
         "k83": "geometry.ocean.tank.neptunes_crab",
-        "k84": "geometry.ocean.tank.golden_sea_dragon"
+        "k84": "geometry.ocean.tank.golden_sea_dragon",
+        "k85": "geometry.ocean.tank.sea_bass",
+        "k86": "geometry.ocean.tank.mussel",
+        "k87": "geometry.ocean.tank.krill",
+        "k88": "geometry.ocean.tank.parrotfish",
+        "k89": "geometry.ocean.tank.triggerfish",
+        "k90": "geometry.ocean.tank.garden_eel",
+        "k91": "geometry.ocean.tank.flying_fish",
+        "k92": "geometry.ocean.tank.boxfish",
+        "k93": "geometry.ocean.tank.blue_spotted_ray",
+        "k94": "geometry.ocean.tank.mantis_shrimp",
+        "k95": "geometry.ocean.tank.tiger_shark",
+        "k96": "geometry.ocean.tank.blue_lobster",
+        "k97": "geometry.ocean.tank.blue_ringed_octopus",
+        "k98": "geometry.ocean.tank.sawfish",
+        "k99": "geometry.ocean.tank.firefly_squid",
+        "k100": "geometry.ocean.tank.oarfish",
+        "k101": "geometry.ocean.tank.megamouth_shark",
+        "k102": "geometry.ocean.tank.blobfish",
+        "k103": "geometry.ocean.tank.dumbo_octopus",
+        "k104": "geometry.ocean.tank.immortal_jellyfish",
+        "k105": "geometry.ocean.tank.hippocampus",
+        "k106": "geometry.ocean.tank.wishing_flounder",
+        "k107": "geometry.ocean.tank.ammonite",
+        "k108": "geometry.ocean.tank.galaxy_shark",
+        "k109": "geometry.ocean.tank.aurora_eel",
+        "k110": "geometry.ocean.tank.black_hole_angler",
+        "k111": "geometry.ocean.tank.vampire_squid",
+        "k112": "geometry.ocean.tank.yeti_crab",
+        "k113": "geometry.ocean.tank.goblin_shark",
+        "k114": "geometry.ocean.tank.sunburst_jellyfish",
+        "k115": "geometry.ocean.tank.eclipse_ray",
+        "k116": "geometry.ocean.tank.moonlight_nautilus",
+        "k117": "geometry.ocean.tank.megalodon",
+        "k118": "geometry.ocean.tank.sea_queens_pearl",
+        "k119": "geometry.ocean.tank.poseidons_marlin"
       },
       "render_controllers": [
         {
@@ -366,6 +471,41 @@
         "fit82": "animation.ocean.tank_fish.fit82",
         "fit83": "animation.ocean.tank_fish.fit83",
         "fit84": "animation.ocean.tank_fish.fit84",
+        "fit85": "animation.ocean.tank_fish.fit85",
+        "fit86": "animation.ocean.tank_fish.fit86",
+        "fit87": "animation.ocean.tank_fish.fit87",
+        "fit88": "animation.ocean.tank_fish.fit88",
+        "fit89": "animation.ocean.tank_fish.fit89",
+        "fit90": "animation.ocean.tank_fish.fit90",
+        "fit91": "animation.ocean.tank_fish.fit91",
+        "fit92": "animation.ocean.tank_fish.fit92",
+        "fit93": "animation.ocean.tank_fish.fit93",
+        "fit94": "animation.ocean.tank_fish.fit94",
+        "fit95": "animation.ocean.tank_fish.fit95",
+        "fit96": "animation.ocean.tank_fish.fit96",
+        "fit97": "animation.ocean.tank_fish.fit97",
+        "fit98": "animation.ocean.tank_fish.fit98",
+        "fit99": "animation.ocean.tank_fish.fit99",
+        "fit100": "animation.ocean.tank_fish.fit100",
+        "fit101": "animation.ocean.tank_fish.fit101",
+        "fit102": "animation.ocean.tank_fish.fit102",
+        "fit103": "animation.ocean.tank_fish.fit103",
+        "fit104": "animation.ocean.tank_fish.fit104",
+        "fit105": "animation.ocean.tank_fish.fit105",
+        "fit106": "animation.ocean.tank_fish.fit106",
+        "fit107": "animation.ocean.tank_fish.fit107",
+        "fit108": "animation.ocean.tank_fish.fit108",
+        "fit109": "animation.ocean.tank_fish.fit109",
+        "fit110": "animation.ocean.tank_fish.fit110",
+        "fit111": "animation.ocean.tank_fish.fit111",
+        "fit112": "animation.ocean.tank_fish.fit112",
+        "fit113": "animation.ocean.tank_fish.fit113",
+        "fit114": "animation.ocean.tank_fish.fit114",
+        "fit115": "animation.ocean.tank_fish.fit115",
+        "fit116": "animation.ocean.tank_fish.fit116",
+        "fit117": "animation.ocean.tank_fish.fit117",
+        "fit118": "animation.ocean.tank_fish.fit118",
+        "fit119": "animation.ocean.tank_fish.fit119",
         "own0_0": "animation.cod.swim",
         "own1_0": "animation.salmon.swim",
         "own2_0": "animation.ocean.sardine.swim",
@@ -449,7 +589,42 @@
         "own81_0": "animation.ocean.constellation_starfish.crawl",
         "own82_0": "animation.ocean.leviathan.swim",
         "own83_0": "animation.ocean.neptunes_crab.walk",
-        "own84_0": "animation.ocean.golden_sea_dragon.swim"
+        "own84_0": "animation.ocean.golden_sea_dragon.swim",
+        "own85_0": "animation.ocean.sea_bass.swim",
+        "own86_0": "animation.ocean.mussel.breathe",
+        "own87_0": "animation.ocean.krill.swim",
+        "own88_0": "animation.ocean.parrotfish.swim",
+        "own89_0": "animation.ocean.triggerfish.swim",
+        "own90_0": "animation.ocean.garden_eel.swim",
+        "own91_0": "animation.ocean.flying_fish.swim",
+        "own92_0": "animation.ocean.boxfish.swim",
+        "own93_0": "animation.ocean.blue_spotted_ray.swim",
+        "own94_0": "animation.ocean.mantis_shrimp.swim",
+        "own95_0": "animation.ocean.tiger_shark.swim",
+        "own96_0": "animation.ocean.blue_lobster.swim",
+        "own97_0": "animation.ocean.blue_ringed_octopus.swim",
+        "own98_0": "animation.ocean.sawfish.swim",
+        "own99_0": "animation.ocean.firefly_squid.swim",
+        "own100_0": "animation.ocean.oarfish.swim",
+        "own101_0": "animation.ocean.megamouth_shark.swim",
+        "own102_0": "animation.ocean.blobfish.swim",
+        "own103_0": "animation.ocean.dumbo_octopus.swim",
+        "own104_0": "animation.ocean.immortal_jellyfish.drift",
+        "own105_0": "animation.ocean.hippocampus.swim",
+        "own106_0": "animation.ocean.wishing_flounder.swim",
+        "own107_0": "animation.ocean.ammonite.swim",
+        "own108_0": "animation.ocean.galaxy_shark.swim",
+        "own109_0": "animation.ocean.aurora_eel.swim",
+        "own110_0": "animation.ocean.black_hole_angler.swim",
+        "own111_0": "animation.ocean.vampire_squid.swim",
+        "own112_0": "animation.ocean.yeti_crab.walk",
+        "own113_0": "animation.ocean.goblin_shark.swim",
+        "own114_0": "animation.ocean.sunburst_jellyfish.drift",
+        "own115_0": "animation.ocean.eclipse_ray.swim",
+        "own116_0": "animation.ocean.moonlight_nautilus.swim",
+        "own117_0": "animation.ocean.megalodon.swim",
+        "own118_0": "animation.ocean.sea_queens_pearl.breathe",
+        "own119_0": "animation.ocean.poseidons_marlin.swim"
       },
       "scripts": {
         "pre_animation": [
@@ -728,6 +903,111 @@
             "fit84": "q.property('ocean:kind') == 84"
           },
           {
+            "fit85": "q.property('ocean:kind') == 85"
+          },
+          {
+            "fit86": "q.property('ocean:kind') == 86"
+          },
+          {
+            "fit87": "q.property('ocean:kind') == 87"
+          },
+          {
+            "fit88": "q.property('ocean:kind') == 88"
+          },
+          {
+            "fit89": "q.property('ocean:kind') == 89"
+          },
+          {
+            "fit90": "q.property('ocean:kind') == 90"
+          },
+          {
+            "fit91": "q.property('ocean:kind') == 91"
+          },
+          {
+            "fit92": "q.property('ocean:kind') == 92"
+          },
+          {
+            "fit93": "q.property('ocean:kind') == 93"
+          },
+          {
+            "fit94": "q.property('ocean:kind') == 94"
+          },
+          {
+            "fit95": "q.property('ocean:kind') == 95"
+          },
+          {
+            "fit96": "q.property('ocean:kind') == 96"
+          },
+          {
+            "fit97": "q.property('ocean:kind') == 97"
+          },
+          {
+            "fit98": "q.property('ocean:kind') == 98"
+          },
+          {
+            "fit99": "q.property('ocean:kind') == 99"
+          },
+          {
+            "fit100": "q.property('ocean:kind') == 100"
+          },
+          {
+            "fit101": "q.property('ocean:kind') == 101"
+          },
+          {
+            "fit102": "q.property('ocean:kind') == 102"
+          },
+          {
+            "fit103": "q.property('ocean:kind') == 103"
+          },
+          {
+            "fit104": "q.property('ocean:kind') == 104"
+          },
+          {
+            "fit105": "q.property('ocean:kind') == 105"
+          },
+          {
+            "fit106": "q.property('ocean:kind') == 106"
+          },
+          {
+            "fit107": "q.property('ocean:kind') == 107"
+          },
+          {
+            "fit108": "q.property('ocean:kind') == 108"
+          },
+          {
+            "fit109": "q.property('ocean:kind') == 109"
+          },
+          {
+            "fit110": "q.property('ocean:kind') == 110"
+          },
+          {
+            "fit111": "q.property('ocean:kind') == 111"
+          },
+          {
+            "fit112": "q.property('ocean:kind') == 112"
+          },
+          {
+            "fit113": "q.property('ocean:kind') == 113"
+          },
+          {
+            "fit114": "q.property('ocean:kind') == 114"
+          },
+          {
+            "fit115": "q.property('ocean:kind') == 115"
+          },
+          {
+            "fit116": "q.property('ocean:kind') == 116"
+          },
+          {
+            "fit117": "q.property('ocean:kind') == 117"
+          },
+          {
+            "fit118": "q.property('ocean:kind') == 118"
+          },
+          {
+            "fit119": "q.property('ocean:kind') == 119"
+          },
+          {
             "own0_0": "q.property('ocean:kind') == 0"
           },
           {
@@ -978,6 +1258,111 @@
           },
           {
             "own84_0": "q.property('ocean:kind') == 84"
+          },
+          {
+            "own85_0": "q.property('ocean:kind') == 85"
+          },
+          {
+            "own86_0": "q.property('ocean:kind') == 86"
+          },
+          {
+            "own87_0": "q.property('ocean:kind') == 87"
+          },
+          {
+            "own88_0": "q.property('ocean:kind') == 88"
+          },
+          {
+            "own89_0": "q.property('ocean:kind') == 89"
+          },
+          {
+            "own90_0": "q.property('ocean:kind') == 90"
+          },
+          {
+            "own91_0": "q.property('ocean:kind') == 91"
+          },
+          {
+            "own92_0": "q.property('ocean:kind') == 92"
+          },
+          {
+            "own93_0": "q.property('ocean:kind') == 93"
+          },
+          {
+            "own94_0": "q.property('ocean:kind') == 94"
+          },
+          {
+            "own95_0": "q.property('ocean:kind') == 95"
+          },
+          {
+            "own96_0": "q.property('ocean:kind') == 96"
+          },
+          {
+            "own97_0": "q.property('ocean:kind') == 97"
+          },
+          {
+            "own98_0": "q.property('ocean:kind') == 98"
+          },
+          {
+            "own99_0": "q.property('ocean:kind') == 99"
+          },
+          {
+            "own100_0": "q.property('ocean:kind') == 100"
+          },
+          {
+            "own101_0": "q.property('ocean:kind') == 101"
+          },
+          {
+            "own102_0": "q.property('ocean:kind') == 102"
+          },
+          {
+            "own103_0": "q.property('ocean:kind') == 103"
+          },
+          {
+            "own104_0": "q.property('ocean:kind') == 104"
+          },
+          {
+            "own105_0": "q.property('ocean:kind') == 105"
+          },
+          {
+            "own106_0": "q.property('ocean:kind') == 106"
+          },
+          {
+            "own107_0": "q.property('ocean:kind') == 107"
+          },
+          {
+            "own108_0": "q.property('ocean:kind') == 108"
+          },
+          {
+            "own109_0": "q.property('ocean:kind') == 109"
+          },
+          {
+            "own110_0": "q.property('ocean:kind') == 110"
+          },
+          {
+            "own111_0": "q.property('ocean:kind') == 111"
+          },
+          {
+            "own112_0": "q.property('ocean:kind') == 112"
+          },
+          {
+            "own113_0": "q.property('ocean:kind') == 113"
+          },
+          {
+            "own114_0": "q.property('ocean:kind') == 114"
+          },
+          {
+            "own115_0": "q.property('ocean:kind') == 115"
+          },
+          {
+            "own116_0": "q.property('ocean:kind') == 116"
+          },
+          {
+            "own117_0": "q.property('ocean:kind') == 117"
+          },
+          {
+            "own118_0": "q.property('ocean:kind') == 118"
+          },
+          {
+            "own119_0": "q.property('ocean:kind') == 119"
           },
           {
             "squid": "q.property('ocean:kind') == 13"

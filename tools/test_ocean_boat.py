@@ -747,19 +747,20 @@ def main():
             check("stopped over deep water: the Fish Finder pings ('deep water here!')", len(p1) == 1 and p1[0]["what"] == "deep water", p1)
             s.wait(4)
             check("... once (sitting still: no more pings)", len(pings()) == 1, pings())
+            # (it used to ping over warm water too, for the warm-sea fish: every sea has every fish now)
             s.script("ocean:debug", "force deep=false,warm", timeout=15)
             park(12)   # 12 blocks on
+            s.wait(11)
+            check("shallow water - even warm water: no ping (only the depth matters now)", len(pings()) == 1, pings())
+            s.script("ocean:debug", "force deep", timeout=15)
+            park(24)
             for _ in range(14):
                 s.wait(1)
                 if len(pings()) > 1:
                     break
             p2 = pings()
-            check("at a new spot it pings again ('warm water here!')", len(p2) == 2 and p2[-1]["what"] == "warm water", p2)
+            check("over deep water at a new spot it pings again", len(p2) == 2 and p2[-1]["what"] == "deep water", p2)
             check("... but not within 10 s of the last ping", len(p2) == 2 and p2[1]["tick"] - p2[0]["tick"] >= 200, p2)
-            s.script("ocean:debug", "force deep=false,warm=false", timeout=15)
-            park(24)
-            s.wait(11)
-            check("shallow, not warm water: no ping", len(pings()) == 2, pings())
             s.script("ocean:debug", "force off", timeout=15)
             s.js(f"{OB}.getComponent('minecraft:rideable').ejectRiders()")
             port_cmd(s, "upgrade finder 0")

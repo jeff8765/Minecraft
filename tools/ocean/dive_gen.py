@@ -3,7 +3,7 @@
     SWIMMERS   every creature from catches.py as a mob that swims, crawls or drifts in the sea (ocean:<key>): how
                big, how fast, where and how often it turns up by itself (spawn rules). The first 17 are set by
                hand below; the rest come from their models' INFO and their row in catches.py. Models:
-               dive_models.py, dive_models_fish.py, dive_models_floor.py.
+               dive_models.py, dive_models_fish.py, dive_models_floor.py, dive_models_more.py.
     HARPOON    the harpoon: how fast the bolt flies, the cooldown, the poke a sea monster gets.
     GEAR       the Diving Helmet, Flippers and Wetsuit: what each gives while you are in the water.
 
@@ -21,8 +21,9 @@ from .common import grid, hexc, shade
 from .dive_models import MODELS as FIRST_MODELS
 from .dive_models_fish import INFO as FISH_INFO, MODELS as FISH_MODELS
 from .dive_models_floor import INFO as FLOOR_INFO, MODELS as FLOOR_MODELS
+from .dive_models_more import INFO as LATER_INFO, MODELS as LATER_MODELS
 
-MODELS = {**FIRST_MODELS, **FISH_MODELS, **FLOOR_MODELS}
+MODELS = {**FIRST_MODELS, **FISH_MODELS, **FLOOR_MODELS, **LATER_MODELS}
 
 ENTITY_FORMAT = "1.21.40"
 BY_KEY = {r["key"]: r for r in CATCHES}
@@ -30,8 +31,10 @@ BY_KEY = {r["key"]: r for r in CATCHES}
 # ---------------------------------------------------------------- the creatures that swim in the sea
 # box: collision box (width, height) in blocks - the harpoon has to hit this
 # speed: swimming speed (minecraft:underwater_movement; the game's cod has 0.1)
-# lives: "sea" any sea that isn't frozen, "warm" warm and lukewarm seas, "cold" cold and frozen seas,
-#        "deep" 10+ blocks under the surface, "night" it only turns up at night ("warm+deep+night": all three)
+# lives: "sea" anywhere in the sea, "deep" 10+ blocks under the surface, "night" it only turns up at night
+#        ("sea+deep+night": all of them). EVERY kind of sea has every creature - warm, lukewarm, ordinary, cold and
+#        frozen oceans alike (2026-12-14, the family: "all the fish available in every type of ocean biome"; there
+#        used to be "warm" and "cold" creatures, and frozen seas had only the cold ones).
 # weight: how often it is picked when the game puts sea creatures in the water (the game's cod: 75 in cold and
 #         normal seas, tropical fish 75 + 25 in warm seas). Keep these low: every one of ours that spawns takes a
 #         place the game's cod and squid could have had.
@@ -41,24 +44,28 @@ BY_KEY = {r["key"]: r for r in CATCHES}
 # crawler: sinks to the sea floor and walks about there; glow: its texture has glowing pixels (the anglerfish's lure)
 SWIMMERS = {
     # (weights cut to about 4/10 on 2026-12-07, when all the other creatures started swimming too)
-    "anchovy":        dict(box=(0.5, 0.4), speed=0.11, lives="sea", weight=4, group=(3, 5), most=6, small=True),
-    "sardine_school": dict(box=(1.4, 1.0), speed=0.07, lives="sea", weight=4, group=(1, 1), most=2),
-    "butterflyfish":  dict(box=(0.5, 0.6), speed=0.08, lives="warm", weight=4, group=(2, 3), most=6, small=True),
-    "bumblebee_goby": dict(box=(0.35, 0.3), speed=0.06, lives="warm", weight=4, group=(2, 3), most=5, small=True),
-    # (the two tunas: 4 -> 3 when the spider crabs came, so ours stay under half of a lukewarm deep sea's spawns)
-    "yellowfin_tuna": dict(box=(0.9, 0.7), speed=0.13, lives="warm", weight=3, group=(2, 3), most=3),
-    "bluefin_tuna":   dict(box=(1.1, 0.9), speed=0.13, lives="deep", weight=3, group=(1, 2), most=3),
+    # (2026-12-14, every creature in every sea: the cold-sea ones joined the rest, so a dozen of these weights came
+    # down by one or two - the ones that come in groups first - to keep ours at half of a sea's spawns: was anchovy
+    # 4, sardine school 4, butterflyfish 4, goby 4, the tunas 3, lobster 3, reef shark 3, mako 2, clownfish 2)
+    # (2026-12-18, 35 more creatures: anchovy and sardine school 3 -> 2, and the three new Common ones get 1 (MORE
+    # below), so that of the creatures that STAY in a deep sea ours are still at most half - see "keep")
+    "anchovy":        dict(box=(0.5, 0.4), speed=0.11, lives="sea", weight=2, group=(3, 5), most=6, small=True),
+    "sardine_school": dict(box=(1.4, 1.0), speed=0.07, lives="sea", weight=2, group=(1, 1), most=2),
+    "butterflyfish":  dict(box=(0.5, 0.6), speed=0.08, lives="sea", weight=2, group=(2, 3), most=6, small=True),
+    "bumblebee_goby": dict(box=(0.35, 0.3), speed=0.06, lives="sea", weight=2, group=(2, 3), most=5, small=True),
+    "yellowfin_tuna": dict(box=(0.9, 0.7), speed=0.13, lives="sea", weight=2, group=(2, 3), most=3),
+    "bluefin_tuna":   dict(box=(1.1, 0.9), speed=0.13, lives="deep", weight=2, group=(1, 2), most=3),
     "octopus":        dict(box=(1.6, 1.0), speed=0.05, lives="sea", weight=3, group=(1, 1), most=2, crawler=True),
-    "lobster":        dict(box=(0.6, 0.35), speed=0.05, lives="sea", weight=3, group=(1, 2), most=3, crawler=True),
-    "reef_shark":     dict(box=(1.1, 0.8), speed=0.10, lives="warm", weight=3, group=(1, 2), most=2, shark=True),
-    "mako_shark":     dict(box=(1.2, 0.8), speed=0.14, lives="deep", weight=2, group=(1, 1), most=1, shark=True),
+    "lobster":        dict(box=(0.6, 0.35), speed=0.05, lives="sea", weight=2, group=(1, 2), most=3, crawler=True),
+    "reef_shark":     dict(box=(1.1, 0.8), speed=0.10, lives="sea", weight=2, group=(1, 2), most=2, shark=True),
+    "mako_shark":     dict(box=(1.2, 0.8), speed=0.14, lives="deep", weight=1, group=(1, 1), most=1, shark=True),
     "anglerfish":     dict(box=(0.6, 0.5), speed=0.05, lives="deep", weight=1, group=(1, 1), most=2, glow=True),
     "great_white":    dict(box=(1.8, 1.3), speed=0.09, lives="deep", weight=1, group=(1, 1), most=1, shark=True),
     "giant_squid":    dict(box=(2.0, 1.0), speed=0.07, lives="deep", weight=1, group=(1, 1), most=1),
-    "whale_shark":    dict(box=(2.6, 1.6), speed=0.05, lives="warm+deep", weight=1, group=(1, 1), most=1, shark=True),
-    "clownfish":      dict(box=(0.4, 0.35), speed=0.06, lives="warm", weight=2, group=(2, 3), most=4, small=True),
+    "whale_shark":    dict(box=(2.6, 1.6), speed=0.05, lives="deep", weight=1, group=(1, 1), most=1, shark=True),
+    "clownfish":      dict(box=(0.4, 0.35), speed=0.06, lives="sea", weight=1, group=(2, 3), most=4, small=True),
     "cuttlefish":     dict(box=(0.6, 0.4), speed=0.06, lives="sea", weight=1, group=(1, 2), most=2),
-    "whitetip_reef_shark": dict(box=(1.0, 0.7), speed=0.10, lives="warm", weight=1, group=(1, 2), most=2, shark=True),
+    "whitetip_reef_shark": dict(box=(1.0, 0.7), speed=0.10, lives="sea", weight=1, group=(1, 2), most=2, shark=True),
 }
 FIRST = tuple(SWIMMERS)   # the 17 set by hand
 
@@ -73,26 +80,32 @@ KEEP = {3: 0.95, 4: 0.85, 5: 0.75, 6: 0.15, 7: 0.11, 8: 0.08, 9: 0.05, 10: 0.035
 
 # 2026-12-09 "make the snow crab, king crab and golden lobster more common" (their rows in catches.py got boost 3
 # for the trap): the ones crawling about turn up more often too
-MORE = {"snow_crab": dict(weight=2), "king_crab": dict(keep=1), "golden_lobster": dict(keep=1)}
+# (fish eggs: weight 1 since 2026-12-14, see the note at the top of SWIMMERS)
+MORE = {"snow_crab": dict(weight=2), "king_crab": dict(keep=1), "golden_lobster": dict(keep=1), "fish_eggs": dict(weight=1),
+        "sea_bass": dict(weight=1), "mussel": dict(weight=1), "krill": dict(weight=1)}
+
+
+def kept_weight(sw):
+    """A swimmer's spawn weight counted by how many of the ones the game picks really stay (no Lucky Charm). This
+    is its share of the creatures IN the water: one that vanishes at once (`keep`) gives its place straight back."""
+    return sw["weight"] * sw.get("keep", 1)
+
+
+SEAS = ("normal", "lukewarm", "warm", "cold", "frozen")    # every kind of ocean the game has
 
 
 def lives_in(sw, sea, deep=True):
-    """Does a swimmer turn up in this sea ("normal", "lukewarm", "warm", "cold", "frozen")? (deep: 10+ blocks down)"""
-    lives = sw["lives"].split("+")
-    if "warm" in lives and sea not in ("warm", "lukewarm"):
-        return False
-    if "cold" in lives and sea not in ("cold", "frozen"):
-        return False
-    if "cold" not in lives and sea == "frozen":
-        return False
-    return deep or "deep" not in lives
+    """Does a swimmer turn up in this sea (one of SEAS)? Every creature lives in every kind of sea; what is left to
+    ask is how far down (deep: 10+ blocks under the surface)."""
+    assert sea in SEAS, sea
+    return deep or "deep" not in sw["lives"].split("+")
 
 
 def lives_of(row):
     """Where a creature swims, from where the rod / net / trap finds it. "boat" (only from the Old Boat) becomes
     deep water: big-game fish swim out where it is deep."""
     w = row["where"]
-    parts = ["warm" if "warm" in w else "cold" if "cold" in w else "sea"]
+    parts = ["sea"]
     if "deep" in w or "boat" in w:
         parts.append("deep")
     if "night" in w:
@@ -100,7 +113,7 @@ def lives_of(row):
     return "+".join(parts)
 
 
-for _key, _info in {**FISH_INFO, **FLOOR_INFO}.items():
+for _key, _info in {**FISH_INFO, **FLOOR_INFO, **LATER_INFO}.items():
     _row = BY_KEY[_key]
     _sw = dict(_info, lives=lives_of(_row), weight=NEW_WEIGHT.get(_row["rarity"], 1))
     if _row["rarity"] in KEEP:
@@ -126,6 +139,13 @@ HARPOON = {
     "life": 3.0,         # seconds before a bolt that hit nothing disappears
     "gravity": 0.02,     # how fast it drops (an arrow: 0.05)
     "water_drag": 0.97,  # speed kept each tick under water (an arrow: 0.6, a trident: 0.99)
+    # the Harpoon upgrade's levels 1, 2 (Quick Harpoon), 3 (Master Harpoon): `cooldown` seconds between shots,
+    # `speed` blocks per tick, `reach` = how many times as far from a creature's middle a passing bolt still catches
+    # it (scripts/dive.js D.REACH). Mind the bosses: a shorter cooldown is more hits on a boss too - at level 3 half
+    # as many again as at level 1, no more.
+    "better": [{"cooldown": 0.6, "speed": 2.2, "reach": 1.0},
+               {"cooldown": 0.5, "speed": 2.6, "reach": 1.25},
+               {"cooldown": 0.4, "speed": 3.0, "reach": 1.5}],
 }
 
 GEAR = {
@@ -177,16 +197,33 @@ def model_of(key):
     return geo, image, model
 
 
+def bad_pixels(key, model):
+    """What is wrong with a creature's skin for its material, in words ("" = nothing). A glow creature (material
+    entity_emissive) may only have solid pixels and glowing ones (alpha GLOW_ALPHA): a see-through pixel would show
+    as a black, glowing one. The others (entity_alphatest) may have see-through pixels, but nothing in between: an
+    almost see-through pixel is simply a hole there."""
+    glow = bool(SWIMMERS[key].get("glow"))
+    alphas = set()
+    for b in model["bones"]:
+        for cu in b["cubes"]:
+            w, h, d = (int(math.ceil(v)) for v in cu["size"])
+            for face, (fw, fh) in (("top", (w, d)), ("bottom", (w, d)), ("side_a", (d, h)), ("side_b", (d, h)),
+                                   ("front", (w, h)), ("back", (w, h))):
+                for y in range(fh):
+                    for x in range(fw):
+                        col = cu["paint"](face, x, y, fw, fh) if callable(cu["paint"]) else cu["paint"]
+                        alphas.add(col[3] if len(col) > 3 else 255)
+    if glow and 0 in alphas:
+        return "a glow creature with see-through pixels (they would show black)"
+    if not glow and alphas - {0, 255}:
+        return f"pixels that are neither solid nor see-through (alpha {sorted(alphas - {0, 255})}) on a creature that doesn't glow"
+    return ""
+
+
 def biome_filter(lives):
-    ocean = {"test": "has_biome_tag", "operator": "==", "value": "ocean"}
-    either = lambda a, b: {"any_of": [{"test": "has_biome_tag", "operator": "==", "value": a},
-                                      {"test": "has_biome_tag", "operator": "==", "value": b}]}
-    if "cold" in lives.split("+"):
-        return [ocean, either("cold", "frozen")]
-    sea = [ocean, {"test": "has_biome_tag", "operator": "!=", "value": "frozen"}]
-    if "warm" in lives.split("+"):
-        return sea + [either("warm", "lukewarm")]
-    return sea
+    """Every ocean biome - warm, lukewarm, ordinary, cold, frozen, and the deep ones (they all carry the tag "ocean")."""
+    assert not ({"warm", "cold"} & set(lives.split("+"))), f'{lives}: every creature lives in every kind of sea'
+    return [{"test": "has_biome_tag", "operator": "==", "value": "ocean"}]
 
 
 def spawn_rule(key, sw):
@@ -302,7 +339,7 @@ def swimmer_behavior(key, sw):
 def egg_colours(key):
     c = colours(key)
     base = c.get("body")
-    over = c.get("belly") or c.get("face") or c.get("fin") or c.get("band") or c.get("dark")
+    over = c.get("belly") or c.get("face") or c.get("fin") or c.get("band") or c.get("dark") or c.get("tail") or base
     return f"#{base}", f"#{over}"
 
 
@@ -645,6 +682,7 @@ def build(pack):
         pack.json(pack.bp / f"entities/{key}.json", swimmer_behavior(key, sw))
         pack.json(pack.bp / f"spawn_rules/{key}.json", spawn_rule(key, sw))
         geo, image, model = model_of(key)
+        assert not bad_pixels(key, model), f"{key}: {bad_pixels(key, model)}"
         animations.update(swimmer_client(pack, key, geo, image, model))
         name = BY_KEY[key]["name"]
         pack.lang(f"entity.ocean:{key}.name", name)

@@ -1,0 +1,141 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.park.pirate_ship.move": {
+      "loop": true,
+      "bones": {
+        "swing": {
+          "rotation": [
+            0,
+            0,
+            "-v.sw"
+          ]
+        }
+      }
+    },
+    "animation.park.ride_octopus.move": {
+      "loop": true,
+      "bones": {
+        "spin": {
+          "rotation": [
+            0,
+            "v.sp",
+            0
+          ]
+        },
+        "lift0": {
+          "rotation": [
+            0,
+            0,
+            "-(-31.5 + v.bl * (35.0 + 20.0 * math.sin(v.ph + 0)))"
+          ]
+        },
+        "tub0": {
+          "rotation": [
+            0,
+            0,
+            "(-31.5 + v.bl * (35.0 + 20.0 * math.sin(v.ph + 0)))"
+          ]
+        },
+        "lift1": {
+          "rotation": [
+            0,
+            0,
+            "-(-31.5 + v.bl * (35.0 + 20.0 * math.sin(v.ph + 90)))"
+          ]
+        },
+        "tub1": {
+          "rotation": [
+            0,
+            0,
+            "(-31.5 + v.bl * (35.0 + 20.0 * math.sin(v.ph + 90)))"
+          ]
+        },
+        "lift2": {
+          "rotation": [
+            0,
+            0,
+            "-(-31.5 + v.bl * (35.0 + 20.0 * math.sin(v.ph + 180)))"
+          ]
+        },
+        "tub2": {
+          "rotation": [
+            0,
+            0,
+            "(-31.5 + v.bl * (35.0 + 20.0 * math.sin(v.ph + 180)))"
+          ]
+        },
+        "lift3": {
+          "rotation": [
+            0,
+            0,
+            "-(-31.5 + v.bl * (35.0 + 20.0 * math.sin(v.ph + 270)))"
+          ]
+        },
+        "tub3": {
+          "rotation": [
+            0,
+            0,
+            "(-31.5 + v.bl * (35.0 + 20.0 * math.sin(v.ph + 270)))"
+          ]
+        },
+        "lift4": {
+          "rotation": [
+            0,
+            0,
+            "-(-31.5 + v.bl * (35.0 + 20.0 * math.sin(v.ph + 360)))"
+          ]
+        },
+        "tub4": {
+          "rotation": [
+            0,
+            0,
+            "(-31.5 + v.bl * (35.0 + 20.0 * math.sin(v.ph + 360)))"
+          ]
+        },
+        "lift5": {
+          "rotation": [
+            0,
+            0,
+            "-(-31.5 + v.bl * (35.0 + 20.0 * math.sin(v.ph + 450)))"
+          ]
+        },
+        "tub5": {
+          "rotation": [
+            0,
+            0,
+            "(-31.5 + v.bl * (35.0 + 20.0 * math.sin(v.ph + 450)))"
+          ]
+        },
+        "lift6": {
+          "rotation": [
+            0,
+            0,
+            "-(-31.5 + v.bl * (35.0 + 20.0 * math.sin(v.ph + 540)))"
+          ]
+        },
+        "tub6": {
+          "rotation": [
+            0,
+            0,
+            "(-31.5 + v.bl * (35.0 + 20.0 * math.sin(v.ph + 540)))"
+          ]
+        },
+        "lift7": {
+          "rotation": [
+            0,
+            0,
+            "-(-31.5 + v.bl * (35.0 + 20.0 * math.sin(v.ph + 630)))"
+          ]
+        },
+        "tub7": {
+          "rotation": [
+            0,
+            0,
+            "(-31.5 + v.bl * (35.0 + 20.0 * math.sin(v.ph + 630)))"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -7,6 +7,8 @@
 //   (drowned, guardians) get a little poke; nobody else is ever hurt (sea friends just get "you can't catch a friend!"). The bolt disappears after it lands.
 // Diving Gear (worn): Diving Helmet = breathe + see under water while your head is in the water; Flippers = move
 //   fast in the water (Depth Strider III + Speed); Wetsuit = bumps hurt less in the water. Settings: tools/ocean/dive_gen.py (GEAR, HARPOON).
+// The Harpoon upgrade's levels 2 and 3 (Quick Harpoon, Master Harpoon; dive_gen.py HARPOON "better"): ready again
+//   sooner, a faster bolt, and a bolt that passes a little farther from a creature still catches it.
 // Bosses (scripts/boss.js) are hit, not caught: a bolt takes some of their health.
 // Sea creatures (ocean:<key>, made by dive_gen.py) swim by themselves and can't be hurt; hit one with anything
 // but the harpoon and it swims away. One that ends up out of the water splashes back to the sea (it disappears).
@@ -15,7 +17,8 @@ import { BY_KEY } from "./catch_table.js";
 import { SWIMMERS, SWIMMER_BY_ID, VANILLA_CATCH, HARPOON, GEAR } from "./dive_table.js";
 import { landCatch } from "./catch.js";
 import { charmKeeps } from "./luck.js";
-import { tell, actionBar, sound, particle, blockAt, isWater, giveItem, countItem } from "./util.js";
+import { upgradeLevel } from "./state.js";
+import { tell, actionBar, sound, particle, blockAt, isWater, giveItem, countItem, coolDown } from "./util.js";
 import { addCommand, addDebug, addDebugCommand, reply } from "./commands.js";
 
 export const D = {
@@ -25,6 +28,11 @@ export const D = {
   STRANDED: 3, // checks (2 s apart) out of the water before a sea creature splashes back to the sea
   REACH: 1.0, // a bolt passing this close (blocks) to a creature's middle catches it: small fish are hard to hit
 };
+
+export const HARPOON_NAMES = ["Harpoon", "Harpoon", "Quick Harpoon", "Master Harpoon"]; // by level of the Harpoon upgrade
+/** The harpoon the shack has bought: { cooldown (seconds), speed (blocks a tick), reach (times D.REACH) }.
+ * (A harpoon from a cheat, with no upgrade bought, is a first harpoon.) */
+export const harpoonNow = () => HARPOON.better[Math.max(0, Math.min(upgradeLevel("harpoon"), HARPOON.better.length) - 1)];
 
 // ------------------------------------------------------------------------------- what the harpoon catches
 /** The catch-table key of a creature the harpoon catches, or undefined. */
@@ -52,9 +60,9 @@ export function throwHarpoon(player, item) {
     stats.cooldown++;
     return null;
   }
-  try {
-    item?.getComponent("minecraft:cooldown")?.startCooldown(player);
-  } catch {}
+  const mine = harpoonNow();
+  coolDown(player, item, "ocean_harpoon", mine.cooldown);
+  const speed = (D.SPEED * mine.speed) / HARPOON.speed; // (D.SPEED: the first harpoon's, a test may change it)
   const head = player.getHeadLocation();
   const dir = player.getViewDirection();
   const start = { x: head.x + dir.x * 0.9, y: head.y + dir.y * 0.9, z: head.z + dir.z * 0.9 };
@@ -63,7 +71,7 @@ export function throwHarpoon(player, item) {
     bolt = player.dimension.spawnEntity(HARPOON.bolt, start);
     const proj = bolt.getComponent("minecraft:projectile");
     proj.owner = player;
-    proj.shoot({ x: dir.x * D.SPEED, y: dir.y * D.SPEED, z: dir.z * D.SPEED }, { uncertainty: 0 });
+    proj.shoot({ x: dir.x * speed, y: dir.y * speed, z: dir.z * speed }, { uncertainty: 0 });
   } catch (e) {
     console.warn(`[ocean] harpoon: ${e}`);
     stats.failed++;
@@ -73,7 +81,7 @@ export function throwHarpoon(player, item) {
     return null;
   }
   stats.thrown++;
-  bolts.set(bolt.id, { bolt, player, t0: system.currentTick, prev: start, dim: player.dimension });
+  bolts.set(bolt.id, { bolt, player, t0: system.currentTick, prev: start, dim: player.dimension, reach: D.REACH * mine.reach, speed });
   sound(player, "item.trident.throw", undefined, { volume: 0.8, pitch: 1.2 });
   return bolt.id;
 }
@@ -172,18 +180,18 @@ world.afterEvents.projectileHitBlock.subscribe((ev) => {
 
 /** A creature the harpoon catches near a bolt's path from a to b (the game's own hit test only counts a
  * bolt that goes right through a creature's box, which is very small for an anchovy). */
-function nearCatch(dim, a, b) {
+function nearCatch(dim, a, b, reach = D.REACH) {
   const len = Math.hypot(b.x - a.x, b.y - a.y, b.z - a.z);
   const steps = Math.max(1, Math.ceil(len / 0.7));
   for (let i = 1; i <= steps; i++) {
     const t = i / steps;
     const p = { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, z: a.z + (b.z - a.z) * t };
-    for (const e of dim.getEntities({ location: { x: p.x, y: p.y - 0.3, z: p.z }, maxDistance: D.REACH + 0.6 })) {
+    for (const e of dim.getEntities({ location: { x: p.x, y: p.y - 0.3, z: p.z }, maxDistance: reach + 0.6 })) {
       if (!harpoonKey(e)) continue;
       // distance to the creature's middle (its location is the bottom of its box)
       const l = e.location;
       const lift = (SWIMMER_BY_ID[e.typeId]?.box?.[1] ?? 0.4) / 2;
-      if (Math.hypot(l.x - p.x, l.y + lift - p.y, l.z - p.z) <= D.REACH) return e;
+      if (Math.hypot(l.x - p.x, l.y + lift - p.y, l.z - p.z) <= reach) return e;
     }
   }
   return undefined;
@@ -207,7 +215,7 @@ system.runInterval(() => {
     let at;
     try {
       at = b.bolt.location;
-      let target = nearCatch(b.dim, b.prev, at);
+      let target = nearCatch(b.dim, b.prev, at, b.reach);
       for (const fn of pathHooks) target ??= fn(b.dim, b.prev, at);
       b.prev = at;
       if (target && b.player?.isValid) {
@@ -445,7 +453,15 @@ addCommand("dive", (player, words) => {
 });
 addDebugCommand("harpoon", (player) => reply(throwHarpoon(player)));
 addDebugCommand("gear", (player) => reply({ worn: wornGear(player), working: gearTick(player), inWater: player.isInWater }));
-addDebug("dive", (player) => ({ last, stats, bolts: bolts.size, worn: player ? wornGear(player) : null, lucky: { ...lucky } }));
+addDebug("dive", (player) => ({
+  last,
+  stats,
+  bolts: bolts.size,
+  worn: player ? wornGear(player) : null,
+  lucky: { ...lucky },
+  harpoon: { ...harpoonNow(), reach: D.REACH * harpoonNow().reach, flying: [...bolts.values()].map((b) => ({ speed: b.speed, reach: b.reach })) },
+  cooldown: player ? player.getItemCooldown("ocean_harpoon") : null,
+}));
 // debug wild <entity id>: the spawn rule's event on a creature, as if the game had just put it in the sea; the
 // answer says what became of it ("stays", "gone", or with the Lucky Charm's say "kept" / "gone")
 addDebugCommand("wild", (player, words) => {

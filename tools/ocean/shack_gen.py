@@ -3,7 +3,8 @@ and the upgrades table -> scripts/upgrades_table.js. Plans: tools/ocean/shack.py
 import json
 
 from . import shack
-from .upgrades import UPGRADES, HIRE, MARKET
+from .common import grid, outline
+from .upgrades import UPGRADES, HIRE, MARKET, HOOKS, TRAINING, MAGNET, CHUM
 
 DIRS = {"+x", "-x", "+z", "-z"}
 
@@ -48,11 +49,13 @@ def port_squares():
 
 def check():
     x0, x1, z0, z1 = shack.FOOTPRINT
+    wide = getattr(shack, "WIDE", {})  # parts that have their own box outside the footprint (the Water Park)
     for name, boxes in shack.PARTS.items():
+        fx0, fx1, fz0, fz1 = wide.get(name, (x0, x1, z0, z1))
         for b in boxes:
             spec, bx0, by0, bz0, bx1, by1, bz1 = b
             assert bx0 <= bx1 and by0 <= by1 and bz0 <= bz1, (name, b)
-            assert x0 <= bx0 and bx1 <= x1 and z0 <= bz0 and bz1 <= z1, f"{name}: {b} is outside the footprint"
+            assert fx0 <= bx0 and bx1 <= fx1 and fz0 <= bz0 and bz1 <= fz1, f"{name}: {b} is outside the footprint"
             assert name in shack.LOOSE or all(_in_sea(x, z) for x in range(bx0, bx1 + 1) for z in range(bz0, bz1 + 1)), f"{name}: {b} is not all over OPEN_SEA"
             # (only LOOSE parts may go below the deck: the Aquarium's Deep Sea Room is a basement under the water)
             assert (-1 if name not in shack.LOOSE else -9) <= by0 and by1 <= 24, (name, b)
@@ -301,9 +304,106 @@ def upgrades_js():
             f"export const UPGRADES = {json.dumps(UPGRADES, indent=1, ensure_ascii=False)};\n"
             f"export const HIRE = {json.dumps(HIRE)};\n"
             f"export const MARKET = {json.dumps(MARKET)};\n"
+            "// the upgrades of 2026-12-14 (scripts/perks.js, chum.js, workers.js): one number per level, level 0 first\n"
+            f"export const HOOKS = {json.dumps(HOOKS)};\n"
+            f"export const TRAINING = {json.dumps(TRAINING)};\n"
+            f"export const MAGNET = {json.dumps(MAGNET)};\n"
+            f"export const CHUM = {json.dumps(CHUM)};\n"
             "export const UPGRADE = Object.fromEntries(UPGRADES.map((u) => [u.key, u]));\n")
 
 
+# ---- pictures for the upgrades that are not a tool or a building (the Shack Desk's buttons)
+def hooks_icon():
+    return outline(grid([
+        "................",
+        "........LL......",
+        "........LL......",
+        ".......L..L.....",
+        "......L....L....",
+        ".....SS....SS...",
+        ".....SS....SS...",
+        ".....SS....SS...",
+        ".....SS....SS...",
+        ".....SS....SS...",
+        "..S..SS..S.SS...",
+        "..SS.SS..SSSS...",
+        "...SSS....SS....",
+        "................",
+        "................",
+        "................",
+    ], {"L": "d9c79a", "S": "c9d3da"}))
+
+
+def chum_icon():
+    return outline(grid([
+        "................",
+        "....HHHHHHHH....",
+        "...H........H...",
+        "..H..f..p....H..",
+        "..BBBBBBBBBBBB..",
+        "..BpfBBBBBpBBB..",
+        "..BbbbbbbbbbbB..",
+        "..BBBBBBBBBBBB..",
+        "...BBBBBBBBBB...",
+        "...BbbbbbbbbB...",
+        "...BBBBBBBBBB...",
+        "....BBBBBBBB....",
+        "....BbbbbbbB....",
+        "....BBBBBBBB....",
+        "................",
+        "................",
+    ], {"H": "8d99a3", "B": "5f8fc0", "b": "3f6a96", "f": "f08a6a", "p": "f2c0c8"}))
+
+
+def magnet_icon():
+    return outline(grid([
+        "................",
+        "...WWW....WWW...",
+        "...WWW....WWW...",
+        "...RRR....RRR...",
+        "...RRR....RRR...",
+        "...RRR....RRR...",
+        "...RRR....RRR...",
+        "...RRR....RRR...",
+        "...RRRR..RRRR...",
+        "....RRRRRRRR....",
+        ".....RRRRRR.....",
+        "................",
+        "..g....gg....g..",
+        ".ggg..gGGg..ggg.",
+        "..g....gg....g..",
+        "................",
+    ], {"W": "e8ecf0", "R": "d8402a", "g": "f2c230", "G": "fff1a8"}))
+
+
+def training_icon():
+    return outline(grid([
+        "................",
+        ".......YY.......",
+        "......YYYY......",
+        ".....YYYYYY.....",
+        "....YYYYYYYY....",
+        "..YYYYYYYYYYYY..",
+        "....SSSSSSSS....",
+        "....SeSSSSeS....",
+        "....SSSSSSSS....",
+        "....SSsssSSS....",
+        ".....SSSSSS.....",
+        "...BBBBBBBBBB...",
+        "..BBBBBwwBBBBB..",
+        "..BBBBBwwBBBBB..",
+        "..BBBBBBBBBBBB..",
+        "................",
+    ], {"Y": "f2c230", "S": "e8b48a", "e": "2a2230", "s": "b4532a", "B": "2f7fd0", "w": "f4f8fa"}))
+
+
 def build(pack):
+    for name, icon in (("up_hooks", hooks_icon()), ("up_chum", chum_icon()), ("up_magnet", magnet_icon()),
+                       ("up_training", training_icon())):
+        pack.icon(name, icon)
+    assert all(len(u["says"]) == len(u["prices"]) for u in UPGRADES), "an upgrade needs one line for every level"
+    by = {u["key"]: u for u in UPGRADES}
+    for key, levels in (("hooks", HOOKS), ("training", TRAINING), ("magnet", MAGNET["chance"]), ("chum", CHUM["every"])):
+        assert len(levels) == len(by[key]["prices"]) + 1, f"{key}: one number for level 0 and one for every level"
     pack.text(pack.bp / "scripts/shack_table.js", table_js())
     pack.text(pack.bp / "scripts/upgrades_table.js", upgrades_js())

@@ -1,0 +1,78 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.park.snoring_yeti": {
+      "initial_state": "sleep",
+      "states": {
+        "sleep": {
+          "animations": [
+            "sleep"
+          ],
+          "blend_transition": 0.3,
+          "transitions": [
+            {
+              "tickle": "q.property('park:act') == 1"
+            },
+            {
+              "sneeze": "q.property('park:act') == 2"
+            },
+            {
+              "oops": "q.property('park:act') == 3"
+            }
+          ]
+        },
+        "tickle": {
+          "animations": [
+            "tickle"
+          ],
+          "blend_transition": 0.3,
+          "transitions": [
+            {
+              "sleep": "q.property('park:act') == 0"
+            },
+            {
+              "sneeze": "q.property('park:act') == 2"
+            },
+            {
+              "oops": "q.property('park:act') == 3"
+            }
+          ]
+        },
+        "sneeze": {
+          "animations": [
+            "sneeze"
+          ],
+          "blend_transition": 0.05,
+          "transitions": [
+            {
+              "sleep": "q.property('park:act') == 0"
+            },
+            {
+              "tickle": "q.property('park:act') == 1"
+            },
+            {
+              "oops": "q.property('park:act') == 3"
+            }
+          ]
+        },
+        "oops": {
+          "animations": [
+            "oops"
+          ],
+          "blend_transition": 0.3,
+          "transitions": [
+            {
+              "sleep": "q.property('park:act') == 0"
+            },
+            {
+              "tickle": "q.property('park:act') == 1"
+            },
+            {
+              "sneeze": "q.property('park:act') == 2"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

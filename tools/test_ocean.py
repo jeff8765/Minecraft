@@ -236,36 +236,43 @@ with OceanServer() as s:
     c = roll("rod", "sea=false")
     check("river/lake (no sea): only cod and salmon", set(c) <= {"cod", "salmon"} and c, c)
     c = roll("rod", "sea")
-    check("plain sea: no deep/warm/cold/night/boat fish", all(set(BY_KEY[k]["where"]) <= {"sea"} for k in c), c)
+    check("plain sea: no deep/night/boat fish", all(set(BY_KEY[k]["where"]) <= {"sea"} for k in c), c)
+    check("no creature in the table needs a warm or a cold sea any more", not [r["key"] for r in CATCHES if {"warm", "cold"} & set(r["where"])])
     c = roll("rod", "sea,deep,night,boat", 30000)
     check("deep sea at night from the boat: giant squid and anglerfish bite", c.get("giant_squid") and c.get("anglerfish"), c)
     check("...and once in a while the Golden Marlin", c.get("golden_marlin", 0) > 0, c.get("golden_marlin"))
-    check("...but no warm-water fish", not c.get("stingray") and not c.get("angelfish"), c)
-    c = roll("rod", "sea,warm", 20000)
-    check("warm sea: reef sharks, yellowfin tuna and butterflyfish", c.get("reef_shark") and c.get("yellowfin_tuna") and c.get("butterflyfish"), c)
+    check("...and the fish that used to need a warm sea bite there too", c.get("stingray") and c.get("angelfish"), c)
+    c = roll("rod", "sea", 20000)
+    check("any sea: reef sharks, yellowfin tuna and butterflyfish (once warm seas only)", c.get("reef_shark") and c.get("yellowfin_tuna") and c.get("butterflyfish"), c)
+    cw = roll("rod", "sea,cold", 20000)
+    cc = roll("net", "sea,warm", 8000)
+    check("a cold sea has the old warm-sea fish, a warm sea the old cold-sea ones",
+          cw.get("clownfish") and cw.get("lionfish") and cw.get("arctic_char") and cc.get("herring") and cc.get("lions_mane"), (cw, cc))
     c0 = roll("rod", "sea,deep", 20000, 0)
     c3 = roll("rod", "sea,deep", 20000, 3)
     rare = lambda cc: sum(v for k, v in cc.items() if BY_KEY[k]["rarity"] >= 3)
-    check("a lucky rod (Luck 3) finds rare fish more often", rare(c3) > rare(c0) * 1.5, (rare(c0), rare(c3)))
+    common = lambda cc: sum(v for k, v in cc.items() if BY_KEY[k]["rarity"] == 1)
+    # (since 2026-12-14 Rare or better is 38% of this water's catches with no luck at all - it can't double any
+    # more: the table says 38% -> 54%, and Common ones 26% -> 12%)
+    check("a lucky rod (Luck 3) finds rare fish more often, and common ones less than half as often",
+          rare(c3) > rare(c0) * 1.25 and common(c3) < common(c0) * 0.6, (rare(c0), rare(c3), common(c0), common(c3)))
     c = roll("net", "sea=false")
     check("the net catches nothing outside the sea", list(c) == ["nothing"], c)
-    c = roll("net", "sea,warm,night")
+    c = roll("net", "sea,night")
     check("net catches are net creatures", c and all("net" in BY_KEY[k]["how"] for k in c), c)
-    c = roll("trap", "cold,sea")
-    check("cold-sea traps catch snow crabs", c.get("snow_crab"), c)
+    c = roll("trap", "sea")
+    check("sea traps catch snow crabs (in any sea, not only a cold one)", c.get("snow_crab"), c)
     # the 2026-12-06 creatures ("more fish!")
     c = roll("trap", "sea", 8000)
     check("sea traps: clams, oysters, sea urchins, horseshoe crabs, and now and then a Clam with a Pearl",
           all(c.get(k) for k in ("clam", "oyster", "sea_urchin", "horseshoe_crab", "pearl_clam")), c)
     c = roll("net", "sea", 8000)
     check("the net scoops fish eggs, baby fish, clams and scallops", all(c.get(k) for k in ("fish_eggs", "baby_fish", "clam", "scallop")), c)
-    check("...but no warm or cold ones in a plain sea", not c.get("clownfish") and not c.get("lions_mane") and not c.get("herring"), c)
-    c = roll("trap", "sea,warm,deep", 8000)
-    check("warm deep traps: blue crabs and the nautilus", c.get("blue_crab") and c.get("nautilus"), c)
-    c = roll("net", "sea,cold", 8000)
-    check("cold-sea net: herring and the lion's mane jellyfish", c.get("herring") and c.get("lions_mane"), c)
-    c = roll("rod", "sea,warm", 8000)
-    check("warm-sea rod: clownfish, blue tang, lionfish and whitetip reef sharks (and the Caribbean reef shark still)",
+    check("...and the ones that used to need a warm or a cold sea", c.get("clownfish") and c.get("lions_mane") and c.get("herring"), c)
+    c = roll("trap", "sea,deep", 8000)
+    check("deep traps: blue crabs and the nautilus", c.get("blue_crab") and c.get("nautilus"), c)
+    c = roll("rod", "sea", 8000)
+    check("the rod in any sea: clownfish, blue tang, lionfish and whitetip reef sharks (and the Caribbean reef shark still)",
           all(c.get(k) for k in ("clownfish", "blue_tang", "lionfish", "whitetip_reef_shark", "reef_shark")), c)
     s.script("ocean:debug", "force sea Tester")
 
@@ -375,13 +382,19 @@ with OceanServer() as s:
 
     # ------------------------------------------------------------------ 10. prizes
     m0 = money(s)
-    n0 = s.dump()["me"]["caught"]
-    s.script("ocean:debug", "catch golden_lobster Tester")
+    me = s.dump()["me"]
+    n0 = me["caught"]
+    # (a Legendary the Tester hasn't caught yet: the crab traps emptied earlier hold a Golden Lobster about 1 time
+    # in 8 since 2026-12-14, and then that one would be no "first" any more)
+    gold = next(r["key"] for r in CATCHES if r["rarity"] == 5 and r["key"] not in me["kinds"])
+    s.script("ocean:debug", f"catch {gold} Tester")
     prize = sum(p for t, p in MILESTONES if n0 < t <= n0 + 1)       # (a total prize may land on the same catch)
-    check("first Golden Lobster pays the legendary bonus", money(s) - m0 == NEW_BONUS[5] + prize, (money(s) - m0, prize))
+    check(f"the first Legendary of a kind ({gold}) pays the legendary bonus", money(s) - m0 == NEW_BONUS[5] + prize, (money(s) - m0, prize))
     m0 = money(s)
-    s.script("ocean:debug", "catch golden_lobster Tester")
-    check("the second one pays no bonus", money(s) == m0)
+    n0 = s.dump()["me"]["caught"]
+    s.script("ocean:debug", f"catch {gold} Tester")
+    prize = sum(p for t, p in MILESTONES if n0 < t <= n0 + 1)
+    check("the second one pays no bonus", money(s) - m0 == prize, (money(s) - m0, prize))
     me = s.dump()["me"]
     nxt = next((t, p) for t, p in MILESTONES if t > me["caught"])
     m0 = money(s)
@@ -412,8 +425,8 @@ with OceanServer() as s:
           and all(RARITY[k + 1]["weight"] < RARITY[k]["weight"] for k in range(1, 10)) and set(NEW_BONUS) == set(RARITY),
           [(k, RARITY[k]["weight"]) for k in RARITY])
     rare_rows = [r for r in CATCHES if r["rarity"] >= 6]
-    check("2-4 creatures in every new tier, on rod, net and trap",
-          all(2 <= sum(r["rarity"] == t for r in rare_rows) <= 4 for t in range(6, 11))
+    check("5-8 creatures in every super-rare tier, on rod, net and trap (2-4 until 2026-12-18)",
+          all(5 <= sum(r["rarity"] == t for r in rare_rows) <= 8 for t in range(6, 11))
           and {"rod", "net", "trap"} <= {t for r in rare_rows for t in r["how"]}, [(r["key"], r["rarity"]) for r in rare_rows])
     places = sorted({(t, tuple(r["where"])) for r in rare_rows for t in r["how"]})
     for tool, where in places:
@@ -422,7 +435,7 @@ with OceanServer() as s:
         check(f"super-rare: {tool} in {'+'.join(where)} -> {sorted(want)} (and only those)", set(c) == want, c)
     c = roll_rare("rod", {"sea"})
     c2 = roll_rare("net", {"sea", "warm"})
-    check("no super-rare creature in a plain sea (rod), or a warm sea in the daytime (net)", list(c) == ["nothing"] and list(c2) == ["nothing"], (c, c2))
+    check("no super-rare creature in a plain shallow sea by day (rod, net) - warm or not", list(c) == ["nothing"] and list(c2) == ["nothing"], (c, c2))
     # luck helps the new tiers only as much as Legendary (catches.LUCK_TOP): their shares among themselves don't move
     place = {"sea", "deep", "night", "boat"}
     rows = [r for r in rare_rows if "rod" in r["how"] and set(r["where"]) <= place]

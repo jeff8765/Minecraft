@@ -1,0 +1,25 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ocean:megalodon",
+      "menu_category": {
+        "category": "nature"
+      }
+    },
+    "components": {
+      "minecraft:icon": "ocean_megalodon",
+      "minecraft:max_stack_size": 64,
+      "minecraft:tags": {
+        "tags": [
+          "ocean:catch",
+          "ocean:rarity_10"
+        ]
+      },
+      "minecraft:display_name": {
+        "value": "\u00a74\u00a7lMegalodon"
+      },
+      "minecraft:glint": true
+    }
+  }
+}

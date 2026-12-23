@@ -551,6 +551,39 @@
         }
       }
     },
+    "animation.ocean.worker.serve": {
+      "loop": true,
+      "bones": {
+        "arm_r": {
+          "rotation": [
+            "-42 + math.sin(q.life_time * 160) * 6",
+            8,
+            0
+          ]
+        },
+        "arm_l": {
+          "rotation": [
+            "-42 - math.sin(q.life_time * 160) * 6",
+            -8,
+            0
+          ]
+        },
+        "body": {
+          "rotation": [
+            "math.sin(q.life_time * 90) * 1.5 * 0.4",
+            0,
+            0
+          ]
+        },
+        "worker": {
+          "position": [
+            0,
+            "math.abs(math.sin(q.life_time * 90)) * 0.3",
+            0
+          ]
+        }
+      }
+    },
     "animation.ocean.worker.sit": {
       "loop": true,
       "bones": {

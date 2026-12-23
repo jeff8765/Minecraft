@@ -1,0 +1,32 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ocean:mussel",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/ocean/entity/mussel"
+      },
+      "geometry": {
+        "default": "geometry.ocean.mussel"
+      },
+      "render_controllers": [
+        "controller.render.ocean.swimmer"
+      ],
+      "animations": {
+        "breathe": "animation.ocean.mussel.breathe"
+      },
+      "scripts": {
+        "animate": [
+          "breathe"
+        ]
+      },
+      "spawn_egg": {
+        "base_color": "#2c3452",
+        "overlay_color": "#151a30"
+      }
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "park:globe_flakes",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/park/entity/winter_play"
+      },
+      "geometry": {
+        "default": "geometry.park.globe_flakes"
+      },
+      "render_controllers": [
+        "controller.render.park.winter_play"
+      ],
+      "animations": {
+        "move": "animation.park.globe_flakes.move"
+      },
+      "scripts": {
+        "animate": [
+          "move"
+        ],
+        "initialize": [
+          "v.up = 0; v.tw = 0;"
+        ],
+        "pre_animation": [
+          "v.up = v.up + (q.property('park:up') - v.up) * math.min(1, q.delta_time * 10);",
+          "v.tw = math.mod(v.tw + (math.mod(q.property('park:turn') - v.tw + 540, 360) - 180) * math.min(1, q.delta_time * 10) + 360, 360);"
+        ]
+      }
+    }
+  }
+}

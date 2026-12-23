@@ -1,0 +1,163 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.park.guest": {
+      "arrays": {
+        "textures": {
+          "Array.skins": [
+            "Texture.look0",
+            "Texture.look1",
+            "Texture.look2",
+            "Texture.look3",
+            "Texture.look4",
+            "Texture.look5",
+            "Texture.look6",
+            "Texture.look7",
+            "Texture.look8",
+            "Texture.look9",
+            "Texture.look10",
+            "Texture.look11",
+            "Texture.look12",
+            "Texture.look13",
+            "Texture.look14",
+            "Texture.look15",
+            "Texture.look16",
+            "Texture.look17",
+            "Texture.look18",
+            "Texture.look19",
+            "Texture.look20",
+            "Texture.look21",
+            "Texture.look22",
+            "Texture.look23",
+            "Texture.look24",
+            "Texture.look25",
+            "Texture.look26",
+            "Texture.look27",
+            "Texture.look28",
+            "Texture.look29",
+            "Texture.look30",
+            "Texture.look31",
+            "Texture.look32",
+            "Texture.look33",
+            "Texture.look34",
+            "Texture.look35",
+            "Texture.look36"
+          ]
+        }
+      },
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.skins[math.clamp(q.property('park:look'), 0, 36)]"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "hat_sun": "(q.property('park:look') == 9 || q.property('park:look') == 16) && q.property('park:hat') == 0"
+        },
+        {
+          "sunglasses": "q.property('park:look') == 9 || q.property('park:look') == 15 || q.property('park:look') == 23 || q.property('park:look') == 24 || q.property('park:look') == 36"
+        },
+        {
+          "cap": "(q.property('park:look') == 1 || q.property('park:look') == 5 || q.property('park:look') == 10 || q.property('park:look') == 17 || q.property('park:look') == 20) && q.property('park:hat') == 0"
+        },
+        {
+          "propeller": "(q.property('park:look') == 1) && q.property('park:hat') == 0"
+        },
+        {
+          "hair_bun": "q.property('park:look') == 8 || q.property('park:look') == 11"
+        },
+        {
+          "glasses": "q.property('park:look') == 11 || q.property('park:look') == 12 || q.property('park:look') == 19 || q.property('park:look') == 35"
+        },
+        {
+          "flat_cap": "(q.property('park:look') == 12 || q.property('park:look') == 21 || q.property('park:look') == 22 || q.property('park:look') == 23 || q.property('park:look') == 24) && q.property('park:hat') == 0"
+        },
+        {
+          "moustache": "q.property('park:look') == 12 || q.property('park:look') == 17 || q.property('park:look') == 22 || q.property('park:look') == 24 || q.property('park:look') == 35"
+        },
+        {
+          "beard": "q.property('park:look') == 26 || q.property('park:look') == 33"
+        },
+        {
+          "hat_sailor": "false"
+        },
+        {
+          "tricorn": "(q.property('park:look') == 26) && q.property('park:hat') == 0"
+        },
+        {
+          "diver_mask": "q.property('park:look') == 14"
+        },
+        {
+          "toque": "false"
+        },
+        {
+          "ponytail": "q.property('park:look') == 6 || q.property('park:look') == 13 || q.property('park:look') == 18 || q.property('park:look') == 32 || q.property('park:look') == 34"
+        },
+        {
+          "pigtails": "q.property('park:look') == 2 || q.property('park:look') == 4 || q.property('park:look') == 30"
+        },
+        {
+          "bow": "(q.property('park:look') == 2 || q.property('park:look') == 4) && q.property('park:hat') == 0"
+        },
+        {
+          "flower": "(q.property('park:look') == 8 || q.property('park:look') == 13 || q.property('park:look') == 18) && q.property('park:hat') == 0"
+        },
+        {
+          "visor": "(q.property('park:look') == 0 || q.property('park:look') == 25) && q.property('park:hat') == 0"
+        },
+        {
+          "skirt": "q.property('park:look') == 2 || q.property('park:look') == 11"
+        },
+        {
+          "beanie": "(q.property('park:look') == 29 || q.property('park:look') == 30 || q.property('park:look') == 31 || q.property('park:look') == 33 || q.property('park:look') == 34 || q.property('park:look') == 35) && q.property('park:hat') == 0"
+        },
+        {
+          "earmuffs": "q.property('park:look') == 32 || q.property('park:look') == 36"
+        },
+        {
+          "winter_scarf": "q.property('park:look') == 29 || q.property('park:look') == 30 || q.property('park:look') == 31 || q.property('park:look') == 32 || q.property('park:look') == 33 || q.property('park:look') == 34 || q.property('park:look') == 35 || q.property('park:look') == 36"
+        },
+        {
+          "party_hat": "q.property('park:hat') == 1"
+        },
+        {
+          "party_crown": "q.property('park:hat') == 2"
+        },
+        {
+          "snow_heap": "q.property('park:hat') == 3"
+        },
+        {
+          "booster": false
+        },
+        {
+          "dish": false
+        },
+        {
+          "dish_sandwich": false
+        },
+        {
+          "dish_fish": false
+        },
+        {
+          "dish_soup": false
+        },
+        {
+          "bite_sandwich": false
+        },
+        {
+          "bite_fish": false
+        },
+        {
+          "bite_soup": false
+        }
+      ]
+    }
+  }
+}

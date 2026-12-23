@@ -73,7 +73,7 @@ creature = 84 (4 stars).
   Holding a block, a glass tap does nothing special, so you can still build against the aquarium.
 - **Each creature wears its sea model** (2026-12-11, asked for by the family: "make the fish in the aquarium look the
   same as the fish in the ocean"; before that they were flat pictures of the catch). Still ONE display mob
-  (`ocean:tank_fish`) for all 85 catches: its render controller picks the model, skin and material by `ocean:kind`,
+  (`ocean:tank_fish`) for all the catches (120 since 2026-12-18): its render controller picks the model, skin and material by `ocean:kind`,
   and it plays that creature's own animations (tail, fins, tentacles: they run on the clock, so they work without the
   creature really moving). Each model is copied as `geometry.ocean.tank.<key>` inside wrapper bones (`tk_move` where
   it is, `tk_size` how big, `tk_turn` which way it faces, `tk_mid` centres it), so the tank can shrink it (`SIZES`:

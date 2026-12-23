@@ -100,8 +100,7 @@ export const CATCHES = [
    "net"
   ],
   "where": [
-   "sea",
-   "warm"
+   "sea"
   ],
   "size": [
    5,
@@ -137,7 +136,7 @@ export const CATCHES = [
    "rod"
   ],
   "where": [
-   "cold"
+   "sea"
   ],
   "size": [
    30,
@@ -156,8 +155,7 @@ export const CATCHES = [
    "harpoon"
   ],
   "where": [
-   "sea",
-   "warm"
+   "sea"
   ],
   "size": [
    60,
@@ -165,7 +163,7 @@ export const CATCHES = [
   ],
   "price": 12,
   "fact": "Yellowfin tuna have bright yellow fins and can dive deeper than a kilometre to hunt squid.",
-  "boost": 5
+  "boost": 3
  },
  {
   "key": "bluefin_tuna",
@@ -199,8 +197,7 @@ export const CATCHES = [
    "harpoon"
   ],
   "where": [
-   "sea",
-   "warm"
+   "sea"
   ],
   "size": [
    10,
@@ -208,7 +205,7 @@ export const CATCHES = [
   ],
   "price": 8,
   "fact": "A butterflyfish has a fake eye-spot near its tail, so hunters chase the wrong end!",
-  "boost": 5
+  "boost": 3
  },
  {
   "key": "bumblebee_goby",
@@ -221,8 +218,7 @@ export const CATCHES = [
    "harpoon"
   ],
   "where": [
-   "sea",
-   "warm"
+   "sea"
   ],
   "size": [
    2,
@@ -241,8 +237,7 @@ export const CATCHES = [
    "net"
   ],
   "where": [
-   "sea",
-   "warm"
+   "sea"
   ],
   "size": [
    15,
@@ -320,8 +315,7 @@ export const CATCHES = [
    "rod"
   ],
   "where": [
-   "sea",
-   "warm"
+   "sea"
   ],
   "size": [
    60,
@@ -359,8 +353,7 @@ export const CATCHES = [
    "harpoon"
   ],
   "where": [
-   "sea",
-   "warm"
+   "sea"
   ],
   "size": [
    150,
@@ -465,7 +458,6 @@ export const CATCHES = [
   ],
   "where": [
    "sea",
-   "warm",
    "deep",
    "boat"
   ],
@@ -530,8 +522,7 @@ export const CATCHES = [
    "net"
   ],
   "where": [
-   "sea",
-   "cold"
+   "sea"
   ],
   "size": [
    20,
@@ -607,8 +598,7 @@ export const CATCHES = [
    "harpoon"
   ],
   "where": [
-   "sea",
-   "warm"
+   "sea"
   ],
   "size": [
    6,
@@ -627,8 +617,7 @@ export const CATCHES = [
    "net"
   ],
   "where": [
-   "sea",
-   "warm"
+   "sea"
   ],
   "size": [
    12,
@@ -646,8 +635,7 @@ export const CATCHES = [
    "rod"
   ],
   "where": [
-   "sea",
-   "warm"
+   "sea"
   ],
   "size": [
    20,
@@ -706,8 +694,7 @@ export const CATCHES = [
    "harpoon"
   ],
   "where": [
-   "sea",
-   "warm"
+   "sea"
   ],
   "size": [
    100,
@@ -727,7 +714,6 @@ export const CATCHES = [
   ],
   "where": [
    "sea",
-   "warm",
    "deep"
   ],
   "size": [
@@ -747,7 +733,6 @@ export const CATCHES = [
   ],
   "where": [
    "sea",
-   "warm",
    "boat"
   ],
   "size": [
@@ -786,7 +771,6 @@ export const CATCHES = [
   ],
   "where": [
    "sea",
-   "warm",
    "deep"
   ],
   "size": [
@@ -806,7 +790,6 @@ export const CATCHES = [
   ],
   "where": [
    "sea",
-   "warm",
    "boat"
   ],
   "size": [
@@ -993,8 +976,7 @@ export const CATCHES = [
    "net"
   ],
   "where": [
-   "sea",
-   "warm"
+   "sea"
   ],
   "size": [
    1,
@@ -1142,8 +1124,7 @@ export const CATCHES = [
    "net"
   ],
   "where": [
-   "sea",
-   "cold"
+   "sea"
   ],
   "size": [
    30,
@@ -1219,8 +1200,7 @@ export const CATCHES = [
    "trap"
   ],
   "where": [
-   "sea",
-   "warm"
+   "sea"
   ],
   "size": [
    3,
@@ -1238,7 +1218,7 @@ export const CATCHES = [
    "trap"
   ],
   "where": [
-   "cold"
+   "sea"
   ],
   "size": [
    20,
@@ -1296,8 +1276,7 @@ export const CATCHES = [
    "trap"
   ],
   "where": [
-   "sea",
-   "warm"
+   "sea"
   ],
   "size": [
    10,
@@ -1316,7 +1295,6 @@ export const CATCHES = [
   ],
   "where": [
    "sea",
-   "warm",
    "deep"
   ],
   "size": [
@@ -1357,7 +1335,6 @@ export const CATCHES = [
   ],
   "where": [
    "sea",
-   "cold",
    "deep"
   ],
   "size": [
@@ -1416,7 +1393,6 @@ export const CATCHES = [
   ],
   "where": [
    "sea",
-   "cold",
    "deep"
   ],
   "size": [
@@ -1436,7 +1412,6 @@ export const CATCHES = [
   ],
   "where": [
    "sea",
-   "warm",
    "night"
   ],
   "size": [
@@ -1456,7 +1431,6 @@ export const CATCHES = [
   ],
   "where": [
    "sea",
-   "warm",
    "deep",
    "boat"
   ],
@@ -1477,7 +1451,6 @@ export const CATCHES = [
   ],
   "where": [
    "sea",
-   "cold",
    "night"
   ],
   "size": [
@@ -1497,7 +1470,6 @@ export const CATCHES = [
   ],
   "where": [
    "sea",
-   "cold",
    "deep",
    "night"
   ],
@@ -1538,7 +1510,6 @@ export const CATCHES = [
   ],
   "where": [
    "sea",
-   "cold",
    "deep"
   ],
   "size": [
@@ -1579,7 +1550,6 @@ export const CATCHES = [
   ],
   "where": [
    "sea",
-   "warm",
    "boat"
   ],
   "size": [
@@ -1599,7 +1569,6 @@ export const CATCHES = [
   ],
   "where": [
    "sea",
-   "warm",
    "night"
   ],
   "size": [
@@ -1640,7 +1609,6 @@ export const CATCHES = [
   ],
   "where": [
    "sea",
-   "cold",
    "deep"
   ],
   "size": [
@@ -1648,7 +1616,7 @@ export const CATCHES = [
    400
   ],
   "price": 7000,
-  "fact": "Neptune was the Roman king of the sea. His crown crab is made up - but its cousin the Japanese spider crab is real, and it lives in the same cold, deep water. Can you catch both?"
+  "fact": "Neptune was the Roman king of the sea. His crown crab is made up - but its cousin the Japanese spider crab is real, and both of them hide deep down. Can you catch both?"
  },
  {
   "key": "golden_sea_dragon",
@@ -1660,7 +1628,6 @@ export const CATCHES = [
   ],
   "where": [
    "sea",
-   "warm",
    "night"
   ],
   "size": [
@@ -1669,10 +1636,683 @@ export const CATCHES = [
   ],
   "price": 6500,
   "fact": "A golden one is made up - but real leafy sea dragons are seahorse cousins covered in leafy flaps, so they look just like floating seaweed."
+ },
+ {
+  "key": "sea_bass",
+  "item": "ocean:sea_bass",
+  "name": "Sea Bass",
+  "rarity": 1,
+  "how": [
+   "rod"
+  ],
+  "where": [
+   "sea"
+  ],
+  "size": [
+   25,
+   60
+  ],
+  "price": 3,
+  "fact": "A black sea bass can start life as a girl and turn into a boy when it grows up."
+ },
+ {
+  "key": "mussel",
+  "item": "ocean:mussel",
+  "name": "Mussel",
+  "rarity": 1,
+  "how": [
+   "trap",
+   "net"
+  ],
+  "where": [
+   "sea"
+  ],
+  "size": [
+   4,
+   12
+  ],
+  "price": 2,
+  "fact": "Mussels tie themselves to rocks with strong, stretchy threads they make themselves. People call the threads a beard!"
+ },
+ {
+  "key": "krill",
+  "item": "ocean:krill",
+  "name": "Krill",
+  "rarity": 1,
+  "how": [
+   "net"
+  ],
+  "where": [
+   "sea"
+  ],
+  "size": [
+   1,
+   6
+  ],
+  "price": 2,
+  "fact": "Krill are tiny, but there are so many of them that the biggest animal of all, the blue whale, eats almost nothing else - millions of krill every day."
+ },
+ {
+  "key": "parrotfish",
+  "item": "ocean:parrotfish",
+  "name": "Parrotfish",
+  "rarity": 2,
+  "how": [
+   "rod",
+   "net"
+  ],
+  "where": [
+   "sea"
+  ],
+  "size": [
+   30,
+   90
+  ],
+  "price": 9,
+  "fact": "A parrotfish crunches up coral with its beak, and what comes out the other end is sand. Lots of white beaches are made of parrotfish poop!"
+ },
+ {
+  "key": "triggerfish",
+  "item": "ocean:triggerfish",
+  "name": "Triggerfish",
+  "rarity": 2,
+  "how": [
+   "rod"
+  ],
+  "where": [
+   "sea"
+  ],
+  "size": [
+   20,
+   50
+  ],
+  "price": 8,
+  "fact": "A triggerfish can lock a spine on its back straight up, to wedge itself into a crack where no hunter can pull it out."
+ },
+ {
+  "key": "garden_eel",
+  "item": "ocean:garden_eel",
+  "name": "Garden Eel",
+  "rarity": 2,
+  "how": [
+   "rod",
+   "net"
+  ],
+  "where": [
+   "sea"
+  ],
+  "size": [
+   30,
+   60
+  ],
+  "price": 7,
+  "fact": "Garden eels live in holes in the sand with only their heads and necks poking out - hundreds together, swaying like a garden of plants."
+ },
+ {
+  "key": "flying_fish",
+  "item": "ocean:flying_fish",
+  "name": "Flying Fish",
+  "rarity": 3,
+  "how": [
+   "rod"
+  ],
+  "where": [
+   "sea"
+  ],
+  "size": [
+   15,
+   45
+  ],
+  "price": 18,
+  "fact": "A flying fish beats its tail up to 70 times a second to shoot out of the water, then glides on its wing-like fins to get away from hunters."
+ },
+ {
+  "key": "boxfish",
+  "item": "ocean:boxfish",
+  "name": "Boxfish",
+  "rarity": 3,
+  "how": [
+   "rod",
+   "net"
+  ],
+  "where": [
+   "sea"
+  ],
+  "size": [
+   10,
+   45
+  ],
+  "price": 17,
+  "fact": "A boxfish really is shaped like a box! Under its skin it has a hard, bony case, like a suit of armour."
+ },
+ {
+  "key": "blue_spotted_ray",
+  "item": "ocean:blue_spotted_ray",
+  "name": "Blue-Spotted Ray",
+  "rarity": 3,
+  "how": [
+   "rod"
+  ],
+  "where": [
+   "sea"
+  ],
+  "size": [
+   30,
+   70
+  ],
+  "price": 22,
+  "fact": "This ray's bright blue spots are a warning: 'I have a stinger on my tail - leave me alone!'"
+ },
+ {
+  "key": "mantis_shrimp",
+  "item": "ocean:mantis_shrimp",
+  "name": "Mantis Shrimp",
+  "rarity": 3,
+  "how": [
+   "net",
+   "trap"
+  ],
+  "where": [
+   "sea"
+  ],
+  "size": [
+   10,
+   38
+  ],
+  "price": 24,
+  "fact": "A mantis shrimp punches so fast that the water round its club flashes with light and heat - and its eyes see colours we can't even imagine."
+ },
+ {
+  "key": "tiger_shark",
+  "item": "ocean:tiger_shark",
+  "name": "Tiger Shark",
+  "rarity": 4,
+  "how": [
+   "rod",
+   "harpoon"
+  ],
+  "where": [
+   "sea",
+   "deep"
+  ],
+  "size": [
+   300,
+   550
+  ],
+  "price": 80,
+  "fact": "Young tiger sharks have dark stripes like a tiger's. The stripes fade as they grow up."
+ },
+ {
+  "key": "blue_lobster",
+  "item": "ocean:blue_lobster",
+  "name": "Blue Lobster",
+  "rarity": 4,
+  "how": [
+   "trap"
+  ],
+  "where": [
+   "sea"
+  ],
+  "size": [
+   25,
+   60
+  ],
+  "price": 60,
+  "fact": "Blue lobsters are real: fishers say about one lobster in two million is bright blue!"
+ },
+ {
+  "key": "blue_ringed_octopus",
+  "item": "ocean:blue_ringed_octopus",
+  "name": "Blue-Ringed Octopus",
+  "rarity": 4,
+  "how": [
+   "trap",
+   "rod"
+  ],
+  "where": [
+   "sea"
+  ],
+  "size": [
+   12,
+   20
+  ],
+  "price": 55,
+  "fact": "When a blue-ringed octopus is scared, its rings flash bright blue. That means: don't touch - its bite is very dangerous!"
+ },
+ {
+  "key": "sawfish",
+  "item": "ocean:sawfish",
+  "name": "Sawfish",
+  "rarity": 4,
+  "how": [
+   "rod",
+   "harpoon"
+  ],
+  "where": [
+   "sea"
+  ],
+  "size": [
+   300,
+   700
+  ],
+  "price": 75,
+  "fact": "A sawfish's saw can feel fish hiding in the sand. Then it swipes the saw from side to side to stun them. It isn't a shark - it's a kind of ray!"
+ },
+ {
+  "key": "firefly_squid",
+  "item": "ocean:firefly_squid",
+  "name": "Firefly Squid",
+  "rarity": 4,
+  "how": [
+   "net",
+   "rod"
+  ],
+  "where": [
+   "sea",
+   "night"
+  ],
+  "size": [
+   4,
+   8
+  ],
+  "price": 50,
+  "fact": "Firefly squid are covered in tiny blue lights. Every spring millions of them light up a bay in Japan like stars in the water."
+ },
+ {
+  "key": "oarfish",
+  "item": "ocean:oarfish",
+  "name": "Oarfish",
+  "rarity": 5,
+  "how": [
+   "rod"
+  ],
+  "where": [
+   "sea",
+   "deep"
+  ],
+  "size": [
+   300,
+   800
+  ],
+  "price": 270,
+  "fact": "The oarfish is the longest bony fish in the world - it can grow 8 metres long! It hangs straight up and down in the deep sea like a silver ribbon."
+ },
+ {
+  "key": "megamouth_shark",
+  "item": "ocean:megamouth_shark",
+  "name": "Megamouth Shark",
+  "rarity": 5,
+  "how": [
+   "rod",
+   "harpoon"
+  ],
+  "where": [
+   "sea",
+   "deep"
+  ],
+  "size": [
+   400,
+   550
+  ],
+  "price": 290,
+  "fact": "Nobody knew the megamouth shark existed until 1976, and it has only been seen a few hundred times since. Its huge mouth scoops up tiny krill."
+ },
+ {
+  "key": "blobfish",
+  "item": "ocean:blobfish",
+  "name": "Blobfish",
+  "rarity": 5,
+  "how": [
+   "trap",
+   "rod"
+  ],
+  "where": [
+   "sea",
+   "deep"
+  ],
+  "size": [
+   20,
+   35
+  ],
+  "price": 280,
+  "fact": "Deep down, a blobfish looks like an ordinary fish. It only turns into a saggy pink blob when it is pulled up to the top, where the water doesn't squeeze it any more."
+ },
+ {
+  "key": "dumbo_octopus",
+  "item": "ocean:dumbo_octopus",
+  "name": "Dumbo Octopus",
+  "rarity": 5,
+  "how": [
+   "trap",
+   "net"
+  ],
+  "where": [
+   "sea",
+   "deep"
+  ],
+  "size": [
+   20,
+   30
+  ],
+  "price": 260,
+  "fact": "The dumbo octopus flaps two fins that look like an elephant's ears. It lives deeper than any other octopus we know."
+ },
+ {
+  "key": "immortal_jellyfish",
+  "item": "ocean:immortal_jellyfish",
+  "name": "Immortal Jellyfish",
+  "rarity": 5,
+  "how": [
+   "net"
+  ],
+  "where": [
+   "sea"
+  ],
+  "size": [
+   0.3,
+   0.5
+  ],
+  "price": 250,
+  "fact": "The immortal jellyfish is real! When it gets old or hurt, it can turn back into a baby and grow up all over again."
+ },
+ {
+  "key": "hippocampus",
+  "item": "ocean:hippocampus",
+  "name": "Hippocampus",
+  "rarity": 6,
+  "how": [
+   "rod"
+  ],
+  "where": [
+   "sea",
+   "boat"
+  ],
+  "size": [
+   150,
+   250
+  ],
+  "price": 620,
+  "fact": "In Greek myths the hippocampus - half horse, half fish - pulled the sea god's chariot. Scientists named real seahorses Hippocampus after it."
+ },
+ {
+  "key": "wishing_flounder",
+  "item": "ocean:wishing_flounder",
+  "name": "Wishing Flounder",
+  "rarity": 6,
+  "how": [
+   "rod",
+   "net"
+  ],
+  "where": [
+   "sea",
+   "night"
+  ],
+  "size": [
+   30,
+   60
+  ],
+  "price": 560,
+  "fact": "In an old fairy tale a fisherman catches a magic flounder that grants wishes when he lets it go. Real flounders can't grant wishes - but they can change colour to match the sand."
+ },
+ {
+  "key": "ammonite",
+  "item": "ocean:ammonite",
+  "name": "Ammonite",
+  "rarity": 6,
+  "how": [
+   "trap"
+  ],
+  "where": [
+   "sea",
+   "deep"
+  ],
+  "size": [
+   20,
+   200
+  ],
+  "price": 600,
+  "fact": "Ammonites were real - they died out with the dinosaurs. People who found their curly fossils long ago thought they were snakes turned to stone. A living one is a fisher's legend!"
+ },
+ {
+  "key": "galaxy_shark",
+  "item": "ocean:galaxy_shark",
+  "name": "Galaxy Shark",
+  "rarity": 7,
+  "how": [
+   "rod"
+  ],
+  "where": [
+   "sea",
+   "deep",
+   "boat"
+  ],
+  "size": [
+   400,
+   1000
+  ],
+  "price": 1200,
+  "fact": "The Galaxy Shark is made up - but scientists really do tell whale sharks apart with a computer program first made for mapping stars, because their spots look like a starry sky."
+ },
+ {
+  "key": "aurora_eel",
+  "item": "ocean:aurora_eel",
+  "name": "Aurora Eel",
+  "rarity": 7,
+  "how": [
+   "rod",
+   "trap"
+  ],
+  "where": [
+   "sea",
+   "night"
+  ],
+  "size": [
+   60,
+   150
+  ],
+  "price": 1050,
+  "fact": "This glowing eel is made up - but the aurora is real: curtains of green and pink light that dance in the night sky near the North and South Poles."
+ },
+ {
+  "key": "black_hole_angler",
+  "item": "ocean:black_hole_angler",
+  "name": "Black Hole Anglerfish",
+  "rarity": 7,
+  "how": [
+   "rod"
+  ],
+  "where": [
+   "sea",
+   "deep",
+   "night"
+  ],
+  "size": [
+   20,
+   100
+  ],
+  "price": 1150,
+  "fact": "This one is made up - but some real deep-sea fish have skin so black that it swallows almost all the light that touches it, like a black hole."
+ },
+ {
+  "key": "vampire_squid",
+  "item": "ocean:vampire_squid",
+  "name": "Vampire Squid",
+  "rarity": 8,
+  "how": [
+   "rod",
+   "net"
+  ],
+  "where": [
+   "sea",
+   "deep",
+   "night"
+  ],
+  "size": [
+   15,
+   30
+  ],
+  "price": 2000,
+  "fact": "The vampire squid is REAL. It lives deep in the dark, and when it is scared it turns its webbed arms inside out over its head like a cape. It only eats drifting crumbs!"
+ },
+ {
+  "key": "yeti_crab",
+  "item": "ocean:yeti_crab",
+  "name": "Yeti Crab",
+  "rarity": 8,
+  "how": [
+   "trap"
+  ],
+  "where": [
+   "sea",
+   "deep"
+  ],
+  "size": [
+   10,
+   15
+  ],
+  "price": 2050,
+  "fact": "The yeti crab is REAL! It was found in 2005 beside hot springs deep on the sea floor. Its arms are covered in pale fur, like a yeti's."
+ },
+ {
+  "key": "goblin_shark",
+  "item": "ocean:goblin_shark",
+  "name": "Goblin Shark",
+  "rarity": 8,
+  "how": [
+   "rod"
+  ],
+  "where": [
+   "sea",
+   "deep"
+  ],
+  "size": [
+   300,
+   400
+  ],
+  "price": 2100,
+  "fact": "The goblin shark is REAL: a pink deep-sea shark with a long flat nose. Its jaws shoot right out of its face to grab its dinner!"
+ },
+ {
+  "key": "sunburst_jellyfish",
+  "item": "ocean:sunburst_jellyfish",
+  "name": "Sunburst Jellyfish",
+  "rarity": 9,
+  "how": [
+   "net"
+  ],
+  "where": [
+   "sea",
+   "deep"
+  ],
+  "size": [
+   20,
+   60
+  ],
+  "price": 3100,
+  "fact": "This sunny jellyfish is made up - but a real one is called the fried egg jellyfish, because it looks just like an egg sunny side up!"
+ },
+ {
+  "key": "eclipse_ray",
+  "item": "ocean:eclipse_ray",
+  "name": "Eclipse Ray",
+  "rarity": 9,
+  "how": [
+   "rod"
+  ],
+  "where": [
+   "sea",
+   "deep",
+   "night"
+  ],
+  "size": [
+   300,
+   700
+  ],
+  "price": 3400,
+  "fact": "The Eclipse Ray is made up - but a real eclipse happens when the Moon slides in front of the Sun. And real manta rays have the biggest brains of any fish!"
+ },
+ {
+  "key": "moonlight_nautilus",
+  "item": "ocean:moonlight_nautilus",
+  "name": "Moonlight Nautilus",
+  "rarity": 9,
+  "how": [
+   "trap"
+  ],
+  "where": [
+   "sea",
+   "deep",
+   "night"
+  ],
+  "size": [
+   15,
+   25
+  ],
+  "price": 3000,
+  "fact": "A glowing one is made up - but real nautiluses do rise toward the top of the sea every night, and sink back down into the dark by day."
+ },
+ {
+  "key": "megalodon",
+  "item": "ocean:megalodon",
+  "name": "Megalodon",
+  "rarity": 10,
+  "how": [
+   "rod"
+  ],
+  "where": [
+   "sea",
+   "deep",
+   "boat"
+  ],
+  "size": [
+   1000,
+   1800
+  ],
+  "price": 7500,
+  "fact": "Megalodon was REAL: the biggest shark that ever lived, longer than a bus, with teeth as big as your hand. It died out millions of years ago - this one is a fisher's legend."
+ },
+ {
+  "key": "sea_queens_pearl",
+  "item": "ocean:sea_queens_pearl",
+  "name": "Sea Queen's Pearl",
+  "rarity": 10,
+  "how": [
+   "trap",
+   "net"
+  ],
+  "where": [
+   "sea",
+   "deep"
+  ],
+  "size": [
+   80,
+   130
+  ],
+  "price": 6800,
+  "fact": "In Greek myths Amphitrite was the queen of the sea. Her giant pearl clam is made up - but real giant clams grow more than a metre wide and can live for 100 years."
+ },
+ {
+  "key": "poseidons_marlin",
+  "item": "ocean:poseidons_marlin",
+  "name": "Poseidon's Marlin",
+  "rarity": 10,
+  "how": [
+   "rod"
+  ],
+  "where": [
+   "sea",
+   "boat"
+  ],
+  "size": [
+   250,
+   500
+  ],
+  "price": 7200,
+  "fact": "Poseidon was the Greek name for the sea god the Romans called Neptune. He carried a three-pointed spear called a trident. His marlin is made up - but real marlins do use their spears to stun fish."
  }
 ];
-export const RARITY = {"1": {"name": "Common", "colour": "§f", "weight": 100}, "2": {"name": "Uncommon", "colour": "§a", "weight": 60}, "3": {"name": "Rare", "colour": "§9", "weight": 25}, "4": {"name": "Epic", "colour": "§d", "weight": 12}, "5": {"name": "Legendary", "colour": "§6", "weight": 8}, "6": {"name": "Mythical", "colour": "§c", "weight": 1.2}, "7": {"name": "Cosmic", "colour": "§b", "weight": 0.8}, "8": {"name": "Secret", "colour": "§5", "weight": 0.5}, "9": {"name": "Celestial", "colour": "§e", "weight": 0.3}, "10": {"name": "Godly", "colour": "§4§l", "weight": 0.18}};
-export const NET = {"cooldown": 4.0, "reach": 6, "chance": 0.55};
+export const RARITY = {"1": {"name": "Common", "colour": "§f", "weight": 100}, "2": {"name": "Uncommon", "colour": "§a", "weight": 60}, "3": {"name": "Rare", "colour": "§9", "weight": 34}, "4": {"name": "Epic", "colour": "§d", "weight": 20}, "5": {"name": "Legendary", "colour": "§6", "weight": 18}, "6": {"name": "Mythical", "colour": "§c", "weight": 1.5}, "7": {"name": "Cosmic", "colour": "§b", "weight": 1.0}, "8": {"name": "Secret", "colour": "§5", "weight": 0.6}, "9": {"name": "Celestial", "colour": "§e", "weight": 0.4}, "10": {"name": "Godly", "colour": "§4§l", "weight": 0.22}};
+export const NET = {"cooldown": 4.0, "reach": 6, "chance": 0.55, "better": [{"reach": 0, "chance": 0, "cooldown": 4.0, "two": 0}, {"reach": 3, "chance": 0.2, "cooldown": 3.0, "two": 0}, {"reach": 6, "chance": 0.35, "cooldown": 2.0, "two": 0.3}]};
 export const TRAP = {"check": 20, "chance": 0.3, "holds": 3, "deep_chance": 0.4};
 export const NEW_BONUS = {"1": 5, "2": 10, "3": 25, "4": 60, "5": 150, "6": 300, "7": 500, "8": 800, "9": 1200, "10": 2000};
 export const MILESTONES = [[10, 20], [25, 40], [50, 75], [100, 150], [250, 300], [500, 600], [1000, 1500]];

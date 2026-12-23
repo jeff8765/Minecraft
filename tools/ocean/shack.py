@@ -424,3 +424,5 @@ SPOTS = {
 #   rides_plan        the kids' rides in and around the Aquarium (the smooth slide, the Giant Slide, ...)
 #   building_plan     upgrades of the other buildings (the cabin, the Lighthouse, the Fish Restaurant)
 from . import aquarium_floors, rides_plan, building_plan  # noqa: E402,F401
+from . import cafe_plan  # noqa: E402,F401  (the Aquarium Café: an Aquarium Desk upgrade, cafe_plan.py)
+from . import waterpark_plan  # noqa: E402,F401  (the Water Park: a Shack Desk upgrade, waterpark_plan.py)

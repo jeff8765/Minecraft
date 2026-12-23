@@ -3,7 +3,9 @@
 // The fishing rod is the game's own: cast it, wait for the bobber to be pulled under, reel in. When the game says
 // "a fish", the add-on's fishing loot gives a stand-in item ("Something on the line!") and this file swaps it at
 // once for a real catch from the table (catch_table.js, made from tools/ocean/catches.py), picked by where you
-// fish: sea or river, deep water, warm or cold water, night, from the Old Boat, and how lucky your rod is.
+// fish: sea or river, deep water, night, from the Old Boat, and how lucky your rod is. (Every kind of sea - warm,
+// cold, frozen - has every creature, sea plant and sea friend; `warm` and `cold` are still worked out here, but only
+// the Lighthouse Telescope's words use them.)
 // The Fishing Net and Crab Traps (gear.js) use the same rollCatch / recordCatch.
 //
 // Every catch counts: your own total (the "Fish Caught" scoreboard), the kinds in your Catch Book, your biggest
@@ -16,6 +18,7 @@ import { boatOf } from "./boat.js";
 import { BOAT_UPGRADE } from "./boats_table.js";
 import { addCommand, addDebug, addDebugCommand, reply } from "./commands.js";
 import { charmBoosts, placeLuck } from "./luck.js";
+import { hooksChance, findTreasure, noteDouble } from "./perks.js";
 
 export const C = {
   BITE_DROP: 0.1, // how far (blocks) the bobber must be pulled under to count as a bite (for the "Reel in!" alert)
@@ -24,7 +27,7 @@ export const C = {
 };
 
 // ------------------------------------------------------------------------------- what is it like here?
-const FORCE = {}; // tests: pretend the place is sea / deep / warm / cold / night / boat (see "debug force")
+const FORCE = {}; // tests: pretend the place is sea / deep / night / boat (or warm / cold, for sea plants; see "debug force")
 
 /** What the water at a place is like, for picking a catch. */
 export function contextAt(dim, loc, player) {
@@ -163,6 +166,12 @@ export function recordCatch(player, row, size, tool) {
       console.warn(`[ocean] onCatch: ${e}`);
     }
   }
+  // the Treasure Magnet (perks.js): now and then treasure comes up with the catch
+  try {
+    findTreasure(player, tool);
+  } catch (e) {
+    console.warn(`[ocean] treasure: ${e}`);
+  }
 }
 
 /** Count a catch made by a hired worker (the workers decide what happens to the fish). */
@@ -183,6 +192,23 @@ export function landCatch(player, row, tool) {
   giveItem(player, new ItemStack(row.item, 1));
   recordCatch(player, row, size, tool);
   return [row, size];
+}
+
+/** A second catch comes up with the first (Double Hooks on the rod, the Giant Net): rolled for the same place, a
+ * moment later so that both catches get their say. `why`: what to tell the player. */
+export function secondCatch(player, tool, ctx, why) {
+  noteDouble(tool);
+  system.runTimeout(() => {
+    try {
+      if (!player.isValid) return;
+      const row = rollCatch(tool, ctx) ?? (tool === "rod" ? BY_KEY.cod : undefined);
+      if (!row) return;
+      tell(player, why);
+      landCatch(player, row, tool);
+    } catch (e) {
+      console.warn(`[ocean] second catch: ${e}`);
+    }
+  }, 14);
 }
 
 // ------------------------------------------------------------------------------- the fishing rod
@@ -223,6 +249,8 @@ function swapStandIn(item) {
   for (let i = 0; i < amount; i++) {
     const row = rollCatch("rod", ctx) ?? BY_KEY.cod;
     landCatch(player, row, "rod");
+    // Double Hooks (a Shack Desk upgrade): now and then two come up at once
+    if (Math.random() < hooksChance()) secondCatch(player, "rod", ctx, "§b§lDouble Hooks!§r Two on the line at once!");
   }
   particle(dim, "minecraft:water_splash_particle_manual", best?.last ?? loc);
 }

@@ -19,27 +19,9 @@
           "underground": 2
         },
         "minecraft:biome_filter": {
-          "all_of": [
-            {
-              "test": "has_biome_tag",
-              "operator": "==",
-              "value": "ocean"
-            },
-            {
-              "any_of": [
-                {
-                  "test": "has_biome_tag",
-                  "operator": "==",
-                  "value": "warm"
-                },
-                {
-                  "test": "has_biome_tag",
-                  "operator": "==",
-                  "value": "lukewarm"
-                }
-              ]
-            }
-          ]
+          "test": "has_biome_tag",
+          "operator": "==",
+          "value": "ocean"
         },
         "minecraft:spawns_underwater": {},
         "minecraft:height_filter": {

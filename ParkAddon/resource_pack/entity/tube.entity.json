@@ -1,0 +1,24 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "park:tube",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "c0": "textures/park/entity/tube_0",
+        "c1": "textures/park/entity/tube_1",
+        "c2": "textures/park/entity/tube_2",
+        "c3": "textures/park/entity/tube_3",
+        "c4": "textures/park/entity/tube_4"
+      },
+      "geometry": {
+        "default": "geometry.park.tube"
+      },
+      "render_controllers": [
+        "controller.render.park.tube"
+      ]
+    }
+  }
+}

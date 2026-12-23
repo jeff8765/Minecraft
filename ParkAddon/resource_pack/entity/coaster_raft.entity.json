@@ -1,0 +1,28 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "park:coaster_raft",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "c0": "textures/park/entity/coaster_raft_0"
+      },
+      "geometry": {
+        "default": "geometry.park.coaster_raft"
+      },
+      "render_controllers": [
+        "controller.render.park.coaster_raft"
+      ],
+      "animations": {
+        "tilt": "animation.park.coaster_raft.tilt"
+      },
+      "scripts": {
+        "animate": [
+          "tilt"
+        ]
+      }
+    }
+  }
+}

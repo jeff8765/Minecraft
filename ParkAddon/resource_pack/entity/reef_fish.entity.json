@@ -1,0 +1,31 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "park:reef_fish",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "look0": "textures/park/entity/reef_fish_0",
+        "look1": "textures/park/entity/reef_fish_1",
+        "look2": "textures/park/entity/reef_fish_2",
+        "look3": "textures/park/entity/reef_fish_3"
+      },
+      "geometry": {
+        "default": "geometry.park.reef_fish"
+      },
+      "render_controllers": [
+        "controller.render.park.reef_fish"
+      ],
+      "animations": {
+        "move": "animation.park.reef_fish.move"
+      },
+      "scripts": {
+        "animate": [
+          "move"
+        ]
+      }
+    }
+  }
+}

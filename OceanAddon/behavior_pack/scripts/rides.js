@@ -1068,6 +1068,28 @@ system.runInterval(() => {
     console.warn(`[ocean] rides: ${e}`);
   }
 }, 2);
+// The smooth slide's blocks can go (a kid mines them; a build of the aquarium cut short when the game closes leaves
+// the old copper slide): put them back by themselves - only into squares holding nothing or our own (old) slide
+// blocks, so nothing anybody built is ever taken; a few times a session at most. It waits a little first: while the
+// aquarium is being built or mended its slide squares are empty or copper for a few seconds, and that build puts
+// the smooth slide back itself when it ends.
+const SLIDE_HEALS = 3; // (times a session at most)
+const SLIDE_HEAL_AFTER = 8; // (looks in a row, one a second, that find the slide's blocks missing)
+let slideHeals = 0;
+let slideMissing = 0;
+const OLD_SLIDE = new Set(["minecraft:air", "minecraft:waxed_cut_copper", "minecraft:waxed_cut_copper_slab"]);
+function slideNeedsBlocks() {
+  if (!bought("slide") || slideHeals >= SLIDE_HEALS) return false;
+  let missing = false;
+  for (const [x, y, z, id] of NEED.slide) {
+    const b = blockOf(x, y, z);
+    if (!b) return false; // (not loaded)
+    if (b.typeId === id) continue;
+    if (!OLD_SLIDE.has(b.typeId)) return false; // something of somebody's is there: leave it
+    missing = true;
+  }
+  return missing;
+}
 system.runInterval(() => {
   try {
     if (!shackSite()?.built || !hasAquarium()) return;
@@ -1075,6 +1097,13 @@ system.runInterval(() => {
     lookAtRides();
     // an old world (or a new aquarium): the smooth slide in place of the old one, once
     if (D().slide !== SLIDE_VERSION && blockOf(-13, 1, 21)) rebuildSoon(0);
+    else if (!rebuildAt && slideNeedsBlocks()) {
+      if (++slideMissing >= SLIDE_HEAL_AFTER) {
+        slideMissing = 0;
+        slideHeals++;
+        buildParts([RIDE.slide.part], () => lookAtRides());
+      }
+    } else slideMissing = 0;
     if (rebuildAt && now() >= rebuildAt) {
       if (rebuildNow()) rebuildAt = 0;
       else rebuildAt = now() + 40; // (still building: try again)
@@ -1213,4 +1242,5 @@ addDebug("rides", () => ({
   mobs: Object.fromEntries(Object.entries(mobs).map(([k, e]) => [k, valid(e) ? e.id : null])),
   mobStats,
   rebuildAt,
+  slideHeals,
 }));

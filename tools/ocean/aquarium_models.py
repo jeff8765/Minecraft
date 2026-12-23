@@ -99,6 +99,9 @@ def visitor_anims():
     return out
 
 
+NO_FOOD = ("booster", "dish", "dish_sandwich", "dish_fish", "dish_soup", "bite_sandwich", "bite_fish", "bite_soup")
+
+
 def visitor_render_controller():
     show = [{"*": True}]
     for w in rm.WEAR:
@@ -106,8 +109,9 @@ def visitor_render_controller():
         if w == "propeller":
             cond = rm._looks_with(lambda lk: "propeller" in lk["wear"] and "cap" in lk["wear"])
         show.append({w: cond})
-    # the customer's cushion, plate and bites are not for the aquarium
-    show += [{name: False} for name in ("booster", "dish", "bite_sandwich", "bite_fish", "bite_soup")]
+    # the customer's cushion, plate, meals and bites are not for the aquarium (hiding the plate does not hide the meals
+    # on it: tools/check_hidden_parts.py)
+    show += [{name: False} for name in NO_FOOD]
     return {"format_version": "1.8.0", "render_controllers": {"controller.render.ocean.visitor": {
         "arrays": {"textures": {"Array.skins": [f"Texture.look{i}" for i in range(len(LOOKS))]}},
         "geometry": "Geometry.default",
@@ -489,7 +493,7 @@ def _visitor_hide(look):
     hide = {w for w in rm.WEAR if w not in look["wear"]}
     if "cap" not in look["wear"]:
         hide.add("propeller")
-    return hide | {"booster", "dish", "bite_sandwich", "bite_fish", "bite_soup"}
+    return hide | set(NO_FOOD)
 
 
 def preview_visitors(folder):

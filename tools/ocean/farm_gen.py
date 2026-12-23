@@ -21,51 +21,53 @@ from .upgrades import UPGRADES
 # ================================================================ THE TABLE
 # where (all must be true; every sea plant needs SALT water - a sea biome - and to be planted UNDER water on the
 # sea floor, except "shore"):
-#     "cold"   a cold or frozen sea          "warm"   a warm or lukewarm sea (or mangroves)
 #     "deep"   at least FARM["deep"] blocks of water above it (the plant's own block counts)
 #     "tall"   room to grow tall: at least FARM["tall"] blocks of water from the floor up (Giant Kelp)
 #     "shore"  NOT under water: on sand, gravel, dirt or mud at the water's edge (sea water right next to it)
-# likes: "warm" or "cold" - grows FARM["likes"] times faster in that kind of sea (it still grows anywhere else)
+# (2026-12-17, asked for by the family after "all the fish in every type of ocean": every sea plant grows in EVERY
+# kind of sea. Before that Wakame needed a cold sea and Mermaid's Wineglass a warm one, and Sea Grapes, Nori and
+# Giant Kelp grew 1.5 times faster in the sea they "liked" - those three grow faster everywhere now instead
+# (8 -> 6, 8 -> 6 and 12 -> 8 minutes). Don't bring "warm" / "cold" back: build() refuses them.)
 # grow:  minutes from a new cutting to ripe (a picked plant grows back from its second look: 3/4 of that)
 # crop:  (fewest, most) picked each time;  price: Sand Dollars each at the Fish Crate (the Market Stall adds its bonus)
 # food:  how much it fills you up if you eat it (0 = you can't)
 # stand: the Sea Garden level whose Seed Box (at the Tool Stand) has its cuttings
 # look:  which picture to draw (draw_* below) and its colours
 CROPS = [
-    dict(key="seaweed", name="Seaweed", cutting="Seaweed Cutting", where=[], likes=None, grow=5, crop=(2, 4), price=1,
+    dict(key="seaweed", name="Seaweed", cutting="Seaweed Cutting", where=[], grow=5, crop=(2, 4), price=1,
          food=1, stand=1, look=("wrack", dict(body="8a7a2e", dark="5e521c", float="c2ac4a", tip="d0a33a")),
          fact="Seaweed has no roots: it holds on to rocks with a 'holdfast', like a little hand. Some kinds have air "
               "bubbles that make them float up towards the sunlight."),
-    dict(key="sea_lettuce", name="Sea Lettuce", cutting="Sea Lettuce Cutting", where=[], likes=None, grow=6, crop=(2, 3),
+    dict(key="sea_lettuce", name="Sea Lettuce", cutting="Sea Lettuce Cutting", where=[], grow=6, crop=(2, 3),
          price=2, food=2, stand=1, look=("sheets", dict(body="6fd04a", dark="3f9a2a", light="b4f08a")),
          fact="Sea lettuce is so thin you can see the light through it - each leaf is only two cells thick!"),
-    dict(key="sea_grapes", name="Sea Grapes", cutting="Sea Grapes Cutting", where=[], likes="warm", grow=8, crop=(2, 3),
+    dict(key="sea_grapes", name="Sea Grapes", cutting="Sea Grapes Cutting", where=[], grow=6, crop=(2, 3),
          price=3, food=2, stand=1, look=("grapes", dict(stem="3f8a2e", bead="74d64e", shine="c9f7a8")),
          fact="Sea grapes are a seaweed covered in tiny green bubbles that pop in your mouth. People call them "
               "'green caviar'."),
-    dict(key="nori", name="Nori", cutting="Nori Cutting", where=[], likes="cold", grow=8, crop=(1, 3), price=3, food=1,
+    dict(key="nori", name="Nori", cutting="Nori Cutting", where=[], grow=6, crop=(1, 3), price=3, food=1,
          stand=1, look=("sheets", dict(body="8a2e5e", dark="5c1a3e", light="c06090")),
          fact="Nori grows as a thin red-purple seaweed. It is dried into the dark green sheets that are wrapped round "
               "sushi."),
-    dict(key="giant_kelp", name="Giant Kelp", cutting="Giant Kelp Cutting", where=["tall"], likes="cold", grow=12,
+    dict(key="giant_kelp", name="Giant Kelp", cutting="Giant Kelp Cutting", where=["tall"], grow=8,
          crop=(3, 5), price=2, food=1, stand=1, look=("kelp", dict(stem="7a5a1e", blade="b08a2a", dark="8a6a1a",
                                                                      float="d2b048", root="5a3d1a")),
          fact="Giant kelp can grow half a metre in a single day - it is one of the fastest-growing living things on "
               "Earth!"),
-    dict(key="wakame", name="Wakame", cutting="Wakame Cutting", where=["cold"], likes=None, grow=10, crop=(2, 3), price=4,
+    dict(key="wakame", name="Wakame", cutting="Wakame Cutting", where=[], grow=10, crop=(2, 3), price=4,
          food=2, stand=2, look=("wakame", dict(body="6b7a2a", dark="44521a", rib="a8a84a", frill="85943a")),
          fact="Wakame is the soft, silky seaweed in miso soup. People in Japan and Korea have eaten it for more than a "
               "thousand years."),
-    dict(key="dulse", name="Dulse", cutting="Dulse Cutting", where=["deep"], likes=None, grow=10, crop=(2, 3), price=4,
+    dict(key="dulse", name="Dulse", cutting="Dulse Cutting", where=["deep"], grow=10, crop=(2, 3), price=4,
          food=2, stand=2, look=("forked", dict(body="b0343e", dark="7a1f2a", light="de6a6a")),
          fact="Red seaweeds like dulse can grow deeper than green ones, because red catches the blue light that "
               "reaches deep down. Fried dulse tastes a bit like bacon!"),
-    dict(key="mermaids_wineglass", name="Mermaid's Wineglass", cutting="Mermaid's Wineglass Cutting", where=["warm"],
-         likes=None, grow=12, crop=(1, 2), price=6, food=0, stand=2,
+    dict(key="mermaids_wineglass", name="Mermaid's Wineglass", cutting="Mermaid's Wineglass Cutting", where=[],
+         grow=12, crop=(1, 2), price=6, food=0, stand=2,
          look=("wineglass", dict(stem="d8ecc8", cap="8fd06a", rib="5fa040", dark="9cc08a")),
          fact="Each mermaid's wineglass is just ONE giant cell, shaped like a tiny umbrella - one of the biggest "
               "single cells in the world."),
-    dict(key="sea_beans", name="Sea Beans", cutting="Sea Bean Sprout", where=["shore"], likes=None, grow=9, crop=(2, 4),
+    dict(key="sea_beans", name="Sea Beans", cutting="Sea Bean Sprout", where=["shore"], grow=9, crop=(2, 4),
          price=3, food=2, stand=2, look=("beans", dict(body="5aa83a", dark="3a7a24", joint="2c5e1a", tip="c0504a")),
          fact="Sea beans (samphire) grow on salty beaches and marshes. They taste salty, and people call them "
               "'sea asparagus'."),
@@ -89,7 +91,6 @@ FARM = {
     "cuttings": 4,        # the Seed Box gives you up to this many cuttings of a kind (free; take more when they run out)
     "deep": 6,            # "deep": blocks of water above a plant (counting its own)
     "tall": 4,            # "tall" (Giant Kelp): blocks of water from the floor up; it grows to this height
-    "likes": 1.5,         # a plant in the sea it likes grows this much faster
     "new_bonus": 5,       # Sand Dollars the first time you pick each kind (like a new fish)
     "check": [40, 60],    # ticks between a plant checking how grown it is (only changes its look)
 }
@@ -106,11 +107,8 @@ WILD = {
     "ripe": 0.7,          # how many of its plants are ripe when it is found (at least half)
     "regrow": [4, 6],     # minutes (while loaded) a picked wild plant takes to be ripe again: quickest kind .. slowest
     "remember": 100,      # the world remembers where the last this-many gardens are ("where is the nearest one?")
-    "seas": {             # the kinds a garden may have, by the sea it is in (2 or 3 kinds per garden)
-        "warm": ["mermaids_wineglass", "sea_grapes", "sea_lettuce"],
-        "cold": ["wakame", "nori", "giant_kelp"],
-        "any": ["seaweed", "sea_lettuce", "sea_grapes", "nori", "giant_kelp", "dulse"],
-    },
+    # the kinds a garden may have (2 or 3 kinds per garden; the same in every kind of sea since 2026-12-17)
+    "kinds": ["seaweed", "sea_lettuce", "sea_grapes", "nori", "giant_kelp", "wakame", "dulse", "mermaids_wineglass"],
 }
 STAGES = [0.0, 0.25, 0.6, 1.0]     # grown (0..1) at which each look starts: new cutting, young, growing, ripe
 STAGE_NAMES = ["a new cutting", "young", "growing", "ripe"]
@@ -506,7 +504,7 @@ def table_js():
     crops = []
     for c in CROPS:
         crops.append({"key": c["key"], "name": c["name"], "item": produce_id(c), "cutting": cutting_id(c),
-                      "cuttingName": c["cutting"], "block": block_id(c), "where": c["where"], "likes": c["likes"],
+                      "cuttingName": c["cutting"], "block": block_id(c), "where": c["where"],
                       "grow": c["grow"], "crop": list(c["crop"]), "price": c["price"], "stand": c["stand"],
                       "fact": c["fact"]})
     kelp = {**KELP, "where": ["wild"], "vanilla": True}
@@ -530,15 +528,13 @@ def build(pack):
     keys = [c["key"] for c in CROPS]
     assert len(keys) == len(set(keys)), "two sea plants with the same key"
     for c in CROPS:
-        assert set(c["where"]) <= {"cold", "warm", "deep", "tall", "shore"}, c["key"]
-        assert c["likes"] in (None, "warm", "cold") and c["stand"] in (1, 2, 3), c["key"]
+        assert set(c["where"]) <= {"deep", "tall", "shore"}, f"{c['key']}: every sea plant grows in every kind of sea"
+        assert "likes" not in c and c["stand"] in (1, 2, 3), c["key"]
         assert c["look"][0] in DRAW and 1 <= c["crop"][0] <= c["crop"][1], c["key"]
     by_key = {c["key"]: c for c in CROPS}
-    for sea, kinds in WILD["seas"].items():
-        assert sea in ("warm", "cold", "any") and len(kinds) >= 2, f"WILD seas {sea}"
-        for k in kinds:
-            assert k in by_key and "shore" not in by_key[k]["where"], f"WILD {sea}: {k} (a sea plant that grows under water)"
-            assert not ({"cold", "warm"} & set(by_key[k]["where"])) or sea in by_key[k]["where"], f"WILD {sea}: {k} can't grow there"
+    assert len(WILD["kinds"]) >= 3 and len(set(WILD["kinds"])) == len(WILD["kinds"]), "WILD kinds"
+    for k in WILD["kinds"]:
+        assert k in by_key and "shore" not in by_key[k]["where"], f"WILD: {k} (a sea plant that grows under water)"
     assert WILD["depth"][0] >= FARM["tall"] and WILD["regrow"][0] <= WILD["regrow"][1], "WILD depth / regrow"
     up = next((u for u in UPGRADES if u["key"] == "garden"), None)
     assert up is None or len(up["prices"]) == len(GARDEN) - 1, "Sea Garden: one GARDEN row per upgrade level (+ level 0)"

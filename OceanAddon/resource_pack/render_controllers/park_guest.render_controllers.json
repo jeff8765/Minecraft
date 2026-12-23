@@ -1,0 +1,120 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.ocean.park_guest": {
+      "arrays": {
+        "textures": {
+          "Array.skins": [
+            "Texture.look0",
+            "Texture.look1",
+            "Texture.look2",
+            "Texture.look3",
+            "Texture.look4",
+            "Texture.look5",
+            "Texture.look6",
+            "Texture.look7",
+            "Texture.look8",
+            "Texture.look9",
+            "Texture.look10",
+            "Texture.look11"
+          ]
+        }
+      },
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.skins[math.clamp(q.property('ocean:look'), 0, 11)]"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "hat_sun": "q.property('ocean:look') == 0"
+        },
+        {
+          "sunglasses": "q.property('ocean:look') == 0"
+        },
+        {
+          "cap": "q.property('ocean:look') == 1 || q.property('ocean:look') == 8"
+        },
+        {
+          "propeller": "q.property('ocean:look') == 8"
+        },
+        {
+          "hair_bun": "q.property('ocean:look') == 2"
+        },
+        {
+          "glasses": "q.property('ocean:look') == 2 || q.property('ocean:look') == 3"
+        },
+        {
+          "flat_cap": "q.property('ocean:look') == 3"
+        },
+        {
+          "moustache": "q.property('ocean:look') == 3 || q.property('ocean:look') == 7"
+        },
+        {
+          "beard": "q.property('ocean:look') == 5"
+        },
+        {
+          "hat_sailor": "q.property('ocean:look') == 4"
+        },
+        {
+          "tricorn": "q.property('ocean:look') == 5"
+        },
+        {
+          "diver_mask": "q.property('ocean:look') == 6"
+        },
+        {
+          "toque": "q.property('ocean:look') == 7"
+        },
+        {
+          "ponytail": "q.property('ocean:look') == 9"
+        },
+        {
+          "pigtails": "q.property('ocean:look') == 10"
+        },
+        {
+          "bow": "q.property('ocean:look') == 10"
+        },
+        {
+          "flower": "q.property('ocean:look') == 9"
+        },
+        {
+          "visor": "q.property('ocean:look') == 11"
+        },
+        {
+          "skirt": "q.property('ocean:look') == 2 || q.property('ocean:look') == 5 || q.property('ocean:look') == 10"
+        },
+        {
+          "booster": false
+        },
+        {
+          "dish": false
+        },
+        {
+          "dish_sandwich": false
+        },
+        {
+          "dish_fish": false
+        },
+        {
+          "dish_soup": false
+        },
+        {
+          "bite_sandwich": false
+        },
+        {
+          "bite_fish": false
+        },
+        {
+          "bite_soup": false
+        }
+      ]
+    }
+  }
+}

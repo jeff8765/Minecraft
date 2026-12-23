@@ -31,7 +31,7 @@ export const SWIMMERS = [
   "id": "ocean:butterflyfish",
   "name": "Butterflyfish",
   "shark": false,
-  "lives": "warm",
+  "lives": "sea",
   "box": [
    0.5,
    0.6
@@ -44,7 +44,7 @@ export const SWIMMERS = [
   "id": "ocean:bumblebee_goby",
   "name": "Bumblebee Goby",
   "shark": false,
-  "lives": "warm",
+  "lives": "sea",
   "box": [
    0.35,
    0.3
@@ -57,7 +57,7 @@ export const SWIMMERS = [
   "id": "ocean:yellowfin_tuna",
   "name": "Yellowfin Tuna",
   "shark": false,
-  "lives": "warm",
+  "lives": "sea",
   "box": [
    0.9,
    0.7
@@ -109,7 +109,7 @@ export const SWIMMERS = [
   "id": "ocean:reef_shark",
   "name": "Caribbean Reef Shark",
   "shark": true,
-  "lives": "warm",
+  "lives": "sea",
   "box": [
    1.1,
    0.8
@@ -174,7 +174,7 @@ export const SWIMMERS = [
   "id": "ocean:whale_shark",
   "name": "Whale Shark",
   "shark": true,
-  "lives": "warm+deep",
+  "lives": "deep",
   "box": [
    2.6,
    1.6
@@ -187,7 +187,7 @@ export const SWIMMERS = [
   "id": "ocean:clownfish",
   "name": "Clownfish",
   "shark": false,
-  "lives": "warm",
+  "lives": "sea",
   "box": [
    0.4,
    0.35
@@ -213,7 +213,7 @@ export const SWIMMERS = [
   "id": "ocean:whitetip_reef_shark",
   "name": "Whitetip Reef Shark",
   "shark": true,
-  "lives": "warm",
+  "lives": "sea",
   "box": [
    1.0,
    0.7
@@ -239,7 +239,7 @@ export const SWIMMERS = [
   "id": "ocean:herring",
   "name": "Herring",
   "shark": false,
-  "lives": "cold",
+  "lives": "sea",
   "box": [
    0.5,
    0.35
@@ -265,7 +265,7 @@ export const SWIMMERS = [
   "id": "ocean:arctic_char",
   "name": "Arctic Char",
   "shark": false,
-  "lives": "cold",
+  "lives": "sea",
   "box": [
    0.65,
    0.45
@@ -304,7 +304,7 @@ export const SWIMMERS = [
   "id": "ocean:mahi_mahi",
   "name": "Mahi-Mahi",
   "shark": false,
-  "lives": "warm+deep",
+  "lives": "sea+deep",
   "box": [
    1.0,
    0.65
@@ -317,7 +317,7 @@ export const SWIMMERS = [
   "id": "ocean:goliath_grouper",
   "name": "Goliath Grouper",
   "shark": false,
-  "lives": "warm+deep",
+  "lives": "sea+deep",
   "box": [
    1.5,
    1.0
@@ -369,7 +369,7 @@ export const SWIMMERS = [
   "id": "ocean:sailfish",
   "name": "Sailfish",
   "shark": false,
-  "lives": "warm+deep",
+  "lives": "sea+deep",
   "box": [
    1.5,
    0.9
@@ -382,7 +382,7 @@ export const SWIMMERS = [
   "id": "ocean:angelfish",
   "name": "Angelfish",
   "shark": false,
-  "lives": "warm",
+  "lives": "sea",
   "box": [
    0.5,
    0.8
@@ -395,7 +395,7 @@ export const SWIMMERS = [
   "id": "ocean:blue_tang",
   "name": "Blue Tang",
   "shark": false,
-  "lives": "warm",
+  "lives": "sea",
   "box": [
    0.55,
    0.5
@@ -408,7 +408,7 @@ export const SWIMMERS = [
   "id": "ocean:lionfish",
   "name": "Lionfish",
   "shark": false,
-  "lives": "warm",
+  "lives": "sea",
   "box": [
    0.7,
    0.65
@@ -434,7 +434,7 @@ export const SWIMMERS = [
   "id": "ocean:stingray",
   "name": "Stingray",
   "shark": false,
-  "lives": "warm",
+  "lives": "sea",
   "box": [
    1.3,
    0.35
@@ -473,7 +473,7 @@ export const SWIMMERS = [
   "id": "ocean:manta_ray",
   "name": "Manta Ray",
   "shark": false,
-  "lives": "warm+deep",
+  "lives": "sea+deep",
   "box": [
    2.6,
    0.5
@@ -486,7 +486,7 @@ export const SWIMMERS = [
   "id": "ocean:nebula_ray",
   "name": "Nebula Ray",
   "shark": false,
-  "lives": "warm+deep",
+  "lives": "sea+deep",
   "box": [
    2.6,
    0.5
@@ -564,7 +564,7 @@ export const SWIMMERS = [
   "id": "ocean:comet_fish",
   "name": "Comet Fish",
   "shark": false,
-  "lives": "warm+night",
+  "lives": "sea+night",
   "box": [
    0.5,
    0.4
@@ -577,7 +577,7 @@ export const SWIMMERS = [
   "id": "ocean:barreleye",
   "name": "Barreleye",
   "shark": false,
-  "lives": "cold+deep+night",
+  "lives": "sea+deep+night",
   "box": [
    0.5,
    0.5
@@ -603,7 +603,7 @@ export const SWIMMERS = [
   "id": "ocean:sunrise_flyingfish",
   "name": "Sunrise Flying Fish",
   "shark": false,
-  "lives": "warm+deep",
+  "lives": "sea+deep",
   "box": [
    0.9,
    0.4
@@ -616,7 +616,7 @@ export const SWIMMERS = [
   "id": "ocean:sea_serpent",
   "name": "Sea Serpent",
   "shark": false,
-  "lives": "cold+deep",
+  "lives": "sea+deep",
   "box": [
    3.0,
    0.6
@@ -642,7 +642,7 @@ export const SWIMMERS = [
   "id": "ocean:golden_sea_dragon",
   "name": "Golden Sea Dragon",
   "shark": false,
-  "lives": "warm+night",
+  "lives": "sea+night",
   "box": [
    0.5,
    0.9
@@ -668,7 +668,7 @@ export const SWIMMERS = [
   "id": "ocean:blue_crab",
   "name": "Blue Crab",
   "shark": false,
-  "lives": "warm",
+  "lives": "sea",
   "box": [
    0.7,
    0.35
@@ -681,7 +681,7 @@ export const SWIMMERS = [
   "id": "ocean:snow_crab",
   "name": "Snow Crab",
   "shark": false,
-  "lives": "cold",
+  "lives": "sea",
   "box": [
    0.9,
    0.5
@@ -707,7 +707,7 @@ export const SWIMMERS = [
   "id": "ocean:neptunes_crab",
   "name": "Neptune's Crown Crab",
   "shark": false,
-  "lives": "cold+deep",
+  "lives": "sea+deep",
   "box": [
    1.3,
    0.75
@@ -733,7 +733,7 @@ export const SWIMMERS = [
   "id": "ocean:japanese_spider_crab",
   "name": "Japanese Spider Crab",
   "shark": false,
-  "lives": "cold+deep",
+  "lives": "sea+deep",
   "box": [
    2.2,
    1.6
@@ -798,7 +798,7 @@ export const SWIMMERS = [
   "id": "ocean:pistol_shrimp",
   "name": "Pistol Shrimp",
   "shark": false,
-  "lives": "warm",
+  "lives": "sea",
   "box": [
    0.4,
    0.25
@@ -824,7 +824,7 @@ export const SWIMMERS = [
   "id": "ocean:constellation_starfish",
   "name": "Constellation Starfish",
   "shark": false,
-  "lives": "warm+night",
+  "lives": "sea+night",
   "box": [
    0.7,
    0.2
@@ -928,7 +928,7 @@ export const SWIMMERS = [
   "id": "ocean:sea_bunny",
   "name": "Sea Bunny",
   "shark": false,
-  "lives": "warm",
+  "lives": "sea",
   "box": [
    0.35,
    0.35
@@ -941,7 +941,7 @@ export const SWIMMERS = [
   "id": "ocean:sea_pig",
   "name": "Sea Pig",
   "shark": false,
-  "lives": "cold+deep",
+  "lives": "sea+deep",
   "box": [
    0.4,
    0.4
@@ -954,7 +954,7 @@ export const SWIMMERS = [
   "id": "ocean:nautilus",
   "name": "Nautilus",
   "shark": false,
-  "lives": "warm+deep",
+  "lives": "sea+deep",
   "box": [
    0.6,
    0.7
@@ -993,7 +993,7 @@ export const SWIMMERS = [
   "id": "ocean:lions_mane",
   "name": "Lion's Mane Jellyfish",
   "shark": false,
-  "lives": "cold",
+  "lives": "sea",
   "box": [
    1.0,
    1.3
@@ -1006,7 +1006,7 @@ export const SWIMMERS = [
   "id": "ocean:starlight_jellyfish",
   "name": "Starlight Jellyfish",
   "shark": false,
-  "lives": "cold+night",
+  "lives": "sea+night",
   "box": [
    0.6,
    0.8
@@ -1039,6 +1039,461 @@ export const SWIMMERS = [
   ],
   "crawler": true,
   "rarity": 6
+ },
+ {
+  "key": "sea_bass",
+  "id": "ocean:sea_bass",
+  "name": "Sea Bass",
+  "shark": false,
+  "lives": "sea",
+  "box": [
+   0.65,
+   0.45
+  ],
+  "crawler": false,
+  "rarity": 1
+ },
+ {
+  "key": "mussel",
+  "id": "ocean:mussel",
+  "name": "Mussel",
+  "shark": false,
+  "lives": "sea",
+  "box": [
+   0.5,
+   0.3
+  ],
+  "crawler": true,
+  "rarity": 1
+ },
+ {
+  "key": "krill",
+  "id": "ocean:krill",
+  "name": "Krill",
+  "shark": false,
+  "lives": "sea",
+  "box": [
+   0.3,
+   0.25
+  ],
+  "crawler": false,
+  "rarity": 1
+ },
+ {
+  "key": "parrotfish",
+  "id": "ocean:parrotfish",
+  "name": "Parrotfish",
+  "shark": false,
+  "lives": "sea",
+  "box": [
+   0.7,
+   0.6
+  ],
+  "crawler": false,
+  "rarity": 2
+ },
+ {
+  "key": "triggerfish",
+  "id": "ocean:triggerfish",
+  "name": "Triggerfish",
+  "shark": false,
+  "lives": "sea",
+  "box": [
+   0.55,
+   0.5
+  ],
+  "crawler": false,
+  "rarity": 2
+ },
+ {
+  "key": "garden_eel",
+  "id": "ocean:garden_eel",
+  "name": "Garden Eel",
+  "shark": false,
+  "lives": "sea",
+  "box": [
+   0.6,
+   0.25
+  ],
+  "crawler": false,
+  "rarity": 2
+ },
+ {
+  "key": "flying_fish",
+  "id": "ocean:flying_fish",
+  "name": "Flying Fish",
+  "shark": false,
+  "lives": "sea",
+  "box": [
+   0.8,
+   0.35
+  ],
+  "crawler": false,
+  "rarity": 3
+ },
+ {
+  "key": "boxfish",
+  "id": "ocean:boxfish",
+  "name": "Boxfish",
+  "shark": false,
+  "lives": "sea",
+  "box": [
+   0.4,
+   0.4
+  ],
+  "crawler": false,
+  "rarity": 3
+ },
+ {
+  "key": "blue_spotted_ray",
+  "id": "ocean:blue_spotted_ray",
+  "name": "Blue-Spotted Ray",
+  "shark": false,
+  "lives": "sea",
+  "box": [
+   1.3,
+   0.35
+  ],
+  "crawler": false,
+  "rarity": 3
+ },
+ {
+  "key": "mantis_shrimp",
+  "id": "ocean:mantis_shrimp",
+  "name": "Mantis Shrimp",
+  "shark": false,
+  "lives": "sea",
+  "box": [
+   0.5,
+   0.35
+  ],
+  "crawler": true,
+  "rarity": 3
+ },
+ {
+  "key": "tiger_shark",
+  "id": "ocean:tiger_shark",
+  "name": "Tiger Shark",
+  "shark": true,
+  "lives": "sea+deep",
+  "box": [
+   1.6,
+   1.1
+  ],
+  "crawler": false,
+  "rarity": 4
+ },
+ {
+  "key": "blue_lobster",
+  "id": "ocean:blue_lobster",
+  "name": "Blue Lobster",
+  "shark": false,
+  "lives": "sea",
+  "box": [
+   0.6,
+   0.35
+  ],
+  "crawler": true,
+  "rarity": 4
+ },
+ {
+  "key": "blue_ringed_octopus",
+  "id": "ocean:blue_ringed_octopus",
+  "name": "Blue-Ringed Octopus",
+  "shark": false,
+  "lives": "sea",
+  "box": [
+   0.7,
+   0.45
+  ],
+  "crawler": true,
+  "rarity": 4
+ },
+ {
+  "key": "sawfish",
+  "id": "ocean:sawfish",
+  "name": "Sawfish",
+  "shark": false,
+  "lives": "sea",
+  "box": [
+   1.6,
+   0.6
+  ],
+  "crawler": false,
+  "rarity": 4
+ },
+ {
+  "key": "firefly_squid",
+  "id": "ocean:firefly_squid",
+  "name": "Firefly Squid",
+  "shark": false,
+  "lives": "sea+night",
+  "box": [
+   0.4,
+   0.3
+  ],
+  "crawler": false,
+  "rarity": 4
+ },
+ {
+  "key": "oarfish",
+  "id": "ocean:oarfish",
+  "name": "Oarfish",
+  "shark": false,
+  "lives": "sea+deep",
+  "box": [
+   2.2,
+   0.5
+  ],
+  "crawler": false,
+  "rarity": 5
+ },
+ {
+  "key": "megamouth_shark",
+  "id": "ocean:megamouth_shark",
+  "name": "Megamouth Shark",
+  "shark": true,
+  "lives": "sea+deep",
+  "box": [
+   1.6,
+   1.0
+  ],
+  "crawler": false,
+  "rarity": 5
+ },
+ {
+  "key": "blobfish",
+  "id": "ocean:blobfish",
+  "name": "Blobfish",
+  "shark": false,
+  "lives": "sea+deep",
+  "box": [
+   0.6,
+   0.45
+  ],
+  "crawler": true,
+  "rarity": 5
+ },
+ {
+  "key": "dumbo_octopus",
+  "id": "ocean:dumbo_octopus",
+  "name": "Dumbo Octopus",
+  "shark": false,
+  "lives": "sea+deep",
+  "box": [
+   0.9,
+   0.6
+  ],
+  "crawler": false,
+  "rarity": 5
+ },
+ {
+  "key": "immortal_jellyfish",
+  "id": "ocean:immortal_jellyfish",
+  "name": "Immortal Jellyfish",
+  "shark": false,
+  "lives": "sea",
+  "box": [
+   0.4,
+   0.5
+  ],
+  "crawler": false,
+  "rarity": 5
+ },
+ {
+  "key": "hippocampus",
+  "id": "ocean:hippocampus",
+  "name": "Hippocampus",
+  "shark": false,
+  "lives": "sea+deep",
+  "box": [
+   0.9,
+   1.8
+  ],
+  "crawler": false,
+  "rarity": 6
+ },
+ {
+  "key": "wishing_flounder",
+  "id": "ocean:wishing_flounder",
+  "name": "Wishing Flounder",
+  "shark": false,
+  "lives": "sea+night",
+  "box": [
+   0.8,
+   0.25
+  ],
+  "crawler": false,
+  "rarity": 6
+ },
+ {
+  "key": "ammonite",
+  "id": "ocean:ammonite",
+  "name": "Ammonite",
+  "shark": false,
+  "lives": "sea+deep",
+  "box": [
+   0.75,
+   0.85
+  ],
+  "crawler": false,
+  "rarity": 6
+ },
+ {
+  "key": "galaxy_shark",
+  "id": "ocean:galaxy_shark",
+  "name": "Galaxy Shark",
+  "shark": true,
+  "lives": "sea+deep",
+  "box": [
+   1.9,
+   1.2
+  ],
+  "crawler": false,
+  "rarity": 7
+ },
+ {
+  "key": "aurora_eel",
+  "id": "ocean:aurora_eel",
+  "name": "Aurora Eel",
+  "shark": false,
+  "lives": "sea+night",
+  "box": [
+   1.2,
+   0.35
+  ],
+  "crawler": false,
+  "rarity": 7
+ },
+ {
+  "key": "black_hole_angler",
+  "id": "ocean:black_hole_angler",
+  "name": "Black Hole Anglerfish",
+  "shark": false,
+  "lives": "sea+deep+night",
+  "box": [
+   0.85,
+   0.7
+  ],
+  "crawler": false,
+  "rarity": 7
+ },
+ {
+  "key": "vampire_squid",
+  "id": "ocean:vampire_squid",
+  "name": "Vampire Squid",
+  "shark": false,
+  "lives": "sea+deep+night",
+  "box": [
+   0.6,
+   0.8
+  ],
+  "crawler": false,
+  "rarity": 8
+ },
+ {
+  "key": "yeti_crab",
+  "id": "ocean:yeti_crab",
+  "name": "Yeti Crab",
+  "shark": false,
+  "lives": "sea+deep",
+  "box": [
+   0.9,
+   0.5
+  ],
+  "crawler": true,
+  "rarity": 8
+ },
+ {
+  "key": "goblin_shark",
+  "id": "ocean:goblin_shark",
+  "name": "Goblin Shark",
+  "shark": true,
+  "lives": "sea+deep",
+  "box": [
+   1.2,
+   0.7
+  ],
+  "crawler": false,
+  "rarity": 8
+ },
+ {
+  "key": "sunburst_jellyfish",
+  "id": "ocean:sunburst_jellyfish",
+  "name": "Sunburst Jellyfish",
+  "shark": false,
+  "lives": "sea+deep",
+  "box": [
+   0.7,
+   1.0
+  ],
+  "crawler": false,
+  "rarity": 9
+ },
+ {
+  "key": "eclipse_ray",
+  "id": "ocean:eclipse_ray",
+  "name": "Eclipse Ray",
+  "shark": false,
+  "lives": "sea+deep+night",
+  "box": [
+   2.6,
+   0.5
+  ],
+  "crawler": false,
+  "rarity": 9
+ },
+ {
+  "key": "moonlight_nautilus",
+  "id": "ocean:moonlight_nautilus",
+  "name": "Moonlight Nautilus",
+  "shark": false,
+  "lives": "sea+deep+night",
+  "box": [
+   0.6,
+   0.7
+  ],
+  "crawler": false,
+  "rarity": 9
+ },
+ {
+  "key": "megalodon",
+  "id": "ocean:megalodon",
+  "name": "Megalodon",
+  "shark": true,
+  "lives": "sea+deep",
+  "box": [
+   3.0,
+   2.0
+  ],
+  "crawler": false,
+  "rarity": 10
+ },
+ {
+  "key": "sea_queens_pearl",
+  "id": "ocean:sea_queens_pearl",
+  "name": "Sea Queen's Pearl",
+  "shark": false,
+  "lives": "sea+deep",
+  "box": [
+   1.3,
+   0.9
+  ],
+  "crawler": true,
+  "rarity": 10
+ },
+ {
+  "key": "poseidons_marlin",
+  "id": "ocean:poseidons_marlin",
+  "name": "Poseidon's Marlin",
+  "shark": false,
+  "lives": "sea+deep",
+  "box": [
+   1.6,
+   0.9
+  ],
+  "crawler": false,
+  "rarity": 10
  }
 ];
 export const SWIMMER_BY_ID = Object.fromEntries(SWIMMERS.map((s) => [s.id, s]));
@@ -1058,7 +1513,24 @@ export const HARPOON = {
  "poke": 2,
  "life": 3.0,
  "gravity": 0.02,
- "water_drag": 0.97
+ "water_drag": 0.97,
+ "better": [
+  {
+   "cooldown": 0.6,
+   "speed": 2.2,
+   "reach": 1.0
+  },
+  {
+   "cooldown": 0.5,
+   "speed": 2.6,
+   "reach": 1.25
+  },
+  {
+   "cooldown": 0.4,
+   "speed": 3.0,
+   "reach": 1.5
+  }
+ ]
 };
 export const GEAR = {
  "helmet": {

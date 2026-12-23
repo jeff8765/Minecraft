@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "park:slide_seat",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/park/entity/slide_seat"
+      },
+      "geometry": {
+        "default": "geometry.park.slide_seat"
+      },
+      "render_controllers": [
+        "controller.render.park.ride_plain"
+      ]
+    }
+  }
+}

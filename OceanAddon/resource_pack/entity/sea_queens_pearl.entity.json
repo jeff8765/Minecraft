@@ -1,0 +1,32 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ocean:sea_queens_pearl",
+      "materials": {
+        "default": "entity_emissive"
+      },
+      "textures": {
+        "default": "textures/ocean/entity/sea_queens_pearl"
+      },
+      "geometry": {
+        "default": "geometry.ocean.sea_queens_pearl"
+      },
+      "render_controllers": [
+        "controller.render.ocean.swimmer"
+      ],
+      "animations": {
+        "breathe": "animation.ocean.sea_queens_pearl.breathe"
+      },
+      "scripts": {
+        "animate": [
+          "breathe"
+        ]
+      },
+      "spawn_egg": {
+        "base_color": "#6a3ac0",
+        "overlay_color": "#3e1a78"
+      }
+    }
+  }
+}

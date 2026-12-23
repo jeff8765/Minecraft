@@ -98,7 +98,7 @@ or "already as good as it gets". No new controls: they all just work.
 | --- | --- | --- |
 | Fix Up the Old Boat | 80 / 200 / 400 / 700 / 1200 | Old Boat levels 2-6 (below) |
 | Faster Engine | 200 / 500 / 1000 | every boat 20% / 40% / 60% faster on water |
-| Fish Finder | 500 | fishing from a boat: +1 Luck of the Sea; a sonar ping and a hint when the captain stops over deep or warm water |
+| Fish Finder | 500 | fishing from a boat: +1 Luck of the Sea; a sonar ping and a hint when the captain stops over deep water (until 2026-12-14 over warm water too: every sea has every fish now) |
 | Bigger Nets | 400 / 900 | the fishing boats' nets catch 1.5x / 2x as often (Old: 40 -> 27 -> 20 s, New: 20 -> 13 -> 10 s) |
 
 Measured on the test server (blocks/s, part 8; the wish in brackets):

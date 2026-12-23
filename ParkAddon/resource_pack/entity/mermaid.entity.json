@@ -1,0 +1,28 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "park:mermaid",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "look0": "textures/park/entity/mermaid_0"
+      },
+      "geometry": {
+        "default": "geometry.park.mermaid"
+      },
+      "render_controllers": [
+        "controller.render.park.mermaid"
+      ],
+      "animations": {
+        "move": "animation.park.mermaid.move"
+      },
+      "scripts": {
+        "animate": [
+          "move"
+        ]
+      }
+    }
+  }
+}

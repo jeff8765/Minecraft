@@ -1,0 +1,37 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "park:yeti_socks",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/park/entity/winter_play"
+      },
+      "geometry": {
+        "default": "geometry.park.yeti_socks"
+      },
+      "render_controllers": [
+        "controller.render.park.yeti_socks"
+      ],
+      "animations": {
+        "move": "animation.park.yeti_socks.move"
+      },
+      "scripts": {
+        "animate": [
+          "move"
+        ],
+        "initialize": [
+          "v.cr = 3.0; v.ar = 50; v.lo = 0; v.bz = 0;"
+        ],
+        "pre_animation": [
+          "v.cr = v.cr + (q.property('park:crouch') - v.cr) * math.min(1, q.delta_time * 10);",
+          "v.ar = v.ar + (q.property('park:arm') - v.ar) * math.min(1, q.delta_time * 10);",
+          "v.lo = v.lo + (q.property('park:look') - v.lo) * math.min(1, q.delta_time * 10);",
+          "v.bz = v.bz + (q.property('park:busy') - v.bz) * math.min(1, q.delta_time * 10);"
+        ]
+      }
+    }
+  }
+}

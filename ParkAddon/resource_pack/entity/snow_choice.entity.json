@@ -1,0 +1,28 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "park:snow_choice",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/park/entity/winter_play"
+      },
+      "geometry": {
+        "default": "geometry.park.snow_choice"
+      },
+      "render_controllers": [
+        "controller.render.park.snow_choice"
+      ],
+      "animations": {
+        "move": "animation.park.snow_choice.move"
+      },
+      "scripts": {
+        "animate": [
+          "move"
+        ]
+      }
+    }
+  }
+}

@@ -44,7 +44,7 @@ def faces(b):
 def texture(boxes, width=None):
     """Lay the boxes out on one texture and paint them. Returns (image, width, height)."""
     need = max(2 * (int(math.ceil(b["size"][0])) + int(math.ceil(b["size"][2]))) for b in boxes)
-    width = width or (32 if need <= 32 else 64 if need <= 64 else 128)
+    width = width or (32 if need <= 32 else 64 if need <= 64 else 128 if need <= 128 else 256)
     height = _layout(boxes, width)
     img = Image.new("RGBA", (width, height), (0, 0, 0, 0))
     px = img.load()

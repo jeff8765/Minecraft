@@ -1,0 +1,31 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.park.party_table.sway": {
+      "loop": true,
+      "bones": {
+        "balloons_a": {
+          "rotation": [
+            "math.sin(q.life_time * 70) * 3",
+            0,
+            "math.sin(q.life_time * 90 + 40) * 4"
+          ]
+        },
+        "balloons_b": {
+          "rotation": [
+            "math.sin(q.life_time * 80) * 3",
+            0,
+            "math.sin(q.life_time * 60 + 40) * 4"
+          ]
+        },
+        "flames": {
+          "position": [
+            0,
+            "math.sin(q.life_time * 700) * 0.15",
+            0
+          ]
+        }
+      }
+    }
+  }
+}

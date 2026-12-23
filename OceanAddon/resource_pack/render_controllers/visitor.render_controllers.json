@@ -97,6 +97,15 @@
           "dish": false
         },
         {
+          "dish_sandwich": false
+        },
+        {
+          "dish_fish": false
+        },
+        {
+          "dish_soup": false
+        },
+        {
           "bite_sandwich": false
         },
         {

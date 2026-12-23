@@ -1,0 +1,41 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "park:town_penguin",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "look0": "textures/park/entity/town_penguin_0",
+        "look1": "textures/park/entity/town_penguin_1",
+        "look2": "textures/park/entity/town_penguin_2",
+        "look3": "textures/park/entity/town_penguin_3"
+      },
+      "geometry": {
+        "default": "geometry.park.town_penguin"
+      },
+      "render_controllers": [
+        "controller.render.park.town_penguin"
+      ],
+      "animations": {
+        "idle": "animation.park.town_penguin.idle",
+        "point": "animation.park.town_penguin.point",
+        "flip": "animation.park.town_penguin.flip"
+      },
+      "scripts": {
+        "animate": [
+          {
+            "point": "q.property('park:look') == 0"
+          },
+          {
+            "flip": "q.property('park:look') == 1"
+          },
+          {
+            "idle": "q.property('park:look') > 1"
+          }
+        ]
+      }
+    }
+  }
+}

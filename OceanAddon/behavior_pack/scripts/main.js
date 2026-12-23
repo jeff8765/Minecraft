@@ -3,6 +3,7 @@
 import "./commands.js";
 import "./state.js";
 import "./luck.js";
+import "./perks.js";
 import "./catch.js";
 import "./gear.js";
 import "./shack.js";
@@ -21,6 +22,9 @@ import "./wildgarden.js";
 import "./aquarium.js";
 import "./rides.js";
 import "./buildings.js";
+import "./cafe.js";
 import "./deepsea.js";
 import "./boss.js";
 import "./boss_more.js";
+import "./chum.js";
+import "./waterpark.js";

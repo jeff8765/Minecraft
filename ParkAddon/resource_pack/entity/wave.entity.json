@@ -1,0 +1,28 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "park:wave",
+      "materials": {
+        "default": "entity_alphablend"
+      },
+      "textures": {
+        "default": "textures/park/entity/wave"
+      },
+      "geometry": {
+        "default": "geometry.park.wave"
+      },
+      "render_controllers": [
+        "controller.render.park.wave"
+      ],
+      "animations": {
+        "roll": "animation.park.wave.roll"
+      },
+      "scripts": {
+        "animate": [
+          "roll"
+        ]
+      }
+    }
+  }
+}

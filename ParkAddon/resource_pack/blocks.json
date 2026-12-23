@@ -1,0 +1,198 @@
+{
+  "format_version": "1.21.40",
+  "park:checkin_desk": {
+    "sound": "wood"
+  },
+  "park:ride_sign": {
+    "sound": "wood"
+  },
+  "park:sprinkler": {
+    "sound": "metal"
+  },
+  "park:lemonade_stand": {
+    "sound": "wood"
+  },
+  "park:ice_cream_stand": {
+    "sound": "wood"
+  },
+  "park:giant_cone": {
+    "sound": "wood"
+  },
+  "park:snack_counter": {
+    "sound": "wood"
+  },
+  "park:jelly_pad": {
+    "sound": "slime"
+  },
+  "park:carousel_pole": {
+    "sound": "metal"
+  },
+  "park:pizza_counter": {
+    "sound": "wood"
+  },
+  "park:burger_counter": {
+    "sound": "wood"
+  },
+  "park:sundae_counter": {
+    "sound": "wood"
+  },
+  "park:fries_counter": {
+    "sound": "wood"
+  },
+  "park:soda_machine": {
+    "sound": "wood"
+  },
+  "park:snack_shack_counter": {
+    "sound": "wood"
+  },
+  "park:cupcake_counter": {
+    "sound": "wood"
+  },
+  "park:chocolate_fountain": {
+    "sound": "wood"
+  },
+  "park:cafe_table": {
+    "sound": "wood"
+  },
+  "park:dog_bowl": {
+    "sound": "wood"
+  },
+  "park:xray_screen": {
+    "sound": "metal"
+  },
+  "park:xray_lamp": {
+    "sound": "metal"
+  },
+  "park:searchlight": {
+    "sound": "metal"
+  },
+  "park:neon_white": {
+    "sound": "glass"
+  },
+  "park:neon_cyan": {
+    "sound": "glass"
+  },
+  "park:neon_blue": {
+    "sound": "glass"
+  },
+  "park:neon_purple": {
+    "sound": "glass"
+  },
+  "park:neon_pink": {
+    "sound": "glass"
+  },
+  "park:popcorn_cart": {
+    "sound": "wood"
+  },
+  "park:cotton_candy_cart": {
+    "sound": "wood"
+  },
+  "park:smoothie_counter": {
+    "sound": "wood"
+  },
+  "park:donut_counter": {
+    "sound": "wood"
+  },
+  "park:foam_cannon": {
+    "sound": "wood"
+  },
+  "park:bubble_machine": {
+    "sound": "wood"
+  },
+  "park:shiny_gold": {
+    "sound": "metal"
+  },
+  "park:hotel_bed_head_blue": {
+    "sound": "cloth"
+  },
+  "park:hotel_bed_foot_blue": {
+    "sound": "cloth"
+  },
+  "park:hotel_bed_head_blue_messy": {
+    "sound": "cloth"
+  },
+  "park:hotel_bed_foot_blue_messy": {
+    "sound": "cloth"
+  },
+  "park:hotel_bed_head_blue_full": {
+    "sound": "cloth"
+  },
+  "park:hotel_bed_foot_blue_full": {
+    "sound": "cloth"
+  },
+  "park:hotel_bed_head_pink": {
+    "sound": "cloth"
+  },
+  "park:hotel_bed_foot_pink": {
+    "sound": "cloth"
+  },
+  "park:hotel_bed_head_pink_messy": {
+    "sound": "cloth"
+  },
+  "park:hotel_bed_foot_pink_messy": {
+    "sound": "cloth"
+  },
+  "park:hotel_bed_head_pink_full": {
+    "sound": "cloth"
+  },
+  "park:hotel_bed_foot_pink_full": {
+    "sound": "cloth"
+  },
+  "park:hotel_desk": {
+    "sound": "wood"
+  },
+  "park:hotel_bell": {
+    "sound": "wood"
+  },
+  "park:hotel_keys": {
+    "sound": "wood"
+  },
+  "park:hotel_phone": {
+    "sound": "wood"
+  },
+  "park:hotel_lamp": {
+    "sound": "wood"
+  },
+  "park:hotel_pillows": {
+    "sound": "cloth"
+  },
+  "park:hotel_luggage": {
+    "sound": "wood"
+  },
+  "park:globe_base": {
+    "sound": "wood"
+  },
+  "park:globe_button": {
+    "sound": "wood"
+  },
+  "park:lodge_desk": {
+    "sound": "wood"
+  },
+  "park:snowball_pile": {
+    "sound": "wood"
+  },
+  "park:log_seat": {
+    "sound": "wood"
+  },
+  "park:cocoa_counter": {
+    "sound": "wood"
+  },
+  "park:snow_cone_counter": {
+    "sound": "wood"
+  },
+  "park:pancake_counter": {
+    "sound": "wood"
+  },
+  "park:snow_cannon": {
+    "sound": "metal"
+  },
+  "park:penguin_signpost": {
+    "sound": "wood"
+  },
+  "park:cocoa_mugs": {
+    "sound": "wood"
+  },
+  "park:pretend_fire": {
+    "sound": "wood"
+  }
+}

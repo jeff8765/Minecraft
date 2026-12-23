@@ -1,0 +1,28 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "park:splash_bucket",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/park/entity/splash_bucket"
+      },
+      "geometry": {
+        "default": "geometry.park.splash_bucket"
+      },
+      "render_controllers": [
+        "controller.render.park.big_plain"
+      ],
+      "animations": {
+        "tip": "animation.park.splash_bucket.tip"
+      },
+      "scripts": {
+        "animate": [
+          "tip"
+        ]
+      }
+    }
+  }
+}

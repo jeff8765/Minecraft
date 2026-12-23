@@ -1,0 +1,229 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.ocean.tank.sea_queens_pearl",
+        "texture_width": 64,
+        "texture_height": 128,
+        "visible_bounds_width": 12,
+        "visible_bounds_height": 5,
+        "visible_bounds_offset": [
+          0,
+          1.5,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "tk_root",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "tk_move",
+          "parent": "tk_root",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "tk_size",
+          "parent": "tk_move",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "tk_turn",
+          "parent": "tk_size",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "tk_mid",
+          "parent": "tk_turn",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "body",
+          "pivot": [
+            0.0,
+            4.32,
+            0.0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -6.48,
+                0.0,
+                -5.4
+              ],
+              "size": [
+                12.96,
+                2.16,
+                9.72
+              ],
+              "uv": [
+                0,
+                84
+              ]
+            },
+            {
+              "origin": [
+                -9.72,
+                2.16,
+                -5.616
+              ],
+              "size": [
+                19.44,
+                3.24,
+                11.232
+              ],
+              "uv": [
+                0,
+                38
+              ]
+            },
+            {
+              "origin": [
+                -7.344,
+                2.376,
+                -7.776
+              ],
+              "size": [
+                14.688,
+                2.808,
+                15.552
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -3.456,
+                5.4,
+                -4.104
+              ],
+              "size": [
+                6.912,
+                6.912,
+                6.912
+              ],
+              "uv": [
+                0,
+                70
+              ]
+            }
+          ],
+          "parent": "tk_mid"
+        },
+        {
+          "name": "lid",
+          "pivot": [
+            0.0,
+            5.4,
+            7.56
+          ],
+          "parent": "body",
+          "cubes": [
+            {
+              "origin": [
+                -9.72,
+                5.4,
+                -5.616
+              ],
+              "size": [
+                19.44,
+                3.24,
+                11.232
+              ],
+              "uv": [
+                0,
+                54
+              ],
+              "rotation": [
+                -58.0,
+                0.0,
+                0.0
+              ],
+              "pivot": [
+                0.0,
+                5.4,
+                7.56
+              ]
+            },
+            {
+              "origin": [
+                -7.344,
+                5.616,
+                -7.776
+              ],
+              "size": [
+                14.688,
+                2.808,
+                15.552
+              ],
+              "uv": [
+                0,
+                19
+              ],
+              "rotation": [
+                -58.0,
+                0.0,
+                0.0
+              ],
+              "pivot": [
+                0.0,
+                5.4,
+                7.56
+              ]
+            },
+            {
+              "origin": [
+                -6.48,
+                8.64,
+                -5.4
+              ],
+              "size": [
+                12.96,
+                2.16,
+                9.72
+              ],
+              "uv": [
+                0,
+                97
+              ],
+              "rotation": [
+                -58.0,
+                0.0,
+                0.0
+              ],
+              "pivot": [
+                0.0,
+                5.4,
+                7.56
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

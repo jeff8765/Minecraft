@@ -1139,14 +1139,31 @@ function findSpot(player, cfg) {
   return { why: `§7The water here is too deep for ${cfg.name} (${shallowest} deep). Use the ${cfg.call.name} ${cfg.where}.` };
 }
 
+// places no boss may be called (other scripts add theirs: the Water Park): (location, cfg) => what to say, or nothing
+const callBans = [];
+export const addCallBan = (fn) => callBans.push(fn);
+const banned = (location, cfg) => {
+  for (const fn of callBans) {
+    try {
+      const why = fn(location, cfg);
+      if (why) return why;
+    } catch {}
+  }
+  return null;
+};
+
 /** Call a boss in front of a player. Returns null (it is coming) or what to say. */
 export function callBoss(player, key) {
   const cfg = BOSSES[key];
   if (!cfg) return "No such boss.";
   if (fight) return `§7${fight.cfg.name} is already out there - one boss at a time!`;
   if (player.dimension.id !== "minecraft:overworld") return `§7${cfg.name} lives in the sea.`;
+  const ban = banned(player.location, cfg);
+  if (ban) return ban;
   const s = findSpot(player, cfg);
   if (s.why) return s.why;
+  const ban2 = banned({ x: s.x, y: player.location.y, z: s.z }, cfg);
+  if (ban2) return ban2;
   const y = BRAIN[key].riseAt ? BRAIN[key].riseAt(cfg, s.col) : key === "crab" ? s.col.floor : key === "shark" ? Math.max(s.col.floor + 1, s.col.sea - 4.5) : s.col.sea - cfg.under;
   const at = { x: s.x, y, z: s.z };
   let f;

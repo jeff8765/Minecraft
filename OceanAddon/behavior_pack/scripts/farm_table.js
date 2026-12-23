@@ -8,7 +8,6 @@ export const CROPS = [
   "cuttingName": "Seaweed Cutting",
   "block": "ocean:crop_seaweed",
   "where": [],
-  "likes": null,
   "grow": 5,
   "crop": [
    2,
@@ -26,7 +25,6 @@ export const CROPS = [
   "cuttingName": "Sea Lettuce Cutting",
   "block": "ocean:crop_sea_lettuce",
   "where": [],
-  "likes": null,
   "grow": 6,
   "crop": [
    2,
@@ -44,8 +42,7 @@ export const CROPS = [
   "cuttingName": "Sea Grapes Cutting",
   "block": "ocean:crop_sea_grapes",
   "where": [],
-  "likes": "warm",
-  "grow": 8,
+  "grow": 6,
   "crop": [
    2,
    3
@@ -62,8 +59,7 @@ export const CROPS = [
   "cuttingName": "Nori Cutting",
   "block": "ocean:crop_nori",
   "where": [],
-  "likes": "cold",
-  "grow": 8,
+  "grow": 6,
   "crop": [
    1,
    3
@@ -82,8 +78,7 @@ export const CROPS = [
   "where": [
    "tall"
   ],
-  "likes": "cold",
-  "grow": 12,
+  "grow": 8,
   "crop": [
    3,
    5
@@ -99,10 +94,7 @@ export const CROPS = [
   "cutting": "ocean:wakame_cutting",
   "cuttingName": "Wakame Cutting",
   "block": "ocean:crop_wakame",
-  "where": [
-   "cold"
-  ],
-  "likes": null,
+  "where": [],
   "grow": 10,
   "crop": [
    2,
@@ -122,7 +114,6 @@ export const CROPS = [
   "where": [
    "deep"
   ],
-  "likes": null,
   "grow": 10,
   "crop": [
    2,
@@ -139,10 +130,7 @@ export const CROPS = [
   "cutting": "ocean:mermaids_wineglass_cutting",
   "cuttingName": "Mermaid's Wineglass Cutting",
   "block": "ocean:crop_mermaids_wineglass",
-  "where": [
-   "warm"
-  ],
-  "likes": null,
+  "where": [],
   "grow": 12,
   "crop": [
    1,
@@ -162,7 +150,6 @@ export const CROPS = [
   "where": [
    "shore"
   ],
-  "likes": null,
   "grow": 9,
   "crop": [
    2,
@@ -175,8 +162,8 @@ export const CROPS = [
 ];
 export const KELP = {"key": "kelp", "name": "Kelp", "item": "minecraft:kelp", "price": 1, "per": 4, "fact": "Sea otters wrap themselves in kelp when they sleep, so they don't drift away!", "where": ["wild"], "vanilla": true};
 export const GARDEN = [{"plants": 0, "speed": 1.0}, {"plants": 8, "speed": 1.0}, {"plants": 16, "speed": 1.0}, {"plants": 24, "speed": 1.25}];
-export const FARM = {"cuttings": 4, "deep": 6, "tall": 4, "likes": 1.5, "new_bonus": 5, "check": [40, 60]};
-export const WILD = {"chance": 0.04, "depth": [4, 22], "bumpy": 2, "shack": 40, "ripe": 0.7, "regrow": [4, 6], "remember": 100, "seas": {"warm": ["mermaids_wineglass", "sea_grapes", "sea_lettuce"], "cold": ["wakame", "nori", "giant_kelp"], "any": ["seaweed", "sea_lettuce", "sea_grapes", "nori", "giant_kelp", "dulse"]}};
+export const FARM = {"cuttings": 4, "deep": 6, "tall": 4, "new_bonus": 5, "check": [40, 60]};
+export const WILD = {"chance": 0.04, "depth": [4, 22], "bumpy": 2, "shack": 40, "ripe": 0.7, "regrow": [4, 6], "remember": 100, "kinds": ["seaweed", "sea_lettuce", "sea_grapes", "nori", "giant_kelp", "wakame", "dulse", "mermaids_wineglass"]};
 export const STAGES = [0.0, 0.25, 0.6, 1.0];
 export const STAGE_NAMES = ["a new cutting", "young", "growing", "ripe"];
 export const STALK = "ocean:giant_kelp_stalk";

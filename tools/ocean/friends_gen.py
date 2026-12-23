@@ -26,22 +26,25 @@ SEAGRASS = ["minecraft:seagrass", "minecraft:kelp", "minecraft:dried_kelp"]
 
 # kind: "beach" swims and also hauls out onto beaches and rocks; "water" stays in the water; "bird" flies
 # box: (width, height) in blocks; speed: on land (bird: flying), swim: in the water
-# lives: where it spawns by itself (see spawn_rule); weight / group / most: as in dive_gen.SWIMMERS
+# lives: where it spawns by itself (see spawn_rule): "shore" beaches, rocks and the sea; "shallow" shallow sea
+#   water; "coast" the same places as "shore", from the air. EVERY kind of sea, warm to frozen (2026-12-17: before
+#   that seals kept to cool seas, sea lions to ordinary ones and dugongs to warm ones).
+# weight / group / most: as in dive_gen.SWIMMERS
 # call: its sound, (sound, pitch), now and then near a player; favourite: extra-happy foods
 FRIENDS = {
     "seal": dict(
-        name="Seal", kind="beach", box=(0.9, 0.6), speed=0.1, swim=0.16, lives="cool", weight=6, group=(1, 3), most=3,
+        name="Seal", kind="beach", box=(0.9, 0.6), speed=0.1, swim=0.16, lives="shore", weight=6, group=(1, 3), most=3,
         food="fish", favourite=["minecraft:cod", "ocean:mackerel", "ocean:arctic_char"], call=("mob.wolf.whine", 0.6),
         colours=dict(body="8d9096", belly="cfcbc2", spots="5c6067", dark="2b2b30"),
         fact="Seals wiggle along on their tummies on land, but in the water they are fast swimmers - and some can hold "
              "their breath for over an hour!"),
     "sea_lion": dict(
-        name="Sea Lion", kind="beach", box=(0.9, 0.8), speed=0.12, swim=0.18, lives="mild", weight=5, group=(2, 3), most=3,
+        name="Sea Lion", kind="beach", box=(0.9, 0.8), speed=0.12, swim=0.18, lives="shore", weight=5, group=(2, 3), most=3,
         food="fish", favourite=["ocean:sardine", "ocean:anchovy", "ocean:squid"], call=("mob.wolf.bark", 0.55),
         colours=dict(body="7a5434", belly="9c7450", dark="2a1d12"),
         fact="Sea lions can walk on land by turning their back flippers forward - and they bark like dogs!"),
     "dugong": dict(
-        name="Dugong", kind="water", box=(1.1, 0.7), speed=0.05, swim=0.05, lives="warm_shallow", weight=4, group=(1, 2), most=2,
+        name="Dugong", kind="water", box=(1.1, 0.7), speed=0.05, swim=0.05, lives="shallow", weight=4, group=(1, 2), most=2,
         food="seagrass", favourite=["minecraft:seagrass"], call=("mob.turtle.ambient", 0.6),
         colours=dict(body="9d958c", belly="c4bcb2", dark="4a4440"),
         fact="The dugong is a gentle sea cow that grazes on seagrass all day. Its closest cousin on land is the elephant!"),
@@ -64,14 +67,10 @@ SHACK_GULLS = {"most": 2, "range": 32, "every": 30}   # gulls kept flying round 
 # ================================================================ spawning by themselves
 def biome_filter(lives):
     tag = lambda v, op="==": {"test": "has_biome_tag", "operator": op, "value": v}
-    not_warm = [tag("warm", "!="), tag("lukewarm", "!=")]
-    if lives == "cool":                 # seals: cold, frozen and normal seas and their beaches
-        return {"all_of": [{"any_of": [tag("beach"), tag("ocean"), tag("stone_beach")]}, *not_warm]}
-    if lives == "mild":                 # sea lions: normal seas and their beaches (not frozen, not warm)
-        return {"all_of": [{"any_of": [tag("beach"), tag("ocean"), tag("stone_beach")]}, *not_warm, tag("frozen", "!=")]}
-    if lives == "warm_shallow":         # dugongs: warm, shallow sea
-        return {"all_of": [tag("ocean"), {"any_of": [tag("warm"), tag("lukewarm")]}]}
-    return {"any_of": [tag("beach"), tag("ocean"), tag("stone_beach")]}   # seagulls: every coast
+    assert lives in ("shore", "shallow", "coast"), lives
+    if lives == "shallow":              # dugongs: the sea itself, any kind (spawn_rule keeps them to shallow water)
+        return tag("ocean")
+    return {"any_of": [tag("beach"), tag("ocean"), tag("stone_beach")]}   # seals, sea lions, seagulls: every coast
 
 
 def spawn_rule(key, f):

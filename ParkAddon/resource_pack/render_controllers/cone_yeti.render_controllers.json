@@ -1,0 +1,61 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.park.cone_yeti": {
+      "arrays": {
+        "textures": {
+          "Array.skins": [
+            "Texture.look0"
+          ]
+        }
+      },
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.skins[0]"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "mound": false
+        },
+        {
+          "peek_nose": false
+        },
+        {
+          "peek_mitten": false
+        },
+        {
+          "cap": false
+        },
+        {
+          "tuft_a": false
+        },
+        {
+          "tuft_b": false
+        },
+        {
+          "tuft_c": false
+        },
+        {
+          "eye_r": "!(math.mod(q.life_time, 4.7) > 4.5)"
+        },
+        {
+          "eye_l": "!(math.mod(q.life_time, 4.7) > 4.5)"
+        },
+        {
+          "shut_r": "math.mod(q.life_time, 4.7) > 4.5"
+        },
+        {
+          "shut_l": "math.mod(q.life_time, 4.7) > 4.5"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ocean:immortal_jellyfish",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/ocean/entity/immortal_jellyfish"
+      },
+      "geometry": {
+        "default": "geometry.ocean.immortal_jellyfish"
+      },
+      "render_controllers": [
+        "controller.render.ocean.swimmer"
+      ],
+      "animations": {
+        "drift": "animation.ocean.immortal_jellyfish.drift"
+      },
+      "scripts": {
+        "animate": [
+          "drift"
+        ]
+      },
+      "spawn_egg": {
+        "base_color": "#e8f0f8",
+        "overlay_color": "#b8c8dc"
+      }
+    }
+  }
+}

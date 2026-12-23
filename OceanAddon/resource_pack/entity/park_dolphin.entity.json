@@ -1,0 +1,37 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ocean:park_dolphin",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "k0": "textures/ocean/entity/park_dolphin_0",
+        "k1": "textures/ocean/entity/park_dolphin_1",
+        "k2": "textures/ocean/entity/park_dolphin_2"
+      },
+      "geometry": {
+        "default": "geometry.ocean.park_dolphin"
+      },
+      "render_controllers": [
+        "controller.render.ocean.park_dolphin"
+      ],
+      "animations": {
+        "grow": "animation.ocean.park_dolphin.grow",
+        "pitch": "animation.ocean.park_dolphin.pitch",
+        "swim": "animation.ocean.park_dolphin.swim"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.size = q.property('ocean:kind') == 2 ? 0.62 : 1.0;"
+        ],
+        "animate": [
+          "grow",
+          "pitch",
+          "swim"
+        ]
+      }
+    }
+  }
+}

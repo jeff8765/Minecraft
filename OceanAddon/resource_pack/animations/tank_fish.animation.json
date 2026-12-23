@@ -1169,6 +1169,426 @@
           ]
         }
       }
+    },
+    "animation.ocean.tank_fish.fit85": {
+      "loop": true,
+      "bones": {
+        "tk_mid": {
+          "position": [
+            -0.0,
+            0.135,
+            -0.75
+          ]
+        }
+      }
+    },
+    "animation.ocean.tank_fish.fit86": {
+      "loop": true,
+      "bones": {
+        "tk_mid": {
+          "position": [
+            -0.0,
+            -0.0,
+            -0.0
+          ]
+        }
+      }
+    },
+    "animation.ocean.tank_fish.fit87": {
+      "loop": true,
+      "bones": {
+        "tk_mid": {
+          "position": [
+            -0.0,
+            -0.0,
+            1.148
+          ]
+        }
+      }
+    },
+    "animation.ocean.tank_fish.fit88": {
+      "loop": true,
+      "bones": {
+        "tk_mid": {
+          "position": [
+            -0.0,
+            0.174,
+            -1.9
+          ]
+        }
+      }
+    },
+    "animation.ocean.tank_fish.fit89": {
+      "loop": true,
+      "bones": {
+        "tk_mid": {
+          "position": [
+            -0.0,
+            -0.0,
+            -0.6
+          ]
+        }
+      }
+    },
+    "animation.ocean.tank_fish.fit90": {
+      "loop": true,
+      "bones": {
+        "tk_mid": {
+          "position": [
+            -0.0,
+            -0.0,
+            -1.25
+          ]
+        }
+      }
+    },
+    "animation.ocean.tank_fish.fit91": {
+      "loop": true,
+      "bones": {
+        "tk_mid": {
+          "position": [
+            -0.0,
+            0.101,
+            -1.0
+          ]
+        }
+      }
+    },
+    "animation.ocean.tank_fish.fit92": {
+      "loop": true,
+      "bones": {
+        "tk_mid": {
+          "position": [
+            -0.0,
+            -0.0,
+            -1.8
+          ]
+        }
+      }
+    },
+    "animation.ocean.tank_fish.fit93": {
+      "loop": true,
+      "bones": {
+        "tk_mid": {
+          "position": [
+            -0.0,
+            -0.0,
+            -6.15
+          ]
+        }
+      }
+    },
+    "animation.ocean.tank_fish.fit94": {
+      "loop": true,
+      "bones": {
+        "tk_mid": {
+          "position": [
+            0.0,
+            -0.0,
+            2.296
+          ]
+        }
+      }
+    },
+    "animation.ocean.tank_fish.fit95": {
+      "loop": true,
+      "bones": {
+        "tk_mid": {
+          "position": [
+            -0.0,
+            2.5,
+            -0.5
+          ]
+        }
+      }
+    },
+    "animation.ocean.tank_fish.fit96": {
+      "loop": true,
+      "bones": {
+        "tk_mid": {
+          "position": [
+            -0.0,
+            -0.68,
+            2.125
+          ]
+        }
+      }
+    },
+    "animation.ocean.tank_fish.fit97": {
+      "loop": true,
+      "bones": {
+        "tk_mid": {
+          "position": [
+            -0.0,
+            -0.0,
+            1.8
+          ]
+        }
+      }
+    },
+    "animation.ocean.tank_fish.fit98": {
+      "loop": true,
+      "bones": {
+        "tk_mid": {
+          "position": [
+            -0.0,
+            1.5,
+            6.0
+          ]
+        }
+      }
+    },
+    "animation.ocean.tank_fish.fit99": {
+      "loop": true,
+      "bones": {
+        "tk_mid": {
+          "position": [
+            -0.0,
+            -0.0,
+            -0.55
+          ]
+        }
+      }
+    },
+    "animation.ocean.tank_fish.fit100": {
+      "loop": true,
+      "bones": {
+        "tk_mid": {
+          "position": [
+            -0.0,
+            -0.0,
+            -1.3
+          ]
+        }
+      }
+    },
+    "animation.ocean.tank_fish.fit101": {
+      "loop": true,
+      "bones": {
+        "tk_mid": {
+          "position": [
+            -0.0,
+            -0.0,
+            -0.825
+          ]
+        }
+      }
+    },
+    "animation.ocean.tank_fish.fit102": {
+      "loop": true,
+      "bones": {
+        "tk_mid": {
+          "position": [
+            -0.0,
+            -0.0,
+            -2.6
+          ]
+        }
+      }
+    },
+    "animation.ocean.tank_fish.fit103": {
+      "loop": true,
+      "bones": {
+        "tk_mid": {
+          "position": [
+            -0.0,
+            -0.0,
+            2.0
+          ]
+        }
+      }
+    },
+    "animation.ocean.tank_fish.fit104": {
+      "loop": true,
+      "bones": {
+        "tk_mid": {
+          "position": [
+            -0.0,
+            0.11,
+            -0.0
+          ]
+        }
+      }
+    },
+    "animation.ocean.tank_fish.fit105": {
+      "loop": true,
+      "bones": {
+        "tk_mid": {
+          "position": [
+            -0.0,
+            -4.45,
+            0.13
+          ]
+        }
+      }
+    },
+    "animation.ocean.tank_fish.fit106": {
+      "loop": true,
+      "bones": {
+        "tk_mid": {
+          "position": [
+            -0.0,
+            -0.0,
+            -1.85
+          ]
+        }
+      }
+    },
+    "animation.ocean.tank_fish.fit107": {
+      "loop": true,
+      "bones": {
+        "tk_mid": {
+          "position": [
+            -0.0,
+            -0.0,
+            -2.25
+          ]
+        }
+      }
+    },
+    "animation.ocean.tank_fish.fit108": {
+      "loop": true,
+      "bones": {
+        "tk_mid": {
+          "position": [
+            0.0,
+            -0.0,
+            -1.05
+          ]
+        }
+      }
+    },
+    "animation.ocean.tank_fish.fit109": {
+      "loop": true,
+      "bones": {
+        "tk_mid": {
+          "position": [
+            -0.0,
+            -0.0,
+            -1.25
+          ]
+        }
+      }
+    },
+    "animation.ocean.tank_fish.fit110": {
+      "loop": true,
+      "bones": {
+        "tk_mid": {
+          "position": [
+            0.0,
+            -0.0,
+            -0.238
+          ]
+        }
+      }
+    },
+    "animation.ocean.tank_fish.fit111": {
+      "loop": true,
+      "bones": {
+        "tk_mid": {
+          "position": [
+            -0.0,
+            2.38,
+            -0.315
+          ]
+        }
+      }
+    },
+    "animation.ocean.tank_fish.fit112": {
+      "loop": true,
+      "bones": {
+        "tk_mid": {
+          "position": [
+            -0.0,
+            0.637,
+            3.432
+          ]
+        }
+      }
+    },
+    "animation.ocean.tank_fish.fit113": {
+      "loop": true,
+      "bones": {
+        "tk_mid": {
+          "position": [
+            -0.0,
+            1.5,
+            4.25
+          ]
+        }
+      }
+    },
+    "animation.ocean.tank_fish.fit114": {
+      "loop": true,
+      "bones": {
+        "tk_mid": {
+          "position": [
+            -0.0,
+            0.24,
+            -0.0
+          ]
+        }
+      }
+    },
+    "animation.ocean.tank_fish.fit115": {
+      "loop": true,
+      "bones": {
+        "tk_mid": {
+          "position": [
+            -0.0,
+            -0.0,
+            -1.5
+          ]
+        }
+      }
+    },
+    "animation.ocean.tank_fish.fit116": {
+      "loop": true,
+      "bones": {
+        "tk_mid": {
+          "position": [
+            -0.0,
+            -0.0,
+            -1.8
+          ]
+        }
+      }
+    },
+    "animation.ocean.tank_fish.fit117": {
+      "loop": true,
+      "bones": {
+        "tk_mid": {
+          "position": [
+            -0.0,
+            5.6,
+            0.0
+          ]
+        }
+      }
+    },
+    "animation.ocean.tank_fish.fit118": {
+      "loop": true,
+      "bones": {
+        "tk_mid": {
+          "position": [
+            -0.0,
+            -0.0,
+            -0.0
+          ]
+        }
+      }
+    },
+    "animation.ocean.tank_fish.fit119": {
+      "loop": true,
+      "bones": {
+        "tk_mid": {
+          "position": [
+            -0.0,
+            0.925,
+            4.25
+          ]
+        }
+      }
     }
   }
 }

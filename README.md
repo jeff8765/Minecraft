@@ -1,3 +1,13 @@
+# Our Minecraft Bedrock add-ons
+
+| Add-on | What it is |
+| --- | --- |
+| [End Adventures](EndAddon) | New places, mobs and gear in The End (this page, below) |
+| [Ant Colony](AntAddon/README.md) | Be an ant |
+| [Fishing Shack](OceanAddon/README.md) | Fishing, sea creatures, boss battles and an aquarium |
+| [Water Park](ParkAddon/README.md) | Build and run a water park, with a winter park too |
+| [Trampoline Park](BounceAddon/README.md) | Build and run a trampoline park, and bounce on everything |
+
 # End Adventures — a Minecraft Bedrock add-on
 
 ## How to try it

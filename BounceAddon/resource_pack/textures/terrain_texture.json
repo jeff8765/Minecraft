@@ -1,0 +1,200 @@
+{
+  "resource_pack_name": "trampoline_park",
+  "texture_name": "atlas.terrain",
+  "padding": 8,
+  "num_mip_levels": 4,
+  "texture_data": {
+    "bounce_checkin_desk": {
+      "textures": "textures/bounce/blocks/checkin_desk"
+    },
+    "bounce_ride_sign": {
+      "textures": "textures/bounce/blocks/ride_sign"
+    },
+    "bounce_sprinkler": {
+      "textures": "textures/bounce/blocks/sprinkler"
+    },
+    "bounce_pizza_counter": {
+      "textures": "textures/bounce/blocks/pizza_counter"
+    },
+    "bounce_burger_counter": {
+      "textures": "textures/bounce/blocks/burger_counter"
+    },
+    "bounce_sundae_counter": {
+      "textures": "textures/bounce/blocks/sundae_counter"
+    },
+    "bounce_fries_counter": {
+      "textures": "textures/bounce/blocks/fries_counter"
+    },
+    "bounce_soda_machine": {
+      "textures": "textures/bounce/blocks/soda_machine"
+    },
+    "bounce_snack_shack_counter": {
+      "textures": "textures/bounce/blocks/snack_shack_counter"
+    },
+    "bounce_cupcake_counter": {
+      "textures": "textures/bounce/blocks/cupcake_counter"
+    },
+    "bounce_chocolate_fountain": {
+      "textures": "textures/bounce/blocks/chocolate_fountain"
+    },
+    "bounce_cafe_table": {
+      "textures": "textures/bounce/blocks/cafe_table"
+    },
+    "bounce_dog_bowl": {
+      "textures": "textures/bounce/blocks/dog_bowl"
+    },
+    "bounce_xray_screen": {
+      "textures": "textures/bounce/blocks/xray_screen"
+    },
+    "bounce_xray_lamp": {
+      "textures": "textures/bounce/blocks/xray_lamp"
+    },
+    "bounce_searchlight": {
+      "textures": "textures/bounce/blocks/searchlight"
+    },
+    "bounce_mat_black": {
+      "textures": "textures/bounce/blocks/mat_black"
+    },
+    "bounce_low_mat_black": {
+      "textures": "textures/bounce/blocks/low_mat_black"
+    },
+    "bounce_mat_blue": {
+      "textures": "textures/bounce/blocks/mat_blue"
+    },
+    "bounce_low_mat_blue": {
+      "textures": "textures/bounce/blocks/low_mat_blue"
+    },
+    "bounce_mat_pink": {
+      "textures": "textures/bounce/blocks/mat_pink"
+    },
+    "bounce_low_mat_pink": {
+      "textures": "textures/bounce/blocks/low_mat_pink"
+    },
+    "bounce_mat_lime": {
+      "textures": "textures/bounce/blocks/mat_lime"
+    },
+    "bounce_low_mat_lime": {
+      "textures": "textures/bounce/blocks/low_mat_lime"
+    },
+    "bounce_mat_purple": {
+      "textures": "textures/bounce/blocks/mat_purple"
+    },
+    "bounce_low_mat_purple": {
+      "textures": "textures/bounce/blocks/low_mat_purple"
+    },
+    "bounce_mat_orange": {
+      "textures": "textures/bounce/blocks/mat_orange"
+    },
+    "bounce_low_mat_orange": {
+      "textures": "textures/bounce/blocks/low_mat_orange"
+    },
+    "bounce_mat_grey": {
+      "textures": "textures/bounce/blocks/mat_grey"
+    },
+    "bounce_low_mat_grey": {
+      "textures": "textures/bounce/blocks/low_mat_grey"
+    },
+    "bounce_puff_red": {
+      "textures": "textures/bounce/blocks/puff_red"
+    },
+    "bounce_low_puff_red": {
+      "textures": "textures/bounce/blocks/low_puff_red"
+    },
+    "bounce_puff_orange": {
+      "textures": "textures/bounce/blocks/puff_orange"
+    },
+    "bounce_low_puff_orange": {
+      "textures": "textures/bounce/blocks/low_puff_orange"
+    },
+    "bounce_puff_yellow": {
+      "textures": "textures/bounce/blocks/puff_yellow"
+    },
+    "bounce_low_puff_yellow": {
+      "textures": "textures/bounce/blocks/low_puff_yellow"
+    },
+    "bounce_puff_lime": {
+      "textures": "textures/bounce/blocks/puff_lime"
+    },
+    "bounce_low_puff_lime": {
+      "textures": "textures/bounce/blocks/low_puff_lime"
+    },
+    "bounce_puff_blue": {
+      "textures": "textures/bounce/blocks/puff_blue"
+    },
+    "bounce_low_puff_blue": {
+      "textures": "textures/bounce/blocks/low_puff_blue"
+    },
+    "bounce_puff_purple": {
+      "textures": "textures/bounce/blocks/puff_purple"
+    },
+    "bounce_low_puff_purple": {
+      "textures": "textures/bounce/blocks/low_puff_purple"
+    },
+    "bounce_puff_pink": {
+      "textures": "textures/bounce/blocks/puff_pink"
+    },
+    "bounce_low_puff_pink": {
+      "textures": "textures/bounce/blocks/low_puff_pink"
+    },
+    "bounce_puff_white": {
+      "textures": "textures/bounce/blocks/puff_white"
+    },
+    "bounce_low_puff_white": {
+      "textures": "textures/bounce/blocks/low_puff_white"
+    },
+    "bounce_puff_teal": {
+      "textures": "textures/bounce/blocks/puff_teal"
+    },
+    "bounce_low_puff_teal": {
+      "textures": "textures/bounce/blocks/low_puff_teal"
+    },
+    "bounce_puff_grey": {
+      "textures": "textures/bounce/blocks/puff_grey"
+    },
+    "bounce_low_puff_grey": {
+      "textures": "textures/bounce/blocks/low_puff_grey"
+    },
+    "bounce_glow_pink": {
+      "textures": "textures/bounce/blocks/glow_pink"
+    },
+    "bounce_glow_lime": {
+      "textures": "textures/bounce/blocks/glow_lime"
+    },
+    "bounce_glow_blue": {
+      "textures": "textures/bounce/blocks/glow_blue"
+    },
+    "bounce_glow_yellow": {
+      "textures": "textures/bounce/blocks/glow_yellow"
+    },
+    "bounce_foam_0": {
+      "textures": "textures/bounce/blocks/foam_0"
+    },
+    "bounce_foam_1": {
+      "textures": "textures/bounce/blocks/foam_1"
+    },
+    "bounce_foam_2": {
+      "textures": "textures/bounce/blocks/foam_2"
+    },
+    "bounce_foam_3": {
+      "textures": "textures/bounce/blocks/foam_3"
+    },
+    "bounce_cloud": {
+      "textures": "textures/bounce/blocks/cloud"
+    },
+    "bounce_fuzz": {
+      "textures": "textures/bounce/blocks/fuzz"
+    },
+    "bounce_hoop": {
+      "textures": "textures/bounce/blocks/hoop"
+    },
+    "bounce_big_bell": {
+      "textures": "textures/bounce/blocks/big_bell"
+    },
+    "bounce_ball_rack": {
+      "textures": "textures/bounce/blocks/ball_rack"
+    },
+    "bounce_sock_stand": {
+      "textures": "textures/bounce/blocks/sock_stand"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "bounce:guard_dog",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/bounce/entity/guard_dog"
+      },
+      "geometry": {
+        "default": "geometry.bounce.guard_dog"
+      },
+      "render_controllers": [
+        "controller.render.bounce.guard_dog"
+      ],
+      "animations": {
+        "sit": "animation.bounce.guard_dog.sit",
+        "run": "animation.bounce.guard_dog.run",
+        "bark": "animation.bounce.guard_dog.bark",
+        "moves": "controller.animation.bounce.guard_dog"
+      },
+      "scripts": {
+        "animate": [
+          "moves"
+        ]
+      }
+    }
+  }
+}

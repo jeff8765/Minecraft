@@ -1,0 +1,28 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "bounce:party_table",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/bounce/entity/party_table"
+      },
+      "geometry": {
+        "default": "geometry.bounce.party_table"
+      },
+      "render_controllers": [
+        "controller.render.bounce.party_table"
+      ],
+      "animations": {
+        "sway": "animation.bounce.party_table.sway"
+      },
+      "scripts": {
+        "animate": [
+          "sway"
+        ]
+      }
+    }
+  }
+}

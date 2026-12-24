@@ -1,0 +1,27 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "bounce:car",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "c0": "textures/bounce/entity/car_0",
+        "c1": "textures/bounce/entity/car_1",
+        "c2": "textures/bounce/entity/car_2",
+        "c3": "textures/bounce/entity/car_3",
+        "c4": "textures/bounce/entity/car_4",
+        "c5": "textures/bounce/entity/car_5",
+        "c6": "textures/bounce/entity/car_6",
+        "c7": "textures/bounce/entity/car_7"
+      },
+      "geometry": {
+        "default": "geometry.bounce.car"
+      },
+      "render_controllers": [
+        "controller.render.bounce.car"
+      ]
+    }
+  }
+}

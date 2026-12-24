@@ -1,0 +1,8 @@
+// MADE BY tools/make_bounce.py from tools/park/party.py - change it there, not here.
+export const PARTY = {"STARS": 1, "THINGS": 2, "FIRST": 120, "EVERY": [270, 420], "KIDS": [3, 5], "GROWN_UPS": [2, 3], "AGES": [4, 10], "RING": 1.75, "FROM": [5, 34], "WAIT": 50, "BEAT": 8, "EAT": 7, "STAY": 45, "GIFT": 75, "GIFT_STAR": 30, "MOOD": 95};
+export const NAMES = ["Mia", "Leo", "Zoe", "Max", "Ruby", "Sam", "Ella", "Finn", "Lily", "Noah", "Ivy", "Theo", "Rosie", "Kai", "Maya", "Oscar", "Luna", "Hugo", "Nora", "Jack", "Ada", "Felix", "Poppy", "Ravi", "Yuki", "Omar", "Sofia", "Tom", "Amara", "Diego"];
+export const SONG = [["Happy birthday to you!", [[0, 0.75], [0, 0.25], [2, 1], [0, 1], [5, 1], [4, 2]]], ["Happy birthday to you!", [[0, 0.75], [0, 0.25], [2, 1], [0, 1], [7, 1], [5, 2]]], ["Happy birthday, dear {name}!", [[0, 0.75], [0, 0.25], [12, 1], [9, 1], [5, 1], [4, 1], [2, 2]]], ["Happy birthday to you!", [[10, 0.75], [10, 0.25], [9, 1], [5, 1], [7, 1], [5, 2]]]];
+export const SONG_LOW = -4;
+export const PARTY_SAYS = {"come": ["Party time!", "I can't wait for the cake!", "Where's the cake?", "Yippee!", "A bouncy party!"], "me": ["It's my birthday!", "I'm {age} today!", "This is the best birthday ever!"], "blow": ["Make a wish!", "Blow out the candles!"], "cheer": ["Hooray!", "Hip hip hooray!", "Yay!", "Happy birthday!"], "cake": ["Yum, cake!", "Can I have the piece with the sprinkles?", "Mmm!", "More, please!", "Delicious!"], "go": ["Let's go on the rides!", "Who's coming bouncing?", "Last one up is a pancake!"]};
+export const PARTY_IDS = {"table": "bounce:party_table", "cake": "bounce:birthday_cake", "confetti": "bounce:confetti"};
+export const HATS = {"none": 0, "paper": 1, "crown": 2, "snow": 3, "shark": 4, "duck": 5};

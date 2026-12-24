@@ -1,0 +1,32 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "bounce:ball",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "c0": "textures/bounce/entity/ball_0",
+        "c1": "textures/bounce/entity/ball_1",
+        "c2": "textures/bounce/entity/ball_2",
+        "c3": "textures/bounce/entity/ball_3",
+        "c4": "textures/bounce/entity/ball_4"
+      },
+      "geometry": {
+        "default": "geometry.bounce.ball"
+      },
+      "render_controllers": [
+        "controller.render.bounce.bounce_ball"
+      ],
+      "animations": {
+        "roll": "animation.bounce.ball.roll"
+      },
+      "scripts": {
+        "animate": [
+          "roll"
+        ]
+      }
+    }
+  }
+}

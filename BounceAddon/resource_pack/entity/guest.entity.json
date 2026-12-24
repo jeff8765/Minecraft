@@ -1,0 +1,96 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "bounce:guest",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "look0": "textures/bounce/entity/guest_0",
+        "look1": "textures/bounce/entity/guest_1",
+        "look2": "textures/bounce/entity/guest_2",
+        "look3": "textures/bounce/entity/guest_3",
+        "look4": "textures/bounce/entity/guest_4",
+        "look5": "textures/bounce/entity/guest_5",
+        "look6": "textures/bounce/entity/guest_6",
+        "look7": "textures/bounce/entity/guest_7",
+        "look8": "textures/bounce/entity/guest_8",
+        "look9": "textures/bounce/entity/guest_9",
+        "look10": "textures/bounce/entity/guest_10",
+        "look11": "textures/bounce/entity/guest_11",
+        "look12": "textures/bounce/entity/guest_12",
+        "look13": "textures/bounce/entity/guest_13",
+        "look14": "textures/bounce/entity/guest_14",
+        "look15": "textures/bounce/entity/guest_15",
+        "look16": "textures/bounce/entity/guest_16",
+        "look17": "textures/bounce/entity/guest_17",
+        "look18": "textures/bounce/entity/guest_18",
+        "look19": "textures/bounce/entity/guest_19",
+        "look20": "textures/bounce/entity/guest_20",
+        "look21": "textures/bounce/entity/guest_21",
+        "look22": "textures/bounce/entity/guest_22",
+        "look23": "textures/bounce/entity/guest_23",
+        "look24": "textures/bounce/entity/guest_24",
+        "look25": "textures/bounce/entity/guest_25",
+        "look26": "textures/bounce/entity/guest_26",
+        "look27": "textures/bounce/entity/guest_27",
+        "look28": "textures/bounce/entity/guest_28",
+        "look29": "textures/bounce/entity/guest_29",
+        "look30": "textures/bounce/entity/guest_30",
+        "look31": "textures/bounce/entity/guest_31",
+        "look32": "textures/bounce/entity/guest_32",
+        "look33": "textures/bounce/entity/guest_33",
+        "look34": "textures/bounce/entity/guest_34",
+        "look35": "textures/bounce/entity/guest_35",
+        "look36": "textures/bounce/entity/guest_36",
+        "look37": "textures/bounce/entity/guest_37",
+        "look38": "textures/bounce/entity/guest_38"
+      },
+      "geometry": {
+        "default": "geometry.bounce.guest"
+      },
+      "render_controllers": [
+        "controller.render.bounce.guest"
+      ],
+      "animations": {
+        "grow": "animation.bounce.guest.grow",
+        "propeller": "animation.bounce.guest.propeller",
+        "stand": "animation.bounce.guest.stand",
+        "walk": "animation.bounce.guest.walk",
+        "happy": "animation.bounce.guest.happy",
+        "look": "animation.bounce.guest.look",
+        "point": "animation.bounce.guest.point",
+        "climb": "animation.bounce.guest.climb",
+        "slide": "animation.bounce.guest.slide",
+        "ride": "animation.bounce.guest.ride",
+        "seated": "animation.bounce.guest.seated",
+        "sad": "animation.bounce.guest.sad",
+        "sit_idle": "animation.bounce.guest.sit_idle",
+        "eat": "animation.bounce.guest.eat",
+        "munch": "animation.bounce.guest.munch",
+        "splash": "animation.bounce.guest.splash",
+        "sleep": "animation.bounce.guest.sleep",
+        "swim": "animation.bounce.guest.swim",
+        "jump": "animation.bounce.guest.jump",
+        "flip": "animation.bounce.guest.flip",
+        "backflip": "animation.bounce.guest.backflip",
+        "star": "animation.bounce.guest.star",
+        "seat": "animation.bounce.guest.seat",
+        "throw": "animation.bounce.guest.throw",
+        "moves": "controller.animation.bounce.guest"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.size = (q.property('bounce:look') == 1 || q.property('bounce:look') == 2 || q.property('bounce:look') == 3 || q.property('bounce:look') == 4 || q.property('bounce:look') == 5 || q.property('bounce:look') == 6 || q.property('bounce:look') == 7 || q.property('bounce:look') == 8 || q.property('bounce:look') == 29 || q.property('bounce:look') == 30 || q.property('bounce:look') == 31 || q.property('bounce:look') == 32) ? 0.72 : 1.0;",
+          "v.lift = 0.0;"
+        ],
+        "animate": [
+          "grow",
+          "propeller",
+          "moves"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Trampoline Park (Behavior)",
+    "description": "Build and run your own trampoline park! Buy rides with dollars; guests pay to bounce.",
+    "uuid": "6c0f2f0e-3c55-4a0c-9d0a-7a1b5b0e9c11",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      100
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "0d2b9f64-6f7e-4b7a-8a35-3c1f6de2a912",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "b7a4d1c8-91f3-4e0e-a6b2-58d0c7f3e413",
+      "version": [
+        1,
+        0,
+        0
+      ],
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "f1e83a57-2d46-4f9b-b0c4-9e6a2d7b5814",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.11.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.0.0"
+    }
+  ]
+}

@@ -1,0 +1,207 @@
+{
+  "resource_pack_name": "trampoline_park",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "bounce_kit_checkin1": {
+      "textures": "textures/bounce/items/kit_checkin1"
+    },
+    "bounce_kit_checkin2": {
+      "textures": "textures/bounce/items/kit_checkin2"
+    },
+    "bounce_kit_checkin3": {
+      "textures": "textures/bounce/items/kit_checkin3"
+    },
+    "bounce_kit_checkin4": {
+      "textures": "textures/bounce/items/kit_checkin4"
+    },
+    "bounce_kit_checkin5": {
+      "textures": "textures/bounce/items/kit_checkin5"
+    },
+    "bounce_kit_mini_tramp": {
+      "textures": "textures/bounce/items/kit_mini_tramp"
+    },
+    "bounce_kit_bouncy_dots": {
+      "textures": "textures/bounce/items/kit_bouncy_dots"
+    },
+    "bounce_kit_bouncy_castle": {
+      "textures": "textures/bounce/items/kit_bouncy_castle"
+    },
+    "bounce_kit_big_tramp": {
+      "textures": "textures/bounce/items/kit_big_tramp"
+    },
+    "bounce_kit_foam_pit": {
+      "textures": "textures/bounce/items/kit_foam_pit"
+    },
+    "bounce_kit_tramp_court": {
+      "textures": "textures/bounce/items/kit_tramp_court"
+    },
+    "bounce_kit_tumble_track": {
+      "textures": "textures/bounce/items/kit_tumble_track"
+    },
+    "bounce_kit_slam_dunk": {
+      "textures": "textures/bounce/items/kit_slam_dunk"
+    },
+    "bounce_kit_dodgeball": {
+      "textures": "textures/bounce/items/kit_dodgeball"
+    },
+    "bounce_kit_sticky_wall": {
+      "textures": "textures/bounce/items/kit_sticky_wall"
+    },
+    "bounce_kit_wall_run": {
+      "textures": "textures/bounce/items/kit_wall_run"
+    },
+    "bounce_kit_moon_bounce": {
+      "textures": "textures/bounce/items/kit_moon_bounce"
+    },
+    "bounce_kit_big_blob": {
+      "textures": "textures/bounce/items/kit_big_blob"
+    },
+    "bounce_kit_glow_bounce": {
+      "textures": "textures/bounce/items/kit_glow_bounce"
+    },
+    "bounce_kit_roo_ride": {
+      "textures": "textures/bounce/items/kit_roo_ride"
+    },
+    "bounce_kit_bounce_tower": {
+      "textures": "textures/bounce/items/kit_bounce_tower"
+    },
+    "bounce_kit_cloud_hop": {
+      "textures": "textures/bounce/items/kit_cloud_hop"
+    },
+    "bounce_kit_rocket_bounce": {
+      "textures": "textures/bounce/items/kit_rocket_bounce"
+    },
+    "bounce_kit_dragon_castle": {
+      "textures": "textures/bounce/items/kit_dragon_castle"
+    },
+    "bounce_kit_mega_arena": {
+      "textures": "textures/bounce/items/kit_mega_arena"
+    },
+    "bounce_kit_cafeteria1": {
+      "textures": "textures/bounce/items/kit_cafeteria1"
+    },
+    "bounce_kit_cafeteria2": {
+      "textures": "textures/bounce/items/kit_cafeteria2"
+    },
+    "bounce_kit_cafeteria3": {
+      "textures": "textures/bounce/items/kit_cafeteria3"
+    },
+    "bounce_kit_guard_dog": {
+      "textures": "textures/bounce/items/kit_guard_dog"
+    },
+    "bounce_kit_guard_post": {
+      "textures": "textures/bounce/items/kit_guard_post"
+    },
+    "bounce_kit_watch_tower": {
+      "textures": "textures/bounce/items/kit_watch_tower"
+    },
+    "bounce_kit_xray": {
+      "textures": "textures/bounce/items/kit_xray"
+    },
+    "bounce_kit_gate1": {
+      "textures": "textures/bounce/items/kit_gate1"
+    },
+    "bounce_kit_gate2": {
+      "textures": "textures/bounce/items/kit_gate2"
+    },
+    "bounce_kit_gate3": {
+      "textures": "textures/bounce/items/kit_gate3"
+    },
+    "bounce_kit_parking1": {
+      "textures": "textures/bounce/items/kit_parking1"
+    },
+    "bounce_kit_parking2": {
+      "textures": "textures/bounce/items/kit_parking2"
+    },
+    "bounce_kit_parking3": {
+      "textures": "textures/bounce/items/kit_parking3"
+    },
+    "bounce_kit_sock_shop": {
+      "textures": "textures/bounce/items/kit_sock_shop"
+    },
+    "bounce_kit_flowers": {
+      "textures": "textures/bounce/items/kit_flowers"
+    },
+    "bounce_kit_lamp": {
+      "textures": "textures/bounce/items/kit_lamp"
+    },
+    "bounce_kit_beanbags": {
+      "textures": "textures/bounce/items/kit_beanbags"
+    },
+    "bounce_kit_hedge": {
+      "textures": "textures/bounce/items/kit_hedge"
+    },
+    "bounce_kit_bench": {
+      "textures": "textures/bounce/items/kit_bench"
+    },
+    "bounce_kit_flags": {
+      "textures": "textures/bounce/items/kit_flags"
+    },
+    "bounce_kit_balloon_tree": {
+      "textures": "textures/bounce/items/kit_balloon_tree"
+    },
+    "bounce_kit_arch": {
+      "textures": "textures/bounce/items/kit_arch"
+    },
+    "bounce_kit_giant_sock": {
+      "textures": "textures/bounce/items/kit_giant_sock"
+    },
+    "bounce_kit_spring_statue": {
+      "textures": "textures/bounce/items/kit_spring_statue"
+    },
+    "bounce_kit_bounce_arch": {
+      "textures": "textures/bounce/items/kit_bounce_arch"
+    },
+    "bounce_kit_wobbly_clown": {
+      "textures": "textures/bounce/items/kit_wobbly_clown"
+    },
+    "bounce_kit_mirror_ball": {
+      "textures": "textures/bounce/items/kit_mirror_ball"
+    },
+    "bounce_kit_puff_rocket": {
+      "textures": "textures/bounce/items/kit_puff_rocket"
+    },
+    "bounce_kit_gold_cup": {
+      "textures": "textures/bounce/items/kit_gold_cup"
+    },
+    "bounce_guide": {
+      "textures": "textures/bounce/items/guide"
+    },
+    "bounce_taser": {
+      "textures": "textures/bounce/items/taser"
+    },
+    "bounce_birthday_cake": {
+      "textures": "textures/bounce/items/birthday_cake"
+    },
+    "bounce_fries": {
+      "textures": "textures/bounce/items/fries"
+    },
+    "bounce_soda": {
+      "textures": "textures/bounce/items/soda"
+    },
+    "bounce_chips": {
+      "textures": "textures/bounce/items/chips"
+    },
+    "bounce_cupcake": {
+      "textures": "textures/bounce/items/cupcake"
+    },
+    "bounce_choc_strawberry": {
+      "textures": "textures/bounce/items/choc_strawberry"
+    },
+    "bounce_pizza": {
+      "textures": "textures/bounce/items/pizza"
+    },
+    "bounce_burger": {
+      "textures": "textures/bounce/items/burger"
+    },
+    "bounce_sundae": {
+      "textures": "textures/bounce/items/sundae"
+    },
+    "bounce_dodgeball": {
+      "textures": "textures/bounce/items/dodgeball"
+    },
+    "bounce_bouncy_socks": {
+      "textures": "textures/bounce/items/bouncy_socks"
+    }
+  }
+}

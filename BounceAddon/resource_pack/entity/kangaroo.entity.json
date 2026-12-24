@@ -1,0 +1,32 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "bounce:kangaroo",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/bounce/entity/kangaroo"
+      },
+      "geometry": {
+        "default": "geometry.bounce.kangaroo"
+      },
+      "render_controllers": [
+        "controller.render.bounce.bounce_plain"
+      ],
+      "animations": {
+        "idle": "animation.bounce.kangaroo.idle",
+        "hop": "animation.bounce.kangaroo.hop"
+      },
+      "scripts": {
+        "animate": [
+          "idle",
+          {
+            "hop": "q.property('bounce:hop')"
+          }
+        ]
+      }
+    }
+  }
+}

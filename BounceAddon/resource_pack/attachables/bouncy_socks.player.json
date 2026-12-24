@@ -1,0 +1,34 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "bounce:bouncy_socks.player",
+      "materials": {
+        "default": "armor",
+        "enchanted": "armor_enchanted"
+      },
+      "textures": {
+        "default": "textures/bounce/models/bouncy_socks",
+        "enchanted": "textures/misc/enchanted_actor_glint"
+      },
+      "geometry": {
+        "default": "geometry.player.armor.boots"
+      },
+      "scripts": {
+        "parent_setup": "variable.boot_layer_visible = 0.0;",
+        "animate": [
+          "offset"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.armor"
+      ],
+      "item": {
+        "bounce:bouncy_socks": "query.owner_identifier == 'minecraft:player'"
+      },
+      "animations": {
+        "offset": "animation.armor.boots.offset"
+      }
+    }
+  }
+}

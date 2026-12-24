@@ -1,0 +1,52 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.bounce.guard_dog": {
+      "initial_state": "sit",
+      "states": {
+        "sit": {
+          "animations": [
+            "sit"
+          ],
+          "blend_transition": 0.15,
+          "transitions": [
+            {
+              "run": "q.property('bounce:pose') == 1"
+            },
+            {
+              "bark": "q.property('bounce:pose') == 2"
+            }
+          ]
+        },
+        "run": {
+          "animations": [
+            "run"
+          ],
+          "blend_transition": 0.15,
+          "transitions": [
+            {
+              "sit": "q.property('bounce:pose') == 0"
+            },
+            {
+              "bark": "q.property('bounce:pose') == 2"
+            }
+          ]
+        },
+        "bark": {
+          "animations": [
+            "bark"
+          ],
+          "blend_transition": 0.15,
+          "transitions": [
+            {
+              "sit": "q.property('bounce:pose') == 0"
+            },
+            {
+              "run": "q.property('bounce:pose') == 1"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:item": {
+    "description": {
+      "identifier": "bounce:kit_guard_post",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "bounce_kit_guard_post",
+      "minecraft:max_stack_size": 16,
+      "minecraft:glint": false,
+      "minecraft:hand_equipped": false
+    }
+  }
+}

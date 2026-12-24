@@ -1,0 +1,51 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:block": {
+    "description": {
+      "identifier": "bounce:xray_lamp",
+      "menu_category": {
+        "category": "none"
+      }
+    },
+    "components": {
+      "minecraft:geometry": "geometry.bounce.xray_lamp",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "bounce_xray_lamp",
+          "render_method": "alpha_test"
+        }
+      },
+      "minecraft:collision_box": {
+        "origin": [
+          -4,
+          0.0,
+          -4
+        ],
+        "size": [
+          8,
+          7.0,
+          8
+        ]
+      },
+      "minecraft:selection_box": {
+        "origin": [
+          -4,
+          0.0,
+          -4
+        ],
+        "size": [
+          8,
+          7.0,
+          8
+        ]
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 1.5
+      },
+      "minecraft:destructible_by_explosion": false,
+      "minecraft:loot": "loot_tables/bounce/empty.json",
+      "minecraft:light_emission": 3
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "bounce:bus",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/bounce/entity/bus"
+      },
+      "geometry": {
+        "default": "geometry.bounce.bus"
+      },
+      "render_controllers": [
+        "controller.render.bounce.bus"
+      ]
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:block": {
+    "description": {
+      "identifier": "bounce:big_bell",
+      "menu_category": {
+        "category": "none"
+      }
+    },
+    "components": {
+      "minecraft:geometry": "geometry.bounce.big_bell",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "bounce_big_bell",
+          "render_method": "alpha_test"
+        }
+      },
+      "minecraft:collision_box": false,
+      "minecraft:selection_box": {
+        "origin": [
+          -6,
+          0.0,
+          -6
+        ],
+        "size": [
+          12,
+          16.0,
+          12
+        ]
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 1.0
+      },
+      "minecraft:destructible_by_explosion": false,
+      "minecraft:loot": "loot_tables/bounce/empty.json",
+      "minecraft:light_emission": 5
+    }
+  }
+}

@@ -41,7 +41,8 @@
             "Texture.look33",
             "Texture.look34",
             "Texture.look35",
-            "Texture.look36"
+            "Texture.look36",
+            "Texture.look37"
           ]
         }
       },
@@ -52,7 +53,7 @@
         }
       ],
       "textures": [
-        "Array.skins[math.clamp(q.property('park:look'), 0, 36)]"
+        "Array.skins[math.clamp(q.property('park:look'), 0, 37)]"
       ],
       "part_visibility": [
         {
@@ -110,7 +111,7 @@
           "flower": "(q.property('park:look') == 8 || q.property('park:look') == 13 || q.property('park:look') == 18) && q.property('park:hat') == 0"
         },
         {
-          "visor": "(q.property('park:look') == 0 || q.property('park:look') == 25) && q.property('park:hat') == 0"
+          "visor": "(q.property('park:look') == 0 || q.property('park:look') == 25 || q.property('park:look') == 37) && q.property('park:hat') == 0"
         },
         {
           "skirt": "q.property('park:look') == 2 || q.property('park:look') == 11"
@@ -132,6 +133,24 @@
         },
         {
           "snow_heap": "q.property('park:hat') == 3"
+        },
+        {
+          "shark_hat": "q.property('park:hat') == 4"
+        },
+        {
+          "duck_hat": "q.property('park:hat') == 5"
+        },
+        {
+          "carry_bag": "q.property('park:toy') == 1"
+        },
+        {
+          "carry_balloon": "q.property('park:toy') == 2"
+        },
+        {
+          "carry_plush": "q.property('park:toy') == 3"
+        },
+        {
+          "carry_foam": "q.property('park:toy') == 4"
         },
         {
           "booster": false

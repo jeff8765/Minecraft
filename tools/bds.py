@@ -64,7 +64,7 @@ class Server:
                 self.log.append(line)
                 self.lines.put(line)
         threading.Thread(target=reader, daemon=True).start()
-        end = time.time() + 180
+        end = time.time() + 600                 # (a busy computer can take minutes)
         while time.time() < end:
             try:
                 if "Server started" in self.lines.get(timeout=1):

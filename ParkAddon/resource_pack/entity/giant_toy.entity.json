@@ -1,0 +1,61 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "park:giant_toy",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "dolphin": "textures/park/blocks/toy_dolphin",
+        "whale": "textures/park/blocks/toy_whale",
+        "crab": "textures/park/blocks/toy_crab",
+        "shark": "textures/park/blocks/toy_shark",
+        "parrot": "textures/park/blocks/toy_parrot",
+        "puffer": "textures/park/blocks/toy_puffer",
+        "penguin": "textures/park/blocks/toy_penguin",
+        "duck": "textures/park/blocks/toy_duck",
+        "dragon": "textures/park/blocks/toy_dragon",
+        "seahorse": "textures/park/blocks/toy_seahorse",
+        "octopus": "textures/park/blocks/toy_octopus",
+        "rocket": "textures/park/blocks/toy_rocket",
+        "angler": "textures/park/blocks/toy_angler",
+        "cloud": "textures/park/blocks/toy_cloud",
+        "yeti": "textures/park/blocks/toy_yeti",
+        "turtle": "textures/park/blocks/toy_turtle",
+        "star": "textures/park/blocks/toy_star"
+      },
+      "geometry": {
+        "dolphin": "geometry.park.giant_dolphin",
+        "whale": "geometry.park.giant_whale",
+        "crab": "geometry.park.giant_crab",
+        "shark": "geometry.park.giant_shark",
+        "parrot": "geometry.park.giant_parrot",
+        "puffer": "geometry.park.giant_puffer",
+        "penguin": "geometry.park.giant_penguin",
+        "duck": "geometry.park.giant_duck",
+        "dragon": "geometry.park.giant_dragon",
+        "seahorse": "geometry.park.giant_seahorse",
+        "octopus": "geometry.park.giant_octopus",
+        "rocket": "geometry.park.giant_rocket",
+        "angler": "geometry.park.giant_angler",
+        "cloud": "geometry.park.giant_cloud",
+        "yeti": "geometry.park.giant_yeti",
+        "turtle": "geometry.park.giant_turtle",
+        "star": "geometry.park.giant_star"
+      },
+      "render_controllers": [
+        "controller.render.park.giant_toy"
+      ],
+      "animations": {
+        "turn": "animation.park.giant_toy.turn"
+      },
+      "scripts": {
+        "animate": [
+          "turn"
+        ],
+        "scale": "3.0"
+      }
+    }
+  }
+}

@@ -91,6 +91,20 @@ Tip: Settings -> Creator -> turn on **Content Log GUI** so the game shows errors
 | Sky Coaster | $22000 | 18 | The tallest and longest coaster, high over the park. **Tap a boat at the station to ride** |
 | Rainbow Castle | $30000 | 20 | The grandest thing of all: a castle with a rainbow gate, fountains and a throne |
 
+**Tube slides** (closed pipes you slide *through*. **Climb the ladder and step into the pipe; sneak to get off**)
+
+| Thing | Price | Stars needed | What it is |
+| --- | --- | --- | --- |
+| Wiggle Worm Tube | $240 | | A hollow green caterpillar for little ones: in at the tail, out of its smile |
+| Twisty Tube Slide | $650 | 1 | A red tube once and a half round a tower, with windows |
+| Racing Tubes | $1900 | 2 | Three tubes side by side. The others race you. **Look DOWN to go faster** |
+| Giant Snake Slide | $2600 | 3 | Slide through a giant snake's tummy and out of its mouth |
+| Sewer Slide | $3800 | 4 | Down a manhole into a real, dark sewer: green slime, rats with pizza, and Chompy the alligator |
+| The Big Flush | $5200 | 6 | The world's biggest toilet: round and round the bowl, then FLUSH, down the drain |
+| Black Hole Slide | $7200 | 7 | A pitch-black tube full of stars winds round a purple planet, tighter and tighter |
+| Shark Tank Tube | $8200 | 8 | Through a glass tunnel in a tank full of water, with Sally the shark swimming round you |
+| Double Twister Tubes | $9500 | 9 | A pink and a green tube wound round each other. **Pick your colour** |
+
 **Food: the Cafeteria and its add-ons** (hungry guests queue, pay, sit down and eat; tap a counter to get a treat yourself)
 
 The **Cafeteria** ($300) sells pizza, fries and soda. It has better levels: the **Big Cafeteria** ($1200: burgers too, more
@@ -155,13 +169,18 @@ to the Check-In Station.
   up on the Check-In Desk. You get a warning, and the words above your hotbar show "! Robber !".
 - **Tap a robber to catch him** (you get $30). If he reaches the desk he takes **half your dollars** and runs.
   Catch him before he gets away and you get them all back.
-- There are four kinds of robber:
+- There are five kinds of robber:
   - the plain **Robber**;
   - **Fast Legs** (from 3 stars): runs much faster than the others, but you can still catch him if you sprint;
   - the **Sneaky Robber** (from 4 stars): **invisible for five seconds out of every seven**. Look for the little dust puffs
     he makes! Guards cannot see him either while he is invisible;
-  - the **Stealer** (from 5 stars): if he gets away he keeps **three quarters** of your dollars, not half.
-- From **six stars**, now and then the whole **Robber Gang** comes: eight robbers, two of each kind. However many come, one
+  - the **Stealer** (from 5 stars): if he gets away he keeps **three quarters** of your dollars, not half;
+  - **Thunder Legs** (only once your park has the **Taser**): **twice as fast as Fast Legs**. Nobody can outrun him, so zap him!
+    He pays twice the usual reward.
+- **The Taser** ($900, 3 stars; page *Gate, parking, safety* at the Check-In Desk): hold it, look at a robber up to 16 blocks
+  away and use it: BZZZT, caught! It works on sneaks too, if you look straight at them. You buy it once for the whole park;
+  anybody can fetch another one at the desk for free. The first Thunder Legs comes about 12 seconds after you buy it.
+- From **six stars**, now and then the whole **Robber Gang** comes: eight robbers, two of each kind (ten once you have the Taser). However many come, one
   raid never costs more than three quarters of your dollars.
 - A **Guard Dog**, a **Security Guard** or a **Watch Tower** catches robbers who come near it. Put them close to the
   Check-In Station: that is where every robber is going. While you hold the kit, the words above your hotbar say
@@ -184,6 +203,29 @@ come out a little shallower there. Everything still works.
   the duck brings room service.
 - Make a messy bed for a tip ($12), ring the bell, take a pillow from the pile for a **pillow fight**. Sneak in the lift to sink.
 
+## Gift shops
+- On the shop's page **Gift shops and supplies**: the **Souvenir Cart** ($280, one star) and the **Gift Shop** ($1500, three stars). Tap the
+  Gift Shop's sign to make it the **Gift Emporium** ($6500) with two tills. The winter park has a **Snowy Gift Shop** (W$350).
+- Guests go in, look at the shelves, queue at the till and buy something. They wear their shark hats and carry their balloons, bags and
+  soft toys round the park for the rest of the day.
+- **Exit through the gift shop!** Fifteen rides can have a shop built right onto their side: tap the ride's sign and pick **Exit through a gift
+  shop** (or use the button on the shop's page). Everybody who gets off walks out through it. It needs 7 x 9 free blocks beside the ride. The rides:
+  Dolphin Lagoon, Wave Pool, Loop Coaster, Tall Water Coaster, Pirate Ship, Drop Tower, Ice World, Giant Slide Tower, Volcano Slide,
+  Spiral Slide, Spinning Octopus, Lightspeed, Deep Sea Coaster, Sky Coaster, and the winter park's Avalanche Express.
+- Each of these shops sells a toy of its own, and a giant one turns on its roof. **You can take toys home for free**: tap a shelf, put the toy
+  anywhere, tap it and it squeaks. There are 17. Find them all for a big prize. Tap the hat stand for a silly hat, and hold a balloon to float down.
+- Pack a ride up and its shop goes too; you get the shop's price back.
+
+## The Supply Store: earn money by running
+You don't have to wait for dollars. Buy the **Supply Store** ($450, one star) and walk in.
+
+1. Tap crates to take them (up to six; sneak and tap to put one back).
+2. Run into the shop that needs them: **flour, cheese, potatoes, fruit** for the Cafeteria, **toys and hats** for the gift shops. They unpack themselves.
+3. Every crate pays at once, more with more stars. And guests pay **double** while the shop has fresh things.
+
+**Rush orders:** now and then a shop needs certain crates in a hurry. Bring them before the time runs out for a big bonus. The more you do in a
+row, the bigger it gets. A shop without deliveries still sells as it always did, so you never have to do this.
+
 ## The winter park: Shiverpop Valley
 With **four stars** you can build a second, separate park: a snowy valley with its own rides, its own guests and its own
 money. *A giant yeti called Mittens has slept there under the snow for a hundred years...*
@@ -199,15 +241,22 @@ money. *A giant yeti called Mittens has slept there under the snow for a hundred
 | Thing | Price | Snowflakes | A ticket |
 | --- | --- | --- | --- |
 | **Tumble Tube Hill**: Hop on a rubber tube and whoosh! Three snowy lanes: smooth, bumpy and spinny, and a big soft PLOP into a snow pile. Climb the steps and walk into a lane; look left or right to pick another one. | W$60 | - | W$2 |
+| **Penguin Fishing Holes**: Tap a hole, wait for the float to dip, and tap again to PULL! Boots, socks, a shark in a top hat... Find all ten catches for a golden fish! | W$40 | - | W$2 |
 | **Build-a-Snowman Yard**: Tap the snow heap three times and choose a silly hat, a banana nose, a scarf and tentacle arms. Then tap the heart... and he WAKES UP and dances! Six snowmen can live here. | W$120 | 1 | W$3 |
+| **Penguin Disco Rink**: Step on the ice and skate in a giant boot: you glide where you LOOK. When you see FOLLOW THE PENGUIN, join the line behind the king! | W$160 | 1 | W$3 |
 | **Human Curling**: Hop into a giant teapot and slide over the ice! Look left and right to aim, up for more push. Penguins sweep like mad. Can you stop on the golden middle? | W$250 | 1 | W$4 |
+| **Husky Sled Dash**: Fluffy huskies pull your sled three times round, through a snow tunnel. Look left and right to steer: grab the dog biscuits, miss the snow heaps, and beat Flops the penguin! | W$800 | 2 | W$6 |
 | **Shake-Me Snow Globe**: A snow globe so big that you can walk inside. Tap its foot to shake it: everybody floats up and turns among huge snowflakes! More taps, wilder snow. | W$500 | 2 | W$5 |
 | **Ski Lift & Slalom**: Stand on the red mat and a chair scoops you up to the top. Then ski down through ten gates: you go where you LOOK, and every gate plays a note. At the end you jump over the penguins. Duck, penguins! | W$1200 | 3 | W$7 |
+| **Snowflake Flyer**: Swing round and round under a giant snowflake, high up an icicle tower, through glitter snow. Look up or down to fly higher or lower. | W$1800 | 3 | W$8 |
 | **Yeti Toss**: Meet Socks, the friendliest yeti in the snow. He throws a basket of guests up, up, UP and always catches it. Look up for a higher throw! (Oops... did he miss? No! Behind his back!) | W$2500 | 4 | W$10 |
 | **Avalanche Express**: A train climbs the highest mountain and stops beside a snoring yeti. Shhh! ...Ah... AAH... ACHOO! Now an avalanche is rolling after you! Sit in the front and look left for the Ice Cave or right for the Big Jump. And then: POOF. | W$6000 | 5 | W$15 |
 | **Cocoa Cabin**: Hot cocoa out of a giant mug! Marshmallows, rainbow cream or a tiny snowman on top? | W$80 | - | W$2 |
 | **Snow Cone Yeti**: Scoops the little yeti digs cones out of his own snow pile. Blue ones make your breath sparkle! | W$350 | 2 | W$4 |
 | **Grandma Penguin's Pancakes**: Grandma flips them much too high. Look out below... flop, on her head again! | W$1000 | 3 | W$6 |
+| **Toasty's Marshmallow Fire**: Tap the fire to hold a marshmallow in it, and tap again when it is GOLDEN. Too long, and... crunch! | W$180 | 1 | W$3 |
+| **Gingerbread Bakery**: Ginger bakes little men, stars and hearts. Please do not nibble the house! | W$600 | 2 | W$5 |
+| **Dragon Noodle Igloo**: Puff the little dragon cooks with his own breath. After the DRAGON noodles you breathe (pretend) fire too! | W$1800 | 4 | W$8 |
 | **Singing Pine**: Tap the tree: it lights up and sings a jingle! | W$10 | - | - |
 | **Penguin Signpost**: It points three ways at once. Everybody gets lost and nobody minds. | W$20 | - | - |
 | **Pretend Campfire**: Orange glass and a lantern: it glows, but it is only pretend. Guests sit down for a rest. | W$40 | - | - |
@@ -236,7 +285,7 @@ money. *A giant yeti called Mittens has slept there under the snow for a hundred
 | `/scriptevent park:party` | A birthday party comes now |
 | `/scriptevent park:desk` | Opens the Check-In Desk's menu from anywhere |
 | `/scriptevent park:debug fast 6` | Guests come six times as often (for testing; `fast 1` is normal) |
-| `/scriptevent park:debug raid` | A robber comes now (`raid off`: none for a long time). `raid fast`, `raid sneaky`, `raid stealer`: that kind; `raid gang`: all eight |
+| `/scriptevent park:debug raid` | A robber comes now (`raid off`: none for a long time). `raid fast`, `raid sneaky`, `raid stealer`, `raid thunder`: that kind; `raid gang`: all of them |
 | `/scriptevent park:debug sneak axe` | The next guest is a sneak with an axe (or `sword`, `stink`) |
 
 ## Changing things
@@ -250,6 +299,6 @@ of rides, `tools/test_park_robbers.py` (robbers, sneaks, guards, the X-ray Machi
 `tools/test_park_lightspeed.py` (the Lightspeed Water Coaster; `--deep`: the Deep Sea Coaster),
 `tools/test_park_all.py` (every ride in one park, and how fast the dollars come in) and
 `tools/test_park_party.py` (birthday parties), `tools/test_park_parking.py a|b` (the parking lot), `tools/check_hidden_parts.py` (nobody carries things that should be hidden),
-`tools/test_park_hotel.py` (the hotel), `tools/test_park_winter.py` (the winter park's rules), `tools/test_park_winter_all.py` (all of it at once), `tools/test_park_both.py` (both parks full),
-`tools/test_park_winter_hills.py`, `_play.py`, `_town.py` (its things), `tools/test_park_update.py` (an older park goes on with the new version; run it before deploying),
+`tools/test_park_hotel.py` (the hotel), `tools/test_park_shops.py exits|exits2|shops|supply|winter` (gift shops and the Supply Store), `tools/test_park_winter.py` (the winter park's rules), `tools/test_park_tubes.py` (the tube slides), `tools/test_park_winter_all.py` (all of it at once), `tools/measure_park_winter.py` (how much work it is for the game, also on a busy computer), `tools/test_park_both.py` (both parks full),
+`tools/test_park_winter_hills.py`, `_play.py`, `_town.py`, `_ice.py`, `_sky.py`, `_food.py` (its things), `tools/test_park_update.py` (an older park goes on with the new version; run it before deploying),
 `tools/test_park_thin.py` (a flat world's thin ground) and `tools/test_park_land.py` (the big field in a new world). How hard the robbers are: `SAFE` in `tools/park/core_gen.py`.

@@ -674,7 +674,7 @@ def build_mobs(pack):
     ctrl = "controller.render.park.ski_set"
     controllers[ctrl] = {**base, "textures": ["Texture.default"], "part_visibility": [{"*": True}, {"seat": "q.property('park:sit')"}]}
     put("skis", (.6, .5), seats=[[0.0, .32, -.05]], persistent=False, controller=ctrl, props={"park:sit": {"type": "bool", "default": False, "client_sync": True}, "park:pitch": _float(-90, 90), "park:lean": _float(-45, 45)},
-        anim={"move": {"loop": True, "bones": {"tilt": {"rotation": ["-v.pt", 0, 0]}, "lean": {"rotation": [0, 0, "v.ln"]}, "skis": {"rotation": [0, "v.ln * 0.9", 0]}}}},
+        anim={"move": {"loop": True, "bones": {"tilt": {"rotation": ["-v.pt", 0, 0]}, "lean": {"rotation": [0, 0, "-v.ln"]}, "skis": {"rotation": [0, "v.ln * 0.9", 0]}}}},
         first=["v.pt = 0; v.ln = 0;"], pre=[_FOLLOW("v.pt", "park:pitch"), _FOLLOW("v.ln", "park:lean")])
     put("penguins", props={"park:duck": _float(0, 1)}, anim={"hop": W.penguin_row_anim()}, first=["v.d = 0;"], pre=[_FOLLOW("v.d", "park:duck")])
     acts = ["sleep", "tickle", "sneeze", "oops"]

@@ -10,11 +10,13 @@ Reuses an existing server folder (new copies of bedrock_server.exe make Windows 
 Before starting one, count running bedrock_server.exe processes: more than two at once slows the ticks.
 The flat world's top grass block is at y GROUND; you stand at FLOOR.
 """
+import ctypes
 import json
 import msvcrt
 import re
 import shutil
 import time
+from ctypes import wintypes as wt
 from pathlib import Path
 
 import bds
@@ -36,7 +38,50 @@ DEEP_FLAT = (b'{"biome_id":1,"block_layers":[{"block_name":"minecraft:bedrock","
 DEEP_GROUND = -53
 
 
+def sync(src, dest):
+    """Make dest the same as src, copying only the files that changed (a whole pack takes minutes on a busy disk)."""
+    here = {p.relative_to(src): p.stat() for p in src.rglob("*") if p.is_file()}
+    there = {p.relative_to(dest): p.stat() for p in dest.rglob("*") if p.is_file()} if dest.exists() else {}
+    for p in there.keys() - here.keys():
+        (dest / p).unlink()
+    for p, st in here.items():
+        old = there.get(p)
+        if old and old.st_size == st.st_size and old.st_mtime_ns == st.st_mtime_ns:
+            continue
+        (dest / p).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src / p, dest / p)
+
+
+K = ctypes.WinDLL("kernel32", use_last_error=True)
+K.OpenThread.restype = K.CreateToolhelp32Snapshot.restype = wt.HANDLE
+
+
+class Entry(ctypes.Structure):
+    _fields_ = [("size", wt.DWORD), ("usage", wt.DWORD), ("tid", wt.DWORD), ("pid", wt.DWORD), ("pri", wt.LONG), ("delta", wt.LONG), ("flags", wt.DWORD)]
+
+
+def threads(pid):
+    """{thread: seconds of processor time so far}"""
+    snap, e, out = wt.HANDLE(K.CreateToolhelp32Snapshot(4, 0)), Entry(), {}
+    e.size = ctypes.sizeof(e)
+    more = K.Thread32First(snap, ctypes.byref(e))
+    while more:
+        if e.pid == pid:
+            h = K.OpenThread(0x0800, False, e.tid)
+            if h:
+                t = [wt.FILETIME() for _ in range(4)]
+                if K.GetThreadTimes(wt.HANDLE(h), *map(ctypes.byref, t)):
+                    out[e.tid] = sum((x.dwHighDateTime << 32) + x.dwLowDateTime for x in t[2:]) / 1e7
+                K.CloseHandle(wt.HANDLE(h))
+        more = K.Thread32Next(snap, ctypes.byref(e))
+    K.CloseHandle(snap)
+    return out
+
+
 class ParkServer(bds.Server):
+    # (another add-on on the same engine says its own names here: tools/bounce_bds.py)
+    HOME, FOLDERS, DEBUG, WORD = ADDON, "WaterPark", "park:debug", "park"
+
     def __init__(self, server="server_water", world="ParkTest", port=19450, flat=True, seed="20261220", addon=None, deep=False,
                  robbers=False):
         """server: name of an existing server folder in the project (server_water, server_animals, ...).
@@ -44,21 +89,19 @@ class ParkServer(bds.Server):
         robbers: False = no robbers and no sneaks come by themselves (they would take half the dollars in the
         middle of a test of something else); the world remembers it over a restart."""
         super().__init__(SERVERS / server, world=world, port=port, seed=seed)
-        self.addon = Path(addon).resolve() if addon else ADDON
+        self.addon = Path(addon).resolve() if addon else self.HOME
         self.flat = flat
         self.deep = deep
         self.robbers = robbers
         self.level_dat = None
 
     def setup(self):
-        packs = [("behavior_pack", "behavior_packs", "WaterPark_BP"), ("resource_pack", "resource_packs", "WaterPark_RP")]
+        packs = [("behavior_pack", "behavior_packs", f"{self.FOLDERS}_BP"), ("resource_pack", "resource_packs", f"{self.FOLDERS}_RP")]
         for pack, kind, name in packs:
             dest = self.dir / kind / name
-            shutil.rmtree(dest, ignore_errors=True)
-            shutil.copytree(self.addon / pack, dest)
+            sync(self.addon / pack, dest)
         test_dest = self.dir / "behavior_packs" / "WaterPark_TEST"
-        shutil.rmtree(test_dest, ignore_errors=True)
-        shutil.copytree(TEST_PACK, test_dest)
+        sync(TEST_PACK, test_dest)
         world = self.dir / "worlds" / self.world
         shutil.rmtree(world, ignore_errors=True)
         world.mkdir(parents=True)
@@ -121,7 +164,7 @@ class ParkServer(bds.Server):
         self.cmd("time set 6000")
         self.cmd("gamerule dodaylightcycle false")
         if not self.robbers:
-            for _ in range(10):
+            for _ in range(90):                               # (a busy computer can take many minutes to start the scripts)
                 if self.dbg("raid off", player="", timeout=6) == "off":
                     break
                 time.sleep(1)
@@ -141,7 +184,7 @@ class ParkServer(bds.Server):
         finally:
             self.setup = keep
 
-    def js(self, code, timeout=30):
+    def js(self, code, timeout=120):                    # (a busy computer can stand still for half a minute)
         """Run a script snippet in the test pack; returns its value (parsed JSON) or raises.
         Keep snippets short (about 300 characters at most: longer console lines are dropped)."""
         code = "(" + " ".join(line.strip() for line in code.strip().splitlines()) + ")"
@@ -154,12 +197,45 @@ class ParkServer(bds.Server):
         tail = "\n    ".join(self.log[-12:])
         raise RuntimeError(f"no answer to: {code[:300]} (got {lines})\n  last server lines:\n    {tail}")
 
-    def wait(self, seconds):
-        time.sleep(seconds)
+    def worked(self):
+        """The processor time of the server's threads so far (for work())."""
+        return threads(self.proc.pid)
 
-    def dbg(self, words, player="Tester", timeout=20):
+    @staticmethod
+    def work(a, b, ticks):
+        """ms of processor time the busiest thread (the game's main thread) needed for a tick, between two worked(). A tick may take 50 ms.
+        Ticks a second also fall when OTHER programs fill the computer; this hardly does."""
+        return max(b[k] - a.get(k, 0) for k in b) * 1000 / max(1, ticks)
+
+    def tick_now(self):
+        """The game's tick number, or None if the game cannot say (not ready yet)."""
+        try:
+            return self.js("mc.system.currentTick", timeout=60)
+        except Exception:
+            return None
+
+    def wait(self, seconds):
+        """Wait so many seconds of GAME time: when other programs fill the computer the game stands still now and then, and what a test
+        waits for has not happened yet. (at most four times as long, or 60 s more)"""
+        t0 = self.tick_now() if seconds >= .5 else None
+        time.sleep(seconds)
+        self._game_time(t0, seconds, .1)
+
+    def _game_time(self, t0, seconds, every, test=None):
+        end, got = time.time() + max(3 * seconds, 60), None
+        while t0 is not None and time.time() < end:
+            t = self.tick_now()
+            if t is None or t - t0 >= seconds * 19:
+                break
+            time.sleep(every)
+            got = test and test()
+            if got:
+                break
+        return got
+
+    def dbg(self, words, player="Tester", timeout=120):
         """/scriptevent park:debug <words> <player> -> the add-on's answer (parsed JSON), or None if it gave none."""
-        for line in self.script("park:debug", f"{words} {player}".strip(), timeout=timeout):
+        for line in self.script(self.DEBUG, f"{words} {player}".strip(), timeout=timeout):
             if line.startswith("= "):
                 return json.loads(line[2:])
         return None
@@ -180,6 +256,7 @@ class ParkServer(bds.Server):
 
     def until(self, test, seconds, every=1.0):
         """Wait until test() is truthy (-> its value) or the time is up (-> the last value)."""
+        t0 = self.tick_now() if seconds >= 3 else None
         end = time.time() + seconds
         got = None
         while time.time() < end:
@@ -187,7 +264,7 @@ class ParkServer(bds.Server):
             if got:
                 return got
             time.sleep(every)
-        return got
+        return self._game_time(t0, seconds, every, test) or got          # (seconds of game time: see wait)
 
     def park_errors(self):
         """Content-log errors/warnings that mention our packs."""
@@ -198,7 +275,7 @@ class ParkServer(bds.Server):
             low = line.lower()
             if "allow list" in low or "allowlist" in low:
                 continue
-            if "park" in low or "[scripting]" in low or "[json]" in low or "[blocks]" in low or "[items]" in low \
+            if self.WORD in low or "[scripting]" in low or "[json]" in low or "[blocks]" in low or "[items]" in low \
                     or "[recipes]" in low or "[entity]" in low or "[molang]" in low or "[geometry]" in low \
                     or "[animation]" in low or "[texture]" in low or "[particle]" in low:
                 bad.append(line)

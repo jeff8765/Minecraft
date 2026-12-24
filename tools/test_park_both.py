@@ -64,16 +64,18 @@ def main():
         s.until(lambda: s.dump()["guests"]["winter"] >= 20 and s.dump()["guests"]["n"] >= 105, 180, every=5)
         s.dbg("fast 1")
         s.wait(10)
+        w0 = s.worked()
         a, t0, r0, most, cold = s.dump(), s.js("mc.system.currentTick"), time.time(), 0, 0
         while time.time() - r0 < 180:
             s.wait(10)
             g = s.dump()["guests"]
             most, cold = max(most, g["n"]), max(cold, g["winter"])
         b, t1 = s.dump(), s.js("mc.system.currentTick")
+        work = s.work(w0, s.worked(), t1 - t0)
         speed, mins = (t1 - t0) / (time.time() - r0), (t1 - t0) / 1200
-        print(f"  {speed:.1f} ticks a second, at most {most} guests ({cold} in the snow), ${(b['state']['earned'] - a['state']['earned']) / mins:.0f} and "
+        print(f"  {speed:.1f} ticks a second, {work:.1f} of 50 ms of work a tick, at most {most} guests ({cold} in the snow), ${(b['state']['earned'] - a['state']['earned']) / mins:.0f} and "
               f"W${(b['winter']['earned'] - a['winter']['earned']) / mins:.0f} a minute; {b['grid']}", flush=True)
-        check("with both parks full the game keeps its speed", speed > 18.5, f"{speed:.1f}")
+        check("with both parks full the game keeps its speed", speed > 18.5, f"{speed:.1f}")        # (a full computer slows it too: compare with tools/profile_park.py --old, run at the same time)
         check("both parks have their guests at the same time", cold >= 15 and most - cold >= 60, (most, cold))
         check("both kinds of money come in", b["state"]["earned"] > a["state"]["earned"] and b["winter"]["earned"] > a["winter"]["earned"])
         s.restart()

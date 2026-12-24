@@ -156,6 +156,10 @@ def main():
             want = plan_counts(t)
             have = histogram(th, t)
             bad = {b: (n, have.get(b, 0)) for b, n in want.items() if have.get(b, 0) != n}
+            # (the grass a palm tree's trunk stands on turns to dirt after a while, as grass does in the game)
+            g = "minecraft:grass_block"
+            if g in bad and 0 < bad[g][0] - bad[g][1] <= sum(1 for b in t["_blocks"] if "_log" in str(b[0]) and b[2] == 1):
+                del bad[g]
             check(f"1 {t['name']} (turn {th['f']}): every block of its plan is there", not bad, bad)
             water = want.get("minecraft:water", 0)
             check(f"1 ...its water is all there ({water} blocks)", water > 0 and have.get("minecraft:water", 0) == water)

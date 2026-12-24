@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "park:flyer_chair",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "c0": "textures/park/entity/flyer_chair_0",
+        "c1": "textures/park/entity/flyer_chair_1",
+        "c2": "textures/park/entity/flyer_chair_2",
+        "c3": "textures/park/entity/flyer_chair_3",
+        "c4": "textures/park/entity/flyer_chair_4",
+        "c5": "textures/park/entity/flyer_chair_5"
+      },
+      "geometry": {
+        "default": "geometry.park.flyer_chair"
+      },
+      "render_controllers": [
+        "controller.render.park.flyer_chair"
+      ],
+      "animations": {
+        "hang": "animation.park.flyer_chair.hang"
+      },
+      "scripts": {
+        "initialize": [
+          "v.sw = 0; v.ln = 3.2;"
+        ],
+        "pre_animation": [
+          "v.sw = v.sw + (q.property('park:swing') - v.sw) * math.min(1, q.delta_time * 12);",
+          "v.ln = v.ln + (q.property('park:len') - v.ln) * math.min(1, q.delta_time * 12);"
+        ],
+        "animate": [
+          "hang"
+        ]
+      }
+    }
+  }
+}

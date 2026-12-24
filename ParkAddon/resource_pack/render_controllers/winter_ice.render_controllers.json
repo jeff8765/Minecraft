@@ -1,0 +1,145 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.park.winter_ice": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ]
+    },
+    "controller.render.park.rink_penguin": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "neck0": "q.property('park:kind') == 0"
+        },
+        {
+          "neck1": "q.property('park:kind') == 1"
+        },
+        {
+          "neck5": "q.property('park:kind') == 5"
+        },
+        {
+          "hat2": "q.property('park:kind') == 2"
+        },
+        {
+          "hat3": "q.property('park:kind') == 3"
+        },
+        {
+          "hat4": "q.property('park:kind') == 4"
+        },
+        {
+          "hat5": "q.property('park:kind') == 5"
+        },
+        {
+          "hat6": "q.property('park:kind') == 6"
+        },
+        {
+          "hat7": "q.property('park:kind') == 7"
+        }
+      ]
+    },
+    "controller.render.park.giant_skate": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.skins[math.clamp(q.property('park:colour'), 0, 3)]"
+      ],
+      "arrays": {
+        "textures": {
+          "Array.skins": [
+            "Texture.c0",
+            "Texture.c1",
+            "Texture.c2",
+            "Texture.c3"
+          ]
+        }
+      }
+    },
+    "controller.render.park.ice_rod": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "splash": "q.property('park:state') == 2"
+        }
+      ]
+    },
+    "controller.render.park.ice_catch": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "kind0": "q.property('park:kind') == 0"
+        },
+        {
+          "kind1": "q.property('park:kind') == 1"
+        },
+        {
+          "kind2": "q.property('park:kind') == 2"
+        },
+        {
+          "kind3": "q.property('park:kind') == 3"
+        },
+        {
+          "kind4": "q.property('park:kind') == 4"
+        },
+        {
+          "kind5": "q.property('park:kind') == 5"
+        },
+        {
+          "kind6": "q.property('park:kind') == 6"
+        },
+        {
+          "kind7": "q.property('park:kind') == 7"
+        },
+        {
+          "kind8": "q.property('park:kind') == 8"
+        },
+        {
+          "kind9": "q.property('park:kind') == 9"
+        }
+      ]
+    }
+  }
+}

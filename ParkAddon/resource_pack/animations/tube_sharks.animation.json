@@ -1,0 +1,58 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.park.tube_sharks": {
+      "loop": true,
+      "bones": {
+        "shark": {
+          "rotation": [
+            0,
+            "q.life_time * 34 + 0",
+            0
+          ],
+          "position": [
+            0,
+            "-96 + math.abs(math.sin(q.life_time * 34 + 0)) * 2.6 * 16",
+            0
+          ]
+        },
+        "f0": {
+          "rotation": [
+            0,
+            "q.life_time * -52 + 80",
+            0
+          ],
+          "position": [
+            0,
+            "-104 + math.abs(math.sin(q.life_time * -52 + 80)) * 3.4 * 16",
+            0
+          ]
+        },
+        "f1": {
+          "rotation": [
+            0,
+            "q.life_time * 45 + 200",
+            0
+          ],
+          "position": [
+            0,
+            "-88 + math.abs(math.sin(q.life_time * 45 + 200)) * 2.3 * 16",
+            0
+          ]
+        },
+        "f2": {
+          "rotation": [
+            0,
+            "q.life_time * -40 + 300",
+            0
+          ],
+          "position": [
+            0,
+            "-92 + math.abs(math.sin(q.life_time * -40 + 300)) * 2.6 * 16",
+            0
+          ]
+        }
+      }
+    }
+  }
+}

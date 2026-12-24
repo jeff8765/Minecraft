@@ -22,6 +22,7 @@ DESK_ID = "park:checkin_desk"
 SIGN_ID = "park:ride_sign"
 SPRINKLER_ID = "park:sprinkler"
 GUIDE_ID = "park:guide"
+TASER_ID = "park:taser"
 PARTICLES = {"spray": "park:spray", "fountain": "park:fountain", "pour": "park:pour", "splash": "park:splash"}
 
 PARK = {
@@ -45,6 +46,9 @@ PARK = {
     "FIRST": 4,             # seconds after somebody comes near before the first guest walks up
     "KIDS": 0.5,            # how many guests are kids
     "PATIENCE": 14,         # seconds a guest waits at a full ride before giving up
+    "PULL": [12, 0.45],      # how much a thing pulls guests: the first number for every ride, and so much for each point of its fun
+                             # (asked for 2026-12-23: more guests on the cheap rides; before, a ride with ten times the fun pulled ten times as much)
+    "CHEAP_FUN": 10, "CHEAP_FREE": 0.5,      # a go on a ride with at most this much fun is often one extra (it does not use up one of a guest's goes)
     "HUNGRY": 0.35,         # chance a guest is hungry after a go
     "AGAIN": 0.3,           # how much less a guest wants a ride they have been on already
     "MOOD": {"start": 60, "wait": -10, "nothing": -12, "hungry": -8, "repeat": 0.5, "tip": 85, "sad": 30},
@@ -77,10 +81,19 @@ SAFE = {
                    "tip": "A Sneaky Robber is invisible for 5 seconds, then you see him for 2. Look for his puffs of dust!"},
         "stealer": {"name": "Stealer", "stars": 5, "w": 2, "share": 0.75,
                     "tip": "A Stealer takes THREE QUARTERS of your dollars. Don't let him get away!"},
+        # Thunder Legs goes twice as fast as Fast Legs: he has Fast Legs' speeds (filled in below), and `steps` times a tick
+        # he takes the step the others take once. needs: he only comes to a park that has bought this. bold: no guard makes
+        # him freeze with fright.
+        "thunder": {"name": "Thunder Legs", "stars": 0, "w": 2, "needs": "taser", "steps": 2, "bold": True, "reward": 20 * PAY,
+                    "tip": "Thunder Legs is TWICE as fast as Fast Legs. Nobody can outrun him: zap him with your Taser!"},
     },
+    # the Taser: bought once for the whole park at the Check-In Desk (page Gate, parking, safety); a lost one is replaced for free.
+    # reach: blocks; rest: seconds between zaps; wide: it still hits somebody this far beside the line you look along (blocks,
+    # and so much more for each block he is away); thunder: seconds after buying it until the first Thunder Legs comes
+    "TASER": {"price": 900, "stars": 3, "reach": 16, "rest": 1.5, "wide": [1.1, 0.2], "thunder": 12},
     "GANG_STARS": 6,         # from this many stars a raid is sometimes the Robber Gang...
     "GANG_CHANCE": 0.12,     # ...this often...
-    "GANG_EACH": 2,          # ...with this many of each kind (eight robbers)
+    "GANG_EACH": 2,          # ...with this many of each kind (eight robbers; ten in a park with a Taser: Thunder Legs too)
     "ROB_SHARE": 0.5,        # the part of the park's dollars a robber takes (the family's rule: half)
     "ROB_ONCE": 90,          # seconds the desk cannot be robbed again (three robbers in a raid take half, not 7/8;
                              # a Stealer among them: three quarters in all)
@@ -95,6 +108,7 @@ SAFE = {
     "STINK_NEAR": 14,        # guests this near a stink bomb run home
     "STINK_MOOD": -40,
 }
+SAFE["ROB_KINDS"]["thunder"].update({k: SAFE["ROB_KINDS"]["fast"][k] for k in ("walk", "run", "scared")})
 
 # The Check-In Station's levels (its plans are in things/starter.py: checkin1 .. checkin5).
 CHECKIN = [
@@ -171,6 +185,21 @@ GUIDE = [
         "Each add-on is built onto a side of the Cafeteria with its own table. It needs 3 or 4 free blocks there, so leave "
         "plenty of room on both sides.",
         "Tap any counter for a treat yourself."]),
+    ("Gift shops", [
+        "Guests love to buy things! Start with a §lSouvenir Cart§r, then a §lGift Shop§r (make it better and it is a Gift Emporium).",
+        "They wear their shark hats and carry their balloons all over the park.",
+        "§lExit through the gift shop!§r Fifteen rides can have a shop built right onto their side: tap the ride's sign, or look on the "
+        "page Gift shops and supplies. Everybody who gets off walks out through it. It needs 7 x 9 free blocks beside the ride.",
+        "Every ride's shop has a toy of its own. Tap a shelf to take one home. Can you find all of them? There is a big prize!",
+        "Tap a toy you have put down: it squeaks. Hold a balloon and you float."]),
+    ("The Supply Store", [
+        "Don't just wait for dollars: go and fetch them! Buy a §lSupply Store§r and walk in.",
+        "Tap crates to take them, up to six. Flour, cheese, potatoes and fruit are for the §lCafeteria§r. Toys and hats are for the "
+        "§lgift shops§r. Then run into the shop with them: they are unpacked by themselves.",
+        "Every crate pays at once, and guests pay §ldouble§r while there is something fresh.",
+        "§6RUSH ORDER!§r Now and then a shop needs crates in a hurry. Bring them before the time is up for a big bonus. Do a few in a row "
+        "and the bonus grows.",
+        "The board in the store shows what every shop has left."]),
     ("The Parking Lot", [
         "Is your park full? A §lParking Lot§r makes room for more guests. You buy it in the shop under Gate, parking, safety "
         "when your park has two stars.",
@@ -199,6 +228,8 @@ GUIDE = [
         "§lFast Legs§r runs nearly as fast as you. A §lStealer§r takes three quarters of your dollars, not half. A §lSneaky Robber§r "
         "is invisible for five seconds out of every seven: look for his puffs of dust. Guards can't see him either, until he shows up.",
         "And sometimes the whole §lRobber Gang§r comes: eight robbers, two of each kind!",
+        "With three stars you can buy a §lTaser§r (page Gate, parking, safety). Hold it, look at a robber and use it: BZZZT, caught from far away!",
+        "But watch out: once you have a Taser, §e§lThunder Legs§r comes too. He is twice as fast as Fast Legs! Zap him while he is busy at the desk.",
         "In a bigger park, sneaks in long coats and sunglasses walk in with the guests. One hides a sword, an "
         "axe or a stink bomb! Tap a sneak to catch him. An §lX-ray Machine§r catches every one of them at the "
         "Check-In Station.",
@@ -275,6 +306,28 @@ def guide_icon():
         "................",
         "................",
     ], {"B": "2f9fd8", "b": "1f6fa8", "w": "ffffff", "W": "f2ead8"}))
+
+
+def taser_icon():
+    """A chunky yellow toy taser with a blue spark at its tip."""
+    return outline(grid([
+        "................",
+        ".............L..",
+        "...........L.LL.",
+        "............LWL.",
+        "..........KKWLL.",
+        ".........YYK.L..",
+        "........YYYYKL..",
+        ".......YYBYY....",
+        "......YYBBY.....",
+        ".....YYYBY......",
+        "....KKYYY.......",
+        "...KKKKY........",
+        "..KKKKRK........",
+        "..KKKK..........",
+        "...KK...........",
+        "................",
+    ], {"Y": "ffd23f", "B": "26262c", "K": "3a3f4c", "R": "e8463c", "L": "6fd8ff", "W": "ffffff"}))
 
 
 # ---------------------------------------------------------------- blocks
@@ -355,6 +408,8 @@ def build_items(pack, things):
         pack.item(f"park:kit_{t['key']}", f"{t['name']} Kit", icon=pack.icon(f"kit_{t['key']}", icon), stack=16,
                   components={"minecraft:glint": False, "minecraft:hand_equipped": False})
     pack.item(GUIDE_ID, "Park Guide", icon=guide_icon(), stack=1)
+    pack.item(TASER_ID, "Taser", icon=taser_icon(), stack=1, components={
+        "minecraft:hand_equipped": True, "minecraft:cooldown": {"category": "park_taser", "duration": float(SAFE["TASER"]["rest"])}})
     pack.lang("park.kit.how", "Hold it, look at the ground and tap to build")
 
 
@@ -391,7 +446,7 @@ def park_table_js(things):
             f"export const BEAUTY_MOST = {BEAUTY_MOST};\n"
             f"export const SAYS = {json.dumps(SAYS, indent=1)};\n"
             f"export const GUIDE = {json.dumps(GUIDE, indent=1)};\n"
-            f"export const IDS = {json.dumps({'desk': DESK_ID, 'sign': SIGN_ID, 'sprinkler': SPRINKLER_ID, 'guide': GUIDE_ID, 'guest': people.GUEST_ID, 'staff': people.STAFF_ID, 'robber': people.ROBBER_ID})};\n"
+            f"export const IDS = {json.dumps({'desk': DESK_ID, 'sign': SIGN_ID, 'sprinkler': SPRINKLER_ID, 'guide': GUIDE_ID, 'taser': TASER_ID, 'guest': people.GUEST_ID, 'staff': people.STAFF_ID, 'robber': people.ROBBER_ID})};\n"
             f"export const PARTICLES = {json.dumps(PARTICLES)};\n"
             f"export const POSES = {json.dumps(people.POSES)};\n"
             f"export const KIDS = {json.dumps(people.KIDS)};\n"

@@ -44,8 +44,12 @@ export function entrancePoint(th, def = defOf(th)) {
   const e = enterOf(th, def);
   return { x: e.x + 0.5, y: e.y + 1, z: e.z + 0.5 };
 }
+/** exitHooks.wayOut(th, def, g): brains/shops.js takes guests out through the ride's gift shop instead. -> undefined: no shop */
+export const exitHooks = {};
 /** For a brain's step: walk the guest back to the entrance. -> true when there */
 export function backToEntrance(th, def, g) {
+  const out = exitHooks.wayOut?.(th, def, g);
+  if (out !== undefined) return out;
   setPose(g, "walk");
   const e = entrancePoint(th, def);
   return glide(g, { x: e.x, y: g.enterY ?? e.y, z: e.z });

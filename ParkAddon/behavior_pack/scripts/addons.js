@@ -71,3 +71,9 @@ function put(base, list, id) {
     cap: seats.length,
   };
 }
+
+// A gift shop at a ride's exit (th.theme = the ride's key) wears the ride's colours: brains/shops.js brings the function
+// that dresses its table entry.
+let dresser;
+export const registerDresser = (fn) => (dresser = fn);
+export const dress = (base, theme) => dresser?.(base, theme) ?? base;

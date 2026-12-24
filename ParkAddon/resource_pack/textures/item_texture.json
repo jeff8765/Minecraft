@@ -230,6 +230,33 @@
     "park_kit_giant_slides": {
       "textures": "textures/park/items/kit_giant_slides"
     },
+    "park_kit_wiggle_tube": {
+      "textures": "textures/park/items/kit_wiggle_tube"
+    },
+    "park_kit_tube_slide": {
+      "textures": "textures/park/items/kit_tube_slide"
+    },
+    "park_kit_racing_tubes": {
+      "textures": "textures/park/items/kit_racing_tubes"
+    },
+    "park_kit_snake_slide": {
+      "textures": "textures/park/items/kit_snake_slide"
+    },
+    "park_kit_sewer_slide": {
+      "textures": "textures/park/items/kit_sewer_slide"
+    },
+    "park_kit_big_flush": {
+      "textures": "textures/park/items/kit_big_flush"
+    },
+    "park_kit_twin_tubes": {
+      "textures": "textures/park/items/kit_twin_tubes"
+    },
+    "park_kit_black_hole": {
+      "textures": "textures/park/items/kit_black_hole"
+    },
+    "park_kit_shark_tube": {
+      "textures": "textures/park/items/kit_shark_tube"
+    },
     "park_kit_parking1": {
       "textures": "textures/park/items/kit_parking1"
     },
@@ -269,6 +296,18 @@
     "park_kit_yeti_toss": {
       "textures": "textures/park/items/kit_yeti_toss"
     },
+    "park_kit_ice_fishing": {
+      "textures": "textures/park/items/kit_ice_fishing"
+    },
+    "park_kit_disco_rink": {
+      "textures": "textures/park/items/kit_disco_rink"
+    },
+    "park_kit_husky_sled": {
+      "textures": "textures/park/items/kit_husky_sled"
+    },
+    "park_kit_snow_flyer": {
+      "textures": "textures/park/items/kit_snow_flyer"
+    },
     "park_kit_lodge1": {
       "textures": "textures/park/items/kit_lodge1"
     },
@@ -305,8 +344,41 @@
     "park_kit_aurora_arch": {
       "textures": "textures/park/items/kit_aurora_arch"
     },
+    "park_kit_marshmallows": {
+      "textures": "textures/park/items/kit_marshmallows"
+    },
+    "park_kit_gingerbread": {
+      "textures": "textures/park/items/kit_gingerbread"
+    },
+    "park_kit_noodles": {
+      "textures": "textures/park/items/kit_noodles"
+    },
+    "park_kit_gift_cart": {
+      "textures": "textures/park/items/kit_gift_cart"
+    },
+    "park_kit_gift_shop": {
+      "textures": "textures/park/items/kit_gift_shop"
+    },
+    "park_kit_gift_shop2": {
+      "textures": "textures/park/items/kit_gift_shop2"
+    },
+    "park_kit_snow_shop": {
+      "textures": "textures/park/items/kit_snow_shop"
+    },
+    "park_kit_exit_shop_r": {
+      "textures": "textures/park/items/kit_exit_shop_r"
+    },
+    "park_kit_exit_shop_l": {
+      "textures": "textures/park/items/kit_exit_shop_l"
+    },
+    "park_kit_supply_store": {
+      "textures": "textures/park/items/kit_supply_store"
+    },
     "park_guide": {
       "textures": "textures/park/items/guide"
+    },
+    "park_taser": {
+      "textures": "textures/park/items/taser"
     },
     "park_birthday_cake": {
       "textures": "textures/park/items/birthday_cake"
@@ -388,6 +460,111 @@
     },
     "park_pancakes": {
       "textures": "textures/park/items/pancakes"
+    },
+    "park_marshmallow_soft": {
+      "textures": "textures/park/items/marshmallow_soft"
+    },
+    "park_marshmallow_golden": {
+      "textures": "textures/park/items/marshmallow_golden"
+    },
+    "park_marshmallow_crispy": {
+      "textures": "textures/park/items/marshmallow_crispy"
+    },
+    "park_gingerbread_man": {
+      "textures": "textures/park/items/gingerbread_man"
+    },
+    "park_gingerbread_star": {
+      "textures": "textures/park/items/gingerbread_star"
+    },
+    "park_gingerbread_heart": {
+      "textures": "textures/park/items/gingerbread_heart"
+    },
+    "park_noodles_mild": {
+      "textures": "textures/park/items/noodles_mild"
+    },
+    "park_noodles_warm": {
+      "textures": "textures/park/items/noodles_warm"
+    },
+    "park_noodles_dragon": {
+      "textures": "textures/park/items/noodles_dragon"
+    },
+    "park_toy_dolphin": {
+      "textures": "textures/park/items/toy_dolphin"
+    },
+    "park_toy_whale": {
+      "textures": "textures/park/items/toy_whale"
+    },
+    "park_toy_crab": {
+      "textures": "textures/park/items/toy_crab"
+    },
+    "park_toy_shark": {
+      "textures": "textures/park/items/toy_shark"
+    },
+    "park_toy_parrot": {
+      "textures": "textures/park/items/toy_parrot"
+    },
+    "park_toy_puffer": {
+      "textures": "textures/park/items/toy_puffer"
+    },
+    "park_toy_penguin": {
+      "textures": "textures/park/items/toy_penguin"
+    },
+    "park_toy_duck": {
+      "textures": "textures/park/items/toy_duck"
+    },
+    "park_toy_dragon": {
+      "textures": "textures/park/items/toy_dragon"
+    },
+    "park_toy_seahorse": {
+      "textures": "textures/park/items/toy_seahorse"
+    },
+    "park_toy_octopus": {
+      "textures": "textures/park/items/toy_octopus"
+    },
+    "park_toy_rocket": {
+      "textures": "textures/park/items/toy_rocket"
+    },
+    "park_toy_angler": {
+      "textures": "textures/park/items/toy_angler"
+    },
+    "park_toy_cloud": {
+      "textures": "textures/park/items/toy_cloud"
+    },
+    "park_toy_yeti": {
+      "textures": "textures/park/items/toy_yeti"
+    },
+    "park_toy_turtle": {
+      "textures": "textures/park/items/toy_turtle"
+    },
+    "park_toy_star": {
+      "textures": "textures/park/items/toy_star"
+    },
+    "park_supply_flour": {
+      "textures": "textures/park/items/supply_flour"
+    },
+    "park_supply_cheese": {
+      "textures": "textures/park/items/supply_cheese"
+    },
+    "park_supply_potatoes": {
+      "textures": "textures/park/items/supply_potatoes"
+    },
+    "park_supply_fruit": {
+      "textures": "textures/park/items/supply_fruit"
+    },
+    "park_supply_toys": {
+      "textures": "textures/park/items/supply_toys"
+    },
+    "park_supply_hats": {
+      "textures": "textures/park/items/supply_hats"
+    },
+    "park_balloon": {
+      "textures": "textures/park/items/balloon"
+    },
+    "park_hat_shark": {
+      "textures": "textures/park/items/hat_shark"
+    },
+    "park_hat_duck": {
+      "textures": "textures/park/items/hat_duck"
     }
   }
 }

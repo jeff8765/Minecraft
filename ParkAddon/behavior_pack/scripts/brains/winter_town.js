@@ -437,6 +437,10 @@ const YUM = {
   pancake: ["Mmmm, floppy!", "It tastes of hat!", "Syrup on my nose!"],
 };
 const COOK = { cocoa: ["Mind the cream, it's deep!", "One mug, very warm!"], cone: ["Scoop! There you go!", "Fresh from my pile!"], pancake: ["Oops! On my head again!", "Higher! Higher!", "Now where did it go?"] };
+/** The words of a food place: its own (def.words), or the ones above. */
+const wordsOf = (def, kind) => def.words?.[kind] ?? { order: ORDER, yum: YUM, cook: COOK }[kind][def.lines];
+/** What a tap on the counter does at places with a menu or a game of their own: { [def.menu]: (player, th, def) }. */
+export const foodMenus = { cocoa: (player) => void cocoaMenu(player) };
 function route(def, a, b) {
   const from = new Map([[a, -1]]);
   const q = [a];
@@ -497,14 +501,14 @@ addBrain("snack", {
       case "order":
         setPose(g, "point");
         face(g, yawOf(th, 0));
-        if (!isSaying(g) && Math.random() < 0.6) say(g, pick(ORDER[def.lines]));
+        if (!isSaying(g) && Math.random() < 0.6) say(g, pick(wordsOf(def, "order")));
         u.until = T + randInt(40, 70);
         u.phase = "served";
         return false;
       case "served":
         if (T < u.until) return false;
         s.orders.delete(u.order);
-        if (Math.random() < 0.4) cookSays(th, def, COOK[def.lines]);
+        if (Math.random() < 0.4) cookSays(th, def, wordsOf(def, "cook"));
         sound(OW(), "random.pop", g.pos, { volume: 0.4, pitch: 1.3 });
         u.way = route(def, u.at, def.eats[u.eat].n);
         u.phase = "sit";
@@ -521,7 +525,7 @@ addBrain("snack", {
       case "eat":
         if (def.lines === "cone" && u.eat === 0 && T % 14 === 0) particle(OW(), P.shine, { x: g.pos.x, y: g.pos.y + (g.kid ? 1.2 : 1.7), z: g.pos.z }); // (this one had a blue cone)
         if (T < u.until) return false;
-        if (!isSaying(g) && Math.random() < 0.5) say(g, pick(YUM[def.lines]));
+        if (!isSaying(g) && Math.random() < 0.5) say(g, pick(wordsOf(def, "yum")));
         else cheer(def, g);
         if (def.eats[u.eat].sit) place(g, pt(th, ...def.nodes[u.at]));
         u.way = route(def, u.at, 0);
@@ -539,22 +543,22 @@ addBrain("snack", {
     if (block?.typeId !== def.counter || player.isSneaking) return false;
     if (now() - (lastTreat.get(player.id) ?? -100) < 30) return true;
     lastTreat.set(player.id, now());
-    if (def.menu === "cocoa") void cocoaMenu(player);
+    if (foodMenus[def.menu]) foodMenus[def.menu](player, th, def);
     else if (def.treats.length > 1) {
       const n = (coneOf.get(player.id) ?? 0) % def.treats.length;
       coneOf.set(player.id, n + 1);
-      serve(player, def.treats[n]);
-    } else serve(player, def.treats[0]);
-    cookSays(th, def, COOK[def.lines]);
+      serve(player, def.treats[n], def.names);
+    } else serve(player, def.treats[0], def.names);
+    cookSays(th, def, wordsOf(def, "cook"));
     return true;
   },
 });
 const lastTreat = new Map();
 const coneOf = new Map();
-function serve(player, id) {
+export function serve(player, id, names = TOWN.NAMES) {
   giveItem(player, new ItemStack(id, 1));
   ding(player, "random.pop", 1.2);
-  actionBar(player, id === TOWN.CONES[2] ? "§bThe blue one! §fEat it and breathe out..." : `§fHere you go: ${TOWN.NAMES[id]}!`);
+  actionBar(player, id === TOWN.CONES[2] ? "§bThe blue one! §fEat it and breathe out..." : `§fHere you go: ${names[id]}!`);
 }
 async function cocoaMenu(player) {
   const form = new ActionFormData().title("Cocoa Cabin").body("One mug of hot cocoa, coming up. What goes on top?")
@@ -567,7 +571,8 @@ async function cocoaMenu(player) {
 
 /** Players whose breath sparkles (after a blue cone): id -> until when. */
 export const sparkling = new Map();
-const TASTE = {
+/** What it tastes like (other files add their own treats). */
+export const TASTE = {
   [TOWN.COCOA[0]]: "§fMmmm! You have a cocoa moustache now.", [TOWN.COCOA[1]]: "§dYou can taste every colour!", [TOWN.COCOA[2]]: "§fThe tiny snowman waved before he melted. He'll be back.",
   [TOWN.CONES[0]]: "§cBrrr! Strawberry snow!", [TOWN.CONES[1]]: "§eBrrr! Lemon snow!", [TOWN.CONES[2]]: "§bYour breath sparkles! Look!", [TOWN.PANCAKES]: "§6Floppy and warm. And a little bit of hat.",
 };

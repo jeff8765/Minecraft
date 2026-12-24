@@ -1,0 +1,28 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "park:toasty",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "look0": "textures/park/entity/toasty_0"
+      },
+      "geometry": {
+        "default": "geometry.park.toasty"
+      },
+      "render_controllers": [
+        "controller.render.park.toasty"
+      ],
+      "animations": {
+        "toast": "animation.park.toasty.toast"
+      },
+      "scripts": {
+        "animate": [
+          "toast"
+        ]
+      }
+    }
+  }
+}

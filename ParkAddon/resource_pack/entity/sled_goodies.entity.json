@@ -1,0 +1,50 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "park:sled_goodies",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/park/entity/winter_sky"
+      },
+      "geometry": {
+        "default": "geometry.park.sled_goodies"
+      },
+      "render_controllers": [
+        "controller.render.park.sky_plain"
+      ],
+      "animations": {
+        "lie": "animation.park.sled_goodies.lie"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.n0_0 = math.mod(math.floor(q.property('park:g0') / 1 + 0.01), 7);",
+          "v.n0_1 = math.mod(math.floor(q.property('park:g0') / 7 + 0.01), 7);",
+          "v.n0_2 = math.mod(math.floor(q.property('park:g0') / 49 + 0.01), 7);",
+          "v.n0_3 = math.mod(math.floor(q.property('park:g0') / 343 + 0.01), 7);",
+          "v.n0_4 = math.mod(math.floor(q.property('park:g0') / 2401 + 0.01), 7);",
+          "v.n0_5 = math.mod(math.floor(q.property('park:g1') / 1 + 0.01), 7);",
+          "v.n0_6 = math.mod(math.floor(q.property('park:g1') / 7 + 0.01), 7);",
+          "v.n0_7 = math.mod(math.floor(q.property('park:g1') / 49 + 0.01), 7);",
+          "v.n0_8 = math.mod(math.floor(q.property('park:g1') / 343 + 0.01), 7);",
+          "v.n0_9 = math.mod(math.floor(q.property('park:g1') / 2401 + 0.01), 7);",
+          "v.n1_0 = math.mod(math.floor(q.property('park:g2') / 1 + 0.01), 7);",
+          "v.n1_1 = math.mod(math.floor(q.property('park:g2') / 7 + 0.01), 7);",
+          "v.n1_2 = math.mod(math.floor(q.property('park:g2') / 49 + 0.01), 7);",
+          "v.n1_3 = math.mod(math.floor(q.property('park:g2') / 343 + 0.01), 7);",
+          "v.n1_4 = math.mod(math.floor(q.property('park:g2') / 2401 + 0.01), 7);",
+          "v.n1_5 = math.mod(math.floor(q.property('park:g3') / 1 + 0.01), 7);",
+          "v.n1_6 = math.mod(math.floor(q.property('park:g3') / 7 + 0.01), 7);",
+          "v.n1_7 = math.mod(math.floor(q.property('park:g3') / 49 + 0.01), 7);",
+          "v.n1_8 = math.mod(math.floor(q.property('park:g3') / 343 + 0.01), 7);",
+          "v.n1_9 = math.mod(math.floor(q.property('park:g3') / 2401 + 0.01), 7);"
+        ],
+        "animate": [
+          "lie"
+        ]
+      }
+    }
+  }
+}

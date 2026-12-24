@@ -122,7 +122,7 @@ function stepHats(T) {
     if (here && T <= h.until) continue;
     hats.delete(id);
     if (!here) continue;
-    wear(h.g, HATS.none);
+    wear(h.g, h.g.hatOn ?? HATS.none); // (hatOn: a hat from a gift shop, shops.js)
     blow(P.breath, { x: h.g.pos.x, y: h.g.pos.y + (h.g.kid ? 1.5 : 2), z: h.g.pos.z });
   }
 }
@@ -642,7 +642,7 @@ function clean() {
   }
   poof(true);
   coming = false;
-  for (const h of hats.values()) wear(h.g, HATS.none);
+  for (const h of hats.values()) wear(h.g, h.g.hatOn ?? HATS.none); // (hatOn: a hat from a gift shop, shops.js)
   hats.clear();
 }
 system.runInterval(() => {

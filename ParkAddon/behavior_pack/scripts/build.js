@@ -103,8 +103,9 @@ function lodgePlace(def, o, site) {
   return "";
 }
 
-/** Would this thing fit with its own square (0, 0, 0) at o = { x, y, z, f }?  -> { ok: true } or { ok: false, why } */
-export function canPlace(def, o, ignoreId) {
+/** Would this thing fit with its own square (0, 0, 0) at o = { x, y, z, f }?  -> { ok: true } or { ok: false, why }
+ *  ignoreId: a thing that is being rebuilt as this one;  hostId: the thing it is built right against (a ride's gift shop) */
+export function canPlace(def, o, ignoreId, hostId) {
   const dim = OW();
   const site = siteThing();
   const [w, d] = def.size;
@@ -140,7 +141,7 @@ export function canPlace(def, o, ignoreId) {
   if (o.y + def.high + 1 >= tall.max) return { ok: false, why: "That is too high up for this. Try lower ground." };
   const e = at(o, def.enter[0], 0, def.enter[1]);
   for (const th of things()) {
-    if (th.id === ignoreId) continue;
+    if (th.id === ignoreId || th.id === hostId) continue;
     const od = defOf(th);
     if (!od) continue;
     const g = rectOf(th, od, PARK.GAP);

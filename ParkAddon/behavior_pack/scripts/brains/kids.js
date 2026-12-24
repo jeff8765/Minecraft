@@ -17,7 +17,7 @@
 // Every place goes through pt() / yawOf(), so all four turns work. The whales and seahorses are found again (never
 // doubled) by keepMobs; the chutes are the things' own `mobs` (the core keeps those).
 import { system, world } from "@minecraft/server";
-import { OW, pick, actionBar, ding, sound, turn } from "../util.js";
+import { OW, playersNow, pick, actionBar, ding, sound, turn } from "../util.js";
 import { things, defOf, thingById, saveState } from "../state.js";
 import { pt, yawOf, rectOf } from "../build.js";
 import { addBrain, rt, mobsOf, spawnMob, backToEntrance } from "../rides.js";
@@ -83,14 +83,7 @@ const stat = (th, name, n = 1) => {
 /** Players near a thing (inside its squares, `grow` more all round). */
 function playersAt(th, def, grow = 2) {
   const r = rectOf(th, def, grow);
-  return world.getAllPlayers().filter((p) => {
-    try {
-      const l = p.location;
-      return p.dimension.id === "minecraft:overworld" && l.x >= r.x0 && l.x < r.x1 + 1 && l.z >= r.z0 && l.z < r.z1 + 1 && l.y >= th.y - 4 && l.y <= th.y + def.high + 6;
-    } catch {
-      return false;
-    }
-  });
+  return playersNow().filter(({ l }) => l.x >= r.x0 && l.x < r.x1 + 1 && l.z >= r.z0 && l.z < r.z1 + 1 && l.y >= th.y - 4 && l.y <= th.y + def.high + 6).map(({ p }) => p);
 }
 function floatDown(p, ticks = 120) {
   try {

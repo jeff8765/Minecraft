@@ -34,8 +34,8 @@ UUIDS = {"bp": "d27475c3-854e-4a97-9507-23e575b8ca03", "bp_data": "dda9d073-1fab
          "bp_script": "39e5ea2c-85ac-4094-9309-328cd807762b", "rp": "3b8130bf-f130-458a-9288-e4be45df679e",
          "rp_res": "0e0d60e3-ab8b-4a74-84e1-a48c05296126"}
 # The shop lists things in this order (inside each page: by price).
-THINGS_FROM = ["starter", "slides", "pools", "big", "kids", "coasters", "cafeteria", "security", "thrill", "lightspeed", "more", "deepsea", "tower", "parking", "hotel",
-               "winter_hills", "winter_play", "winter_town"]
+THINGS_FROM = ["starter", "slides", "pools", "big", "kids", "coasters", "cafeteria", "security", "thrill", "lightspeed", "more", "deepsea", "tower", "tubes", "parking", "hotel",
+               "winter_hills", "winter_play", "winter_ice", "winter_sky", "winter_town", "winter_food", "shops"]
 
 
 def manifests(pack, BP, RP):

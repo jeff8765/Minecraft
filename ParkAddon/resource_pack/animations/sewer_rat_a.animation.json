@@ -1,0 +1,24 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.park.sewer_rat_a": {
+      "loop": true,
+      "bones": {
+        "body": {
+          "rotation": [
+            0,
+            "math.sin(q.life_time * 80) * 8",
+            0
+          ]
+        },
+        "food": {
+          "position": [
+            0,
+            "math.abs(math.sin(q.life_time * 400)) * 1.6",
+            0
+          ]
+        }
+      }
+    }
+  }
+}

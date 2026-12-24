@@ -43,7 +43,8 @@
         "look33": "textures/park/entity/guest_33",
         "look34": "textures/park/entity/guest_34",
         "look35": "textures/park/entity/guest_35",
-        "look36": "textures/park/entity/guest_36"
+        "look36": "textures/park/entity/guest_36",
+        "look37": "textures/park/entity/guest_37"
       },
       "geometry": {
         "default": "geometry.park.guest"

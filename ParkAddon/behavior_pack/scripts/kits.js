@@ -43,7 +43,11 @@ const builtHooks = [];
 /** onBuilt((th, def) => ...) - after a thing has been built. */
 export const onBuilt = (fn) => builtHooks.push(fn);
 
-function finishBuild(th) {
+const packHooks = [];
+/** onPackUp((player, th) => ...) - a thing is about to be packed up. */
+export const onPackUp = (fn) => packHooks.push(fn);
+
+export function finishBuild(th) {
   const def = defOf(th);
   th.built = true;
   if (def.rev) th.rev = def.rev;
@@ -152,6 +156,7 @@ export function packUp(player, th) {
     const n = things().filter((o) => o.id !== th.id && defOf(o)?.zone === "winter").length;
     if (n) return `Pack up the other winter things first (${n} left). Then the Lodge can go, and the snow melts.`;
   }
+  for (const fn of packHooks) fn(player, th);
   evictFrom(th);
   removeMobs(th, def);
   th.built = false;
@@ -163,12 +168,17 @@ export function packUp(player, th) {
     markDirty();
     if (def.brain === "lodge") meltWinterLand().catch((e) => console.warn(`[park] melting: ${e}`));
     // (a thing the shop doesn't sell any more gives its dollars back instead of its kit; so do a cafeteria's add-ons)
-    const back = (def.retired ? def.price : 0) + adds.reduce((n, a) => n + a.price, 0);
+    const money = def.retired || def.REFUND; // (REFUND: a gift shop at a ride's exit)
+    const back = (money && !def.zone ? def.price : 0) + adds.reduce((n, a) => n + a.price, 0);
     if (back) {
       addMoney(back);
-      if (player?.isValid) tell(player, `§eThe park gets ${$(back)} back for ${def.retired ? `the ${def.name}` : `its add-ons (${adds.map((a) => a.name).join(", ")})`}.`);
+      if (player?.isValid) tell(player, `§eThe park gets ${$(back)} back for ${money ? `the ${def.name}` : `its add-ons (${adds.map((a) => a.name).join(", ")})`}.`);
     }
-    if (def.retired) {
+    if (money && def.zone) {
+      addBucks(def.price);
+      if (player?.isValid) tell(player, `§eYou get ${W(def.price)}§e back for the ${def.name}.`);
+    }
+    if (money) {
       if (player?.isValid) ding(player, "random.pop", 0.9);
     } else if (player?.isValid) {
       giveKit(player, key);

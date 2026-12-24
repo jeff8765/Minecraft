@@ -34,7 +34,7 @@
           "rotation": [
             0,
             0,
-            "v.ln"
+            "-v.ln"
           ]
         },
         "skis": {

@@ -23,7 +23,7 @@ args = [a for a in sys.argv[1:] if not a.startswith("--")]
 QUICK = "--quick" in sys.argv
 ROOT = Path(__file__).resolve().parent.parent
 PRIVATE = ROOT / "_work" / "park_winter_all" if "--private" in sys.argv else None
-MODULES = ["starter", "winter_hills", "winter_play", "winter_town"] if PRIVATE else make_park.THINGS_FROM
+MODULES = ["starter", *(n for n in make_park.THINGS_FROM if n.startswith("winter_"))] if PRIVATE else make_park.THINGS_FROM
 SERVER = args[0] if args else "server_mountain"
 PORT = int(args[1]) if len(args) > 1 else 19380
 GY = park_bds.DEEP_GROUND
@@ -112,6 +112,7 @@ def main():
                 s.wait(2)
                 all_built(120)
             s.wait(35)                                                                      # a fresh walk map, the first guests in
+            w0 = s.worked()
             a, t0, r0, most, stuck = win(), s.js("mc.system.currentTick"), time.time(), 0, set()
             end = time.time() + (60 if QUICK else 150)
             while time.time() < end:
@@ -120,9 +121,9 @@ def main():
                 most, stuck = max(most, g["winter"]), stuck | set(g["lost"])
             b, t1 = win(), s.js("mc.system.currentTick")
             rates.append((b["earned"] - a["earned"]) / ((t1 - t0) / 1200))
-            speed = (t1 - t0) / (time.time() - r0)
-            print(f"  {name}: W${rates[-1]:.0f} a minute, {b['flakes']} snowflakes ({b['points']} points), at most {most} guests, happy {b['mood']}, {speed:.1f} ticks a second", flush=True)
-            check(f"{i + 1} the game keeps its speed", speed > 19, speed)
+            speed, work = (t1 - t0) / (time.time() - r0), s.work(w0, s.worked(), t1 - t0)
+            print(f"  {name}: W${rates[-1]:.0f} a minute, {b['flakes']} snowflakes ({b['points']} points), at most {most} guests, happy {b['mood']}, {speed:.1f} ticks a second, {work:.1f} ms of work a tick", flush=True)
+            check(f"{i + 1} the game keeps its speed (or only other programs slow it down)", speed > 19 or work < 30, (speed, work))
             names = {t["id"]: t["key"] for t in st()["things"]}
             check(f"{i + 1} guests can walk to everything", not stuck, [names.get(k) for k in stuck])
         check("3 five snowflakes", win()["flakes"] == 5, win())

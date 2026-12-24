@@ -17,6 +17,7 @@ from ocean import restaurant_models as rm
 from ocean import waterpark_models as om
 from ocean import workers_gen as wg
 
+from . import shops_models as SM
 from .common import hexc, shade
 
 GUEST_ID = "park:guest"
@@ -93,6 +94,9 @@ LOOKS = [
     warm("snow_mum", "ff8a5a", "fff2dc", "4a3a5a", "fff2dc", "b0405a", "fff2dc", "f1c6a0", "8a4a22", ["ponytail"], band="b0405a"),
     warm("snow_grandpa", "7a5a3a", "e0c89a", "4a4032", "3f7a4a", "e0c89a", "7a5a3a", "a8693f", "e8e8e8", ["moustache", "glasses"], beard="e8e8e8"),
     warm("snow_skier", "1fb8a8", "ff5fa8", "1c1c28", "26262c", "ff5fa8", "ff5fa8", "7b4a2c", "1d1410", ["sunglasses"], muffs="ffd23f"),
+    # ---- twice as fast as Fast Legs (kind: core_gen.py ROB_KINDS): dark as a storm, with yellow lightning (bolt) down his shirt and legs
+    dict(key="robber_thunder", role="robber", kind="thunder", what="Thunder Legs", outfit="wetsuit", top="1c2450", stripe="ffd23f", bolt="ffe23f",
+         bottom="wetsuit", legs="1c2450", shoes="ffd23f", skin="c98c5d", hair="ffe23f", wear=["visor"], hat="ffd23f", mask=True),
 ]
 STAFF_LOOK = 0
 KIDS = [i for i, lk in enumerate(LOOKS) if lk.get("kid") and not lk.get("role")]
@@ -121,7 +125,11 @@ HIDDEN = ("booster", "dish", "dish_sandwich", "dish_fish", "dish_soup", "bite_sa
 
 # ---------------------------------------------------------------- party hats (scripts/party.js puts them on: park:hat)
 # ("snow": a heap of snow on the head, for somebody who was hit by a snowball or came out of an avalanche)
-HATS = {"none": 0, "paper": 1, "crown": 2, "snow": 3}
+# ("shark", "duck": souvenirs from a gift shop, scripts/brains/shops.js; players can wear the same ones: shops_models.py)
+HATS = {"none": 0, "paper": 1, "crown": 2, "snow": 3, "shark": 4, "duck": 5}
+# what a guest carries out of a gift shop (park:toy), each a bone of its own
+CARRY = {"none": 0, "bag": 1, "balloon": 2, "plush": 3, "foam": 4}
+CARRY_BONES = {"carry_bag": "bag", "carry_balloon": "balloon", "carry_plush": "plush", "carry_foam": "foam"}
 # what is worn on top of the head comes off while there is a party hat on it
 ON_TOP = ("hat_sun", "cap", "propeller", "flat_cap", "hat_sailor", "tricorn", "toque", "visor", "bow", "flower", "beanie")
 _PAPER = ("ff5fa8", "ffd23f", "3f9be8", "3fae4a", "b07ae8", "ff8a2a")
@@ -137,6 +145,14 @@ def party_bones(bones):
     heap = [wg._cube((-4.6, 31.4, -4.6), (9.2, 1.8, 9.2), "snow_heap"), wg._cube((-3.6, 33.2, -3.4), (7, 1.6, 7), "snow_heap"), wg._cube((-2, 34.8, -1.8), (4, 1.2, 4), "snow_heap"),
             wg._cube((-4.9, 29.6, 1), (1, 2, 2.4), "snow_heap"), wg._cube((3.9, 30, -2.6), (1, 1.6, 2), "snow_heap")]
     wg._bone(bones, "snow_heap", "head", (0, 31, 0), cubes=heap)
+    # souvenirs from the gift shops
+    for bone, parts in (("shark_hat", SM.SHARK_HAT), ("duck_hat", SM.DUCK_HAT)):
+        wg._bone(bones, bone, "head", (0, 31, 0), cubes=[wg._cube(o, s, part) for o, s, part in parts])
+    wg._bone(bones, "carry_bag", "arm_l", (5.5, 12, 0), cubes=[wg._cube((4, 4.6, -3), (3, 6, 6), "gift_bag"), wg._cube((5, 10.6, -1.6), (1, 2, .6), "gift_string"), wg._cube((5, 10.6, 1), (1, 2, .6), "gift_string")])
+    wg._bone(bones, "carry_balloon", "body", (6, 13, 0), cubes=[wg._cube((6.4, 13, -.2), (.5, 20, .5), "gift_string"), wg._cube((3.6, 33, -3), (6, 7, 6), "gift_balloon")])
+    wg._bone(bones, "carry_plush", "body", (0, 16, -4), cubes=[wg._cube((-2.5, 13.5, -6.4), (5, 4, 4), "duck"), wg._cube((-1.8, 17.5, -6.8), (3.6, 3.4, 3.6), "duck"), wg._cube((-1.2, 18, -8.2), (2.4, 1, 1.4), "beak"),
+                                                                 wg._cube((-1.5, 19.4, -7.1), (.8, .9, .4), "hat_eye"), wg._cube((.7, 19.4, -7.1), (.8, .9, .4), "hat_eye")])
+    wg._bone(bones, "carry_foam", "arm_r", (-5.5, 12, 0), cubes=[wg._cube((-8, 6.6, -1.6), (5, 5.6, 3.2), "gift_foam"), wg._cube((-6.6, 1.4, -1.5), (2, 5.2, 3), "gift_foam")])
     # what the winter park's guests wear
     wg._bone(bones, "beanie", "head", (0, 31, 0), cubes=[wg._cube((-4.5, 30, -4.5), (9, 2, 9), "beanie_band"), wg._cube((-4.2, 32, -4.2), (8.4, 2.2, 8.4), "beanie"),
                                                          wg._cube((-3, 34.2, -3), (6, 1.4, 6), "beanie"), wg._cube((-1.5, 35.6, -1.5), (3, 3, 3), "bobble")])
@@ -163,6 +179,11 @@ def _party_paint(look, base):
             if part == "scarf_end" and math.floor(y / 1.4) % 2 == 0 or part == "scarf_wrap" and face in ("front", "back") and math.floor(x / 1.6) % 3 == 0:
                 k = shade(k, -26)
             return shade(k, wg.LIGHT[face] + (wg.speck(x, y, z, 5) - 0.5) * 7)
+        if part in SM.HAT_COLOURS:
+            return shade(hexc(SM.HAT_COLOURS[part]), wg.LIGHT[face])
+        if part in ("gift_bag", "gift_foam", "gift_balloon", "gift_string"):
+            k = {"gift_bag": hexc("ffffff") if math.floor(x + z) % 2 else hexc("ff6fb5"), "gift_foam": hexc("3f9be8"), "gift_balloon": dots}.get(part, hexc("f4f4ee"))
+            return shade(k, wg.LIGHT[face])
         if part == "party_pom":
             return shade(hexc("ffffff"), wg.LIGHT[face])
         if part == "crown":
@@ -214,6 +235,17 @@ def look_colour(look):
                 if not (face == "front" and 27 < y < 29 and 1 < abs(x) < 3):
                     return hexc("17171c")
             return plain(part, face, x, y, z)
+    if look.get("bolt"):
+        cloth, bolt = base, hexc(look["bolt"])
+
+        def base(part, face, x, y, z):                      # lightning: a zigzag down the shirt, front and back, and down the legs
+            if part == "torso" and face in ("front", "back") and 13 < y < 23:
+                way = 1 if face == "front" else -1
+                if abs(way * x - ((y - 18) * 0.5 - 0.9 if y > 18 else 1.2 - (18 - y) * 0.6)) < 1 or (17 < y < 19 and abs(x) < 2.2):
+                    return shade(bolt, wg.LIGHT[face])
+            if part in ("thigh", "shin") and face != "top" and 1.5 < y < 11.8 and (y + 1.3 * abs((x + z) % 4 - 2)) % 4 < 1.5:
+                return shade(bolt, wg.LIGHT[face])
+            return cloth(part, face, x, y, z)
     if look.get("warm"):
         return _warm_colour(look, base)
     swim = look.get("swim")
@@ -280,10 +312,11 @@ def model():
     return bones, height, skins
 
 
-def hidden(look, hat="none"):
+def hidden(look, hat="none", carry="none"):
     """The bones a look does not show."""
     hide = {w for w in rm.WEAR if w not in look["wear"] or (hat != "none" and w in ON_TOP)}
-    hide |= {b for b, h in (("party_hat", "paper"), ("party_crown", "crown"), ("snow_heap", "snow")) if h != hat}
+    hide |= {b for b, h in (("party_hat", "paper"), ("party_crown", "crown"), ("snow_heap", "snow"), ("shark_hat", "shark"), ("duck_hat", "duck")) if h != hat}
+    hide |= {b for b, c in CARRY_BONES.items() if c != carry}
     hide |= {w for w in WARM_WEAR if w not in look["wear"] or (hat != "none" and w in ON_TOP)}
     if "cap" not in look["wear"]:
         hide.add("propeller")
@@ -390,7 +423,9 @@ def render_controller():
             cond = f"({cond}) && q.property('park:hat') == 0"
         show.append({w: cond})
     show += [{"party_hat": f"q.property('park:hat') == {HATS['paper']}"}, {"party_crown": f"q.property('park:hat') == {HATS['crown']}"},
-             {"snow_heap": f"q.property('park:hat') == {HATS['snow']}"}]
+             {"snow_heap": f"q.property('park:hat') == {HATS['snow']}"}, {"shark_hat": f"q.property('park:hat') == {HATS['shark']}"},
+             {"duck_hat": f"q.property('park:hat') == {HATS['duck']}"}]
+    show += [{b: f"q.property('park:toy') == {CARRY[c]}"} for b, c in CARRY_BONES.items()]
     show += [{name: False} for name in HIDDEN]
     return {"format_version": "1.8.0", "render_controllers": {"controller.render.park.guest": {
         "arrays": {"textures": {"Array.skins": [f"Texture.look{i}" for i in range(len(LOOKS))]}},
@@ -420,6 +455,7 @@ def behavior(identifier, family, tappable):
     ent["description"]["properties"]["park:look"]["range"] = [0, len(LOOKS) - 1]
     ent["description"]["properties"]["park:pose"]["range"] = [0, max(POSES.values())]
     ent["description"]["properties"]["park:hat"] = {**ent["description"]["properties"]["park:look"], "range": [0, max(HATS.values())], "default": 0}
+    ent["description"]["properties"]["park:toy"] = {**ent["description"]["properties"]["park:look"], "range": [0, max(CARRY.values())], "default": 0}
     comp = ent["components"]
     comp["minecraft:type_family"] = {"family": [family, "park_person", "mob"]}
     if tappable:

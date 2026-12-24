@@ -1,0 +1,37 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "park:husky_sleigh",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "c0": "textures/park/entity/husky_sleigh_0",
+        "c1": "textures/park/entity/husky_sleigh_1"
+      },
+      "geometry": {
+        "default": "geometry.park.husky_sleigh"
+      },
+      "render_controllers": [
+        "controller.render.park.husky_sleigh"
+      ],
+      "animations": {
+        "move": "animation.park.husky_sleigh.move"
+      },
+      "scripts": {
+        "initialize": [
+          "v.pt = 0; v.ln = 0; v.rp = 0;"
+        ],
+        "pre_animation": [
+          "v.pt = v.pt + (q.property('park:pitch') - v.pt) * math.min(1, q.delta_time * 12);",
+          "v.ln = v.ln + (q.property('park:lean') - v.ln) * math.min(1, q.delta_time * 12);",
+          "v.rp = v.rp + (q.property('park:rope') - v.rp) * math.min(1, q.delta_time * 12);"
+        ],
+        "animate": [
+          "move"
+        ]
+      }
+    }
+  }
+}

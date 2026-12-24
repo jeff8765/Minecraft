@@ -1,0 +1,60 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.park.giant_toy": {
+      "arrays": {
+        "geometries": {
+          "Array.models": [
+            "Geometry.dolphin",
+            "Geometry.whale",
+            "Geometry.crab",
+            "Geometry.shark",
+            "Geometry.parrot",
+            "Geometry.puffer",
+            "Geometry.penguin",
+            "Geometry.duck",
+            "Geometry.dragon",
+            "Geometry.seahorse",
+            "Geometry.octopus",
+            "Geometry.rocket",
+            "Geometry.angler",
+            "Geometry.cloud",
+            "Geometry.yeti",
+            "Geometry.turtle",
+            "Geometry.star"
+          ]
+        },
+        "textures": {
+          "Array.skins": [
+            "Texture.dolphin",
+            "Texture.whale",
+            "Texture.crab",
+            "Texture.shark",
+            "Texture.parrot",
+            "Texture.puffer",
+            "Texture.penguin",
+            "Texture.duck",
+            "Texture.dragon",
+            "Texture.seahorse",
+            "Texture.octopus",
+            "Texture.rocket",
+            "Texture.angler",
+            "Texture.cloud",
+            "Texture.yeti",
+            "Texture.turtle",
+            "Texture.star"
+          ]
+        }
+      },
+      "geometry": "Array.models[math.clamp(q.property('park:kind'), 0, 16)]",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.skins[math.clamp(q.property('park:kind'), 0, 16)]"
+      ]
+    }
+  }
+}

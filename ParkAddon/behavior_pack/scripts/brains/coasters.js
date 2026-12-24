@@ -14,7 +14,7 @@
 //
 // The track itself is a mob too (park:loop_track, park:tall_track: a model only), listed in the things' `mobs`.
 import { system, world } from "@minecraft/server";
-import { OW, pick, particle, sound, actionBar, ding, turn } from "../util.js";
+import { OW, playersNow, pick, particle, sound, actionBar, ding, turn } from "../util.js";
 import { PARTICLES } from "../park_table.js";
 import { defOf, thingById } from "../state.js";
 import { pt, yawOf, rectOf } from "../build.js";
@@ -73,14 +73,7 @@ function floatDown(p, ticks = 160) {
 }
 function playersAt(th, def, grow = 2) {
   const r = rectOf(th, def, grow);
-  return world.getAllPlayers().filter((p) => {
-    try {
-      const l = p.location;
-      return p.dimension.id === "minecraft:overworld" && l.x >= r.x0 && l.x < r.x1 + 1 && l.z >= r.z0 && l.z < r.z1 + 1 && l.y >= th.y - 6 && l.y <= th.y + def.high + 4;
-    } catch {
-      return false;
-    }
-  });
+  return playersNow().filter(({ l }) => l.x >= r.x0 && l.x < r.x1 + 1 && l.z >= r.z0 && l.z < r.z1 + 1 && l.y >= th.y - 6 && l.y <= th.y + def.high + 4).map(({ p }) => p);
 }
 const say0 = (g, list, chance = 0.6) => {
   if (Math.random() < chance) say(g, pick(list));

@@ -32,7 +32,7 @@ SAYS = {
     "come": ["Brrr-illiant!", "I can see my breath!", "I'm wearing four jumpers!", "Snow!"],
     "checkin": ["One snowy ticket, please!", "Is it warm in there?", "My nose is an ice cube!"],
     "wait": ["My toes have gone home.", "This queue is freezing!"],
-    "hungry": ["Is there any cocoa?", "I want pancakes!"],
+    "hungry": ["Is there any cocoa?", "I want pancakes!", "I smell marshmallows!", "Noodles! I need noodles!"],
     "nothing": ["I want more snow rides!", "I've done it all already."],
     "lost": ["I can't get there. Too much snow!"],
     "tip": ["Best snow ever! Keep the change!", "Again! Again!"],

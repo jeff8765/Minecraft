@@ -1,0 +1,38 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "park:giant_skate",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "c0": "textures/park/entity/giant_skate_0",
+        "c1": "textures/park/entity/giant_skate_1",
+        "c2": "textures/park/entity/giant_skate_2",
+        "c3": "textures/park/entity/giant_skate_3"
+      },
+      "geometry": {
+        "default": "geometry.park.giant_skate"
+      },
+      "render_controllers": [
+        "controller.render.park.giant_skate"
+      ],
+      "animations": {
+        "move": "animation.park.giant_skate.move"
+      },
+      "scripts": {
+        "animate": [
+          "move"
+        ],
+        "initialize": [
+          "v.sp = 0; v.le = 0;"
+        ],
+        "pre_animation": [
+          "v.sp = math.mod(v.sp + (math.mod(q.property('park:spin') - v.sp + 540, 360) - 180) * math.min(1, q.delta_time * 10) + 360, 360);",
+          "v.le = v.le + ((q.property('park:lean')) - v.le) * math.min(1, q.delta_time * 6);"
+        ]
+      }
+    }
+  }
+}

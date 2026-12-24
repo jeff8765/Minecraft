@@ -1,0 +1,28 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "park:ginger",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "look0": "textures/park/entity/ginger_0"
+      },
+      "geometry": {
+        "default": "geometry.park.ginger"
+      },
+      "render_controllers": [
+        "controller.render.park.ginger"
+      ],
+      "animations": {
+        "bake": "animation.park.ginger.bake"
+      },
+      "scripts": {
+        "animate": [
+          "bake"
+        ]
+      }
+    }
+  }
+}

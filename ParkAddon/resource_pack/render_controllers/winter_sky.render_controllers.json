@@ -1,0 +1,77 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.park.sky_plain": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ]
+    },
+    "controller.render.park.husky_sleigh": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "arrays": {
+        "textures": {
+          "Array.skins": [
+            "Texture.c0",
+            "Texture.c1"
+          ]
+        }
+      },
+      "textures": [
+        "Array.skins[math.clamp(q.property('park:colour'), 0, 1)]"
+      ]
+    },
+    "controller.render.park.husky_team": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "arrays": {
+        "textures": {
+          "Array.skins": [
+            "Texture.c0",
+            "Texture.c1"
+          ]
+        }
+      },
+      "textures": [
+        "Array.skins[math.clamp(q.property('park:colour'), 0, 1)]"
+      ]
+    },
+    "controller.render.park.flyer_chair": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "arrays": {
+        "textures": {
+          "Array.skins": [
+            "Texture.c0",
+            "Texture.c1",
+            "Texture.c2",
+            "Texture.c3",
+            "Texture.c4",
+            "Texture.c5"
+          ]
+        }
+      },
+      "textures": [
+        "Array.skins[math.clamp(q.property('park:colour'), 0, 5)]"
+      ]
+    }
+  }
+}

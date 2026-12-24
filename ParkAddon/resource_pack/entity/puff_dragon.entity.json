@@ -1,0 +1,28 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "park:puff_dragon",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "look0": "textures/park/entity/puff_dragon_0"
+      },
+      "geometry": {
+        "default": "geometry.park.puff_dragon"
+      },
+      "render_controllers": [
+        "controller.render.park.puff_dragon"
+      ],
+      "animations": {
+        "cook": "animation.park.puff_dragon.cook"
+      },
+      "scripts": {
+        "animate": [
+          "cook"
+        ]
+      }
+    }
+  }
+}

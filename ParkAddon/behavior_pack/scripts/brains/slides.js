@@ -14,7 +14,7 @@
 // The chutes themselves are mobs too (park:little_chute, park:twister_chute: models only), listed in the things'
 // `mobs`, so the core puts them there and takes them away.
 import { system, world } from "@minecraft/server";
-import { OW, pick, particle, sound, actionBar, ding, turn } from "../util.js";
+import { OW, playersNow, pick, particle, sound, actionBar, ding, turn } from "../util.js";
 import { PARTICLES } from "../park_table.js";
 import { things, defOf, thingById } from "../state.js";
 import { pt, yawOf, rectOf } from "../build.js";
@@ -68,14 +68,7 @@ const play = (where, [id, pitch, volume]) => sound(OW(), id, where, { pitch, vol
 /** Players near a thing (inside its squares, `grow` more all round). */
 function playersAt(th, def, grow = 2) {
   const r = rectOf(th, def, grow);
-  return world.getAllPlayers().filter((p) => {
-    try {
-      const l = p.location;
-      return p.dimension.id === "minecraft:overworld" && l.x >= r.x0 && l.x < r.x1 + 1 && l.z >= r.z0 && l.z < r.z1 + 1 && l.y >= th.y - 6 && l.y <= th.y + def.high + 4;
-    } catch {
-      return false;
-    }
-  });
+  return playersNow().filter(({ l }) => l.x >= r.x0 && l.x < r.x1 + 1 && l.z >= r.z0 && l.z < r.z1 + 1 && l.y >= th.y - 6 && l.y <= th.y + def.high + 4).map(({ p }) => p);
 }
 function floatDown(p, ticks = 120) {
   try {
@@ -165,7 +158,8 @@ function startRide(th, def, player) {
   lastRide = lastRides[def.key] = m.log;
   s.rides.set(player.id, m);
   play(player.location, SOUNDS.wheee);
-  actionBar(player, def.key === "twister_slide" ? SAYS.on_twister : SAYS.on_little);
+  actionBar(player, S.say ?? (def.key === "twister_slide" ? SAYS.on_twister : SAYS.on_little));
+  S.onStart?.(th, def, m);
   return true;
 }
 
@@ -188,7 +182,7 @@ function endRide(th, def, m, ok) {
         if (valid(player) && !ridingOn(player)) player.teleport(land);
       } catch {}
     });
-    actionBar(player, pick(SAYS.landed));
+    if (!S.onLand?.(th, def, m)) actionBar(player, pick(SAYS.landed));
     ding(player, SOUNDS.land[0], SOUNDS.land[1], SOUNDS.land[2]);
   } else {
     try {
@@ -218,13 +212,31 @@ function stepRides(th, def) {
       endRide(th, def, m, true);
       continue;
     }
-    m.i++;
+    const from = m.i;
+    m.i += S.lean && faster(m) && m.i < s.path.length - 2 ? 2 : 1;
     const p = s.path[m.i];
     try {
       m.seat.teleport({ x: p.x, y: p.y + SL.SEAT_UP, z: p.z }, { rotation: { x: 0, y: p.yaw } });
     } catch {}
-    if (m.i === S.hit) splashAt(p);
+    if (from < S.hit && m.i >= S.hit) splashAt(p);
+    if (S.cues) for (let i = from + 1; i <= m.i; i++) if (S.cues[i]) cue(S.cues[i], p, m.player);
   }
+}
+/** On a slide with `lean`: looking down makes you faster (every third tick counts double). */
+function faster(m) {
+  try {
+    return now() % 3 === 0 && m.player.getRotation().x > SL.LEAN;
+  } catch {
+    return false;
+  }
+}
+/** Something that happens on the way down (tubes.py: cues): { s: sound, t: big words, a: small words }. */
+function cue(c, where, player) {
+  if (c.s) play(where, c.s);
+  try {
+    if (c.t) player.onScreenDisplay.setTitle(" ", { subtitle: c.t, fadeInDuration: 2, stayDuration: 18, fadeOutDuration: 6 });
+  } catch {}
+  if (c.a) actionBar(player, c.a);
 }
 
 function watchPlayers(th, def) {

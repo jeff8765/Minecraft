@@ -11,7 +11,7 @@
 //           walk map, money, words and clock. Guests never go from one to the other
 // security.js hooks in through `hooks` (sneaks among the guests, stink bombs, broken rides).
 import { system, world } from "@minecraft/server";
-import { OW, pick, pickWeighted, rand, randInt, tell, sound } from "./util.js";
+import { OW, playersNow, pick, pickWeighted, rand, randInt, tell, sound } from "./util.js";
 import { PARK, SAYS, IDS, KIDS, GROWN_UPS } from "./park_table.js";
 import { state, things, thingById, defOf, siteThing, addMoney } from "./state.js";
 import { at, enterOf, isBusy, yawOf } from "./build.js";
@@ -25,6 +25,7 @@ import { keepPark, keepWinter } from "./land.js";
 import { addDebug, addDebugCommand, reply } from "./commands.js";
 
 const guests = new Map(); // mob id -> guest
+let count = 0; // (every guest gets a number)
 const M = PARK.MOOD;
 export const T = { rate: 1 }; // tests: guests come this many times as often
 let active = false;
@@ -63,6 +64,9 @@ const zoned = (word) => (word === "winter" ? COLD : WARM);
  *    coming()          how many people are on their way in cars (the park keeps room for them)
  *    byCar(free)       guests are due, there is room for `free`: -> true if a car or bus brings them (brains/parking.js)
  *    toCar(g)          one tick of g (who came in g.car) walking back to it -> false if the car is gone
+ *    paid(g, th, def)   a guest has just paid for a go (brains/supply.js: more for fresh food)
+ *    fresh(g, th, def)  -> how many times the price a guest pays for something out of the shop's stock
+ *    finished(g)        a guest is done with a thing -> true if they went straight on into its gift shop (brains/shops.js)
  *    mayCome()         -> words: why no new guest may come just now ("" = they may) */
 export const hooks = {};
 export const allGuests = () => guests.values();
@@ -101,6 +105,9 @@ function pay(g, th, amount) {
     sound(OW(), "random.orb", g.pos, { volume: 0.25, pitch: 1.7 });
   }
 }
+
+/** A guest pays for something at a thing's till (a thing with LATER: its ticket is not paid at the door). */
+export const charge = (g, th, amount) => pay(g, th, amount);
 
 // ------------------------------------------------------------------------------- coming and going
 /** The park's Main Gate (a thing with GATE), if it has one: the thing and the squares in front of and behind it. */
@@ -175,7 +182,7 @@ function spawnGuest(who, Z = WARM) {
   }
   const s = Math.max(1, Z.level());
   const g = {
-    zone: Z, e: e2, id: e2.id, kid, look, mood: M.start, goes: randInt(...Z.goes[s - 1]), hungry: false, done: {}, skip: {},
+    zone: Z, e: e2, id: e2.id, no: ++count, kid, look, mood: M.start, goes: randInt(...Z.goes[s - 1]), hungry: false, done: {}, skip: {},
     state: "come", cell: c, home: homeFor(from === undefined ? c : cellAtSteps(F, PARK.FROM[0], PARK.FROM[1]), Z), pos, yaw: 0, wob: { x: rand(-0.22, 0.22), z: rand(-0.22, 0.22) }, next: -1,
     t: 0, pose: "", paid: 0, stuck: 0, moved: true, way, back: way.length ? [way[1], way[0]] : [], sneak: plan?.sneak,
     party: !!who?.party, car: who?.car, c0: c, way0: [...way],
@@ -257,7 +264,7 @@ export function walk(g, F, speed = PARK.WALK) {
     to.z += g.wob.z;
   }
   setPose(g, "walk");
-  if (glide(g, to, speed)) {
+  if (glide(g, to, g.far ? speed * 2.15 : speed)) {     // (far: see the park's clock)
     g.cell = g.next;
     g.next = -1;
     if (F[g.cell] === 0) return "there";
@@ -276,7 +283,7 @@ function choose(g) {
   const opts = [];
   for (const th of things()) {
     const def = defOf(th);
-    if (!def || parkOf(def) !== g.zone || !th.built || th.broken || isBusy(th) || def.brain === "checkin" || def.brain === "lodge" || def.PARKING || !brainOf(def) || !fits(def, g)) continue;
+    if (!def || parkOf(def) !== g.zone || !th.built || th.broken || isBusy(th) || def.brain === "checkin" || def.brain === "lodge" || def.PARKING || def.STAFF_ONLY || !brainOf(def) || !fits(def, g)) continue;
     const e = enterOf(th, def);
     const F = grid.fieldTo(e.x, e.z);
     if (!F || F[g.cell] === FAR) {
@@ -313,11 +320,14 @@ function choose(g) {
     return goHome(g);
   }
   const rows = rides.map(([th, def]) => {
-    let w = Math.max(1, def.pull ?? def.fun);
+    // (the cheap rides get plenty of guests too: PARK.PULL evens out how much a big ride pulls more than a small one)
+    let w = PARK.PULL[0] + PARK.PULL[1] * (def.pull ?? def.fun);
     if (g.done[def.key]) w *= PARK.AGAIN;
     if (th.id === g.last) w *= 0.3;
     if (def.food) w *= 0.3;
     if (def.brain === "rest") w *= 0.6;
+    if (def.SHOP) w *= def.LATER && def.theme ? 0.2 : 0.5;
+    if (def.SHOP && g.bought) w *= g.bought > 1 ? 0.1 : 0.4; // (their hands are full)
     if (rt(th).riders.size >= def.cap) w *= 0.4;
     return [th, w];
   });
@@ -354,7 +364,8 @@ function roomAt(th, def, g) {
 }
 
 function begin(g, th, def) {
-  pay(g, th, def.ticket);
+  if (!def.LATER) pay(g, th, def.ticket);
+  hooks.paid?.(g, th, def);
   th.n = (th.n ?? 0) + 1;
   rt(th).riders.add(g);
   g.enterY = g.pos.y;
@@ -367,19 +378,24 @@ function begin(g, th, def) {
   }
 }
 
+/** Start a guest at a thing at once, wherever they stand (out of a ride and into its gift shop). */
+export const enterThing = begin;
+
 function finish(g, th, def) {
   leaveThing(g);
   g.mood += (def.pull ?? def.fun) * 2 * (g.done[def.key] ? M.repeat : 1);
   g.done[def.key] = (g.done[def.key] ?? 0) + 1;
   g.last = th.id;
   if (def.brain === "rest") g.rested = true;
-  else g.goes--;
+  else if (!g.pass && !(def.group === "rides" && def.fun <= PARK.CHEAP_FUN && Math.random() < PARK.CHEAP_FREE)) g.goes--; // (a quick go on a small ride is often one extra)   (pass: they only walked out through a ride's gift shop)
+  g.pass = false;
   if (def.food) g.hungry = false;
-  else if (def.brain !== "rest" && Math.random() < PARK.HUNGRY) g.hungry = true;
+  else if (def.brain !== "rest" && !def.SHOP && Math.random() < PARK.HUNGRY) g.hungry = true;
   const { cellIndex, onMap } = g.zone.grid;
   const c = cellIndex(enterOf(th, def).x, enterOf(th, def).z);
   if (onMap(c)) g.cell = c;
   g.next = -1;
+  if (hooks.finished?.(g)) return;
   g.state = "pick";
   setPose(g, "stand");
 }
@@ -521,14 +537,24 @@ function stepGuest(g) {
 }
 
 // ------------------------------------------------------------------------------- the park's clock
+const seenBy = (near, q) => near.some(({ l }) => (l.x - q.x) ** 2 + (l.z - q.z) ** 2 < 48 * 48);
+const AFOOT = new Set(["come", "go", "leave"]);
 system.runInterval(() => {
   if (!active) return;
   tickThings();
+  const T = system.currentTick;
+  const near = playersNow();
   for (const g of [...guests.values()]) {
     if (!g.e.isValid) {
       drop(g);
       continue;
     }
+    // (a guest nobody is near: every other tick, twice as far when walking, and moved every other tick. That is the dearest part of the
+    // park, and from there nobody can tell)
+    const far = !seenBy(near, g.pos);
+    const rest = far && (g.no + T) % 2 === 1;
+    if (rest && AFOOT.has(g.state)) continue;
+    g.far = far && AFOOT.has(g.state);
     try {
       stepGuest(g);
     } catch (e) {
@@ -537,7 +563,8 @@ system.runInterval(() => {
       continue;
     }
     hush(g);
-    if (guests.has(g.id) && !flush(g)) drop(g);
+    if (rest || !guests.has(g.id)) continue;
+    if (!flush(g)) drop(g);
   }
 }, 1);
 

@@ -67,6 +67,11 @@ the Fishing Shack. It reuses the Fishing Shack's people models and water drops t
   he wears the see-through look at the end of `people.py` LOOKS, leaves dust puffs, and guards cannot spot him while hidden;
   once spotted he stays visible); `stealer` (5 stars: takes three quarters. After another robber's half he takes the rest up to three
   quarters of what there was, never more). From `GANG_STARS` a raid is the gang with chance `GANG_CHANCE`: `GANG_EACH` of every kind.
+* **Thunder Legs and the Taser** (2026-12-23, asked for: "thunder legs, double the speed of fast legs who spawns when you buy the taser").
+  `needs: "taser"`: he only comes to a park that has bought the Taser (`safe().taser`), the first one alone `TASER.thunder` seconds after
+  (`firstThunder`). He has Fast Legs' speeds and takes `steps: 2` of them a tick, so he is exactly twice as fast. `bold`: a guard's shout
+  does not freeze him, so a guard on foot mostly just chases him off. The Taser (`park:taser`, numbers `SAFE.TASER`) is bought once for the park (a lost
+  one is free); `zap` catches the nearest robber within `reach` close to the line you look along; a sneak only if you look straight at him.
 * **Sneaks** (from three stars; about 7 guests in 100, one in the park at a time) come in as guests in a long coat
   (`people.py` role "sneak") with a sword, an axe or a stink bomb. A park with an X-ray Machine (a thing with
   `XRAY={"light": (x, y, z)}`, `ONLY="xray"`) catches each one as he checks in ($45). Otherwise he walks to a ride,
@@ -158,11 +163,16 @@ Rules that keep things working together:
 | `lightspeed` | Lightspeed Water Coaster (needs `slides`, `coasters`, `thrill`) | [lightspeed.md](lightspeed.md) |
 | `deepsea` | Deep Sea Coaster (needs `slides`, `coasters`, `thrill`, `more`) | [deepsea.md](deepsea.md) |
 | `tower` | Giant Slide Tower: four slides on one tower, after a photo (needs `slides`, `coasters`). Each slide is a LANE: a pretend thing the "slide" brain plays; `brains/tower.js` shares the guests out | top of `things/tower.py`, picture: `tower_preview.png` |
+| `tubes` | nine closed tube slides, thirteen tubes (needs `slides`, `coasters`); every tube is a lane, `brains/tubes.js` shares the guests out and runs the races | [tubes.md](tubes.md) |
 | `parking` | Parking Lot, Big Parking Lot, Parking Lot and Bus Stop: `PARKING.room` more guests fit (`park.js` `mostGuests`); the cars and the bus are `brains/parking.js`, which brings guests through `guests.js` `hooks` (coming, byCar, toCar) | top of `things/parking.py`, picture: `parking_preview.png` |
 | `hotel` | Splash Hotel, Wave Hotel, Royal Splash Resort (shop page "Hotel") | [hotel.md](hotel.md) |
+| `shops` | Souvenir Cart, Gift Shop, Gift Emporium, Snowy Gift Shop, the shops at fifteen rides' exits, Supply Store (shop page "Gift shops and supplies") | [shops.md](shops.md) |
 | `winter_hills` | Tumble Tube Hill, Ski Lift & Slalom, Avalanche Express (zone "winter": the winter park, see [winter.md](winter.md)) | [winter_hills.md](winter_hills.md) |
 | `winter_play` | Build-a-Snowman Yard, Human Curling, Shake-Me Snow Globe, Yeti Toss | [winter_play.md](winter_play.md) |
 | `winter_town` | the three Lodges with Mittens, three food places, six decorations, and what happens in the valley (`brains/winter_magic.js`) | [winter_town.md](winter_town.md) |
+| `winter_ice` | Penguin Fishing Holes, Penguin Disco Rink | [winter_ice.md](winter_ice.md) |
+| `winter_sky` | Husky Sled Dash, Snowflake Flyer | [winter_sky.md](winter_sky.md) |
+| `winter_food` | three more food places (needs `winter_town`) | [winter_food.md](winter_food.md) |
 
 (`winter_lodge_stub` and `winter_stub` are plain stand-ins for tests, never in the game.)
 
@@ -196,6 +206,7 @@ Everything so far was checked on a test server with test players, not by eye. To
 * every moving model: slide chutes, rubber rings, the wheel and its gondolas, the dolphins, the bucket, the wave
 * particles and sounds (a wrong sound name plays nothing and gives no error)
 * a real player's empty-hand taps (test players had to hold an item) and sneaking to get off a ride
+* the Taser in the hand, its line of sparks and sounds, Thunder Legs' lightning clothes, and whether he is easy enough to zap
 * robbers and sneaks: the masks and coats, the "Catch!" tap, whether a robber is easy enough to tap while he
   runs (he runs 3.3 blocks a second, a player sprints 5.6), the warning in the middle of the screen, Rex running
   and barking, the Watch Tower's line of sparks, the X-ray Machine's beeps, the stink bomb's green cloud

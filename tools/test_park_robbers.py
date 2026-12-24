@@ -17,6 +17,8 @@ Numbers come from tools/park/core_gen.py SAFE and the things' own entries.
     7  the Main Gate: guests walk in and out through it; only one; a better gate brings more guests
     9  the special kinds: Fast Legs is quicker than a guest, the Stealer takes three quarters (and comes on top of a
        plain robber's half), the Sneaky Robber is unseen five seconds of every seven, the gang is eight, two of each
+    0  the Taser and Thunder Legs: what it needs and costs, he comes a few seconds after it is bought, exactly twice as fast
+       as Fast Legs, zapped from afar with the item; a miss catches nobody; ten in the gang; kept after a restart
     8  a restart: robbers gone, guards at their posts, the counts kept; no content-log errors
 """
 import math
@@ -39,7 +41,7 @@ args = [a for a in sys.argv[1:] if not a.startswith("--")]
 SERVER = args[0] if args else "server_water"
 ADDON = ROOT / "_work" / f"park_robbers_{SERVER}"         # (a copy for each server: two halves can run at the same time)
 PORT = int(args[1]) if len(args) > 1 else 19450
-PARTS = set(args[2:]) or set("123456789")
+PARTS = set(args[2:]) or set("0123456789")
 GROUND = park_bds.GROUND
 FLOOR = GROUND + 1
 THING = {t["key"]: plan_check(t) for mod in (starter, security) for t in mod.THINGS}
@@ -412,9 +414,121 @@ def main():
             n = s.dbg("raid gang")
             rows = robbers()
             kinds = sorted(r[6] for r in rows)
-            check("9 the Robber Gang: eight robbers, two of each kind", n == 8 and kinds == sorted(list(K) * 2), (n, kinds))
+            check("9 the Robber Gang: eight robbers, two of each kind (no Taser, no Thunder Legs)", n == 8 and kinds == sorted([k for k in K if "needs" not in K[k]] * 2), (n, kinds))
             gone = no_robbers(150)
             check("9 ...left alone they take three quarters between them, and all of them go", gone and money() == 250 and not s.js(f"ents('{people.ROBBER_ID}')"), money())
+
+        # ------------------------------------------------------------ 0 the Taser and Thunder Legs
+        if "0" in PARTS:
+            TZ, K = S["TASER"], S["ROB_KINDS"]
+            has = lambda: s.js("count(P.Tester,'park:taser')")
+            set_money(5000)
+            got = s.dbg("taser")
+            check("0 the Taser needs three stars", isinstance(got, str) and "3 stars" in got and money() == 5000 and has() == 0, got)
+            row = [("lemonade", 0), ("palm", 5), ("palm", 8), ("flowers", 12), ("flowers", 17), ("lamp", 21), ("gate1", 28)]
+            for key, x in row:
+                place(key, x, 14)
+            st = dump()["park"]["stars"]
+            check("0 (the park has three stars now)", st >= TZ["stars"], st)
+            set_money(TZ["price"] - 1)
+            got = s.dbg("taser")
+            check("0 ...and enough dollars", isinstance(got, str) and "Not enough" in got and money() == TZ["price"] - 1 and has() == 0, got)
+
+            # how fast do they go? every tick's place, read in the game itself
+            s.js("(globalThis.TR=[],mc.system.runInterval(()=>{const e=ow.getEntities({type:'%s'})[0];if(e)TR.push([mc.system.currentTick,e.location.x,e.location.z])},1),1)" % people.ROBBER_ID)
+
+            def speeds():
+                """-> (blocks a second walking in, blocks a second running away) of the robber who was just here"""
+                tr, n = [], s.js("TR.length")
+                for i in range(0, n, 40):                                            # (long console lines are dropped)
+                    tr += s.js(f"TR.slice({i},{i + 40}).map((q)=>q.map((v)=>Math.round(v*1000)/1000))")
+                step = [(b[0] - a[0], math.hypot(b[1] - a[1], b[2] - a[2])) for a, b in zip(tr, tr[1:])]
+                still = [i for i, (_, d) in enumerate(step) if d < 0.001]            # (at the desk he stands still)
+                runs, last = [], -1
+                for i in still + [len(step)]:
+                    if i - last > 25:
+                        runs.append(step[last + 1:i])
+                    last = i
+                return [round(sum(d for _, d in r) / sum(n for n, _ in r) * 20, 2) for r in runs], len(tr)
+
+            def one(kind):
+                s.js("(TR.length=0,1)")
+                n = s.until(lambda: s.dbg(f"raid {kind}"), 40, every=2)
+                no_robbers(90)
+                return n, *speeds()
+            _, fast, _ = one("fast")
+            s.wait(S["ROB_ONCE"] + 2)
+            set_money(5000)
+            s.dbg("raid on")
+            s.js("(TR.length=0,1)")
+            t0 = time.time()
+            got = s.dbg("taser")
+            check("0 bought: the park pays, the player has it", got is None and money() == 5000 - TZ["price"] and has() == 1, (got, money(), has()))
+            check("0 a second one while you hold yours: no", isinstance(s.dbg("taser"), str) and has() == 1 and money() == 5000 - TZ["price"])
+            rows = s.until(robbers, TZ["thunder"] + 30, every=0.4)
+            check("0 Thunder Legs comes by himself a few seconds later, alone, in his own clothes", rows and [r[6] for r in rows] == ["thunder"]
+                  and s.js(f"ow.getEntities({{type:'{people.ROBBER_ID}'}}).map((e) => e.getProperty('park:look'))") == [people.KIND_LOOK["thunder"]], (rows, round(time.time() - t0, 1)))
+            s.dbg("raid off")
+            no_robbers(90)
+            thunder, n = speeds()
+            check("0 ...he goes TWICE as fast as Fast Legs, coming and going", len(fast) == len(thunder) == 2
+                  and all(1.8 < b / a < 2.2 for a, b in zip(fast, thunder)), (fast, thunder, n))
+            check("0 ...and takes half", money() == (5000 - TZ["price"]) // 2, money())
+            check("0 ...he does not come a second time for the same Taser", s.dbg("raid on") == "on" and not s.wait(TZ["thunder"] + 4) and not [r for r in robbers() if r[6] == "thunder"], robbers())
+            s.dbg("raid off")
+
+            # zapped, with the item, the way a player uses it
+            s.wait(S["ROB_ONCE"])
+            set_money(1000)
+            s.js(f"(P.Tester.teleport({{x:3.5,y:{FLOOR},z:-3.5}}),hold(P.Tester,'park:taser'),1)")
+            before = safe()
+            s.dbg("raid thunder")
+            got = s.until(lambda: (lambda r: r if r and r[0][0] == "grab" else None)(robbers()), 40, every=0.2)
+            r = got and got[0]
+            use = "P.Tester.useItemInSlot(P.Tester.selectedSlotIndex)"
+            if r:
+                s.js(f"(P.Tester.lookAtLocation({{x:{r[1]},y:{r[2] + 40},z:{r[3]}}}),1)")                  # up into the sky
+                up = s.until(lambda: s.js("P.Tester.getViewDirection().y") > 0.9, 5, every=0.1)            # (the head turns a moment later)
+                s.js(f"({use},1)")
+                s.wait(0.2)
+                now = robbers()
+                check("0 a zap into the air catches nobody", up and now and now[0][0] != "caught" and safe()["caught"] == before["caught"], (up, now))
+            s.dbg("raid off")
+            clear = lambda: s.until(lambda: not [s.dbg("catch 0") for x in robbers() if x[0] != "caught"], 20, every=0.3)
+            clear()
+            no_robbers(20)
+            s.wait(TZ["rest"] + 0.5)
+            set_money(1000)
+            before = safe()
+            s.dbg("raid thunder")
+            got = s.until(lambda: (lambda r: r if r and r[0][0] == "grab" else None)(robbers()), 40, every=0.2)
+            r = got and got[0]
+            far = r and math.hypot(r[1] - 3.5, r[3] + 3.5)
+            if r:
+                s.js(f"(P.Tester.lookAtLocation({{x:{r[1]},y:{r[2] + 1},z:{r[3]}}}),1)")
+                s.wait(0.2)
+                s.js(f"({use},1)")
+                s.wait(0.4)
+            d = dump()
+            check("0 ZAPPED with the Taser from some blocks away: caught, no dollars lost, twice the reward", r and far > 2 and d["safe"]["caught"] == before["caught"] + 1
+                  and d["state"]["money"] == 1000 + K["thunder"]["reward"] == 1000 + 2 * S["REWARD"], (far, d["state"]["money"], d["safe"]))
+            no_robbers(20)
+
+            # lost it: another one for nothing;  the gang is ten now
+            s.js("(P.Tester.getComponent('minecraft:inventory').container.clearAll(),1)")
+            m = money()
+            check("0 a lost Taser is replaced for free", s.dbg("taser") is None and has() == 1 and money() == m, (has(), money(), m))
+            n = s.dbg("raid gang")
+            kinds = sorted(r[6] for r in robbers())
+            check("0 the Robber Gang has two Thunder Legs too now", n == 10 and kinds == sorted(list(K) * 2), (n, kinds))
+            no_robbers(150)
+            s.restart()
+            s.js(f"spawn('Tester', 3.5, {FLOOR}, -1.5)")
+            s.wait(12)
+            m = money()
+            check("0 after a restart the park still has its Taser", dump()["safe"].get("taser") is True and s.dbg("taser") is None and money() == m, dump()["safe"])
+            errors = s.park_errors()
+            check("0 no content-log errors", not errors, errors[:6])
 
         # ------------------------------------------------------------ 8 a restart
         if "8" in PARTS:

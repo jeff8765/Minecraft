@@ -9,7 +9,10 @@
 // A caught robber gives back what he took.
 // KINDS (SAFE.ROB_KINDS): plain robbers; Fast Legs (quicker); the Stealer (takes three quarters); the Sneaky Robber
 // (invisible five seconds out of every seven; guards don't spot him then either). Now and then the Robber Gang comes:
-// two of each kind.
+// two of each kind. Thunder Legs goes twice as fast as Fast Legs; he only comes to a park that has bought the Taser (the
+// first one a few seconds after it is bought).
+// THE TASER (SAFE.TASER): an item bought once for the whole park at the Check-In Desk; using it catches the robber you
+// are looking at from some way off.
 //
 // SNEAKS (from SAFE.SNEAK_STARS stars) are crooks who walk in with the guests in a long coat, hiding a sword, an
 // axe or a stink bomb. A park with an X-ray Machine (a thing with XRAY) catches every one at the Check-In Station.
@@ -21,10 +24,10 @@
 //             state: "in" | "grab" | "run" | "caught",  home: the square he came from,  loot: dollars he carries,
 //             hunter: id of the thing whose guard is after him,  kind: of SAFE.ROB_KINDS,  part: the share of the
 //             desk he carries,  look: how he is dressed,  unseen: nobody can see him just now,  born: the tick he came }
-import { system, world } from "@minecraft/server";
-import { OW, pick, rand, tell, tellAll, title, sound, ding, particle, flat2 } from "./util.js";
+import { system, world, ItemStack } from "@minecraft/server";
+import { OW, pick, rand, tell, tellAll, title, sound, ding, particle, flat2, giveItem, countItem } from "./util.js";
 import { SAFE, IDS, POSES, SAYS, ROBBER_LOOKS, KIND_LOOK, UNSEEN_LOOK, SNEAK_LOOKS } from "./park_table.js";
-import { state, saveState, things, thingById, defOf, siteThing, addMoney, $ } from "./state.js";
+import { state, saveState, things, thingById, defOf, siteThing, addMoney, spend, money, $ } from "./state.js";
 import { enterOf, isBusy, pt, yawOf } from "./build.js";
 import { fieldTo, cellAtSteps, standAt, onMap, gridReady, FAR } from "./grid.js";
 import { setPose, say, hush, glide, flush, face } from "./people.js";
@@ -45,7 +48,7 @@ let forced; // tests: the next guest is a sneak with this
 const safe = () => (state().safe ??= { raids: 0, caught: 0, chased: 0, robbed: 0, lost: 0, sneaks: 0, snuck: 0 });
 const ITEM_NAME = { sword: "a sword", axe: "an axe", stink: "a stink bomb" };
 const kindOf = (r) => SAFE.ROB_KINDS[r.kind] ?? SAFE.ROB_KINDS.robber;
-const called = (kind, n = 1) => (n > 1 ? { robber: `${n} robbers`, fast: `${n} Fast Legs`, sneaky: `${n} Sneaky Robbers`, stealer: `${n} Stealers` }[kind] : { robber: "a robber", fast: "Fast Legs", sneaky: "a Sneaky Robber", stealer: "a Stealer" }[kind]);
+const called = (kind, n = 1) => (n > 1 ? { robber: `${n} robbers`, fast: `${n} Fast Legs`, sneaky: `${n} Sneaky Robbers`, stealer: `${n} Stealers`, thunder: `${n} Thunder Legs` }[kind] : { robber: "a robber", fast: "Fast Legs", sneaky: "a Sneaky Robber", stealer: "a Stealer", thunder: "Thunder Legs" }[kind]);
 const cap = (text) => text[0].toUpperCase() + text.slice(1);
 const nearPlayers = (pos, r) => world.getAllPlayers().filter((p) => p.dimension.id === "minecraft:overworld" && flat2(p.location, pos) <= r * r);
 
@@ -100,16 +103,18 @@ function spawnRobber(pos, cell, home, look, loot = 0, kind = "robber") {
   return r;
 }
 
+/** The kinds of robbers this park gets (some only come once the park has bought something). */
+const kindsHere = () => Object.entries(SAFE.ROB_KINDS).filter(([, k]) => !k.needs || safe()[k.needs]);
 /** Which robbers come next: plain ones, and the special kinds a park with this many stars gets. */
 function pickKinds(n, st) {
-  const pool = Object.entries(SAFE.ROB_KINDS).filter(([, k]) => k.stars <= st);
+  const pool = kindsHere().filter(([, k]) => k.stars <= st);
   return Array.from({ length: n }, () => {
     let x = Math.random() * pool.reduce((sum, [, k]) => sum + k.w, 0);
     return (pool.find(([, k]) => (x -= k.w) < 0) ?? pool[0])[0];
   });
 }
 /** The Robber Gang: two of each kind. */
-const gang = () => Object.keys(SAFE.ROB_KINDS).flatMap((k) => Array(SAFE.GANG_EACH).fill(k));
+const gang = () => kindsHere().flatMap(([k]) => Array(SAFE.GANG_EACH).fill(k));
 
 /** Robbers of these kinds set off for the desk. -> how many */
 function raid(kinds, isGang = false) {
@@ -135,6 +140,7 @@ function raid(kinds, isGang = false) {
   const who = names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names.at(-1)}` : names[0];
   const many = made > 1;
   if (isGang) tellAll(`§4§lTHE ROBBER GANG!§r§c ${cap(who)} are coming for the Check-In Desk! §fTap them all!`);
+  else if (!many && come.thunder) tellAll("§e§lCRACK! BOOM!§r§e Thunder Legs is racing to the Check-In Desk! §fZap him with your Taser!");
   else tellAll(`§c§lRobbers!§r§c ${cap(who)} ${many ? "are" : "is"} sneaking up on the Check-In Desk. §fTap ${many ? "them to catch them" : "him to catch him"}!`);
   if (first) tellAll("§7A robber who gets to the desk takes half your dollars. Guard Dogs and guards catch robbers too: look in the shop under Gate and safety.");
   // (the first time a kind turns up: what is special about him)
@@ -147,8 +153,10 @@ function raid(kinds, isGang = false) {
   }
   saveState();
   for (const p of nearPlayers(e, 80)) {
-    title(p, isGang ? "§4Robber Gang!" : "§cRobbers!", many ? "§fTap them to catch them" : "§fTap him to catch him", 50);
+    if (!many && come.thunder) title(p, "§eThunder Legs!", "§fZap him with your Taser", 50);
+    else title(p, isGang ? "§4Robber Gang!" : "§cRobbers!", many ? "§fTap them to catch them" : "§fTap him to catch him", 50);
     ding(p, "block.bell.hit", isGang ? 0.8 : 1.2);
+    if (come.thunder) sound(p, "ambient.weather.thunder", undefined, { volume: 0.5, pitch: 1.3 });
   }
   return made;
 }
@@ -194,8 +202,9 @@ function caught(r, by) {
   say(r, `§7${pick(SAYS.robber_caught)}`, 2);
   sound(OW(), "random.levelup", r.pos, { volume: 0.7, pitch: 1.4 });
   if (by?.typeId === "minecraft:player") {
-    addMoney(SAFE.REWARD);
-    tellAll(`§a§lCaught!§r§a ${by.name} caught ${called(r.kind)}.${back} §2+$${SAFE.REWARD}`);
+    const reward = kindOf(r).reward ?? SAFE.REWARD;
+    addMoney(reward);
+    tellAll(`§a§lCaught!§r§a ${by.name} caught ${called(r.kind)}.${back} §2+$${reward}`);
   } else if (by) tellAll(`§aThe ${defOf(by)?.name ?? "guard"} caught ${called(r.kind)}!${back}`);
   saveState();
 }
@@ -249,6 +258,14 @@ function takeLoot(share = SAFE.ROB_SHARE) {
 }
 const shareWords = (part) => (part >= 0.74 ? "three quarters of your dollars" : part >= 0.49 ? "half your dollars" : "even more of your dollars");
 
+/** One tick of walking. (Thunder Legs takes several steps a tick, each as big as Fast Legs' one: exactly so many times as fast) */
+function stride(r, F, speed) {
+  let res = "going";
+  for (let i = kindOf(r).steps ?? 1; i > 0 && res === "going"; i--) res = walk(r, F, speed);
+  if (r.kind === "thunder" && system.currentTick % 3 === 0) particle(OW(), "minecraft:endrod", { x: r.pos.x, y: r.pos.y + 0.2, z: r.pos.z });
+  return res;
+}
+
 function stepRobber(r) {
   const now = system.currentTick;
   const site = siteThing();
@@ -259,7 +276,7 @@ function stepRobber(r) {
       if (!site?.built) return gotAway(r);
       const e = enterOf(site);
       const F = fieldTo(e.x, e.z);
-      const res = F ? walk(r, F, kind.walk ?? SAFE.ROB_WALK) : "stuck";
+      const res = F ? stride(r, F, kind.walk ?? SAFE.ROB_WALK) : "stuck";
       if (res === "there") {
         r.state = "grab";
         r.t = now + Math.round(SAFE.ROB_GRAB * 20);
@@ -300,7 +317,7 @@ function stepRobber(r) {
       }
       const p = standAt(r.home);
       const F = onMap(r.home) ? fieldTo(Math.floor(p.x), Math.floor(p.z)) : undefined;
-      const res = F ? walk(r, F, r.hunter === undefined ? (kind.run ?? SAFE.ROB_RUN) : (kind.scared ?? SAFE.ROB_SCARED)) : "stuck";
+      const res = F ? stride(r, F, r.hunter === undefined ? (kind.run ?? SAFE.ROB_RUN) : (kind.scared ?? SAFE.ROB_SCARED)) : "stuck";
       if (res === "there" || (res === "stuck" && ++r.stuck > 30)) gotAway(r);
       else if (r.loot && now % 12 === 0 && !r.unseen) particle(OW(), "minecraft:villager_angry", { x: r.pos.x, y: r.pos.y + 2.2, z: r.pos.z });
       return;
@@ -338,7 +355,7 @@ function watch() {
     const e = mobNamed(th, def.GUARD.mob);
     if (!e) continue;
     r.hunter = th.id;
-    r.freeze = now + 20;
+    r.freeze = kindOf(r).bold ? 0 : now + 20;
     // a guard up on a tower does not run: he spots the robber and that is that
     const high = home.y - th.y >= 3;
     run.chase = { r, e, pos: { ...home }, yaw: 0, moved: true, high, t: now + 24, back: false };
@@ -597,6 +614,97 @@ function playerCatches(entity, player) {
 world.afterEvents.playerInteractWithEntity.subscribe((ev) => playerCatches(ev.target, ev.player));
 world.afterEvents.entityHitEntity.subscribe((ev) => playerCatches(ev.hitEntity, ev.damagingEntity));
 
+// ------------------------------------------------------------------------------- the Taser
+export const hasTaser = () => !!safe().taser;
+let thunderAt = 0; // tick the first Thunder Legs comes (0 = not set)
+
+/** Buy the park's Taser, or get another one for free once the park has it. -> what to say if it can't be done, or null */
+export function buyTaser(player) {
+  const T1 = SAFE.TASER;
+  const s = safe();
+  if (s.taser) {
+    if (player && countItem(player, IDS.taser)) return "You have a Taser already.";
+  } else {
+    if (stars() < T1.stars) return `The Taser needs a park with ${T1.stars} stars.`;
+    if (!spend(T1.price)) return `Not enough dollars. The Taser costs ${$(T1.price)}§c; the park has ${$(money())}§c.`;
+    s.taser = true;
+    s.thunder = true; // he is on his way
+    thunderAt = 0;
+    saveState();
+  }
+  if (player) {
+    giveItem(player, new ItemStack(IDS.taser, 1));
+    ding(player, "random.levelup", 1.2);
+    tell(player, `§aYou have a Taser!§r Hold it, look at a robber up to ${T1.reach} blocks away and use it. BZZZT!`);
+    if (s.thunder) tell(player, "§e...Did you hear thunder?");
+  }
+  return null;
+}
+
+/** How well does the player aim at this place? -> how far away it is along the line they look along, or undefined (not at it) */
+function aimedAt(eye, d, pos, [wide, more]) {
+  const v = { x: pos.x - eye.x, y: pos.y + 1 - eye.y, z: pos.z - eye.z };
+  const along = v.x * d.x + v.y * d.y + v.z * d.z;
+  if (along < 0 || along > SAFE.TASER.reach) return undefined;
+  const off = Math.sqrt(Math.max(0, v.x * v.x + v.y * v.y + v.z * v.z - along * along));
+  return off <= wide + more * along ? along : undefined;
+}
+
+const lastZap = new Map(); // player id -> tick
+/** Zap: the robber (or the sneak) the player looks at is caught. -> what was hit */
+function zap(player) {
+  const now = system.currentTick;
+  if (player.dimension.id !== "minecraft:overworld" || now - (lastZap.get(player.id) ?? -1e9) < SAFE.TASER.rest * 20 - 1) return "rest";
+  lastZap.set(player.id, now);
+  try {
+    player.startItemCooldown("park_taser", Math.round(SAFE.TASER.rest * 20));
+  } catch {}
+  const eye = player.getHeadLocation();
+  const d = player.getViewDirection();
+  let best;
+  for (const r of robbers.values()) {
+    if (r.state === "caught" || r.unseen) continue;
+    const far = aimedAt(eye, d, r.pos, SAFE.TASER.wide);
+    if (far !== undefined && (!best || far < best.far)) best = { r, far };
+  }
+  // (a sneak has to be looked at straight: the Taser does not give him away)
+  if (!best) for (const g of allGuests()) if (g.sneak && aimedAt(eye, d, g.pos, [0.6, 0.02]) !== undefined) best = { g, far: 0 };
+  const at = best ? (best.r ?? best.g).pos : undefined;
+  const end = at ? { x: at.x, y: at.y + 1, z: at.z } : { x: eye.x + d.x * 8, y: eye.y + d.y * 8, z: eye.z + d.z * 8 };
+  // a crackling line from the Taser to him
+  const from = { x: eye.x + d.x * 0.6, y: eye.y + d.y * 0.6 - 0.25, z: eye.z + d.z * 0.6 };
+  const n = Math.max(4, Math.round(Math.sqrt(flat2(from, end)) * 2));
+  for (let i = 0; i <= n; i++) {
+    const k = i / n;
+    const j = i && i < n ? 0.16 : 0;
+    particle(OW(), "minecraft:endrod", { x: from.x + (end.x - from.x) * k + rand(-j, j), y: from.y + (end.y - from.y) * k + rand(-j, j), z: from.z + (end.z - from.z) * k + rand(-j, j) });
+  }
+  sound(OW(), "random.fizz", from, { volume: 0.7, pitch: 2 });
+  if (!best) return "miss";
+  sound(OW(), "firework.twinkle", end, { volume: 1, pitch: 1.6 });
+  if (best.g) return hooks.tapped(best.g, player) ? "sneak" : "miss";
+  const { r } = best;
+  caught(r, player);
+  say(r, "§eBZZZT! Hee hee, that tickles!", 2);
+  return r.kind;
+}
+world.afterEvents.itemUse.subscribe((ev) => {
+  if (ev.itemStack?.typeId === IDS.taser) zap(ev.source);
+});
+
+/** The first Thunder Legs turns up soon after the Taser is bought (every second). */
+function firstThunder() {
+  const now = system.currentTick;
+  if (!safe().thunder || safe().off || !gridReady()) return;
+  if (!thunderAt) thunderAt = now + SAFE.TASER.thunder * 20;
+  if (now < thunderAt || robbers.size || !raid(["thunder"])) return;
+  safe().thunder = false;
+  thunderAt = 0;
+  // (the next raid leaves him some room)
+  if (nextRaid) nextRaid = Math.max(nextRaid, now + 1200);
+  saveState();
+}
+
 // ------------------------------------------------------------------------------- the clock
 system.runInterval(() => {
   if (!parkActive()) return;
@@ -638,6 +746,7 @@ system.runInterval(() => {
       }
       for (const th of things()) rt(th).chase = undefined;
       nextRaid = 0;
+      thunderAt = 0;
       stinkUntil = 0;
       saveState();
     }
@@ -660,6 +769,7 @@ system.runInterval(() => {
       particle(OW(), "minecraft:campfire_smoke_particle", { x: e.x + 0.5, y: e.y + 1.5, z: e.z + 0.5 });
     }
   }
+  firstThunder();
   // the next raid
   const st = stars();
   if (safe().off || st < SAFE.ROB_STARS || state().money < SAFE.ROB_MONEY || !gridReady()) return;
@@ -681,7 +791,7 @@ addDebug("safe", () => ({
   broken: things().filter((th) => th.broken).map((th) => th.id),
   sneaking: [...allGuests()].filter((g) => g.sneak).map((g) => [g.state, g.sneak.item, g.sneak.phase ?? "", g.sneak.target ?? -1]),
 }));
-// raid [n]: robbers now;  raid fast stealer ...: one of each of these kinds;  raid gang: the Robber Gang;  raid off: no robbers and no sneaks come by themselves in this world (tests of other
+// raid [n]: robbers now;  raid fast stealer thunder ...: one of each of these kinds;  raid gang: the Robber Gang;  raid off: no robbers and no sneaks come by themselves in this world (tests of other
 // things; it is saved with the world);  raid on: they come again
 addDebugCommand("raid", (player, words) => {
   if (words[0] === "off" || words[0] === "on") {
@@ -710,6 +820,9 @@ addDebugCommand("catch", (player, words) => {
   if (r && player) caught(r, player);
   reply(!!r);
 });
+// taser: buy the Taser (or get a new one);  zap: the tester zaps what they look at
+addDebugCommand("taser", (player) => reply(buyTaser(player)));
+addDebugCommand("zap", (player) => reply(player ? zap(player) : null));
 // catchsneak: the tester taps the sneak
 addDebugCommand("catchsneak", (player) => {
   const g = [...allGuests()].find((x) => x.sneak);

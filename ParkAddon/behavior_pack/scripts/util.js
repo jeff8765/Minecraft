@@ -3,6 +3,21 @@ import { system, world } from "@minecraft/server";
 
 export const OW = () => world.getDimension("overworld");
 
+/** The players in the overworld and where they are, [{ p, l }], looked up once a tick (forty rides ask every tick). */
+let seenAt = -1;
+let seen = [];
+export function playersNow() {
+  if (seenAt === system.currentTick) return seen;
+  seenAt = system.currentTick;
+  seen = [];
+  for (const p of world.getAllPlayers()) {
+    try {
+      if (p.dimension.id === "minecraft:overworld") seen.push({ p, l: p.location });
+    } catch {}
+  }
+  return seen;
+}
+
 export function tell(player, text) {
   try {
     player.sendMessage(text);

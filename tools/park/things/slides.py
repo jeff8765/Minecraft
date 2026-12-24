@@ -47,6 +47,7 @@ SL = {
     "SEAT_UP": 0.0,          # a slide's seat is this far above the chute's top (blocks)
     "GAP": 24,               # ticks between two riders starting down the same chute
     "AGAIN": 30,             # ticks after a ride before stepping onto the top sits you down again
+    "LEAN": 25,              # on a slide where looking down makes you faster: so many degrees down
     "SAFE_FALL": 2.5,        # a player falling from higher than this inside a slide floats down (Slow Falling)
     "WALK": 2.4,             # guests walk this fast on a ride (blocks a second)...
     "CLIMB": 1.6,            # ...climb a ladder this fast...

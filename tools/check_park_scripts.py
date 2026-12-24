@@ -1,14 +1,14 @@
 """Syntax-check every Water Park script with node, and check that every name a script imports from another of our
 scripts is really exported there (the game only says so when the world loads).
 
-Usage: python tools/check_park_scripts.py
+Usage: python tools/check_park_scripts.py [addon folder, e.g. BounceAddon]
 """
 import re
 import subprocess
 import sys
 from pathlib import Path
 
-SCRIPTS = Path(__file__).resolve().parent.parent / "ParkAddon" / "behavior_pack" / "scripts"
+SCRIPTS = Path(__file__).resolve().parent.parent / (sys.argv[1] if len(sys.argv) > 1 else "ParkAddon") / "behavior_pack" / "scripts"
 
 
 def exports(text):

@@ -1,5 +1,5 @@
 // MADE BY tools/make_park.py from tools/park/things/slides.py - change it there, not here.
-export const SL = {"SEAT_UP": 0.0, "GAP": 24, "AGAIN": 30, "SAFE_FALL": 2.5, "WALK": 2.4, "CLIMB": 1.6, "SWIM": 1.3, "SPLASH": 22, "RIVER_SPEED": 1.4, "LAPS_GUEST": 1, "LAPS_PLAYER": 2, "BOARD": 14, "TUBE_UP": 0.08};
+export const SL = {"SEAT_UP": 0.0, "GAP": 24, "AGAIN": 30, "LEAN": 25, "SAFE_FALL": 2.5, "WALK": 2.4, "CLIMB": 1.6, "SWIM": 1.3, "SPLASH": 22, "RIVER_SPEED": 1.4, "LAPS_GUEST": 1, "LAPS_PLAYER": 2, "BOARD": 14, "TUBE_UP": 0.08};
 export const IDS = {"seat": "park:slide_seat", "tube": "park:tube", "little_chute": "park:little_chute", "twister_chute": "park:twister_chute"};
 export const SOUNDS = {"wheee": ["mob.bat.takeoff", 1.3, 0.7], "splash": ["random.splash", 1.0, 0.8], "land": ["random.pop", 1.2, 0.7]};
 export const SAYS = {

@@ -410,7 +410,7 @@ def tap_counter(s, th, k, item):
 def eat(s, item):
     s.js("(P.Tester.getComponent('minecraft:player.hunger').setCurrentValue(6), 1)")
     s.js(f"(hold(P.Tester, '{item}'), P.Tester.useItemInSlot(0), 1)")
-    s.wait(2.5)
+    s.until(lambda: s.js(f"count(P.Tester, '{item}')") == 0, 8, every=.5)      # (1.6 seconds in the game; longer on a busy computer)
     s.js("(P.Tester.stopUsingItem(), 1)")
     left = s.js(f"count(P.Tester, '{item}')")
     hunger = s.js("P.Tester.getComponent('minecraft:player.hunger').currentValue")

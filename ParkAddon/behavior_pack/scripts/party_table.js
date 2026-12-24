@@ -5,4 +5,4 @@ export const SONG = [["Happy birthday to you!", [[0, 0.75], [0, 0.25], [2, 1], [
 export const SONG_LOW = -4;
 export const PARTY_SAYS = {"come": ["Party time!", "I can't wait for the cake!", "Where's the cake?", "Yippee!", "A pool party!"], "me": ["It's my birthday!", "I'm {age} today!", "This is the best birthday ever!"], "blow": ["Make a wish!", "Blow out the candles!"], "cheer": ["Hooray!", "Hip hip hooray!", "Yay!", "Happy birthday!"], "cake": ["Yum, cake!", "Can I have the piece with the sprinkles?", "Mmm!", "More, please!", "Delicious!"], "go": ["Let's go on the rides!", "Who's coming swimming?", "Last one in is a jellyfish!"]};
 export const PARTY_IDS = {"table": "park:party_table", "cake": "park:birthday_cake", "confetti": "park:confetti"};
-export const HATS = {"none": 0, "paper": 1, "crown": 2, "snow": 3};
+export const HATS = {"none": 0, "paper": 1, "crown": 2, "snow": 3, "shark": 4, "duck": 5};

@@ -1,0 +1,35 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "park:ice_rod",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/park/entity/winter_ice"
+      },
+      "geometry": {
+        "default": "geometry.park.ice_rod"
+      },
+      "render_controllers": [
+        "controller.render.park.ice_rod"
+      ],
+      "animations": {
+        "move": "animation.park.ice_rod.move"
+      },
+      "scripts": {
+        "animate": [
+          "move"
+        ],
+        "initialize": [
+          "v.w = 0; v.p = 0;"
+        ],
+        "pre_animation": [
+          "v.w = v.w + ((q.property('park:state') > 0) - v.w) * math.min(1, q.delta_time * 6);",
+          "v.p = v.p + ((q.property('park:state') == 2) - v.p) * math.min(1, q.delta_time * 12);"
+        ]
+      }
+    }
+  }
+}

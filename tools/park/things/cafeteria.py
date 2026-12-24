@@ -27,6 +27,7 @@ LEVELS = {
     "cafeteria3": {"ticket": 8, "fun": 18, "beauty": 4},
 }
 REV = 2                  # raise this when a plan here changes: cafeterias in older worlds are then built again by themselves
+NEEDS = ["flour", "cheese", "potatoes", "fruit"]       # crates from the Supply Store (things/shops.py): guests pay double while there is some
 EAT = (8, 13)            # seconds a guest sits and eats
 ORDER = 40               # ticks a guest stands at the front of the queue, ordering
 SEAT_Y = 1.5             # seat height (the top of a stair's low half)
@@ -160,7 +161,7 @@ CAFETERIA1 = thing(
     fun=LEVELS["cafeteria1"]["fun"], cap=len(_S1), time=EAT, food=True,
     mobs=[staff(3.5, 5.5)], up={"key": "cafeteria2", "price": LEVELS["cafeteria1"]["up"]},
     counters=[[3, 4]], seats=_S1, queue_z=3.4, front_z=0.5, order=ORDER,
-    treats=treats(M.PIZZA_COUNTER, M.FRIES_COUNTER, M.SODA_MACHINE), rev=REV, ADDONS=True)
+    treats=treats(M.PIZZA_COUNTER, M.FRIES_COUNTER, M.SODA_MACHINE), rev=REV, ADDONS=True, NEEDS=NEEDS)
 
 # ---------------------------------------------------------------- level 2: the Big Cafeteria (11 x 9)
 _T2, _S2 = tables([(1, 2, 2.5), (1, 5, 2.5), (9, 2, 8.5), (9, 5, 8.5)], "minecraft:birch_stairs")
@@ -190,7 +191,7 @@ CAFETERIA2 = thing(
     cap=len(_S2), time=EAT, food=True,
     mobs=[staff(4.5, 7.5), staff(6.5, 7.5)], up={"key": "cafeteria3", "price": LEVELS["cafeteria2"]["up"]},
     counters=[[4, 6], [6, 6]], seats=_S2, queue_z=5.4, front_z=0.5, order=ORDER,
-    treats=treats(M.PIZZA_COUNTER, M.BURGER_COUNTER, M.FRIES_COUNTER, M.SODA_MACHINE), rev=REV, ADDONS=True)
+    treats=treats(M.PIZZA_COUNTER, M.BURGER_COUNTER, M.FRIES_COUNTER, M.SODA_MACHINE), rev=REV, ADDONS=True, NEEDS=NEEDS)
 
 # ---------------------------------------------------------------- level 3: the Food Court (15 x 13)
 _STALLS = [(1, "minecraft:red_concrete", "minecraft:red_wool", M.PIZZA_COUNTER, "PIZZA"),
@@ -240,7 +241,7 @@ CAFETERIA3 = thing(
     beauty=LEVELS["cafeteria3"]["beauty"], cap=len(_S3), time=EAT, food=True,
     mobs=[staff(x0 + 1.5, 11.5) for x0, *_ in _STALLS],
     counters=[[x0 + 1, 10] for x0, *_ in _STALLS], seats=_S3, queue_z=9.4, front_z=0.5, order=ORDER,
-    treats=treats(M.PIZZA_COUNTER, M.BURGER_COUNTER, M.SUNDAE_COUNTER, M.FRIES_COUNTER, M.SODA_MACHINE), rev=REV, ADDONS=True)
+    treats=treats(M.PIZZA_COUNTER, M.BURGER_COUNTER, M.SUNDAE_COUNTER, M.FRIES_COUNTER, M.SODA_MACHINE), rev=REV, ADDONS=True, NEEDS=NEEDS)
 
 THINGS = [CAFETERIA1, CAFETERIA2, CAFETERIA3]
 THING = {t["key"]: t for t in THINGS}

@@ -1,0 +1,39 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "park:racing_penguin",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/park/entity/winter_sky"
+      },
+      "geometry": {
+        "default": "geometry.park.racing_penguin"
+      },
+      "render_controllers": [
+        "controller.render.park.sky_plain"
+      ],
+      "animations": {
+        "slope": "animation.park.racing_penguin.slope",
+        "stand": "animation.park.racing_penguin.stand",
+        "slide": "animation.park.racing_penguin.slide",
+        "nap": "animation.park.racing_penguin.nap",
+        "acts": "controller.animation.park.racing_penguin"
+      },
+      "scripts": {
+        "initialize": [
+          "v.pt = 0;"
+        ],
+        "pre_animation": [
+          "v.pt = v.pt + (q.property('park:pitch') - v.pt) * math.min(1, q.delta_time * 12);"
+        ],
+        "animate": [
+          "slope",
+          "acts"
+        ]
+      }
+    }
+  }
+}

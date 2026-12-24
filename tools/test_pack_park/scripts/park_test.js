@@ -156,6 +156,65 @@ G.biggestStep = (type, seconds) =>
     }, 1);
   });
 
+// ---- bouncing (tools/test_bounce.py)
+const each = (ticks, fn) =>
+  new Promise((done) => {
+    let n = 0;
+    const id = mc.system.runInterval(() => {
+      const got = fn(n);
+      if (++n < ticks && got === undefined) return;
+      mc.system.clearRun(id);
+      done(got);
+    }, 1);
+  });
+// tops(p, seconds, floor, mash): the highest point of every jump, in blocks over the floor (mash: jump whenever that is possible)
+G.tops = async (p, seconds, floor, mash) => {
+  const tops = [];
+  let was = p.location.y, up = false;
+  await each(seconds * 20, () => {
+    const y = p.location.y;
+    if (mash && p.isOnGround) p.jump();
+    if (y > was + 0.005) up = true;
+    else if (y < was - 0.005 && up) {
+      up = false;
+      tops.push(G.r3(was - floor));
+    }
+    was = y;
+  });
+  return tops;
+};
+// fallSpeed(p, seconds): the fastest fall in that time, blocks a tick
+G.fallSpeed = async (p, seconds) => {
+  let most = 0, was = p.location.y;
+  await each(seconds * 20, () => {
+    most = Math.max(most, was - p.location.y);
+    was = p.location.y;
+  });
+  return G.r3(most);
+};
+// flipIn(p, n): wait until the player is thrown up, then n flips (a simulated player has no jump button to press)
+G.flipIn = async (p, n) => {
+  let last = 0;
+  await each(200, () => (p.getVelocity().y > 0.6 ? true : undefined));
+  await each(n * 11 + 4, (t) => {
+    if (t % 11 === 2 && last < n) {
+      last++;
+      G.ow.runCommand(`scriptevent bounce:debug flip ${p.name}`);
+    }
+  });
+  return last;
+};
+// wear(p, id): put an item on the feet (nothing: take it off)
+G.wear = (p, id) => p.getComponent("minecraft:equippable").setEquipment(mc.EquipmentSlot.Feet, id && new mc.ItemStack(id, 1));
+// aim(p, type): stand four blocks in front of a mob of that type and look at it
+G.aim = (p, type) => {
+  const e = G.ow.getEntities({ type, location: p.location, closest: 1 })[0];
+  if (!e) return 0;
+  const l = e.location;
+  p.teleport({ x: l.x, y: l.y, z: l.z - 3 }, { facingLocation: { x: l.x, y: l.y + 1.1, z: l.z } });
+  return 1;
+};
+
 mc.system.afterEvents.scriptEventReceive.subscribe((ev) => {
   if (ev.id !== "parkt:js") return;
   const done = (v) => {

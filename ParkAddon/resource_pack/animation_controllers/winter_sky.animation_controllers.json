@@ -1,0 +1,125 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.park.husky_team": {
+      "initial_state": "sit",
+      "states": {
+        "sit": {
+          "animations": [
+            "sit"
+          ],
+          "blend_transition": 0.25,
+          "transitions": [
+            {
+              "run": "q.property('park:act') == 1"
+            },
+            {
+              "eat": "q.property('park:act') == 2"
+            },
+            {
+              "pet": "q.property('park:act') == 3"
+            }
+          ]
+        },
+        "run": {
+          "animations": [
+            "run"
+          ],
+          "blend_transition": 0.25,
+          "transitions": [
+            {
+              "sit": "q.property('park:act') == 0"
+            },
+            {
+              "eat": "q.property('park:act') == 2"
+            },
+            {
+              "pet": "q.property('park:act') == 3"
+            }
+          ]
+        },
+        "eat": {
+          "animations": [
+            "eat"
+          ],
+          "blend_transition": 0.25,
+          "transitions": [
+            {
+              "sit": "q.property('park:act') == 0"
+            },
+            {
+              "run": "q.property('park:act') == 1"
+            },
+            {
+              "pet": "q.property('park:act') == 3"
+            }
+          ]
+        },
+        "pet": {
+          "animations": [
+            "pet"
+          ],
+          "blend_transition": 0.25,
+          "transitions": [
+            {
+              "sit": "q.property('park:act') == 0"
+            },
+            {
+              "run": "q.property('park:act') == 1"
+            },
+            {
+              "eat": "q.property('park:act') == 2"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.park.racing_penguin": {
+      "initial_state": "stand",
+      "states": {
+        "stand": {
+          "animations": [
+            "stand"
+          ],
+          "blend_transition": 0.25,
+          "transitions": [
+            {
+              "slide": "q.property('park:act') == 1"
+            },
+            {
+              "nap": "q.property('park:act') == 2"
+            }
+          ]
+        },
+        "slide": {
+          "animations": [
+            "slide"
+          ],
+          "blend_transition": 0.25,
+          "transitions": [
+            {
+              "stand": "q.property('park:act') == 0"
+            },
+            {
+              "nap": "q.property('park:act') == 2"
+            }
+          ]
+        },
+        "nap": {
+          "animations": [
+            "nap"
+          ],
+          "blend_transition": 0.25,
+          "transitions": [
+            {
+              "stand": "q.property('park:act') == 0"
+            },
+            {
+              "slide": "q.property('park:act') == 1"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -5,17 +5,17 @@ import { world, system } from "@minecraft/server";
 import { ActionFormData, MessageFormData } from "@minecraft/server-ui";
 import { tell, tellAll, title, ding, heldItem } from "./util.js";
 import { showForm } from "./ui.js";
-import { PARK, STAR_WORDS, GUIDE, IDS } from "./park_table.js";
+import { PARK, STAR_WORDS, GUIDE, IDS, SAFE } from "./park_table.js";
 import { THINGS, THING } from "./things_table.js";
 import { ADDONS, addonByKey, compose } from "./addons.js";
 import { state, saveState, money, spend, things, thingById, defOf, siteThing, $ } from "./state.js";
 import { thingAt, canPlace, originFor, enterOf, clearThing, buildThing, isBusy, isLoaded } from "./build.js";
 import { markDirty } from "./grid.js";
 import { brainOf, removeMobs, ensureMobs, forget } from "./rides.js";
-import { guestCount, mostWinterGuests, lostThings, whyNobody, wants, evictFrom } from "./guests.js";
+import { guestCount, mostWinterGuests, lostThings, whyNobody, wants, evictFrom, hooks } from "./guests.js";
 import { points, stars, starText, toNextStar, checkin, mostGuests, happiness, happyWord, parkingLot } from "./park.js";
 import { kitKey, giveKit, packUp, mend } from "./kits.js";
-import { safetyTip, guardReach } from "./security.js";
+import { safetyTip, guardReach, hasTaser, buyTaser } from "./security.js";
 import { WINTER, LODGE, FLAKE_WORDS } from "./winter_table.js";
 import { own, bucks, addBucks, spendBucks, W, flakes, flakeText, toNextFlake, winterPoints, winterMood, winterOpen, lodge, lodgeLevel } from "./winter.js";
 import { addCommand, addDebugCommand, reply } from "./commands.js";
@@ -25,6 +25,7 @@ import { addCommand, addDebugCommand, reply } from "./commands.js";
 const PAGES = [
   ["rides", "Buy rides", "textures/park/items/kit_baby_pool"],
   ["food", "Food: the Cafeteria and its add-ons", "textures/park/items/kit_cafeteria1"],
+  ["shops", "Gift shops and supplies", "textures/park/items/kit_gift_shop"],
   ["hotel", "Hotel", "textures/park/items/kit_hotel1"],
   ["decor", "Buy decorations", "textures/park/items/kit_palm"],
   ["safety", "Gate, parking, safety", "textures/park/items/kit_guard_dog"],
@@ -32,8 +33,14 @@ const PAGES = [
 const WINTER_PAGES = [
   ["rides", "Winter rides", "textures/park/items/kit_tube_hill"],
   ["food", "Warm food and cold treats", "textures/park/items/kit_cocoa_cabin"],
+  ["shops", "Winter gift shop", "textures/park/items/kit_snow_shop"],
   ["decor", "Winter decorations", "textures/park/items/kit_singing_pine"],
 ].filter(([group]) => THINGS.some((t) => t.group === group && t.zone === "winter"));
+
+/** Other files add to a thing's page: pageExtras.push((th, def) => ({ lines: [words], buttons: [{ text, icon, run(player, th) }] })), and
+ *  to the desk's tip: tipExtras.push(() => words or ""). pageExtras.list(player, back): the page about shops at the rides' exits. */
+export const pageExtras = [];
+export const tipExtras = [];
 
 /** The money, the marks (stars or snowflakes) and the words that go with a thing: the water park's or the winter park's. */
 const WATER_SIDE = { zone: undefined, pages: PAGES, has: money, spend, $, marks: stars, mark: "star", name: "The park", coins: "dollars", home: (p) => openDesk(p) };
@@ -65,6 +72,10 @@ export function tip() {
     if (lot && defOf(lot).up) return "§eThe park is full. Make your parking lot better (My Park) and more guests fit.";
   }
   if (stars() >= LODGE[0].stars && !lodge() && money() >= LODGE[0].price) return "§bBrrr! You can build a winter park now: look at the page Winter park.";
+  for (const fn of tipExtras) {
+    const words = fn();
+    if (words) return words;
+  }
   if (points().beauty < 10) return "§eDecorations make the park prettier, and prettier parks get more stars.";
   return "§aYour park is doing well!";
 }
@@ -95,9 +106,18 @@ async function shopPage(player, group, name, S = WATER_SIDE) {
   }
   const extra = group === "food" && !S.zone ? ADDONS : []; // the food page also has the Cafeteria's add-ons
   for (const a of extra) addonButton(form, a, st, cafes().length > 0 && cafes().every((th) => hasAddon(th, a.key)));
+  const exits = group === "shops" && !S.zone && pageExtras.list;
+  if (exits) form.button("Exit through the gift shop\n§8a shop at the end of a ride", "textures/park/items/kit_exit_shop_r");
+  const taser = group === "safety" && !S.zone; // the safety page also has the Taser
+  if (taser) form.button(hasTaser() ? "Taser\n§8yours: get another one" : st < SAFE.TASER.stars ? `§8Taser\nneeds ${SAFE.TASER.stars} stars` : `Taser\n§2$${SAFE.TASER.price}`, "textures/park/items/taser");
   form.button("Back");
   const r = await showForm(player, form);
   if (!r || r.canceled || r.selection === undefined) return;
+  if (taser && r.selection === list.length) {
+    if (!(await taserPage(player))) return shopPage(player, group, name, S);
+    return;
+  }
+  if (exits && r.selection === list.length) return exits(player, () => shopPage(player, group, name, S));
   const add = extra[r.selection - list.length];
   if (add) {
     if (!(await addonPage(player, add))) return shopPage(player, group, name);
@@ -110,7 +130,7 @@ async function shopPage(player, group, name, S = WATER_SIDE) {
     return shopPage(player, group, name, S);
   }
   const facts = [`Size: ${def.size[0]} x ${def.size[1]} blocks.`];
-  if (def.ticket) facts.push(`Guests pay ${S.$(def.ticket)} for a go.`);
+  if (def.ticket) facts.push(`Guests pay ${S.$(def.ticket)} for ${def.SHOP ? "a present" : "a go"}.`);
   if (def.PARKING) facts.push(`${def.PARKING.room} more guests fit in the park.`);
   if (def.cap) facts.push(`${def.cap} guest${def.cap > 1 ? "s" : ""} at once.`);
   if (def.fun + def.beauty) facts.push(`${S.zone ? "Winter" : "Park"} points: +${def.fun + def.beauty}.`);
@@ -126,6 +146,22 @@ async function shopPage(player, group, name, S = WATER_SIDE) {
     else return;
   }
   return shopPage(player, group, name, S);
+}
+
+/** The Taser: bought once for the whole park; whoever lost theirs gets another for nothing. -> true if the player got one */
+async function taserPage(player) {
+  if (!hasTaser() && stars() >= SAFE.TASER.stars) {
+    const ask = new MessageFormData()
+      .title("Taser")
+      .body(`Hold it, look at a robber up to ${SAFE.TASER.reach} blocks away and use it. BZZZT! Caught!\n\n§eBe careful:§r a new robber wants to race it. They call him Thunder Legs, and he is twice as fast as Fast Legs...\n\nPrice: ${$(SAFE.TASER.price)}\nThe park has: ${$(money())}`)
+      .button1("Buy it!")
+      .button2("Not now");
+    const a = await showForm(player, ask);
+    if (!a || a.canceled || a.selection !== 0) return false;
+  }
+  const say = buyTaser(player);
+  if (say) tell(player, `§c${say}§r`);
+  return !say;
 }
 
 // ------------------------------------------------------------------------------- the Cafeteria's add-ons (addons.js)
@@ -235,15 +271,21 @@ export async function thingPage(player, th) {
   if (def.ADDONS) lines.push(`Add-ons: ${th.adds?.length ? th.adds.map(([k]) => addonByKey(k)?.name).join(", ") : "none yet"}`);
   if (def.retired) lines.push(`§6The shop doesn't sell this any more.§r ${def.retired}`);
   const up = nextLevel(th);
+  const extras = pageExtras.map((fn) => fn(th, def)).filter(Boolean);
+  for (const x of extras) lines.push(...(x.lines ?? []));
+  const own = extras.flatMap((x) => x.buttons ?? []);
   const form = new ActionFormData().title(def.name).body(lines.join("\n") || def.says);
-  form.button(`Pack it up\n§8get ${def.retired ? `$${def.price}` : "its kit"} back`, "textures/ui/icon_import");
+  form.button(`Pack it up\n§8get ${def.retired || def.REFUND ? `${S.zone ? "W" : ""}$${def.price}` : "its kit"} back`, "textures/ui/icon_import");
   form.button("Mend it\n§8build its blocks again", "textures/ui/anvil_icon");
   const more = def.ADDONS && ADDONS.length ? 1 : 0;
   if (more) form.button(`Add-ons\n§8${th.adds?.length ?? 0} of ${ADDONS.length}`, ADDONS[0].icon);
   if (up) form.button(`Make it better: ${THING[up.key].name}\n${S.zone ? `§1W$${up.price}` : `§2$${up.price}`}`, iconOf(THING[up.key]));
+  for (const b of own) form.button(b.text, b.icon);
   form.button("Back");
   const r = await showForm(player, form);
-  if (!r || r.canceled || r.selection === undefined || r.selection > (up ? 2 : 1) + more) return;
+  if (!r || r.canceled || r.selection === undefined) return;
+  const last = (up ? 2 : 1) + more;
+  if (r.selection > last) return own[r.selection - last - 1]?.run(player, th);
   if (more && r.selection === 2) return addonsPage(player, th);
   if (r.selection === 2 + more) return upgradePage(player, th);
   if (r.selection === 0) {
@@ -571,6 +613,7 @@ world.beforeEvents.playerInteractWithBlock.subscribe((ev) => {
       if (!player.isValid || !block.isValid) return;
       const th = thingAt(block.location);
       const def = th && defOf(th);
+      if (!def?.SHOP && hooks.toyTapped?.(player, block)) return; // (a soft toy that stands somewhere squeaks)
       if (!th || !def) return tell(player, "§7This doesn't belong to the park any more. You can break it.");
       if (block.typeId === IDS.desk) return void openDesk(player);
       if (!th.built) return tell(player, "§7The builders are still busy with it.");

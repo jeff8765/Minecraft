@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "park:shark_tube_main",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/park/entity/tubes"
+      },
+      "geometry": {
+        "default": "geometry.park.shark_tube_main"
+      },
+      "render_controllers": [
+        "controller.render.park.tubes"
+      ]
+    }
+  }
+}

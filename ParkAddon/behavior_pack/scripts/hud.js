@@ -11,6 +11,8 @@ import { alarm } from "./security.js";
 import { WINTER } from "./winter_table.js";
 import { own, bucks, flakes, inWinter, lodge } from "./winter.js";
 
+/** Words to show in front of the numbers: a list of functions (brains/supply.js: the rush order). */
+export const hudWords = [];
 const NEAR = 80; // blocks from the Check-In Station
 
 /** A star the park never had before: big words, and what the shop sells now. */
@@ -51,8 +53,9 @@ system.runInterval(() => {
   const c = site?.built ? enterOf(site) : undefined;
   if (c) newStar(stars());
   if (snow?.built) newFlake(flakes());
-  const text = c && `${alarm()}§a$${state().money}§r  ${starShort(stars())}  §bGuests ${guestCount()}/${mostGuests()}§r`;
-  const cold = snow?.built && `§bW$${bucks()}§r  §b\u2744 ${flakes()}§7/${WINTER.FLAKES.length}§r  §fGuests ${guestCount("winter")}/${mostWinterGuests()}§r`;
+  const more = hudWords.map((fn) => fn()).join("");
+  const text = c && `${alarm()}${more}§a$${state().money}§r  ${starShort(stars())}  §bGuests ${guestCount()}/${mostGuests()}§r`;
+  const cold = snow?.built && `${more}§bW$${bucks()}§r  §b\u2744 ${flakes()}§7/${WINTER.FLAKES.length}§r  §fGuests ${guestCount("winter")}/${mostWinterGuests()}§r`;
   for (const p of world.getAllPlayers()) {
     if (p.dimension.id !== "minecraft:overworld") continue;
     const words = cold && inWinter(p.location) ? cold : c && (p.location.x - c.x) ** 2 + (p.location.z - c.z) ** 2 <= NEAR * NEAR ? text : undefined;

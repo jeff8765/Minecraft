@@ -10,7 +10,7 @@
 //                 behind the other, and `v.k` jumps from one to the other at the fork.
 // Steering by looking: brains/look.js. Sneak gets you off everywhere, and from up high you float down.
 import { system, world } from "@minecraft/server";
-import { OW, pick, rand, particle, sound, title, actionBar, ding, turn } from "../util.js";
+import { OW, playersNow, pick, rand, particle, sound, title, actionBar, ding, turn } from "../util.js";
 import { defOf, thingById } from "../state.js";
 import { pt, yawOf, rectOf } from "../build.js";
 import { setPose, say, glide, place, face } from "../people.js";
@@ -95,14 +95,7 @@ function shake(p, how, seconds) {
 }
 function playersAt(th, def, grow = 1) {
   const r = rectOf(th, def, grow);
-  return world.getAllPlayers().filter((p) => {
-    try {
-      const l = p.location;
-      return p.dimension.id === "minecraft:overworld" && l.x >= r.x0 && l.x < r.x1 + 1 && l.z >= r.z0 && l.z < r.z1 + 1 && l.y >= th.y - 6 && l.y <= th.y + def.high + 4;
-    } catch {
-      return false;
-    }
-  });
+  return playersNow().filter(({ l }) => l.x >= r.x0 && l.x < r.x1 + 1 && l.z >= r.z0 && l.z < r.z1 + 1 && l.y >= th.y - 6 && l.y <= th.y + def.high + 4).map(({ p }) => p);
 }
 const say0 = (g, list, chance = 0.6) => {
   if (Math.random() < chance) say(g, pick(list));
@@ -136,20 +129,20 @@ const go = (u, phase, list) => {
   u.leg = 0;
 };
 
-/** A heap of snow on a guest's head for about ten seconds (park:hat, tools/park/people.py: 3 = snow, 0 = nothing). */
+/** A heap of snow on a guest's head for about ten seconds (park:hat, tools/park/people.py: 3 = snow); then back to the hat they had (g.hatOn: shops.js). */
 const SNOW_HAT = 3;
-const snowy = new Map(); // guest mob -> until
+const snowy = new Map(); // guest mob -> { until, g }
 function snowOn(g) {
   if (!g || g.party || !valid(g.e)) return; // (party hats stay on)
   prop(g.e, "park:hat", SNOW_HAT);
-  snowy.set(g.e, now() + 200);
+  snowy.set(g.e, { until: now() + 200, g });
 }
 system.runInterval(() => {
-  for (const [e, until] of snowy) {
+  for (const [e, { until, g }] of snowy) {
     if (valid(e) && now() < until) continue;
     snowy.delete(e);
     try {
-      if (valid(e) && e.getProperty("park:hat") === SNOW_HAT) e.setProperty("park:hat", 0);
+      if (valid(e) && e.getProperty("park:hat") === SNOW_HAT) e.setProperty("park:hat", g.hatOn ?? 0);
     } catch {}
   }
 }, 10);

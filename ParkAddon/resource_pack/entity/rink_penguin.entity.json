@@ -1,0 +1,37 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "park:rink_penguin",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/park/entity/winter_ice"
+      },
+      "geometry": {
+        "default": "geometry.park.rink_penguin"
+      },
+      "render_controllers": [
+        "controller.render.park.rink_penguin"
+      ],
+      "animations": {
+        "move": "animation.park.rink_penguin.move"
+      },
+      "scripts": {
+        "animate": [
+          "move"
+        ],
+        "initialize": [
+          "v.g = 0; v.d = 0; v.c = 0; v.j = 0;"
+        ],
+        "pre_animation": [
+          "v.g = v.g + ((q.property('park:do') == 1) - v.g) * math.min(1, q.delta_time * 6);",
+          "v.d = v.d + ((q.property('park:do') == 2) - v.d) * math.min(1, q.delta_time * 6);",
+          "v.c = v.c + ((q.property('park:do') == 3) - v.c) * math.min(1, q.delta_time * 6);",
+          "v.j = v.j + ((q.property('park:do') == 4) - v.j) * math.min(1, q.delta_time * 6);"
+        ]
+      }
+    }
+  }
+}

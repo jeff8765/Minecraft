@@ -169,6 +169,18 @@
     "park_globe_button": {
       "textures": "textures/park/blocks/globe_button"
     },
+    "park_rink_ice": {
+      "textures": "textures/park/blocks/rink_ice"
+    },
+    "park_ice_hole": {
+      "textures": "textures/park/blocks/ice_hole"
+    },
+    "park_fish_stool": {
+      "textures": "textures/park/blocks/fish_stool"
+    },
+    "park_golden_fish": {
+      "textures": "textures/park/blocks/golden_fish"
+    },
     "park_lodge_desk": {
       "textures": "textures/park/blocks/lodge_desk"
     },
@@ -198,6 +210,102 @@
     },
     "park_pretend_fire": {
       "textures": "textures/park/blocks/pretend_fire"
+    },
+    "park_toast_fire": {
+      "textures": "textures/park/blocks/toast_fire"
+    },
+    "park_gingerbread_counter": {
+      "textures": "textures/park/blocks/gingerbread_counter"
+    },
+    "park_noodle_counter": {
+      "textures": "textures/park/blocks/noodle_counter"
+    },
+    "park_toy_dolphin": {
+      "textures": "textures/park/blocks/toy_dolphin"
+    },
+    "park_toy_whale": {
+      "textures": "textures/park/blocks/toy_whale"
+    },
+    "park_toy_crab": {
+      "textures": "textures/park/blocks/toy_crab"
+    },
+    "park_toy_shark": {
+      "textures": "textures/park/blocks/toy_shark"
+    },
+    "park_toy_parrot": {
+      "textures": "textures/park/blocks/toy_parrot"
+    },
+    "park_toy_puffer": {
+      "textures": "textures/park/blocks/toy_puffer"
+    },
+    "park_toy_penguin": {
+      "textures": "textures/park/blocks/toy_penguin"
+    },
+    "park_toy_duck": {
+      "textures": "textures/park/blocks/toy_duck"
+    },
+    "park_toy_dragon": {
+      "textures": "textures/park/blocks/toy_dragon"
+    },
+    "park_toy_seahorse": {
+      "textures": "textures/park/blocks/toy_seahorse"
+    },
+    "park_toy_octopus": {
+      "textures": "textures/park/blocks/toy_octopus"
+    },
+    "park_toy_rocket": {
+      "textures": "textures/park/blocks/toy_rocket"
+    },
+    "park_toy_angler": {
+      "textures": "textures/park/blocks/toy_angler"
+    },
+    "park_toy_cloud": {
+      "textures": "textures/park/blocks/toy_cloud"
+    },
+    "park_toy_yeti": {
+      "textures": "textures/park/blocks/toy_yeti"
+    },
+    "park_toy_turtle": {
+      "textures": "textures/park/blocks/toy_turtle"
+    },
+    "park_toy_star": {
+      "textures": "textures/park/blocks/toy_star"
+    },
+    "park_gift_shelf": {
+      "textures": "textures/park/blocks/gift_shelf"
+    },
+    "park_mug_shelf": {
+      "textures": "textures/park/blocks/mug_shelf"
+    },
+    "park_hat_stand": {
+      "textures": "textures/park/blocks/hat_stand"
+    },
+    "park_balloon_bunch": {
+      "textures": "textures/park/blocks/balloon_bunch"
+    },
+    "park_gift_till": {
+      "textures": "textures/park/blocks/gift_till"
+    },
+    "park_order_board": {
+      "textures": "textures/park/blocks/order_board"
+    },
+    "park_crate_flour": {
+      "textures": "textures/park/blocks/crate_flour"
+    },
+    "park_crate_cheese": {
+      "textures": "textures/park/blocks/crate_cheese"
+    },
+    "park_crate_potatoes": {
+      "textures": "textures/park/blocks/crate_potatoes"
+    },
+    "park_crate_fruit": {
+      "textures": "textures/park/blocks/crate_fruit"
+    },
+    "park_crate_toys": {
+      "textures": "textures/park/blocks/crate_toys"
+    },
+    "park_crate_hats": {
+      "textures": "textures/park/blocks/crate_hats"
     }
   }
 }

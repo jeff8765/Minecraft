@@ -165,6 +165,18 @@
   "park:globe_button": {
     "sound": "wood"
   },
+  "park:rink_ice": {
+    "sound": "glass"
+  },
+  "park:ice_hole": {
+    "sound": "glass"
+  },
+  "park:fish_stool": {
+    "sound": "wood"
+  },
+  "park:golden_fish": {
+    "sound": "metal"
+  },
   "park:lodge_desk": {
     "sound": "wood"
   },
@@ -193,6 +205,102 @@
     "sound": "wood"
   },
   "park:pretend_fire": {
+    "sound": "wood"
+  },
+  "park:toast_fire": {
+    "sound": "wood"
+  },
+  "park:gingerbread_counter": {
+    "sound": "wood"
+  },
+  "park:noodle_counter": {
+    "sound": "wood"
+  },
+  "park:toy_dolphin": {
+    "sound": "cloth"
+  },
+  "park:toy_whale": {
+    "sound": "cloth"
+  },
+  "park:toy_crab": {
+    "sound": "cloth"
+  },
+  "park:toy_shark": {
+    "sound": "cloth"
+  },
+  "park:toy_parrot": {
+    "sound": "cloth"
+  },
+  "park:toy_puffer": {
+    "sound": "cloth"
+  },
+  "park:toy_penguin": {
+    "sound": "cloth"
+  },
+  "park:toy_duck": {
+    "sound": "cloth"
+  },
+  "park:toy_dragon": {
+    "sound": "cloth"
+  },
+  "park:toy_seahorse": {
+    "sound": "cloth"
+  },
+  "park:toy_octopus": {
+    "sound": "cloth"
+  },
+  "park:toy_rocket": {
+    "sound": "cloth"
+  },
+  "park:toy_angler": {
+    "sound": "cloth"
+  },
+  "park:toy_cloud": {
+    "sound": "cloth"
+  },
+  "park:toy_yeti": {
+    "sound": "cloth"
+  },
+  "park:toy_turtle": {
+    "sound": "cloth"
+  },
+  "park:toy_star": {
+    "sound": "cloth"
+  },
+  "park:gift_shelf": {
+    "sound": "wood"
+  },
+  "park:mug_shelf": {
+    "sound": "wood"
+  },
+  "park:hat_stand": {
+    "sound": "wood"
+  },
+  "park:balloon_bunch": {
+    "sound": "wood"
+  },
+  "park:gift_till": {
+    "sound": "wood"
+  },
+  "park:order_board": {
+    "sound": "wood"
+  },
+  "park:crate_flour": {
+    "sound": "wood"
+  },
+  "park:crate_cheese": {
+    "sound": "wood"
+  },
+  "park:crate_potatoes": {
+    "sound": "wood"
+  },
+  "park:crate_fruit": {
+    "sound": "wood"
+  },
+  "park:crate_toys": {
+    "sound": "wood"
+  },
+  "park:crate_hats": {
     "sound": "wood"
   }
 }

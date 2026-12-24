@@ -1,0 +1,43 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "park:husky_team",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "c0": "textures/park/entity/husky_team_0",
+        "c1": "textures/park/entity/husky_team_1"
+      },
+      "geometry": {
+        "default": "geometry.park.husky_team"
+      },
+      "render_controllers": [
+        "controller.render.park.husky_team"
+      ],
+      "animations": {
+        "slope": "animation.park.husky_team.slope",
+        "sit": "animation.park.husky_team.sit",
+        "run": "animation.park.husky_team.run",
+        "eat": "animation.park.husky_team.eat",
+        "pet": "animation.park.husky_team.pet",
+        "acts": "controller.animation.park.husky_team"
+      },
+      "scripts": {
+        "initialize": [
+          "v.pt = 0; v.run = 0; v.ph = 0;"
+        ],
+        "pre_animation": [
+          "v.pt = v.pt + (q.property('park:pitch') - v.pt) * math.min(1, q.delta_time * 12);",
+          "v.run = v.run + (q.property('park:run') - v.run) * math.min(1, q.delta_time * 12);",
+          "v.ph = math.mod(v.ph + q.delta_time * 760 * v.run, 360);"
+        ],
+        "animate": [
+          "slope",
+          "acts"
+        ]
+      }
+    }
+  }
+}

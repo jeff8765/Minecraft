@@ -200,6 +200,12 @@ export const PARK = {
  "FIRST": 4,
  "KIDS": 0.5,
  "PATIENCE": 14,
+ "PULL": [
+  12,
+  0.45
+ ],
+ "CHEAP_FUN": 10,
+ "CHEAP_FREE": 0.5,
  "HUNGRY": 0.35,
  "AGAIN": 0.3,
  "MOOD": {
@@ -274,7 +280,31 @@ export const SAFE = {
    "w": 2,
    "share": 0.75,
    "tip": "A Stealer takes THREE QUARTERS of your dollars. Don't let him get away!"
+  },
+  "thunder": {
+   "name": "Thunder Legs",
+   "stars": 0,
+   "w": 2,
+   "needs": "taser",
+   "steps": 2,
+   "bold": true,
+   "reward": 60,
+   "tip": "Thunder Legs is TWICE as fast as Fast Legs. Nobody can outrun him: zap him with your Taser!",
+   "walk": 3.0,
+   "run": 4.8,
+   "scared": 3.4
   }
+ },
+ "TASER": {
+  "price": 900,
+  "stars": 3,
+  "reach": 16,
+  "rest": 1.5,
+  "wide": [
+   1.1,
+   0.2
+  ],
+  "thunder": 12
  },
  "GANG_STARS": 6,
  "GANG_CHANCE": 0.12,
@@ -470,6 +500,26 @@ export const GUIDE = [
   ]
  ],
  [
+  "Gift shops",
+  [
+   "Guests love to buy things! Start with a \u00a7lSouvenir Cart\u00a7r, then a \u00a7lGift Shop\u00a7r (make it better and it is a Gift Emporium).",
+   "They wear their shark hats and carry their balloons all over the park.",
+   "\u00a7lExit through the gift shop!\u00a7r Fifteen rides can have a shop built right onto their side: tap the ride's sign, or look on the page Gift shops and supplies. Everybody who gets off walks out through it. It needs 7 x 9 free blocks beside the ride.",
+   "Every ride's shop has a toy of its own. Tap a shelf to take one home. Can you find all of them? There is a big prize!",
+   "Tap a toy you have put down: it squeaks. Hold a balloon and you float."
+  ]
+ ],
+ [
+  "The Supply Store",
+  [
+   "Don't just wait for dollars: go and fetch them! Buy a \u00a7lSupply Store\u00a7r and walk in.",
+   "Tap crates to take them, up to six. Flour, cheese, potatoes and fruit are for the \u00a7lCafeteria\u00a7r. Toys and hats are for the \u00a7lgift shops\u00a7r. Then run into the shop with them: they are unpacked by themselves.",
+   "Every crate pays at once, and guests pay \u00a7ldouble\u00a7r while there is something fresh.",
+   "\u00a76RUSH ORDER!\u00a7r Now and then a shop needs crates in a hurry. Bring them before the time is up for a big bonus. Do a few in a row and the bonus grows.",
+   "The board in the store shows what every shop has left."
+  ]
+ ],
+ [
   "The Parking Lot",
   [
    "Is your park full? A \u00a7lParking Lot\u00a7r makes room for more guests. You buy it in the shop under Gate, parking, safety when your park has two stars.",
@@ -504,6 +554,8 @@ export const GUIDE = [
    "A Guard Dog, a Security Guard or a Watch Tower catches robbers who come near it. You buy them in the shop under Gate, parking, safety. Put them close to your Check-In Station.",
    "\u00a7lFast Legs\u00a7r runs nearly as fast as you. A \u00a7lStealer\u00a7r takes three quarters of your dollars, not half. A \u00a7lSneaky Robber\u00a7r is invisible for five seconds out of every seven: look for his puffs of dust. Guards can't see him either, until he shows up.",
    "And sometimes the whole \u00a7lRobber Gang\u00a7r comes: eight robbers, two of each kind!",
+   "With three stars you can buy a \u00a7lTaser\u00a7r (page Gate, parking, safety). Hold it, look at a robber and use it: BZZZT, caught from far away!",
+   "But watch out: once you have a Taser, \u00a7e\u00a7lThunder Legs\u00a7r comes too. He is twice as fast as Fast Legs! Zap him while he is busy at the desk.",
    "In a bigger park, sneaks in long coats and sunglasses walk in with the guests. One hides a sword, an axe or a stink bomb! Tap a sneak to catch him. An \u00a7lX-ray Machine\u00a7r catches every one of them at the Check-In Station.",
    "A Park Gate is where guests walk in. A grander gate brings more guests."
   ]
@@ -549,7 +601,7 @@ export const GUIDE = [
   ]
  ]
 ];
-export const IDS = {"desk": "park:checkin_desk", "sign": "park:ride_sign", "sprinkler": "park:sprinkler", "guide": "park:guide", "guest": "park:guest", "staff": "park:staff", "robber": "park:robber"};
+export const IDS = {"desk": "park:checkin_desk", "sign": "park:ride_sign", "sprinkler": "park:sprinkler", "guide": "park:guide", "taser": "park:taser", "guest": "park:guest", "staff": "park:staff", "robber": "park:robber"};
 export const PARTICLES = {"spray": "park:spray", "fountain": "park:fountain", "pour": "park:pour", "splash": "park:splash"};
 export const POSES = {"stand": 0, "walk": 1, "look": 2, "point": 3, "climb": 4, "slide": 5, "happy": 6, "ride": 7, "sit": 8, "eat": 9, "splash": 10, "sad": 11, "swim": 12, "munch": 13, "sleep": 14};
 export const KIDS = [1, 2, 3, 4, 5, 6, 7, 8];
@@ -557,6 +609,6 @@ export const GROWN_UPS = [9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19];
 export const STAFF_LOOK = 0;
 export const GUARD_LOOK = 20;
 export const ROBBER_LOOKS = [21, 22];
-export const KIND_LOOK = {"fast": 25, "stealer": 26, "sneaky": 27};
+export const KIND_LOOK = {"fast": 25, "stealer": 26, "sneaky": 27, "thunder": 37};
 export const UNSEEN_LOOK = 28;
 export const SNEAK_LOOKS = [23, 24];

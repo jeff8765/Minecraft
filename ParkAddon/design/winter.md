@@ -26,9 +26,16 @@ that can wreck the park or lose a lot of money.
 | curling | Human Curling | rides | 250 | 1 | 4 | 11 | | winter_play |
 | snow_globe | Shake-Me Snow Globe | rides | 500 | 2 | 5 | 13 | | winter_play |
 | yeti_toss | Yeti Toss | rides | 2500 | 4 | 10 | 24 | | winter_play |
+| ice_fishing | Penguin Fishing Holes | rides | 40 | 0 | 2 | 5 | | winter_ice |
+| disco_rink | Penguin Disco Rink | rides | 160 | 1 | 3 | 9 | | winter_ice |
+| husky_sled | Husky Sled Dash | rides | 800 | 2 | 6 | 15 | | winter_sky |
+| snow_flyer | Snowflake Flyer | rides | 1800 | 3 | 8 | 20 | | winter_sky |
 | cocoa_cabin | Cocoa Cabin | food | 80 | 0 | 2 | 4 | | winter_town |
 | snow_cone | Snow Cone Yeti | food | 350 | 2 | 4 | 7 | | winter_town |
 | pancakes | Grandma Penguin's Pancakes (name max 26 letters) | food | 1000 | 3 | 6 | 12 | | winter_town |
+| marshmallows | Toasty's Marshmallow Fire | food | 180 | 1 | 3 | 6 | | winter_food |
+| gingerbread | Gingerbread Bakery | food | 600 | 2 | 5 | 9 | | winter_food |
+| noodles | Dragon Noodle Igloo | food | 1800 | 4 | 8 | 16 | | winter_food |
 | singing_pine | Singing Pine | decor | 10 | 0 | | | 2 | winter_town |
 | penguin_sign | Penguin Signpost | decor | 20 | 0 | | | 3 | winter_town |
 | campfire | Pretend Campfire (guests rest) | decor | 40 | 0 | | | 4 | winter_town |

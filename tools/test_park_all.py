@@ -16,6 +16,8 @@ import sys
 import time
 from pathlib import Path
 
+import numpy as np
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import make_park  # noqa: E402
 import park_bds  # noqa: E402
@@ -79,46 +81,55 @@ def footprint(t, ex, ez, f):
 
 
 def layout():
-    """-> {key: (entrance x, entrance z, turn)}. Rows of things along walkways: the Check-In Station's own row
-    (z 0) has things on both sides, then one more row each way."""
-    m = C.PARK["RADIUS"] - 2
-    rows = [dict(name="B1", f=2, x=-m, end=-9, items=[]), dict(name="B2", f=2, x=9, end=m, items=[]),
-            dict(name="A1", f=0, x=-m, end=-7, items=[]),
-            dict(name="A2", f=0, x=14, end=m, items=[]), *[dict(name=n, f=f, x=-m, end=m, items=[])
-                                                          for n, f in (("C", 0), ("D", 2), ("E", 0), ("F", 2), ("G", 0), ("H", 2))]]
+    """-> {key: (entrance x, entrance z, turn)}: the Check-In Station in the middle, the first things beside it, the guards across the walkway, then
+    everything else, the biggest first, wherever it fits with a walkway of two squares all round it."""
+    R, N = C.PARK["RADIUS"], 2 * C.PARK["RADIUS"] + 1
+    taken = np.zeros((N, N), int)                              # (x, z): squares nothing more may stand on
+    sites = {}
 
     def slot(t):
         # room for the thing at its best level: better levels are built round the same entrance square
         levels = chain(t)
         if t.get("ADDONS"):
             levels = [CA.compose(dict(k, _blocks=CA.THING[k["key"]]["_blocks"]), ALL_ADDONS) for k in levels]
-        half = max(max(k["enter"][0], k["size"][0] - 1 - k["enter"][0]) for k in levels)
-        return dict(key=t["key"], size=[2 * half + 1, max(k["size"][1] for k in levels)], enter=[half, -1])
-    # the things of the first two stages go next to the Check-In Station, as a player would build them
-    near = ["baby_pool", "sprinkler", "beach_chairs"]
-    # the guards go right across the walkway from the Check-In Desk (they catch robbers who come near THEM)
-    guards = {"guard_dog": (-5, -1, 2), "watch_tower": (0, -1, 2), "guard_post": (5, -1, 2)}
-    todo = [slot(THING[k]) for k in near] + sorted((slot(t) for t in PLACED if t["key"] not in near and t["key"] not in guards),
-                                                   key=lambda t: (-t["size"][1], -t["size"][0]))
-    for t in todo:
-        w = t["size"][0]
-        row = next(r for r in ([r for r in rows if r["name"] == "A2"] if t["key"] in near else rows) if r["x"] + w - 1 <= r["end"])
-        ax = t["enter"][0]
-        row["items"].append((t, row["x"] + (ax if row["f"] == 0 else w - 1 - ax)))
-        row["x"] += w + 2
-    deep = lambda names: max([t["size"][1] for r in rows if r["name"] in names for t, _ in r["items"]] + [5])
-    # (row B's entrances are one square in front of row A's, so nothing shares the Check-In Station's entrance square)
-    z = {"B1": -1, "B2": -1, "A1": 0, "A2": 0, "C": deep(("A1", "A2")) + 2, "D": -1 - (deep(("B1", "B2")) + 2)}
-    z["E"] = z["C"] + deep(("C",)) + 2
-    z["F"] = z["D"] - deep(("D",)) - 2
-    z["G"] = z["E"] + deep(("E",)) + 2
-    z["H"] = z["F"] - deep(("F",)) - 2
-    sites = {"checkin": (0, 0, 0), **guards}
-    for r in rows:
-        for t, ex in r["items"]:
-            sites[t["key"]] = (ex, z[r["name"]], r["f"])
-            x0, z0, x1, z1 = footprint(t, ex, z[r["name"]], r["f"])
-            assert max(abs(x0), abs(x1), abs(z0), abs(z1)) <= C.PARK["RADIUS"], f"{t['key']} is outside the park: {(x0, z0, x1, z1)}"
+        return levels
+
+    def rect(levels, ex, ez, f):
+        rs = [footprint(k, ex, ez, f) for k in levels] + [(ex, ez, ex, ez)]
+        return min(r[0] for r in rs), min(r[1] for r in rs), max(r[2] for r in rs), max(r[3] for r in rs)
+
+    def put(key, levels, ex, ez, f):
+        x0, z0, x1, z1 = rect(levels, ex, ez, f)
+        assert max(-x0, -z0, x1, z1) <= R, f"{key} is outside the park"
+        taken[max(0, x0 + R):x1 + R + 1, max(0, z0 + R):z1 + R + 1] = 1
+        sites[key] = (ex, ez, f)
+    put("checkin", [THING[k] for k in THING if THING[k]["brain"] == "checkin"], 0, 0, 0)
+    taken[R - 9:R + 10, R - 3:R + 1] = 1                       # (the walkway in front of the desk)
+    for key, at in {"guard_dog": (-5, -1, 2), "watch_tower": (0, -1, 2), "guard_post": (5, -1, 2)}.items():     # (they catch robbers who come near THEM)
+        put(key, slot(THING[key]), *at)
+    near = ["baby_pool", "sprinkler", "beach_chairs"]          # as a player would build them
+    todo = near + sorted((t["key"] for t in PLACED if t["key"] not in near and t["key"] not in sites),
+                         key=lambda k: -max(q["size"][0] * q["size"][1] for q in slot(THING[k])))
+    for key in todo:
+        levels, best = slot(THING[key]), None
+        total = np.zeros((N + 1, N + 1), int)
+        total[1:, 1:] = taken.cumsum(0).cumsum(1)
+        for f in range(4):
+            x0, z0, x1, z1 = rect(levels, 0, 0, f)
+            ex, ez = np.meshgrid(np.arange(-R - x0 + 1, R - x1), np.arange(-R - z0 + 1, R - z1), indexing="ij")
+            a, b = np.clip(ex + x0 - 2 + R, 0, N), np.clip(ex + x1 + 3 + R, 0, N)
+            c, d = np.clip(ez + z0 - 2 + R, 0, N), np.clip(ez + z1 + 3 + R, 0, N)
+            free = total[b, d] - total[a, d] - total[b, c] + total[a, c] == 0
+            if not free.any():
+                continue
+            # the first things close to the desk; the others from the edge inward (that leaves big holes for the rest)
+            edge = np.minimum(np.minimum(ex + x0 + R, R - ex - x1), np.minimum(ez + z0 + R, R - ez - z1))
+            cost = np.where(free, np.abs(ex) + np.abs(ez) if key in near else edge * 1000 + (ez + z0 + R) * 2 + (ex + x0 + R) / N, 1e9)
+            i = np.unravel_index(cost.argmin(), cost.shape)
+            if best is None or cost[i] < best[0]:
+                best = (cost[i], (int(ex[i]), int(ez[i]), f))
+        assert best, f"no room in the park for the {THING[key]['name']} {THING[key]['size']}"
+        put(key, levels, *best[1])
     return sites
 
 
@@ -147,18 +158,18 @@ def main():
 
         def measure(label, minutes):
             """Let the park run; -> dollars earned a game minute."""
-            a, t0, began = state(), tick(), time.time()
+            a, t0, began, w0 = state(), tick(), time.time(), s.worked()
             end = time.time() + minutes * 60
             most = 0
             while time.time() < end:
                 s.wait(10)
                 most = max(most, s.dump()["guests"]["n"])
-            b, t1 = state(), tick()
+            b, t1, w1 = state(), tick(), s.worked()
             mins = (t1 - t0) / 1200
             d = s.dump()
             rate = (b["earned"] - a["earned"]) / mins
             speed = (t1 - t0) / (time.time() - began)
-            print(f"  game speed {speed:.1f} of 20 ticks a second; slowest walk field {d['grid'].get('slowest')} ms", flush=True)
+            print(f"  game speed {speed:.1f} of 20 ticks a second, {s.work(w0, w1, t1 - t0):.1f} of 50 ms of work a tick; slowest walk field {d['grid'].get('slowest')} ms", flush=True)
             print(f"  {label}: {mins:.1f} game minutes ({minutes} real), ${b['earned'] - a['earned']} earned = ${rate:.1f} a minute, "
                   f"{b['served'] - a['served']} guests went home, most at once {most}/{d['park']['most']}, "
                   f"stars {d['park']['stars']}, happy {d['park']['happy']}", flush=True)
@@ -236,7 +247,11 @@ def main():
         check("3 every ride and stand has had guests", left, used())
         # a birthday party in a full park, in through the gate
         s.dbg("fast 1")
+        fine = ("ok", "there is a party already")
         why = s.dbg("party")
+        if why not in fine:                                                      # (no party while robbers are about: wait until they are gone)
+            s.until(lambda: s.dbg("party") in fine or not s.dump()["safe"]["robbers"], 120, every=3)
+            why = s.dbg("party")
         if check("3 a birthday party finds room in the full park", why in ("ok", "there is a party already"), why):
             seen = lambda: [p for _, p in s.dump()["party"]["log"]]
             came = s.until(lambda: "after" in seen()[-2:], 150, every=2)

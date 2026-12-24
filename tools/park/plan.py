@@ -30,7 +30,7 @@ ADDON_NOW = "It is a Cafeteria add-on now. Pack it up to get its dollars back."
 AIR = "minecraft:air"
 WATER = "minecraft:water"
 
-GROUPS = ["rides", "food", "decor", "safety", "hotel"]  # the shop's pages ("start" things are never sold there: the Check-In
+GROUPS = ["rides", "food", "shops", "decor", "safety", "hotel"]  # the shop's pages ("start" things are never sold there: the Check-In
                                                # Stations, and the better levels of a building, reached with `up`)
 BRAINS_CORE = ["none", "spots", "stall", "rest", "checkin"]
 

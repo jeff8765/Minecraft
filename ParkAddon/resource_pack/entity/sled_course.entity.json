@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "park:sled_course",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/park/entity/winter_sky"
+      },
+      "geometry": {
+        "default": "geometry.park.sled_course"
+      },
+      "render_controllers": [
+        "controller.render.park.sky_plain"
+      ]
+    }
+  }
+}

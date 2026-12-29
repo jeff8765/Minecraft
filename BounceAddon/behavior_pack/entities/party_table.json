@@ -81,8 +81,22 @@
         ]
       }
     },
+    "component_groups": {
+      "bounce:giant": {
+        "minecraft:scale": {
+          "value": 1.4
+        }
+      }
+    },
     "events": {
-      "bounce:tapped": {}
+      "bounce:tapped": {},
+      "bounce:big": {
+        "add": {
+          "component_groups": [
+            "bounce:giant"
+          ]
+        }
+      }
     }
   }
 }

@@ -1,6 +1,7 @@
 // The park as a whole: its points and stars, the Check-In Station's level, how happy guests have been.
 import { PARK, CHECKIN, STARS, SAME, BEAUTY_MOST } from "./park_table.js";
 import { state, things, defOf, siteThing, saveState } from "./state.js";
+import { upAmount } from "./upgrades.js";
 import { addDebug } from "./commands.js";
 
 /** The park's points: { fun, beauty, total }. A second copy of a thing counts for less (SAME). */
@@ -48,7 +49,7 @@ export function checkin() {
 export function mostGuests() {
   const s = stars();
   const c = checkin().now;
-  return s && c ? Math.round(Math.min(PARK.MOST[s - 1], c.most) * gateMore()) + parkingRoom() : 0;
+  return s && c ? Math.round(Math.min(PARK.MOST[s - 1], c.most) * gateMore()) + parkingRoom() + upAmount("room") : 0;
 }
 
 /** The park's parking lot (a thing with PARKING), if it has one; and how many more guests fit because of it. */

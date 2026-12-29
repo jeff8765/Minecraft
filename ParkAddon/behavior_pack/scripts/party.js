@@ -7,17 +7,23 @@
 //
 //   party = { name, age, phase, table (mob), c (the middle of the table), members: [guest], star (the birthday child),
 //             t (when the phase ends), had (players who got a slice) }
-//   phase:  "come" -> "sing" -> "blow" -> "eat" -> "after" (the guests are free again, the table stays a while)
+// With a Party Room (tools/park/things/partyroom.py) the party is held in there and is much bigger (PARTY.ROOM): they come in through the door,
+// the cake is a giant one, and after it the birthday child hits a pinata until it bursts and rains sweets. Players may help.
+//   party.hall = { id (of the room's thing), way: the point outside its door, angle: where in the ring the door is, pin, hit }
+//   phase:  "come" -> "sing" -> "blow" -> "eat" (-> "pinata" -> "sweets") -> "after" (the guests are free again, the table stays a while)
 import { system, world } from "@minecraft/server";
 import { ItemStack } from "@minecraft/server";
 import { OW, pick, rand, randInt, tell, tellAll, title, sound, particle, giveItem } from "./util.js";
 import { PARK, KIDS, GROWN_UPS } from "./park_table.js";
 import { PARTY, NAMES, SONG, SONG_LOW, PARTY_SAYS, PARTY_IDS, HATS } from "./party_table.js";
-import { state, things, defOf, siteThing, addMoney } from "./state.js";
-import { enterOf, thingAt } from "./build.js";
+import { state, saveState, things, defOf, siteThing, addMoney } from "./state.js";
+import { enterOf, thingAt, isBusy, isLoaded, pt } from "./build.js";
 import { gridReady, fieldTo, standAt, cellIndex, onMap, FAR } from "./grid.js";
-import { setPose, say, place, face, yawTo } from "./people.js";
+import { setPose, say, place, face, glide, yawTo } from "./people.js";
 import { stars } from "./park.js";
+import { upAmount } from "./upgrades.js";
+import { onBuilt } from "./kits.js";
+import { pageExtras } from "./desk.js";
 import { hooks, addGuest, hasGuest, walk, parkActive } from "./guests.js";
 import { alarm } from "./security.js";
 import { landBusy } from "./land.js";
@@ -63,6 +69,77 @@ function findSpot() {
   return undefined;
 }
 
+// ------------------------------------------------------------------------------- the Party Room
+const ROOM = PARTY.ROOM;
+const roomThing = () => things().find((th) => th.built && defOf(th)?.HALL && !isBusy(th));
+/** Can guests walk to its door? */
+function canReach(th) {
+  const e = enterOf(siteThing());
+  const F = fieldTo(e.x, e.z);
+  const d = enterOf(th);
+  const c = cellIndex(d.x, d.z);
+  return !!F && onMap(c) && F[c] !== FAR;
+}
+/** The room as a place for a party: { c: the middle of the table, hall }, or undefined. */
+function findHall() {
+  const th = roomThing();
+  if (!th || !isLoaded(th) || !canReach(th)) return undefined;
+  const { table, pinata, hit } = defOf(th).HALL;
+  const c = pt(th, ...table);
+  const door = pt(th, table[0], table[1], 0);
+  const d = enterOf(th);
+  return { c, hall: { id: th.id, way: { x: d.x + 0.5, y: d.y + 1, z: d.z + 0.5 }, angle: Math.atan2(door.z - c.z, door.x - c.x), pin: pt(th, ...pinata), hit: pt(th, ...hit) } };
+}
+/** Out of the room again: round the table to the door, out, and then they are guests like any others. (h, c, ring: the party may be over by then) */
+function outOf(h, c, ring) {
+  let at;
+  let off;
+  let out = false;
+  return (g) => {
+    if (!things().some((th) => th.id === h.id && th.built)) return backInPark(g, h);
+    setPose(g, "walk");
+    if (out) {
+      if (glide(g, h.way)) backInPark(g, h);
+      return;
+    }
+    at ??= Math.atan2(g.pos.z - c.z, g.pos.x - c.x);
+    off ??= Math.hypot(g.pos.x - c.x, g.pos.z - c.z);
+    let d = h.angle - at;
+    d = Math.atan2(Math.sin(d), Math.cos(d));
+    const step = PARK.WALK / 20 / ring;
+    off += Math.max(-0.12, Math.min(0.12, ring - off));
+    at += Math.max(-step, Math.min(step, d));
+    const p = { x: c.x + Math.cos(at) * off, y: c.y, z: c.z + Math.sin(at) * off };
+    place(g, p, yawTo(g.pos, p));
+    out = Math.abs(d) <= step && Math.abs(off - ring) < 0.02;
+  };
+}
+function backInPark(g, h) {
+  const k = cellIndex(Math.floor(h.way.x), Math.floor(h.way.z));
+  if (onMap(k)) {
+    place(g, standAt(k), g.yaw);
+    g.cell = k;
+  }
+  g.inside = false;
+  g.state = "pick";
+  g.next = -1;
+}
+onBuilt((th, def) => {
+  if (def.HALL) nextIn = Math.min(nextIn, ROOM.FIRST);
+});
+pageExtras.push((th, def) => {
+  if (!def.HALL) return undefined;
+  const lines = [`Birthday parties held here: §l${th.n ?? 0}§r`];
+  if (th.cash) lines.push(`Presents from the families: §a$${th.cash}§r`);
+  if (parkActive() && gridReady() && siteThing() && !canReach(th)) lines.push("§cGuests can't walk to its door!§r Leave them a path.");
+  else if (party) lines.push(party.hall ? `§d${party.name}'s party is on now!§r` : "");
+  else {
+    const no = notNow();
+    lines.push(no ? `§7No party just now: ${no}.§r` : `The next party comes in about ${nextIn > 90 ? `${Math.round(nextIn / 60)} minutes` : nextIn > 45 ? "a minute" : "half a minute"}.`);
+  }
+  return { lines: lines.filter(Boolean) };
+});
+
 // ------------------------------------------------------------------------------- coming
 /** Why no party can come just now ("" = it can). */
 function notNow() {
@@ -78,18 +155,20 @@ function notNow() {
 function startParty() {
   const no = notNow();
   if (no) return no;
-  const c = findSpot();
+  const inside = findHall();
+  const c = inside?.c ?? findSpot();
   if (!c) return "there is no room for the table";
   let table;
   try {
     table = OW().spawnEntity(PARTY_IDS.table, c);
     table.setProperty("park:candles", 1);
+    if (inside) table.triggerEvent("park:big");
   } catch (e) {
     return `no table: ${e}`;
   }
-  party = { name: pick(NAMES), age: randInt(...PARTY.AGES), phase: "come", table, c, members: [], todo: [], had: new Set(), t: 0, song: [] };
-  const kids = randInt(...PARTY.KIDS);
-  const grown = randInt(...PARTY.GROWN_UPS);
+  party = { name: pick(NAMES), age: randInt(...PARTY.AGES), phase: "come", table, c, members: [], todo: [], had: new Set(), t: 0, song: [], hall: inside?.hall, ring: inside ? ROOM.RING : PARTY.RING };
+  const kids = randInt(...(inside ? ROOM : PARTY).KIDS);
+  const grown = randInt(...(inside ? ROOM : PARTY).GROWN_UPS);
   // (the birthday child first, a grown-up next, then everybody else)
   const rest = [...Array(kids).fill(true), ...Array(grown - 1).fill(false)].sort(() => Math.random() - 0.5);
   party.todo = [true, false, ...rest];
@@ -99,10 +178,11 @@ function startParty() {
   confetti(c);
   const friends = `${kids} friends and ${grown} grown-ups`;
   for (const p of world.getAllPlayers()) {
-    title(p, "§d§lBirthday party!", `§f${party.name} is ${party.age} today`, 70);
+    title(p, inside ? "§d§lBIG birthday party!" : "§d§lBirthday party!", `§f${party.name} is ${party.age} today`, 70);
     sound(p, "random.levelup", undefined, { volume: 0.7, pitch: 1.4 });
   }
-  tellAll(`§d§lA birthday party!§r ${party.name} is ${party.age} today and is coming with ${friends}. Look for the cake and the balloons near the Check-In Station!`);
+  if (inside) tellAll(`§d§lA big birthday party!§r ${party.name} is ${party.age} today and is coming to your §lParty Room§r with ${friends}. Come and help with the pi\u00f1ata!`);
+  else tellAll(`§d§lA birthday party!§r ${party.name} is ${party.age} today and is coming with ${friends}. Look for the cake and the balloons near the Check-In Station!`);
   return "";
 }
 
@@ -116,7 +196,8 @@ function nextMember() {
   const g = addGuest(who);
   if (!g) return;
   const i = party.members.length;
-  g.ring = (i / party.size) * Math.PI * 2;
+  // (in the Party Room the birthday child stands across from the door, by the pinata)
+  g.ring = (i / party.size) * Math.PI * 2 + (party.hall ? party.hall.angle + Math.PI : 0);
   g.mood = PARTY.MOOD;
   try {
     g.e.setProperty("park:hat", first ? HATS.crown : HATS.paper);
@@ -138,13 +219,28 @@ hooks.partyIn = (g) => {
   return true;
 };
 
-const ringAt = (a) => ({ x: party.c.x + Math.cos(a) * PARTY.RING, y: party.c.y, z: party.c.z + Math.sin(a) * PARTY.RING });
+const ringAt = (a) => ({ x: party.c.x + Math.cos(a) * party.ring, y: party.c.y, z: party.c.z + Math.sin(a) * party.ring });
 
 /** Walk to the table, then round it to one's own place, and look at the cake. */
 function toTable(g) {
   if (!party) return void (g.state = "pick");
   if (g.there) return;
-  const { c } = party;
+  const { c, hall } = party;
+  if (hall && !g.inside) {
+    // to its door, and in
+    if (!g.atDoor) {
+      const F = fieldTo(Math.floor(hall.way.x), Math.floor(hall.way.z));
+      const r = F ? walk(g, F) : "stuck";
+      if (r === "there") g.atDoor = true;
+      else if (r === "stuck" && ++g.stuck > 100) g.state = "pick";
+      return;
+    }
+    setPose(g, "walk");
+    if (!glide(g, ringAt(hall.angle))) return;
+    g.inside = true;
+    g.at = hall.angle;
+    g.off = party.ring;
+  }
   if (g.at === undefined) {
     const far = Math.hypot(g.pos.x - c.x, g.pos.z - c.z);
     if (far > 2.6) {
@@ -158,11 +254,11 @@ function toTable(g) {
   }
   let d = g.ring - g.at;
   d = Math.atan2(Math.sin(d), Math.cos(d));
-  const step = PARK.WALK / 20 / PARTY.RING;
-  g.off += Math.max(-0.1, Math.min(0.1, PARTY.RING - g.off));
+  const step = PARK.WALK / 20 / party.ring;
+  g.off += Math.max(-0.1, Math.min(0.1, party.ring - g.off));
   g.at += Math.max(-step, Math.min(step, d));
   const p = { x: c.x + Math.cos(g.at) * g.off, y: c.y, z: c.z + Math.sin(g.at) * g.off };
-  if (Math.abs(d) <= step && Math.abs(g.off - PARTY.RING) < 0.02) {
+  if (Math.abs(d) <= step && Math.abs(g.off - party.ring) < 0.02) {
     g.at = undefined;
     g.there = true;
     place(g, ringAt(g.ring), yawTo(ringAt(g.ring), c));
@@ -228,6 +324,96 @@ function cut() {
   }
 }
 
+// ---- the pinata (in the Party Room, after the cake)
+function hangPinata() {
+  const { pin } = party.hall;
+  try {
+    party.pinata = OW().spawnEntity(PARTY_IDS.pinata, pin);
+    party.pinata.teleport(pin, { rotation: { x: 0, y: yawTo(pin, party.c) + 90 } });
+  } catch {
+    return thanks();
+  }
+  party.phase = "pinata";
+  party.hits = 0;
+  party.helped = new Set();
+  party.t = now() + 40 * 20; // (it bursts by itself if nobody can hit it)
+  party.nextHit = now() + 50;
+  log.push([now(), "pinata"]);
+  sound(OW(), "random.levelup", pin, { volume: 0.7, pitch: 1.5 });
+  tellAll("§dTime for the pi\u00f1ata!§r Go to the Party Room and help to hit it!");
+  for (const g of here()) {
+    if (!g.inside) continue;
+    if (g === party.star) g.act = toPinata;
+    else {
+      setPose(g, "happy");
+      face(g, yawTo(g.pos, pin));
+    }
+  }
+}
+function toPinata(g) {
+  if (!party?.hall || party.phase !== "pinata" || g.byIt) return;
+  setPose(g, "walk");
+  if (!glide(g, party.hall.hit)) return;
+  g.byIt = true;
+  face(g, yawTo(g.pos, party.hall.pin));
+  setPose(g, "point");
+}
+const swing = (on) => {
+  try {
+    party.pinata.setProperty("park:swing", on);
+  } catch {}
+};
+/** player: who hit it (left out: the birthday child) */
+function hitPinata(player) {
+  if (party?.phase !== "pinata") return false;
+  if (player) {
+    if (now() - (party.lastHit ?? 0) < 5) return false;
+    party.lastHit = now();
+    party.helped.add(player.id);
+  }
+  const { pin } = party.hall;
+  party.hits++;
+  swing(1);
+  party.calm = now() + 9;
+  sound(OW(), "dig.wool", pin, { volume: 1, pitch: 0.8 + party.hits * 0.06 });
+  sound(OW(), "note.bassattack", pin, { volume: 0.6, pitch: 0.8 + party.hits * 0.1 });
+  confetti(pin, 1);
+  if (Math.random() < 0.4) {
+    const g = pick(here().filter((x) => x !== party.star));
+    if (g) say(g, pick(PARTY_SAYS.pinata), 1.6);
+  }
+  if (party.hits >= ROOM.HITS) burst();
+  return true;
+}
+function burst() {
+  const { pin } = party.hall;
+  party.phase = "sweets";
+  party.t = now() + 70;
+  log.push([now(), "sweets"]);
+  try {
+    party.pinata.remove();
+  } catch {}
+  sound(OW(), "firework.blast", pin, { volume: 1 });
+  sound(OW(), "random.levelup", pin, { volume: 0.8, pitch: 1.3 });
+  for (let i = 0; i < 5; i++) confetti({ x: pin.x + rand(-1, 1), y: pin.y + rand(-0.5, 0.8), z: pin.z + rand(-1, 1) }, 1);
+  for (let i = 0; i < ROOM.SWEETS; i++) {
+    try {
+      const e = OW().spawnItem(new ItemStack(PARTY_IDS.candy, 1), { x: pin.x, y: pin.y + 0.6, z: pin.z });
+      e.applyImpulse({ x: rand(-0.12, 0.12), y: rand(0.05, 0.2), z: rand(-0.12, 0.12) });
+    } catch {}
+  }
+  for (const g of here()) {
+    setPose(g, "happy");
+    if (Math.random() < 0.6) say(g, `§d${pick(PARTY_SAYS.sweets)}`, 2);
+  }
+}
+world.afterEvents.entityHitEntity.subscribe((ev) => {
+  if (ev.damagingEntity?.typeId !== "minecraft:player") return;
+  try {
+    if (ev.hitEntity?.typeId === PARTY_IDS.pinata) hitPinata(ev.damagingEntity);
+  } catch {}
+});
+
 /** The present, and off they go to play. */
 function thanks() {
   party.phase = "after";
@@ -235,18 +421,24 @@ function thanks() {
   log.push([now(), "after"]);
   const all = here();
   if (all.length) {
-    const gift = PARTY.GIFT + PARTY.GIFT_STAR * stars();
+    const gift = Math.round((PARTY.GIFT + PARTY.GIFT_STAR * stars()) * (party.hall ? ROOM.TIMES : 1) * (1 + upAmount("party")));
     party.gift = gift;
     addMoney(gift);
-    const site = siteThing();
+    const site = (party.hall && things().find((th) => th.id === party.hall.id)) || siteThing();
     if (site) site.cash = (site.cash ?? 0) + gift;
+    if (party.hall && site) site.n = (site.n ?? 0) + 1;
+    saveState();
     sound(OW(), "random.orb", party.c, { volume: 0.8, pitch: 1.2 });
     tellAll(`§d${party.name}'s family loved the party!§r They gave your park a present: §a+$${gift}§r. §7(Tap the cake to have a slice yourself.)`);
   }
   for (const g of all) {
+    if (Math.random() < (party.hall ? 0.25 : 0.5)) say(g, pick(PARTY_SAYS.go));
+    if (g.inside) {
+      g.act = outOf(party.hall, party.c, party.ring);
+      continue;
+    }
     g.state = "pick";
     g.next = -1;
-    if (Math.random() < 0.5) say(g, pick(PARTY_SAYS.go));
     const k = cellIndex(Math.floor(g.pos.x), Math.floor(g.pos.z));
     if (onMap(k)) g.cell = k;
   }
@@ -257,10 +449,17 @@ function endParty() {
     confetti(party.c, 1);
     party.table.remove();
   } catch {}
-  for (const g of here()) if (g.state === "act") g.state = "pick";
+  try {
+    party.pinata?.remove();
+  } catch {}
+  for (const g of here()) {
+    if (g.state !== "act") continue;
+    if (!g.inside) g.state = "pick";
+    else if (party.phase !== "after") g.act = outOf(party.hall, party.c, party.ring);
+  }
   log.push([now(), "end"]);
   party = undefined;
-  nextIn = randInt(...PARTY.EVERY);
+  nextIn = Math.round(randInt(...(roomThing() ? ROOM : PARTY).EVERY) * (1 - upAmount("party")));
 }
 
 system.runInterval(() => {
@@ -269,6 +468,8 @@ system.runInterval(() => {
   try {
     table = party.table.isValid;
   } catch {}
+  // (the Party Room is being packed up: that is the end of it)
+  if (party.hall && !things().some((th) => th.id === party.hall.id && th.built)) return endParty();
   // (everybody went away from the park, the table is gone, or the birthday child had to go home)
   if (!parkActive() || !table || (party.phase !== "after" && party.star && !here().includes(party.star))) return endParty();
   switch (party.phase) {
@@ -279,7 +480,7 @@ system.runInterval(() => {
           party.t = now() + 14;
           if (!party.star) party.tries = (party.tries ?? 0) + 1;
           if ((party.tries ?? 0) > 3) endParty();
-          else if (!party.todo.length) party.t = now() + PARTY.WAIT * 20;
+          else if (!party.todo.length) party.t = now() + (party.hall ? ROOM : PARTY).WAIT * 20;
         }
         return;
       }
@@ -303,6 +504,17 @@ system.runInterval(() => {
         const g = pick(here());
         if (g) say(g, pick(PARTY_SAYS.cake), 1.8);
       }
+      if (now() >= party.t) party.hall ? hangPinata() : thanks();
+      return;
+    case "pinata":
+      if (now() === party.calm) swing(0);
+      if (now() >= party.t) return burst();
+      if (party.star.byIt && now() >= party.nextHit) {
+        party.nextHit = now() + ROOM.HIT;
+        hitPinata();
+      }
+      return;
+    case "sweets":
       if (now() >= party.t) thanks();
       return;
     case "after":
@@ -316,6 +528,7 @@ system.runInterval(() => {
   if (++second % 5 === 1) {
     try {
       for (const e of OW().getEntities({ type: PARTY_IDS.table })) if (e.id !== party?.table?.id) e.remove();
+      for (const e of OW().getEntities({ type: PARTY_IDS.pinata })) if (e.id !== party?.pinata?.id) e.remove();
     } catch {}
   }
   if (party || !parkActive()) return;
@@ -347,7 +560,7 @@ hooks.partyTapped = (g, player) => {
 
 function slice(player) {
   if (!party) return "over";
-  if (party.phase !== "eat" && party.phase !== "after") {
+  if (["come", "sing", "blow"].includes(party.phase)) {
     tell(player, `§dWait for the candles! §r${party.name} has to blow them out first.`);
     return "wait";
   }
@@ -363,6 +576,7 @@ function slice(player) {
 }
 world.afterEvents.playerInteractWithEntity.subscribe((ev) => {
   if (ev.target?.typeId === PARTY_IDS.table) slice(ev.player);
+  else if (ev.target?.typeId === PARTY_IDS.pinata) hitPinata(ev.player);
 });
 
 // ------------------------------------------------------------------------------- cheats and tests
@@ -371,7 +585,7 @@ addCommand("party", (player) => {
   if (why && player) tell(player, `§cNo party just now: ${why}.`);
 });
 addDebug("party", () => ({
-  on: !!party, count, nextIn, phase: party?.phase, name: party?.name, age: party?.age, size: party?.size, gift: party?.gift, c: party?.c,
+  on: !!party, count, nextIn, phase: party?.phase, name: party?.name, age: party?.age, size: party?.size, gift: party?.gift, c: party?.c, hall: party?.hall, hits: party?.hits, helped: party?.helped?.size,
   who: party?.members.map((g) => [hasGuest(g) ? g.state : "gone", g.kid ? 1 : 0, g.there ? 1 : 0, g.pose]), log: log.slice(-8),
 }));
 addDebugCommand("party", () => reply(startParty() || "ok"));

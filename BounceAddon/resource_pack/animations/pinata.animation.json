@@ -1,0 +1,17 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.bounce.pinata.swing": {
+      "loop": true,
+      "bones": {
+        "swing": {
+          "rotation": [
+            "math.sin(q.life_time * 420) * (q.property('bounce:swing') ? 24 : 4)",
+            "math.sin(q.life_time * 60) * 25",
+            "math.sin(q.life_time * 300) * (q.property('bounce:swing') ? 14 : 3)"
+          ]
+        }
+      }
+    }
+  }
+}

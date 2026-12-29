@@ -1,0 +1,28 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "bounce:pinata",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/bounce/entity/pinata"
+      },
+      "geometry": {
+        "default": "geometry.bounce.pinata"
+      },
+      "render_controllers": [
+        "controller.render.bounce.pinata"
+      ],
+      "animations": {
+        "swing": "animation.bounce.pinata.swing"
+      },
+      "scripts": {
+        "animate": [
+          "swing"
+        ]
+      }
+    }
+  }
+}

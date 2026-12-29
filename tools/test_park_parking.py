@@ -208,10 +208,10 @@ def part_b(s, k):
     s.dbg("open off")
     ex, ez = 6, -24
     start_park(s, k, [("parking1", ex, ez, 1)])
-    s.dbg("parkcar 4")
+    sent = s.dbg("parkcar 4")
     came = s.until(lambda: (lambda c: c and c[0][6] == 4 and c[0][5] == 0)(k.lot()["cars"]), 20, every=0.2)
     ways = s.dbg("ways")
-    check("7 turned round, a family of four gets out of its car", came, k.lot())
+    check("7 turned round, a family of four gets out of its car", came, (sent, k.lot()))
     check("7 ...and comes in through the gate", ways and all(len(v[1]) >= 1 for v in ways if v[0] == "come") and any(v[0] == "come" for v in ways), ways)
     s.dbg("goes 0")
     check("7 ...and pays", s.until(lambda: next(t for t in k.things() if t["key"] == "checkin1")["n"] >= 4, 60, every=1), k.lot())

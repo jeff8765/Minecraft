@@ -20,6 +20,7 @@ from ocean import workers_gen as wg
 from . import shops_models as SM
 from .common import hexc, shade
 
+KID_SIZE = rm.KID_SIZE
 GUEST_ID = "park:guest"
 STAFF_ID = "park:staff"
 ROBBER_ID = "park:robber"
@@ -97,7 +98,15 @@ LOOKS = [
     # ---- twice as fast as Fast Legs (kind: core_gen.py ROB_KINDS): dark as a storm, with yellow lightning (bolt) down his shirt and legs
     dict(key="robber_thunder", role="robber", kind="thunder", what="Thunder Legs", outfit="wetsuit", top="1c2450", stripe="ffd23f", bolt="ffe23f",
          bottom="wetsuit", legs="1c2450", shoes="ffd23f", skin="c98c5d", hair="ffe23f", wear=["visor"], hat="ffd23f", mask=True),
+    # ---- both take everything. size: how big he is drawn;  muscle: big arms and a big chest;  cape: a king's cape (his crown is a party hat's: park:hat)
+    dict(key="robber_muscle", role="robber", kind="muscle", what="a Muscle Robber", outfit="tank", top="26262c", bottom="shorts", legs="c62828",
+         shoes="111111", skin="e0a878", hair="1a120c", beard="1a120c", wear=["moustache"], mask=True, size=1.3, muscle=True),
+    dict(key="robber_king", role="robber", kind="king", what="the Robber King", outfit="wetsuit", top="5a1f8a", stripe="ffd23f", bolt="ffd23f",
+         bottom="wetsuit", legs="5a1f8a", shoes="ffd23f", skin="f1c6a0", hair="8a4a22", beard="8a4a22", wear=["beard"], mask=True, size=1.12, cape="c62828"),
 ]
+BODY_BONES = {"muscle_chest": "muscle", "muscle_r": "muscle", "muscle_l": "muscle", "cape": "cape"}      # bone -> the word of the looks that show it
+def size_of(look):
+    return KID_SIZE if look.get("kid") else look.get("size", 1.0)
 STAFF_LOOK = 0
 KIDS = [i for i, lk in enumerate(LOOKS) if lk.get("kid") and not lk.get("role")]
 GROWN_UPS = [i for i, lk in enumerate(LOOKS) if not lk.get("kid") and i != STAFF_LOOK and not lk.get("role")]
@@ -108,7 +117,6 @@ UNSEEN_LOOK = next(i for i, lk in enumerate(LOOKS) if lk["key"] == "unseen")
 WINTER_KIDS = [i for i, lk in enumerate(LOOKS) if lk.get("role") == "winter" and lk.get("kid")]
 WINTER_GROWN_UPS = [i for i, lk in enumerate(LOOKS) if lk.get("role") == "winter" and not lk.get("kid")]
 SNEAKS = [i for i, lk in enumerate(LOOKS) if lk.get("role") == "sneak"]
-KID_SIZE = rm.KID_SIZE
 
 POSES = {"stand": 0, "walk": 1, "look": 2, "point": 3, "climb": 4, "slide": 5, "happy": 6, "ride": 7,
          "sit": 8, "eat": 9, "splash": 10, "sad": 11, "swim": 12, "munch": 13, "sleep": 14}
@@ -160,6 +168,11 @@ def party_bones(bones):
                                                            wg._cube((-4.8, 32, -0.6), (9.6, 0.8, 1.2), "muff_band"), wg._cube((-4.9, 29.6, -0.6), (0.8, 2.6, 1.2), "muff_band"),
                                                            wg._cube((4.1, 29.6, -0.6), (0.8, 2.6, 1.2), "muff_band")])
     wg._bone(bones, "winter_scarf", "body", (0, 23, 0), cubes=[wg._cube((-4.6, 22.2, -2.9), (9.2, 2.4, 5.8), "scarf_wrap"), wg._cube((1, 15.6, -3.2), (2.4, 7, 1), "scarf_end")])
+    # the Muscle Robber's muscles, the Robber King's cape
+    wg._bone(bones, "muscle_chest", "body", (0, 20, 0), cubes=[wg._cube((-4.8, 16, -3.6), (9.6, 7.4, 6.6), "big_chest")])
+    wg._bone(bones, "muscle_r", "arm_r", (-6, 20, 0), cubes=[wg._cube((-9.4, 16.4, -3.2), (5.6, 7, 6.4), "big_arm")])
+    wg._bone(bones, "muscle_l", "arm_l", (6, 20, 0), cubes=[wg._cube((3.8, 16.4, -3.2), (5.6, 7, 6.4), "big_arm")])
+    wg._bone(bones, "cape", "body", (0, 23, 2.6), rotation=(6, 0, 0), cubes=[wg._cube((-5.4, 4.5, 2.6), (10.8, 18.6, 1), "cape"), wg._cube((-5.2, 22.2, -3), (10.4, 2, 6.4), "cape_fur")])
     return bones
 
 
@@ -184,6 +197,12 @@ def _party_paint(look, base):
         if part in ("gift_bag", "gift_foam", "gift_balloon", "gift_string"):
             k = {"gift_bag": hexc("ffffff") if math.floor(x + z) % 2 else hexc("ff6fb5"), "gift_foam": hexc("3f9be8"), "gift_balloon": dots}.get(part, hexc("f4f4ee"))
             return shade(k, wg.LIGHT[face])
+        if part in ("big_chest", "big_arm"):
+            return base("torso" if part == "big_chest" else "arm", face, x, y, z)
+        if part in ("cape", "cape_fur"):
+            fur = part == "cape_fur" or y < 6.6
+            k = (hexc("26262c") if wg.speck(math.floor(x), math.floor(y), math.floor(z), 12) < .14 else hexc("fbfbf4")) if fur else c("cape")
+            return shade(k, wg.LIGHT[face] + (wg.speck(x, y, z, 5) - 0.5) * 6)
         if part == "party_pom":
             return shade(hexc("ffffff"), wg.LIGHT[face])
         if part == "crown":
@@ -318,6 +337,7 @@ def hidden(look, hat="none", carry="none"):
     hide |= {b for b, h in (("party_hat", "paper"), ("party_crown", "crown"), ("snow_heap", "snow"), ("shark_hat", "shark"), ("duck_hat", "duck")) if h != hat}
     hide |= {b for b, c in CARRY_BONES.items() if c != carry}
     hide |= {w for w in WARM_WEAR if w not in look["wear"] or (hat != "none" and w in ON_TOP)}
+    hide |= {b for b, word in BODY_BONES.items() if not look.get(word)}
     if "cap" not in look["wear"]:
         hide.add("propeller")
     return hide | set(HIDDEN)
@@ -426,6 +446,7 @@ def render_controller():
              {"snow_heap": f"q.property('park:hat') == {HATS['snow']}"}, {"shark_hat": f"q.property('park:hat') == {HATS['shark']}"},
              {"duck_hat": f"q.property('park:hat') == {HATS['duck']}"}]
     show += [{b: f"q.property('park:toy') == {CARRY[c]}"} for b, c in CARRY_BONES.items()]
+    show += [{b: _looks_with(lambda lk, w=word: lk.get(w))} for b, word in BODY_BONES.items()]
     show += [{name: False} for name in HIDDEN]
     return {"format_version": "1.8.0", "render_controllers": {"controller.render.park.guest": {
         "arrays": {"textures": {"Array.skins": [f"Texture.look{i}" for i in range(len(LOOKS))]}},
@@ -444,7 +465,8 @@ def client(identifier, short):
         "render_controllers": ["controller.render.park.guest"],
         "animations": {**{name: f"animation.park.guest.{name}" for name in anims()},
                        "moves": f"controller.animation.park.{short}"},
-        "scripts": {"pre_animation": [f"v.size = ({_looks_with(lambda lk: lk.get('kid'))}) ? {KID_SIZE} : 1.0;", "v.lift = 0.0;"],
+        "scripts": {"pre_animation": [f"v.size = ({_looks_with(lambda lk: lk.get('kid'))}) ? {KID_SIZE} : 1.0;",
+                                                *(f"v.size = q.property('park:look') == {i} ? {lk['size']} : v.size;" for i, lk in enumerate(LOOKS) if lk.get("size")), "v.lift = 0.0;"],
                     "animate": ["grow", "propeller", "moves"]}}}}
 
 
@@ -494,7 +516,7 @@ def build(pack):
 def pose_at(look, pose, t):
     """The bones' turns and moves for a look in a pose at time t (for pictures)."""
     specs = anims()
-    size = KID_SIZE if look.get("kid") else 1.0
+    size = size_of(look)
     vals = {"v.size": size, f"{rm.SIT_DROP} * v.size": rm.SIT_DROP * size, f"{rm.SIT_DROP} * v.size + v.lift": rm.SIT_DROP * size,
             "q.life_time * 540": t * 540}
     return rm._pose_at([specs["grow"], specs["propeller"]] + [specs[a] for a in STATE_ANIMS[pose]], t, vals)

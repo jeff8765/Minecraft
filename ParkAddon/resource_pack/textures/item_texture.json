@@ -275,6 +275,9 @@
     "park_kit_hotel3": {
       "textures": "textures/park/items/kit_hotel3"
     },
+    "park_kit_party_room": {
+      "textures": "textures/park/items/kit_party_room"
+    },
     "park_kit_tube_hill": {
       "textures": "textures/park/items/kit_tube_hill"
     },
@@ -374,11 +377,41 @@
     "park_kit_supply_store": {
       "textures": "textures/park/items/kit_supply_store"
     },
+    "park_up_ads": {
+      "textures": "textures/park/items/up_ads"
+    },
+    "park_up_room": {
+      "textures": "textures/park/items/up_room"
+    },
+    "park_up_rides": {
+      "textures": "textures/park/items/up_rides"
+    },
+    "park_up_entry": {
+      "textures": "textures/park/items/up_entry"
+    },
+    "park_up_food": {
+      "textures": "textures/park/items/up_food"
+    },
+    "park_up_stay": {
+      "textures": "textures/park/items/up_stay"
+    },
+    "park_up_mood": {
+      "textures": "textures/park/items/up_mood"
+    },
+    "park_up_party": {
+      "textures": "textures/park/items/up_party"
+    },
+    "park_up_safe": {
+      "textures": "textures/park/items/up_safe"
+    },
     "park_guide": {
       "textures": "textures/park/items/guide"
     },
     "park_taser": {
       "textures": "textures/park/items/taser"
+    },
+    "park_party_candy": {
+      "textures": "textures/park/items/party_candy"
     },
     "park_birthday_cake": {
       "textures": "textures/park/items/birthday_cake"

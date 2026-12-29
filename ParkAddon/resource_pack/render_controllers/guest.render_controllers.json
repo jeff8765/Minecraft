@@ -42,7 +42,9 @@
             "Texture.look34",
             "Texture.look35",
             "Texture.look36",
-            "Texture.look37"
+            "Texture.look37",
+            "Texture.look38",
+            "Texture.look39"
           ]
         }
       },
@@ -53,7 +55,7 @@
         }
       ],
       "textures": [
-        "Array.skins[math.clamp(q.property('park:look'), 0, 37)]"
+        "Array.skins[math.clamp(q.property('park:look'), 0, 39)]"
       ],
       "part_visibility": [
         {
@@ -81,10 +83,10 @@
           "flat_cap": "(q.property('park:look') == 12 || q.property('park:look') == 21 || q.property('park:look') == 22 || q.property('park:look') == 23 || q.property('park:look') == 24) && q.property('park:hat') == 0"
         },
         {
-          "moustache": "q.property('park:look') == 12 || q.property('park:look') == 17 || q.property('park:look') == 22 || q.property('park:look') == 24 || q.property('park:look') == 35"
+          "moustache": "q.property('park:look') == 12 || q.property('park:look') == 17 || q.property('park:look') == 22 || q.property('park:look') == 24 || q.property('park:look') == 35 || q.property('park:look') == 38"
         },
         {
-          "beard": "q.property('park:look') == 26 || q.property('park:look') == 33"
+          "beard": "q.property('park:look') == 26 || q.property('park:look') == 33 || q.property('park:look') == 39"
         },
         {
           "hat_sailor": "false"
@@ -151,6 +153,18 @@
         },
         {
           "carry_foam": "q.property('park:toy') == 4"
+        },
+        {
+          "muscle_chest": "q.property('park:look') == 38"
+        },
+        {
+          "muscle_r": "q.property('park:look') == 38"
+        },
+        {
+          "muscle_l": "q.property('park:look') == 38"
+        },
+        {
+          "cape": "q.property('park:look') == 39"
         },
         {
           "booster": false

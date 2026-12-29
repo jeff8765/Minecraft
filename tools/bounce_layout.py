@@ -10,9 +10,9 @@ core.install()
 from bounce import decor, things as rides  # noqa: E402
 from park import core_gen as C  # noqa: E402
 from park.plan import check as plan_check  # noqa: E402
-from park.things import cafeteria, parking, security  # noqa: E402
+from park.things import cafeteria, parking, partyroom, security  # noqa: E402
 
-THINGS = [plan_check(t) for t in [*core.checkins(), *rides.THINGS, *cafeteria.THINGS, *security.THINGS, *parking.THINGS, *decor.THINGS]]
+THINGS = [plan_check(t) for t in [*core.checkins(), *rides.THINGS, *cafeteria.THINGS, *security.THINGS, *parking.THINGS, *partyroom.THINGS, *decor.THINGS]]
 THING = {t["key"]: t for t in THINGS}
 
 

@@ -10,7 +10,7 @@
           "type": "int",
           "range": [
             0,
-            38
+            40
           ],
           "default": 0,
           "client_sync": true

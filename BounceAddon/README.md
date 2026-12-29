@@ -35,7 +35,15 @@ It is its own add-on, next to the Water Park. Both can be in one world: they hav
 - **Something in the way of a better Cafeteria or an add-on?** Its page lists what. Pick *Pack up and build!* and the builders put those things
   back into their kits (they go to your bag) and then build. It works for the gate, the parking lot and the Check-In Station as well.
 - Guests get hungry (build a **Cafeteria**, then make it better) and tired (Bean Bags, benches). Birthday parties, robbers,
+  (watch out for the slow **Muscle Robber** and the lightning-fast **Robber King**: they take ALL your dollars!),
   guards and the parking lot work as in the Water Park. The **Park Guide** (the book you start with) tells you about it all.
+
+## Park upgrades
+The **Park upgrades** page at the Check-In Desk makes the whole park better, a level at a time (each level costs more):
+more guests come, more fit in at once, every ride, ticket and meal brings in more dollars, guests stay for more goes, are happier and
+tip more, birthday parties come sooner with bigger presents, and a **Steel Safe** keeps part of your dollars safe from robbers.
+- With a **Party Room** ($2000, 2 stars: a giant present with a bow) the parties are **big**: 8 to 11 friends, 3 or 4 grown-ups, a bigger
+  cake, and a **piñata** to hit (you can hit it too!) that bursts into sweets. The present is three times as big.
 
 ## The trampolines
 | Thing | Price | Stars needed | What it is |
@@ -130,4 +138,4 @@ It is its own add-on, next to the Water Park. Both can be in one world: they hav
 
 Checks: `python tools/check_park_scripts.py BounceAddon`, pictures with `python tools/preview_bounce.py` and `preview_bounce_mobs.py`.
 Server tests (each through `python tools/server_slot.py`, which keeps it to two servers at once):
-`tools/test_bounce.py --part start`, `--part new`, `--part new2`, `--part room` (packing up what is in the way), `--part play`, `--part wild`, and `tools/test_bounce_all.py` (the whole park).
+`tools/test_bounce.py --part start`, `--part new`, `--part new2`, `--part room` (packing up what is in the way), `--part play`, `--part wild`, `--part ups` (park upgrades), `--part hall` (the Party Room), `--part bob`, and `tools/test_bounce_all.py` (the whole park).

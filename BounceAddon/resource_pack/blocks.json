@@ -48,6 +48,27 @@
   "bounce:searchlight": {
     "sound": "metal"
   },
+  "bounce:lemonade_stand": {
+    "sound": "wood"
+  },
+  "bounce:ice_cream_stand": {
+    "sound": "wood"
+  },
+  "bounce:snack_counter": {
+    "sound": "wood"
+  },
+  "bounce:popcorn_cart": {
+    "sound": "wood"
+  },
+  "bounce:cotton_candy_cart": {
+    "sound": "wood"
+  },
+  "bounce:smoothie_counter": {
+    "sound": "wood"
+  },
+  "bounce:donut_counter": {
+    "sound": "wood"
+  },
   "bounce:mat_black": {
     "sound": "slime"
   },
@@ -88,6 +109,30 @@
     "sound": "slime"
   },
   "bounce:low_mat_grey": {
+    "sound": "slime"
+  },
+  "bounce:mat_white": {
+    "sound": "slime"
+  },
+  "bounce:low_mat_white": {
+    "sound": "slime"
+  },
+  "bounce:mat_red": {
+    "sound": "slime"
+  },
+  "bounce:low_mat_red": {
+    "sound": "slime"
+  },
+  "bounce:mat_yellow": {
+    "sound": "slime"
+  },
+  "bounce:low_mat_yellow": {
+    "sound": "slime"
+  },
+  "bounce:mat_teal": {
+    "sound": "slime"
+  },
+  "bounce:low_mat_teal": {
     "sound": "slime"
   },
   "bounce:puff_red": {
@@ -162,6 +207,9 @@
   "bounce:glow_yellow": {
     "sound": "slime"
   },
+  "bounce:glow_orange": {
+    "sound": "slime"
+  },
   "bounce:foam_0": {
     "sound": "cloth"
   },
@@ -172,6 +220,30 @@
     "sound": "cloth"
   },
   "bounce:foam_3": {
+    "sound": "cloth"
+  },
+  "bounce:lava_foam_0": {
+    "sound": "cloth"
+  },
+  "bounce:lava_foam_1": {
+    "sound": "cloth"
+  },
+  "bounce:hold_red": {
+    "sound": "stone"
+  },
+  "bounce:hold_yellow": {
+    "sound": "stone"
+  },
+  "bounce:hold_lime": {
+    "sound": "stone"
+  },
+  "bounce:hold_blue": {
+    "sound": "stone"
+  },
+  "bounce:hold_pink": {
+    "sound": "stone"
+  },
+  "bounce:giant_popcorn": {
     "sound": "cloth"
   },
   "bounce:cloud": {

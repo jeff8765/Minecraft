@@ -52,6 +52,27 @@
     "bounce_searchlight": {
       "textures": "textures/bounce/blocks/searchlight"
     },
+    "bounce_lemonade_stand": {
+      "textures": "textures/bounce/blocks/lemonade_stand"
+    },
+    "bounce_ice_cream_stand": {
+      "textures": "textures/bounce/blocks/ice_cream_stand"
+    },
+    "bounce_snack_counter": {
+      "textures": "textures/bounce/blocks/snack_counter"
+    },
+    "bounce_popcorn_cart": {
+      "textures": "textures/bounce/blocks/popcorn_cart"
+    },
+    "bounce_cotton_candy_cart": {
+      "textures": "textures/bounce/blocks/cotton_candy_cart"
+    },
+    "bounce_smoothie_counter": {
+      "textures": "textures/bounce/blocks/smoothie_counter"
+    },
+    "bounce_donut_counter": {
+      "textures": "textures/bounce/blocks/donut_counter"
+    },
     "bounce_mat_black": {
       "textures": "textures/bounce/blocks/mat_black"
     },
@@ -93,6 +114,30 @@
     },
     "bounce_low_mat_grey": {
       "textures": "textures/bounce/blocks/low_mat_grey"
+    },
+    "bounce_mat_white": {
+      "textures": "textures/bounce/blocks/mat_white"
+    },
+    "bounce_low_mat_white": {
+      "textures": "textures/bounce/blocks/low_mat_white"
+    },
+    "bounce_mat_red": {
+      "textures": "textures/bounce/blocks/mat_red"
+    },
+    "bounce_low_mat_red": {
+      "textures": "textures/bounce/blocks/low_mat_red"
+    },
+    "bounce_mat_yellow": {
+      "textures": "textures/bounce/blocks/mat_yellow"
+    },
+    "bounce_low_mat_yellow": {
+      "textures": "textures/bounce/blocks/low_mat_yellow"
+    },
+    "bounce_mat_teal": {
+      "textures": "textures/bounce/blocks/mat_teal"
+    },
+    "bounce_low_mat_teal": {
+      "textures": "textures/bounce/blocks/low_mat_teal"
     },
     "bounce_puff_red": {
       "textures": "textures/bounce/blocks/puff_red"
@@ -166,6 +211,9 @@
     "bounce_glow_yellow": {
       "textures": "textures/bounce/blocks/glow_yellow"
     },
+    "bounce_glow_orange": {
+      "textures": "textures/bounce/blocks/glow_orange"
+    },
     "bounce_foam_0": {
       "textures": "textures/bounce/blocks/foam_0"
     },
@@ -177,6 +225,30 @@
     },
     "bounce_foam_3": {
       "textures": "textures/bounce/blocks/foam_3"
+    },
+    "bounce_lava_foam_0": {
+      "textures": "textures/bounce/blocks/lava_foam_0"
+    },
+    "bounce_lava_foam_1": {
+      "textures": "textures/bounce/blocks/lava_foam_1"
+    },
+    "bounce_hold_red": {
+      "textures": "textures/bounce/blocks/hold_red"
+    },
+    "bounce_hold_yellow": {
+      "textures": "textures/bounce/blocks/hold_yellow"
+    },
+    "bounce_hold_lime": {
+      "textures": "textures/bounce/blocks/hold_lime"
+    },
+    "bounce_hold_blue": {
+      "textures": "textures/bounce/blocks/hold_blue"
+    },
+    "bounce_hold_pink": {
+      "textures": "textures/bounce/blocks/hold_pink"
+    },
+    "bounce_giant_popcorn": {
+      "textures": "textures/bounce/blocks/giant_popcorn"
     },
     "bounce_cloud": {
       "textures": "textures/bounce/blocks/cloud"

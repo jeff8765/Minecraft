@@ -103,9 +103,22 @@ function lodgePlace(def, o, site) {
   return "";
 }
 
-/** Would this thing fit with its own square (0, 0, 0) at o = { x, y, z, f }?  -> { ok: true } or { ok: false, why }
- *  ignoreId: a thing that is being rebuilt as this one;  hostId: the thing it is built right against (a ride's gift shop) */
-export function canPlace(def, o, ignoreId, hostId) {
+/** Does this block belong to a thing? Its footprint, and the parts of its plan that stick out past it (a sign, a roof, leaves). */
+function ownsBlock(th, def, p) {
+  if (p.y > th.y + def.high) return false;
+  const r = rectOf(th, def);
+  if (p.x >= r.x0 && p.x <= r.x1 && p.z >= r.z0 && p.z <= r.z1) return p.y > th.y || (def.floor && p.y >= th.y - def.deep);
+  const [dx, dz] = turn(p.x - th.x, p.z - th.z, (4 - th.f) & 3);
+  const dy = p.y - th.y;
+  const [w, d] = def.size;
+  return def.blocks.some(([, x0, y0, z0, x1, y1, z1]) => (x0 < 0 || z0 < 0 || x1 >= w || z1 >= d) && dx >= x0 && dx <= x1 && dy >= y0 && dy <= y1 && dz >= z0 && dz <= z1);
+}
+
+/** Would this thing fit with its own square (0, 0, 0) at o = { x, y, z, f }?  -> { ok: true } or { ok: false, why, by }
+ *  (by: the id of the thing that is in the way, if it is one of ours)
+ *  ignoreId: a thing that is being rebuilt as this one;  hostId: the thing it is built right against (a ride's gift shop);
+ *  gone: things that will be packed up first (makeRoom) */
+export function canPlace(def, o, ignoreId, hostId, gone = []) {
   const dim = OW();
   const site = siteThing();
   const [w, d] = def.size;
@@ -141,14 +154,14 @@ export function canPlace(def, o, ignoreId, hostId) {
   if (o.y + def.high + 1 >= tall.max) return { ok: false, why: "That is too high up for this. Try lower ground." };
   const e = at(o, def.enter[0], 0, def.enter[1]);
   for (const th of things()) {
-    if (th.id === ignoreId || th.id === hostId) continue;
+    if (th.id === ignoreId || th.id === hostId || gone.includes(th)) continue;
     const od = defOf(th);
     if (!od) continue;
     const g = rectOf(th, od, PARK.GAP);
     const tooClose = r.x0 <= g.x1 && r.x1 >= g.x0 && r.z0 <= g.z1 && r.z1 >= g.z0;
     const q = rectOf(th, od);
     const onEntrance = e.x >= q.x0 && e.x <= q.x1 && e.z >= q.z0 && e.z <= q.z1;
-    if (tooClose || onEntrance) return { ok: false, why: `Too close to the ${od.name}. Leave a gap so guests can walk between.` };
+    if (tooClose || onEntrance) return { ok: false, by: th.id, why: `Too close to the ${od.name}. Leave a gap so guests can walk between.` };
   }
   // a thing being rebuilt bigger (ignoreId): its own blocks are not in the way
   const self = ignoreId === undefined ? undefined : things().find((th) => th.id === ignoreId);
@@ -157,12 +170,21 @@ export function canPlace(def, o, ignoreId, hostId) {
   const edge = self && defOf(self) ? Math.max(1, defOf(self).over ?? 0) : 0;
   const own = (p) =>
     !!selfRect && p.x >= selfRect.x0 - edge && p.x <= selfRect.x1 + edge && p.z >= selfRect.z0 - edge && p.z <= selfRect.z1 + edge && p.y > self.y;
+  // (what is packed up first leaves flat ground behind, on its own level)
+  const going = gone.map((th) => ({ th, def: defOf(th), r: rectOf(th) }));
+  const cleared = (p) => going.some((g) => ownsBlock(g.th, g.def, p));
+  const block = (p, id) => {
+    inWay ??= id;
+    by ??= things().find((th) => th.id !== ignoreId && !gone.includes(th) && defOf(th) && ownsBlock(th, defOf(th), p))?.id;
+  };
   let bumpy = 0;
-  let inWay;
+  let inWay, by;
   for (let lz = 0; lz < d; lz++) {
     for (let lx = 0; lx < w; lx++) {
-      let found = false;
-      for (let ly = 0; ly >= -PARK.BUMPY; ly--) {
+      const g = at(o, lx, 0, lz);
+      const flat = going.find(({ def: gd, r: q }) => gd.floor && g.x >= q.x0 && g.x <= q.x1 && g.z >= q.z0 && g.z <= q.z1);
+      let found = !!flat && Math.abs(flat.th.y - o.y) <= PARK.BUMPY;
+      for (let ly = 0; !flat && ly >= -PARK.BUMPY; ly--) {
         const b = blockAt(dim, at(o, lx, ly, lz));
         if (!b) return { ok: false, why: "That place isn't loaded yet. Go a little closer." };
         if (!isSoft(b)) {
@@ -175,10 +197,10 @@ export function canPlace(def, o, ignoreId, hostId) {
         const p = at(o, lx, ly, lz);
         const b = blockAt(dim, p);
         if (!b) return { ok: false, why: "That place isn't loaded yet. Go a little closer." };
-        if (isSoft(b) || own(p)) continue;
+        if (isSoft(b) || own(p) || (going.length && cleared(p))) continue;
         if (isNatural(b)) {
           if (ly > PARK.BUMPY) bumpy++;
-        } else inWay ??= b.typeId;
+        } else block(p, b.typeId);
       }
     }
   }
@@ -189,17 +211,33 @@ export function canPlace(def, o, ignoreId, hostId) {
         for (let ly = 3; ly <= def.high; ly++) {
           const p = at(o, lx, ly, lz);
           const b = blockAt(dim, p);
-          if (b && !isSoft(b) && !own(p)) {
-            inWay = b.typeId;
+          if (b && !isSoft(b) && !own(p) && !cleared(p)) {
+            block(p, b.typeId);
             break;
           }
         }
       }
   }
-  if (inWay) return { ok: false, why: `Something is in the way: ${nice(inWay)}.` };
+  if (inWay) return { ok: false, by, why: `Something is in the way: ${nice(inWay)}.` };
   if (def.brain === "lodge" && ignoreId === undefined) return { ok: true }; // (the builders flatten its land first: winter_land.js)
   if (bumpy) return { ok: false, why: "The ground is too bumpy here. Find a flatter place." };
   return { ok: true };
+}
+
+/** Like canPlace, for a building that gets bigger: which of the park's things have to be packed up to make room for it?
+ *  -> { ok: true, clear: [things] } or { ok: false, why } (something is in the way that can't be packed up) */
+export function makeRoom(def, o, ignoreId) {
+  const clear = [];
+  for (;;) {
+    const res = canPlace(def, o, ignoreId, undefined, clear);
+    const th = !res.ok && res.by !== undefined ? things().find((t) => t.id === res.by) : undefined;
+    if (!th) return { ...res, clear };
+    const od = defOf(th);
+    if (od.brain === "checkin" || od.brain === "lodge") return { ok: false, why: `The ${od.name} is in the way, and it can't be packed up just like that.` };
+    if (!th.built || isBusy(th)) return { ok: false, why: `The builders are still busy with the ${od.name}.` };
+    if (!isLoaded(th, od)) return { ok: false, why: `The ${od.name} is in the way. Go a little closer to it.` };
+    clear.push(th);
+  }
 }
 
 // ------------------------------------------------------------------------------- blocks

@@ -37,6 +37,16 @@ SAYS = {
     "socks": ["Look at my new socks!", "So grippy!", "They have dots on!"],
     "throw": ["Catch!", "Take that!", "Incoming!"],
     "hit": ["You got me!", "Oof! Good throw!", "Bonk!"],
+    "lava": ["The floor is LAVA!", "Hot hot hot! Oh... it's squishy.", "I'm lava-proof!", "Phew, it's only foam!"],
+    "tune": ["I'm playing it with my FEET!", "Listen to this!", "La la la la la!"],
+    "popcorn": ["Pop! Pop! POP!", "I'm a popcorn!", "It smells like butter!"],
+    "cake": ["Make a wish!", "I'm standing on a cake!", "Can I eat the floor?"],
+    "pingpong": ["Boing! Bonk! Boing!", "Which way is up?", "I'm a ping-pong ball!"],
+    "climb": ["Don't look down...", "I'm a mountain goat!", "Almost there!", "Where does my foot go?"],
+    "pinball": ["Ding ding ding!", "I'm the ball!", "TILT!", "High score!"],
+    "cannon": ["Is this thing safe?", "Three... two...", "Mum, look at me!"],
+    "gulp": ["It's dark in here...", "Hello? Hello? Hello?", "Something tickles!"],
+    "ufo": ["Take me to your leader!", "I'm floating!", "Can I drive?", "They have cookies up here!"],
     "dodge": ["Missed me!", "Too slow!", "Can't catch me!"],
 }
 BYE = {1: ["It's a bit small, but bouncy.", "Not much to do yet."], 2: ["A nice little trampoline park!", "That was fun. Thank you!"],
@@ -74,6 +84,16 @@ GUIDE_NEW = {
         "§lKangaroo Hop§r: tap a kangaroo to ride it.",
         "§lRocket Bounce§r: stand on the launch pad: 3, 2, 1...",
         "§lBounce Tower§r and §lCloud Hop§r: bounce all the way up and ring the bell."]),
+    "special2": ("More special rides", [
+        "§lLava Foam Pit§r: the floor is lava! Bounce and dive in. It's only orange foam. Watch out for the volcano!",
+        "§lRainbow Piano§r: every trampoline plays a note. Can you play a song with your feet?",
+        "§lBoing Box§r: there is a trampoline on the ceiling as well. How many times can you go boing in a row?",
+        "§lBoing Rock§r: bounce onto the climbing wall and walk against it to climb. Stand still and you slide down slowly; sneak lets go. "
+        "Ring the bell at the top, then JUMP: the higher you fall from, the higher the big trampoline throws you!",
+        "§lHuman Pinball§r: you are the ball! Bumpers give 100 points, the star gives 500. The park remembers the high score.",
+        "§lCircus Cannon§r: walk up the stairs, hop into the barrel, and 3... 2... 1... BOOM!",
+        "§lHungry Frog§r: bounce on his tongue until he swallows you. Don't worry, he doesn't like the taste.",
+        "§lUFO Beam§r: step into the green light and float up. Jump down the hole at the back to get out."]),
     "socks": ("Bouncy Socks", [
         "Everybody needs grip socks! Buy a §lSock Shop§r and tap it for a pair of §dBouncy Socks§r of your own.",
         "Put them on your feet: you jump higher everywhere, you can do flips anywhere, and falling never hurts."]),
@@ -148,7 +168,7 @@ def bob_look():
 
 # ---------------------------------------------------------------- jumping poses
 FLIP = 0.75                      # seconds one flip takes (15 ticks: scripts/bounce.js FLIP)
-NEW_POSES = ["jump", "flip", "backflip", "star", "seat", "throw"]
+NEW_POSES = ["jump", "flip", "backflip", "star", "seat", "throw", "climb"]
 
 
 def _spin(sign):
@@ -182,6 +202,9 @@ def jump_anims():
                                                         "arm_l": {"rotation": (30, 0, -10)}, "head": {"rotation": lambda t: (-8, 10 * math.sin(2 * math.pi * t), 0)}}},
         "throw": {"length": 0.8, "step": 0.05, "bones": {"arm_r": {"rotation": lambda t: (-190 + 150 * min(1, t / 0.25) if t < 0.5 else -40 - 150 * (t - 0.5) / 0.3, 0, 0)},
                                                           "arm_l": {"rotation": (-40, 0, -10)}, "leg_r": {"rotation": (18, 0, 0)}, "leg_l": {"rotation": (-22, 0, 0)}}},
+        "climb": {"length": 1.0, "step": 0.05, "bones": {"arm_r": {"rotation": lambda t: (-140 - 28 * math.sin(2 * math.pi * t), 0, 6)}, "arm_l": {"rotation": lambda t: (-140 + 28 * math.sin(2 * math.pi * t), 0, -6)},
+                                                         "leg_r": {"rotation": lambda t: (-34 + 26 * math.sin(2 * math.pi * t), 0, 6)}, "leg_l": {"rotation": lambda t: (-34 - 26 * math.sin(2 * math.pi * t), 0, -6)},
+                                                         "head": {"rotation": (-26, 0, 0)}}},
     }
 
 
@@ -258,7 +281,7 @@ def check(things):
             assert top >= STARS[n - 1] * 1.08, f"{n} stars need {STARS[n - 1]} points; one of everything sold before gives {top}: {reach(things)}"
         for n in range(1, 21):
             sold = [t for t in things if t["group"] != "start"] + [a for t in things for a in t.get("_sold", [])]
-            assert any(t["stars"] == n for t in sold) or n in (18,), f"nothing new at {n} stars"
+            assert any(t["stars"] == n for t in sold), f"nothing new at {n} stars"
     first = keys["mini_tramp"]
     assert STARS[0] <= first["fun"] < STARS[1], "the Mini Trampoline alone should make one star"
 
@@ -270,7 +293,7 @@ def install():
     C.SAYS["bye"] = BYE
     old = {name: (name, lines) for name, lines in C.GUIDE}
     N = GUIDE_NEW
-    C.GUIDE[:] = [N["first"], N["bounce"], old["Dollars"], N["stars"], N["special"], N["socks"], old["The Cafeteria"], old["The Parking Lot"],
+    C.GUIDE[:] = [N["first"], N["bounce"], old["Dollars"], N["stars"], N["special"], N["special2"], N["socks"], old["The Cafeteria"], old["The Parking Lot"],
                   old["Happy guests"], old["Moving things"], old["Robbers!"], old["Birthday parties"]]
     C.check = check
     C.pack_icon = pack_icon

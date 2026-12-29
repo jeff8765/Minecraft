@@ -527,6 +527,60 @@ export const SAYS = {
   "Oof! Good throw!",
   "Bonk!"
  ],
+ "lava": [
+  "The floor is LAVA!",
+  "Hot hot hot! Oh... it's squishy.",
+  "I'm lava-proof!",
+  "Phew, it's only foam!"
+ ],
+ "tune": [
+  "I'm playing it with my FEET!",
+  "Listen to this!",
+  "La la la la la!"
+ ],
+ "popcorn": [
+  "Pop! Pop! POP!",
+  "I'm a popcorn!",
+  "It smells like butter!"
+ ],
+ "cake": [
+  "Make a wish!",
+  "I'm standing on a cake!",
+  "Can I eat the floor?"
+ ],
+ "pingpong": [
+  "Boing! Bonk! Boing!",
+  "Which way is up?",
+  "I'm a ping-pong ball!"
+ ],
+ "climb": [
+  "Don't look down...",
+  "I'm a mountain goat!",
+  "Almost there!",
+  "Where does my foot go?"
+ ],
+ "pinball": [
+  "Ding ding ding!",
+  "I'm the ball!",
+  "TILT!",
+  "High score!"
+ ],
+ "cannon": [
+  "Is this thing safe?",
+  "Three... two...",
+  "Mum, look at me!"
+ ],
+ "gulp": [
+  "It's dark in here...",
+  "Hello? Hello? Hello?",
+  "Something tickles!"
+ ],
+ "ufo": [
+  "Take me to your leader!",
+  "I'm floating!",
+  "Can I drive?",
+  "They have cookies up here!"
+ ],
  "dodge": [
   "Missed me!",
   "Too slow!",
@@ -585,6 +639,19 @@ export const GUIDE = [
   ]
  ],
  [
+  "More special rides",
+  [
+   "\u00a7lLava Foam Pit\u00a7r: the floor is lava! Bounce and dive in. It's only orange foam. Watch out for the volcano!",
+   "\u00a7lRainbow Piano\u00a7r: every trampoline plays a note. Can you play a song with your feet?",
+   "\u00a7lBoing Box\u00a7r: there is a trampoline on the ceiling as well. How many times can you go boing in a row?",
+   "\u00a7lBoing Rock\u00a7r: bounce onto the climbing wall and walk against it to climb. Stand still and you slide down slowly; sneak lets go. Ring the bell at the top, then JUMP: the higher you fall from, the higher the big trampoline throws you!",
+   "\u00a7lHuman Pinball\u00a7r: you are the ball! Bumpers give 100 points, the star gives 500. The park remembers the high score.",
+   "\u00a7lCircus Cannon\u00a7r: walk up the stairs, hop into the barrel, and 3... 2... 1... BOOM!",
+   "\u00a7lHungry Frog\u00a7r: bounce on his tongue until he swallows you. Don't worry, he doesn't like the taste.",
+   "\u00a7lUFO Beam\u00a7r: step into the green light and float up. Jump down the hole at the back to get out."
+  ]
+ ],
+ [
   "Bouncy Socks",
   [
    "Everybody needs grip socks! Buy a \u00a7lSock Shop\u00a7r and tap it for a pair of \u00a7dBouncy Socks\u00a7r of your own.",
@@ -598,6 +665,7 @@ export const GUIDE = [
    "Buy \u00a7ladd-ons\u00a7r for it: a Lemonade Bar, an Ice Cream Bar, a Hot Dog Stand, a Popcorn Bar, a Snack Shack with chips and cotton candy, a Dessert Bar with a chocolate fountain, a Smoothie Bar and a Donut Bar!",
    "They are in the shop under Food. Or tap a Cafeteria's sign and pick Add-ons.",
    "Each add-on is built onto a side of the Cafeteria with its own table. It needs 3 or 4 free blocks there, so leave plenty of room on both sides.",
+   "Is something in the way? The page tells you what. The builders can pack it all up first: you get the kits back and build the things again somewhere else.",
    "Tap any counter for a treat yourself."
   ]
  ],
@@ -625,7 +693,7 @@ export const GUIDE = [
    "Tap a ride's sign (or find it under My Park at the Check-In Desk) to see how it is doing.",
    "Pack It Up takes it down and gives you its kit back, so you can build it somewhere else.",
    "Mend builds its blocks again if something got broken.",
-   "Some things can be made better: the Cafeteria, the Park Gate and the Parking Lot. Pick \u00a7lMake it better\u00a7r there. They get bigger, so leave room round them."
+   "Some things can be made better: the Cafeteria, the Park Gate and the Parking Lot. Pick \u00a7lMake it better\u00a7r there. They get bigger, so leave room round them. If something is in the way, the builders can pack it up for you first."
   ]
  ],
  [
@@ -654,7 +722,7 @@ export const GUIDE = [
 ];
 export const IDS = {"desk": "bounce:checkin_desk", "sign": "bounce:ride_sign", "sprinkler": "bounce:sprinkler", "guide": "bounce:guide", "taser": "bounce:taser", "guest": "bounce:guest", "staff": "bounce:staff", "robber": "bounce:robber"};
 export const PARTICLES = {"spray": "bounce:spray", "fountain": "bounce:fountain", "pour": "bounce:pour", "splash": "bounce:splash"};
-export const POSES = {"stand": 0, "walk": 1, "look": 2, "point": 3, "climb": 4, "slide": 5, "happy": 6, "ride": 7, "sit": 8, "eat": 9, "splash": 10, "sad": 11, "swim": 12, "munch": 13, "sleep": 14, "jump": 15, "flip": 16, "backflip": 17, "star": 18, "seat": 19, "throw": 20};
+export const POSES = {"stand": 0, "walk": 1, "look": 2, "point": 3, "climb": 21, "slide": 5, "happy": 6, "ride": 7, "sit": 8, "eat": 9, "splash": 10, "sad": 11, "swim": 12, "munch": 13, "sleep": 14, "jump": 15, "flip": 16, "backflip": 17, "star": 18, "seat": 19, "throw": 20};
 export const KIDS = [1, 2, 3, 4, 5, 6, 7, 8, 29, 30, 31, 32];
 export const GROWN_UPS = [9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 33, 34, 35];
 export const STAFF_LOOK = 0;

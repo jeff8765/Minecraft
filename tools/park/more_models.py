@@ -721,21 +721,27 @@ def treat_icon(key):
 
 
 # ================================================================ everything
-def build(pack):
+def build_food(pack):
+    """The counters and treats of the Cafeteria's add-ons (the Trampoline Park sells them too: tools/make_bounce.py)."""
     tap = {"minecraft:destructible_by_mining": {"seconds_to_destroy": 1.5}}
     for ident, name, boxes in ((POPCORN_CART, "Popcorn Cart", popcorn_boxes()), (COTTON_CART, "Cotton Candy Cart", cotton_boxes()),
-                               (SMOOTHIE_BAR, "Smoothie Bar Counter", smoothie_boxes()), (DONUT_BAR, "Donut Counter", donut_boxes()),
-                               (CANNON_ID, "Foam Cannon", cannon_boxes())):
+                               (SMOOTHIE_BAR, "Smoothie Bar Counter", smoothie_boxes()), (DONUT_BAR, "Donut Counter", donut_boxes())):
         blocks.add(pack, ident, name, boxes, turn=True, category="none", components=tap)
-    blocks.add(pack, MACHINE_ID, "Bubble Machine", machine_boxes(), category="none", components=tap)
-    blocks.add(pack, GOLD_ID, "Shiny Gold", [{"origin": (-8, 0, -8), "size": (16, 16, 16), "paint": _gold}], category="none",
-               light=5, sound="metal", components=tap)
     for ident, name, food, secs, drink in ((POPCORN, "Popcorn", 4, 1.4, False), (COTTON, "Cotton Candy", 3, 1.2, False),
                                            (SMOOTHIE, "Fruit Smoothie", 5, 1.4, True), (DONUT, "Donut", 6, 1.5, False)):
         comp = pack.food(food, saturation=0.5, seconds=secs, always=True)
         if drink:
             comp["minecraft:use_animation"] = "drink"
         pack.item(ident, name, icon=treat_icon(ident), stack=16, components=comp)
+
+
+def build(pack):
+    tap = {"minecraft:destructible_by_mining": {"seconds_to_destroy": 1.5}}
+    build_food(pack)
+    blocks.add(pack, CANNON_ID, "Foam Cannon", cannon_boxes(), turn=True, category="none", components=tap)
+    blocks.add(pack, MACHINE_ID, "Bubble Machine", machine_boxes(), category="none", components=tap)
+    blocks.add(pack, GOLD_ID, "Shiny Gold", [{"origin": (-8, 0, -8), "size": (16, 16, 16), "paint": _gold}], category="none",
+               light=5, sound="metal", components=tap)
     for short in FRIENDS:
         build_friend(pack, short)
     folder = pack.rp / "textures/park/particle"

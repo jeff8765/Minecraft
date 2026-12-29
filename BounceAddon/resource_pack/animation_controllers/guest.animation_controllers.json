@@ -20,7 +20,7 @@
               "point": "q.property('bounce:pose') == 3"
             },
             {
-              "climb": "q.property('bounce:pose') == 4"
+              "climb": "q.property('bounce:pose') == 21"
             },
             {
               "slide": "q.property('bounce:pose') == 5"
@@ -88,7 +88,7 @@
               "point": "q.property('bounce:pose') == 3"
             },
             {
-              "climb": "q.property('bounce:pose') == 4"
+              "climb": "q.property('bounce:pose') == 21"
             },
             {
               "slide": "q.property('bounce:pose') == 5"
@@ -156,7 +156,7 @@
               "point": "q.property('bounce:pose') == 3"
             },
             {
-              "climb": "q.property('bounce:pose') == 4"
+              "climb": "q.property('bounce:pose') == 21"
             },
             {
               "slide": "q.property('bounce:pose') == 5"
@@ -224,7 +224,7 @@
               "look": "q.property('bounce:pose') == 2"
             },
             {
-              "climb": "q.property('bounce:pose') == 4"
+              "climb": "q.property('bounce:pose') == 21"
             },
             {
               "slide": "q.property('bounce:pose') == 5"
@@ -363,7 +363,7 @@
               "point": "q.property('bounce:pose') == 3"
             },
             {
-              "climb": "q.property('bounce:pose') == 4"
+              "climb": "q.property('bounce:pose') == 21"
             },
             {
               "happy": "q.property('bounce:pose') == 6"
@@ -431,7 +431,7 @@
               "point": "q.property('bounce:pose') == 3"
             },
             {
-              "climb": "q.property('bounce:pose') == 4"
+              "climb": "q.property('bounce:pose') == 21"
             },
             {
               "slide": "q.property('bounce:pose') == 5"
@@ -499,7 +499,7 @@
               "point": "q.property('bounce:pose') == 3"
             },
             {
-              "climb": "q.property('bounce:pose') == 4"
+              "climb": "q.property('bounce:pose') == 21"
             },
             {
               "slide": "q.property('bounce:pose') == 5"
@@ -568,7 +568,7 @@
               "point": "q.property('bounce:pose') == 3"
             },
             {
-              "climb": "q.property('bounce:pose') == 4"
+              "climb": "q.property('bounce:pose') == 21"
             },
             {
               "slide": "q.property('bounce:pose') == 5"
@@ -636,7 +636,7 @@
               "point": "q.property('bounce:pose') == 3"
             },
             {
-              "climb": "q.property('bounce:pose') == 4"
+              "climb": "q.property('bounce:pose') == 21"
             },
             {
               "slide": "q.property('bounce:pose') == 5"
@@ -704,7 +704,7 @@
               "point": "q.property('bounce:pose') == 3"
             },
             {
-              "climb": "q.property('bounce:pose') == 4"
+              "climb": "q.property('bounce:pose') == 21"
             },
             {
               "slide": "q.property('bounce:pose') == 5"
@@ -772,7 +772,7 @@
               "point": "q.property('bounce:pose') == 3"
             },
             {
-              "climb": "q.property('bounce:pose') == 4"
+              "climb": "q.property('bounce:pose') == 21"
             },
             {
               "slide": "q.property('bounce:pose') == 5"
@@ -840,7 +840,7 @@
               "point": "q.property('bounce:pose') == 3"
             },
             {
-              "climb": "q.property('bounce:pose') == 4"
+              "climb": "q.property('bounce:pose') == 21"
             },
             {
               "slide": "q.property('bounce:pose') == 5"
@@ -909,7 +909,7 @@
               "point": "q.property('bounce:pose') == 3"
             },
             {
-              "climb": "q.property('bounce:pose') == 4"
+              "climb": "q.property('bounce:pose') == 21"
             },
             {
               "slide": "q.property('bounce:pose') == 5"
@@ -977,7 +977,7 @@
               "point": "q.property('bounce:pose') == 3"
             },
             {
-              "climb": "q.property('bounce:pose') == 4"
+              "climb": "q.property('bounce:pose') == 21"
             },
             {
               "slide": "q.property('bounce:pose') == 5"
@@ -1045,7 +1045,7 @@
               "point": "q.property('bounce:pose') == 3"
             },
             {
-              "climb": "q.property('bounce:pose') == 4"
+              "climb": "q.property('bounce:pose') == 21"
             },
             {
               "slide": "q.property('bounce:pose') == 5"
@@ -1113,7 +1113,7 @@
               "point": "q.property('bounce:pose') == 3"
             },
             {
-              "climb": "q.property('bounce:pose') == 4"
+              "climb": "q.property('bounce:pose') == 21"
             },
             {
               "slide": "q.property('bounce:pose') == 5"
@@ -1181,7 +1181,7 @@
               "point": "q.property('bounce:pose') == 3"
             },
             {
-              "climb": "q.property('bounce:pose') == 4"
+              "climb": "q.property('bounce:pose') == 21"
             },
             {
               "slide": "q.property('bounce:pose') == 5"
@@ -1249,7 +1249,7 @@
               "point": "q.property('bounce:pose') == 3"
             },
             {
-              "climb": "q.property('bounce:pose') == 4"
+              "climb": "q.property('bounce:pose') == 21"
             },
             {
               "slide": "q.property('bounce:pose') == 5"
@@ -1317,7 +1317,7 @@
               "point": "q.property('bounce:pose') == 3"
             },
             {
-              "climb": "q.property('bounce:pose') == 4"
+              "climb": "q.property('bounce:pose') == 21"
             },
             {
               "slide": "q.property('bounce:pose') == 5"
@@ -1385,7 +1385,7 @@
               "point": "q.property('bounce:pose') == 3"
             },
             {
-              "climb": "q.property('bounce:pose') == 4"
+              "climb": "q.property('bounce:pose') == 21"
             },
             {
               "slide": "q.property('bounce:pose') == 5"

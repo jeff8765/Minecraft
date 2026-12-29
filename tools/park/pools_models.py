@@ -287,13 +287,19 @@ def particles():
 
 
 # ---------------------------------------------------------------- everything
-def build(pack):
+def build_food(pack):
+    """The counters and treats of the Cafeteria's add-ons (the Trampoline Park sells them too: tools/make_bounce.py)."""
     tap = {"minecraft:destructible_by_mining": {"seconds_to_destroy": 1.5}}
     blocks.add(pack, ICE_STAND_ID, "Ice Cream Stand", ice_stand_boxes(), turn=True, category="none", components=tap)
-    blocks.add(pack, CONE_ID, "Giant Ice Cream", cone_boxes(), collision=False, category="none", light=6, components=tap)
     blocks.add(pack, SNACK_ID, "Hot Dog Counter", snack_boxes(), turn=True, category="none", components=tap)
     pack.item(ICE_CREAM_ID, "Ice Cream Cone", icon=ice_cream_icon(), stack=16, components=pack.food(3, saturation=0.3, seconds=1.4, always=True))
     pack.item(HOT_DOG_ID, "Hot Dog", icon=hot_dog_icon(), stack=16, components=pack.food(5, saturation=0.6, seconds=1.6, always=True))
+
+
+def build(pack):
+    tap = {"minecraft:destructible_by_mining": {"seconds_to_destroy": 1.5}}
+    build_food(pack)
+    blocks.add(pack, CONE_ID, "Giant Ice Cream", cone_boxes(), collision=False, category="none", light=6, components=tap)
     build_wave(pack)
     for p in particles():
         short = p["particle_effect"]["description"]["identifier"].split(":")[1]

@@ -184,6 +184,8 @@ GUIDE = [
         "They are in the shop under Food. Or tap a Cafeteria's sign and pick Add-ons.",
         "Each add-on is built onto a side of the Cafeteria with its own table. It needs 3 or 4 free blocks there, so leave "
         "plenty of room on both sides.",
+        "Is something in the way? The page tells you what. The builders can pack it all up first: you get the kits back and build "
+        "the things again somewhere else.",
         "Tap any counter for a treat yourself."]),
     ("Gift shops", [
         "Guests love to buy things! Start with a §lSouvenir Cart§r, then a §lGift Shop§r (make it better and it is a Gift Emporium).",
@@ -218,7 +220,7 @@ GUIDE = [
         "Pack It Up takes it down and gives you its kit back, so you can build it somewhere else.",
         "Mend builds its blocks again if something got broken.",
         "Some things can be made better: the Cafeteria, the Park Gate and the Parking Lot. Pick §lMake it better§r there. They "
-        "get bigger, so leave room round them."]),
+        "get bigger, so leave room round them. If something is in the way, the builders can pack it up for you first."]),
     ("Robbers!", [
         "When your park has two stars, robbers start to sneak up on it. They want the dollars in the Check-In Desk!",
         "§lTap a robber to catch him.§r If he reaches the desk he takes HALF your dollars and runs. Catch him "

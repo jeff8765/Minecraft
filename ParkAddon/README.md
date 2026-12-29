@@ -37,7 +37,8 @@ Tip: Settings -> Creator -> turn on **Content Log GUI** so the game shows errors
   - **Better Check-In Station**: guests pay more to get in, and more can come at once: the Ticket Booth ($300),
     the Grand Entrance ($1500), the Rainbow Entrance ($9000) and the Royal Palace Entrance ($25000). It gets bigger each time, so leave room round it.
   - Some other things have better levels too (the Cafeteria, the Park Gate, the Parking Lot): open **My Park**, pick the thing
-    and choose **Make it better**. It is rebuilt bigger round the same entrance, so leave room round those too.
+    and choose **Make it better**. It is rebuilt bigger round the same entrance. Is something in the way? The page says what:
+    pick **Pack up and build!** and the builders put it back into its kit for you first.
   - **Open / close** the park, and the Park Guide.
   - A tip about what to do next.
 - **Stars**: every ride, stand and decoration adds points. More points, more stars (up to **twenty**).

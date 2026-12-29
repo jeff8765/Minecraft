@@ -496,6 +496,7 @@ export const GUIDE = [
    "Buy \u00a7ladd-ons\u00a7r for it: a Lemonade Bar, an Ice Cream Bar, a Hot Dog Stand, a Popcorn Bar, a Snack Shack with chips and cotton candy, a Dessert Bar with a chocolate fountain, a Smoothie Bar and a Donut Bar!",
    "They are in the shop under Food. Or tap a Cafeteria's sign and pick Add-ons.",
    "Each add-on is built onto a side of the Cafeteria with its own table. It needs 3 or 4 free blocks there, so leave plenty of room on both sides.",
+   "Is something in the way? The page tells you what. The builders can pack it all up first: you get the kits back and build the things again somewhere else.",
    "Tap any counter for a treat yourself."
   ]
  ],
@@ -543,7 +544,7 @@ export const GUIDE = [
    "Tap a ride's sign (or find it under My Park at the Check-In Desk) to see how it is doing.",
    "Pack It Up takes it down and gives you its kit back, so you can build it somewhere else.",
    "Mend builds its blocks again if something got broken.",
-   "Some things can be made better: the Cafeteria, the Park Gate and the Parking Lot. Pick \u00a7lMake it better\u00a7r there. They get bigger, so leave room round them."
+   "Some things can be made better: the Cafeteria, the Park Gate and the Parking Lot. Pick \u00a7lMake it better\u00a7r there. They get bigger, so leave room round them. If something is in the way, the builders can pack it up for you first."
   ]
  ],
  [

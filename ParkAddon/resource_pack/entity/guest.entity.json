@@ -44,7 +44,9 @@
         "look34": "textures/park/entity/guest_34",
         "look35": "textures/park/entity/guest_35",
         "look36": "textures/park/entity/guest_36",
-        "look37": "textures/park/entity/guest_37"
+        "look37": "textures/park/entity/guest_37",
+        "look38": "textures/park/entity/guest_38",
+        "look39": "textures/park/entity/guest_39"
       },
       "geometry": {
         "default": "geometry.park.guest"
@@ -76,6 +78,8 @@
       "scripts": {
         "pre_animation": [
           "v.size = (q.property('park:look') == 1 || q.property('park:look') == 2 || q.property('park:look') == 3 || q.property('park:look') == 4 || q.property('park:look') == 5 || q.property('park:look') == 6 || q.property('park:look') == 7 || q.property('park:look') == 8 || q.property('park:look') == 29 || q.property('park:look') == 30 || q.property('park:look') == 31 || q.property('park:look') == 32) ? 0.72 : 1.0;",
+          "v.size = q.property('park:look') == 38 ? 1.3 : v.size;",
+          "v.size = q.property('park:look') == 39 ? 1.12 : v.size;",
           "v.lift = 0.0;"
         ],
         "animate": [

@@ -1,0 +1,28 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "park:pinata",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/park/entity/pinata"
+      },
+      "geometry": {
+        "default": "geometry.park.pinata"
+      },
+      "render_controllers": [
+        "controller.render.park.pinata"
+      ],
+      "animations": {
+        "swing": "animation.park.pinata.swing"
+      },
+      "scripts": {
+        "animate": [
+          "swing"
+        ]
+      }
+    }
+  }
+}

@@ -156,6 +156,11 @@ of its own). A grander gate brings more guests, and more fit in the park at once
 A park has one gate. Build it where guests can walk through it
 to the Check-In Station.
 
+## Park upgrades
+The **Park upgrades** page at the Check-In Desk makes the whole park better, a level at a time (each level costs more):
+more guests come, more fit in at once, every ride, ticket and meal brings in more dollars, guests stay for more goes, are happier and
+tip more, birthday parties come sooner with bigger presents, and a **Steel Safe** keeps part of your dollars safe from robbers.
+
 ## Birthday parties
 - Every few minutes (the first one after about two minutes) a **birthday child** in a gold crown comes to the park with
   three to five friends and two or three grown-ups in paper hats. They all pay to get in.
@@ -164,25 +169,30 @@ to the Check-In Station.
   After that they go and play on the rides.
 - **Tap the cake** once the candles are out to get a slice yourself. Tap the birthday child to hear about the day.
 - They need a free, level place of 5 x 5 blocks near the Check-In Station for the table.
+- With a **Party Room** ($2000, 2 stars: a giant present with a bow) the parties are **big**: 8 to 11 friends, 3 or 4 grown-ups, a bigger
+  cake, and a **piñata** to hit (you can hit it too!) that bursts into sweets. The present is three times as big.
 
 ## Robbers and sneaks
 - When the park has **two stars** and some dollars in the desk, **robbers** start to come: masked men who sneak
   up on the Check-In Desk. You get a warning, and the words above your hotbar show "! Robber !".
 - **Tap a robber to catch him** (you get $30). If he reaches the desk he takes **half your dollars** and runs.
   Catch him before he gets away and you get them all back.
-- There are five kinds of robber:
+- There are seven kinds of robber:
   - the plain **Robber**;
   - **Fast Legs** (from 3 stars): runs much faster than the others, but you can still catch him if you sprint;
   - the **Sneaky Robber** (from 4 stars): **invisible for five seconds out of every seven**. Look for the little dust puffs
     he makes! Guards cannot see him either while he is invisible;
   - the **Stealer** (from 5 stars): if he gets away he keeps **three quarters** of your dollars, not half;
   - **Thunder Legs** (only once your park has the **Taser**): **twice as fast as Fast Legs**. Nobody can outrun him, so zap him!
-    He pays twice the usual reward.
+    He pays twice the usual reward;
+  - the **Muscle Robber** (from 7 stars): takes **ALL your dollars**! But he is big and slow, so run after him. Twice the usual reward;
+  - the **Robber King** (from 10 stars, only with the **Taser**): gold crown, red cape, **as fast as Thunder Legs** and he takes
+    **ALL your dollars**. Zap him! He pays six times the usual reward.
 - **The Taser** ($900, 3 stars; page *Gate, parking, safety* at the Check-In Desk): hold it, look at a robber up to 16 blocks
   away and use it: BZZZT, caught! It works on sneaks too, if you look straight at them. You buy it once for the whole park;
   anybody can fetch another one at the desk for free. The first Thunder Legs comes about 12 seconds after you buy it.
-- From **six stars**, now and then the whole **Robber Gang** comes: eight robbers, two of each kind (ten once you have the Taser). However many come, one
-  raid never costs more than three quarters of your dollars.
+- From **six stars**, now and then the whole **Robber Gang** comes: two of each kind your park has met the stars for (but only ever one king).
+  A raid costs what its greediest robber takes: half, three quarters, or everything. A **Steel Safe** (Park upgrades) always saves a part.
 - A **Guard Dog**, a **Security Guard** or a **Watch Tower** catches robbers who come near it. Put them close to the
   Check-In Station: that is where every robber is going. While you hold the kit, the words above your hotbar say
   whether the guard would reach the desk from there.
@@ -286,7 +296,7 @@ money. *A giant yeti called Mittens has slept there under the snow for a hundred
 | `/scriptevent park:party` | A birthday party comes now |
 | `/scriptevent park:desk` | Opens the Check-In Desk's menu from anywhere |
 | `/scriptevent park:debug fast 6` | Guests come six times as often (for testing; `fast 1` is normal) |
-| `/scriptevent park:debug raid` | A robber comes now (`raid off`: none for a long time). `raid fast`, `raid sneaky`, `raid stealer`, `raid thunder`: that kind; `raid gang`: all of them |
+| `/scriptevent park:debug raid` | A robber comes now (`raid off`: none for a long time). `raid fast`, `raid sneaky`, `raid stealer`, `raid thunder`, `raid muscle`, `raid king`: that kind; `raid gang`: all of them |
 | `/scriptevent park:debug sneak axe` | The next guest is a sneak with an axe (or `sword`, `stink`) |
 
 ## Changing things
@@ -296,10 +306,10 @@ Each thing you can buy: `tools/park/things/*.py`. How it all works, and how to a
 [`design/water_park.md`](design/water_park.md).
 
 Tests (they start a local test server): `python tools/test_park.py` (the core), one `tools/test_park_*.py` per group
-of rides, `tools/test_park_robbers.py` (robbers, sneaks, guards, the X-ray Machine, the gate),
+of rides, `tools/test_park_robbers.py` (robbers, sneaks, guards, the X-ray Machine, the gate; part `m`: the Muscle Robber and the Robber King),
 `tools/test_park_lightspeed.py` (the Lightspeed Water Coaster; `--deep`: the Deep Sea Coaster),
 `tools/test_park_all.py` (every ride in one park, and how fast the dollars come in) and
 `tools/test_park_party.py` (birthday parties), `tools/test_park_parking.py a|b` (the parking lot), `tools/check_hidden_parts.py` (nobody carries things that should be hidden),
 `tools/test_park_hotel.py` (the hotel), `tools/test_park_shops.py exits|exits2|shops|supply|winter` (gift shops and the Supply Store), `tools/test_park_winter.py` (the winter park's rules), `tools/test_park_tubes.py` (the tube slides), `tools/test_park_winter_all.py` (all of it at once), `tools/measure_park_winter.py` (how much work it is for the game, also on a busy computer), `tools/test_park_both.py` (both parks full),
 `tools/test_park_winter_hills.py`, `_play.py`, `_town.py`, `_ice.py`, `_sky.py`, `_food.py` (its things), `tools/test_park_update.py` (an older park goes on with the new version; run it before deploying),
-`tools/test_park_thin.py` (a flat world's thin ground) and `tools/test_park_land.py` (the big field in a new world). How hard the robbers are: `SAFE` in `tools/park/core_gen.py`.
+`tools/test_park_thin.py` (a flat world's thin ground) and `tools/test_park_land.py` (the big field in a new world). Park upgrades and the Party Room: `tools/test_bounce.py --part ups`, `--part hall` (the same files run in both parks); their numbers: `UPGRADES` in `tools/park/core_gen.py`, `PARTY` in `tools/park/party.py`. How hard the robbers are: `SAFE` in `tools/park/core_gen.py`.

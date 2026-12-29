@@ -1,6 +1,6 @@
 """Trampoline Park tests with a player (tools/bounce/scripts/bounce.js, games.js). Each part builds only what it needs.
 
-    python tools/server_slot.py tools/test_bounce.py [server-folder] [port] [--part start|play|wild|new|new2|room]
+    python tools/server_slot.py tools/test_bounce.py [server-folder] [port] [--part start|play|wild|new|new2|room|ups|hall|bob]
 
     start  the welcome kits, the Check-In Station and the Mini Trampoline from their kits, guests bounce, pay and go home, a restart
     play   a player: every bounce goes higher (how high, measured), falling never hurts, flips are counted and pay, foam, the Sticky
@@ -8,6 +8,9 @@
     new    rides of 2026-12-28 with a player: lava foam, notes, popcorn, the cake's candle, the ceiling, climbing; and guests on them
     new2   the others: pinball, the cannon, the frog, the UFO's beam; and guests on them
     room   a cafeteria (its next levels, its add-ons) that has other things in the way: they are packed up first, their kits come back
+    ups    the park upgrades: what they cost and need, and that guests, dollars and robbers really change
+    hall   a birthday party in the Party Room: the giant cake, everybody inside, the pinata, out again; the room packed up in the middle of a party
+    bob    a Big Bob from an older park (saved with the number of somebody else's clothes) gets his own back
     wild   dodgeballs hit guests; Big Bob launches a guest and a player into the foam; kangaroos carry guests and a player round
 """
 import sys
@@ -449,8 +452,159 @@ def room(s, p):
     return s.park_errors()
 
 
+def ups(s, p):
+    U = {u["key"]: u for u in C.UPGRADES}
+    p.put("checkin1", 0, 0), p.put("mini_tramp", -9, 1)
+    check("ups: all is built", p.built())
+    s.dbg("open off")
+    st = lambda: s.dump()["state"]
+    level = lambda key: s.dump()["ups"][key][0]
+    most = lambda: s.dump()["park"]["most"]
+    s.cmd("scriptevent bounce:money -100000"), s.cmd("scriptevent bounce:money 299")
+    say = s.dbg("improve ads")
+    check("ups: refused without enough dollars", "Not enough" in str(say) and st()["money"] == 299 and level("ads") == 0, say)
+    say = s.dbg("improve room")
+    check("ups: refused without enough stars", "2 stars" in str(say) and level("room") == 0, say)
+    s.cmd("scriptevent bounce:money 300000")
+    m = st()["money"]
+    say = s.dbg("improve ads")
+    check("ups: with both it is bought, and paid once", say is None and level("ads") == 1 and m - st()["money"] == U["ads"]["price"][0], (say, m, st()["money"]))
+    say = s.dbg("improve ads")
+    check("ups: the next level needs more stars", "4 stars" in str(say) and level("ads") == 1, say)
+    # what guests pay without and with
+    n0 = most()
+
+    def pays(goes):
+        """dollars for getting in, and for a go on the trampoline, on average"""
+        ths = lambda: {t["key"]: t for t in st()["things"]}
+        a = ths()
+        s.dbg("open on"), s.dbg("fast 12")
+        s.until(lambda: ths()["mini_tramp"]["n"] >= a["mini_tramp"]["n"] + goes and ths()["checkin1"]["n"] >= a["checkin1"]["n"] + goes // 2, 200, every=2)
+        b = ths()
+        s.dbg("open off")
+        return (b["mini_tramp"]["cash"] - a["mini_tramp"]["cash"]) / (b["mini_tramp"]["n"] - a["mini_tramp"]["n"]), b["mini_tramp"]["n"] - a["mini_tramp"]["n"]
+    ticket = THING["mini_tramp"]["ticket"]
+    before, n = pays(6)
+    check("ups: a go costs its price before the upgrade", before == ticket, (before, ticket, n))
+    for u in C.UPGRADES:
+        while level(u["key"]) < len(u["steps"]):
+            if s.dbg(f"improve {u['key']} any") is not None:
+                break
+    d = s.dump()
+    check("ups: all of them at their best level", all(d["ups"][k] == [len(u["steps"]), u["steps"][-1]] for k, u in U.items()), d["ups"])
+    say = s.dbg("improve ads any")
+    check("ups: nothing better than the best", "as good as it gets" in str(say), say)
+    check("ups: twelve more guests fit", most() == n0 + U["room"]["steps"][-1], (n0, most()))
+    after, n = pays(16)
+    want = ticket * (1 + U["rides"]["steps"][-1])
+    check("ups: a go pays half as much again", abs(after - want) <= .45, (after, want, n))
+    more = s.js("ow.getEntities({type:'bounce:guest'}).length")
+    lst = s.dump()["guests"]["list"]
+    check("ups: guests want more goes", max((g[3] for g in lst), default=0) >= C.PARK["GOES"][0][1] + 1 or not lst, (more, lst))
+    # a robber
+    s.cmd("scriptevent bounce:money -1000000"), s.cmd("scriptevent bounce:money 10000")
+    s.js(f"(P.Tester.teleport({{x: 20, y: {FLOOR}, z: -30}}), 1)")
+    s.dbg("raid 1")
+    got = s.until(lambda: (lambda r: r if r and r[0][0] == "run" and r[0][4] else None)(s.dump()["safe"]["robbers"]), 90, every=.5)
+    share = C.SAFE["ROB_SHARE"] * (1 - U["safe"]["steps"][-1])
+    check("ups: a robber gets much less out of the Steel Safe", got and abs(got[0][4] - 10000 * share) <= 200, (got, share))
+    check("ups: the desk has a word for it", isinstance(s.dbg("tip"), str), s.dbg("tip"))
+    check("ups: the levels are kept with the park", s.dump()["state"].get("ups") == {k: len(u["steps"]) for k, u in U.items()}, s.dump()["state"].get("ups"))
+    return s.park_errors()
+
+
+def hall(s, p):
+    from park.party import PARTY
+    R = PARTY["ROOM"]
+    p.put("checkin1", 0, 0), p.put("mini_tramp", -10, 1), p.put("bouncy_castle", 12, 1), p.put("party_room", 0, -16, 2)
+    check("hall: all is built", p.built())
+    no = s.dbg(f"place party_room 30 {GROUND} 20 0")
+    check("hall: one Party Room is enough", not isinstance(no, int), no)
+    party = lambda: s.dump()["party"]
+    phase = lambda name, sec: s.until(lambda: (lambda q: q if q.get("phase") == name else None)(party()), sec, every=.3)
+    check("hall: the first party is on its way", party()["on"] or party()["nextIn"] <= R["FIRST"], party()["nextIn"])
+    s.wait(8)                                                          # (the walk map)
+    s.dbg("partyin 1")
+    q = s.until(lambda: (lambda q: q if q["on"] else None)(party()), 30, every=.5)
+    c = spot(THING["party_room"], p.sites["party_room"], 5.5, 5.5)
+    if not check("hall: the party comes to the Party Room", q and q.get("hall") and abs(q["c"]["x"] - c[0]) < .1 and abs(q["c"]["z"] - c[1]) < .1, (q, c)):
+        return s.park_errors()
+    size = q["size"]
+    check("hall: it is a big one", 1 + R["KIDS"][0] + R["GROWN_UPS"][0] <= size <= 1 + R["KIDS"][1] + R["GROWN_UPS"][1], size)
+    scale = s.js("ow.getEntities({type:'bounce:party_table'}).map(e => e.getComponent('minecraft:scale')?.value)")
+    check("hall: with a giant cake", len(scale) == 1 and abs(scale[0] - R["SCALE"]) < .01, scale)
+    q = phase("sing", 120)
+    if not check("hall: they all come in and start to sing", q and len(q["who"]) == size and all(w[0] == "act" and w[2] for w in q["who"]), party()):
+        return s.park_errors()
+    at = s.js("ow.getEntities({type:'bounce:guest'}).filter(e => e.getProperty('bounce:hat')).map(e => v3(e.location))")
+    r = [((a[0] - c[0]) ** 2 + (a[2] - c[1]) ** 2) ** .5 for a in at]
+    gap = min(((a[0] - b[0]) ** 2 + (a[2] - b[2]) ** 2) ** .5 for i, a in enumerate(at) for b in at[i + 1:])
+    check("hall: in a ring round the cake, everybody in their own place, on the floor", len(at) == size and all(abs(v - R["RING"]) < .1 for v in r) and gap > .8 and all(abs(a[1] - FLOOR) < .1 for a in at), (sorted(r)[::5], gap))
+    check("hall: the candles go out and there is cake", phase("eat", 40) and s.dbg("partycake") == "cake", party())
+    a, b = spot(THING["party_room"], p.sites["party_room"], 7, 9.2)
+    s.js(f"(P.Tester.teleport({{x:{a},y:{FLOOR},z:{b}}}), 1)")
+    q = phase("pinata", 20)
+    pin = s.js("ow.getEntities({type:'bounce:pinata'}).map(e => v3(e.location))")
+    check("hall: then a pinata hangs from the ceiling", q and len(pin) == 1, (party(), pin))
+    hit = s.js("(P.Tester.lookAtEntity(ow.getEntities({type:'bounce:pinata'})[0]), P.Tester.attackEntity(ow.getEntities({type:'bounce:pinata'})[0]))")
+    q = s.until(lambda: (lambda q: q if q.get("helped") else None)(party()), 5, every=.3)
+    check("hall: you can help to hit it", hit and q and q["helped"] == 1, (hit, party()))
+    q = phase("sweets", 45)
+    star = s.js("ow.getEntities({type:'bounce:guest'}).filter(e => e.getProperty('bounce:hat') === 2).map(e => v3(e.location))")
+    h = spot(THING["party_room"], p.sites["party_room"], 5.5, 9.2)
+    check("hall: the birthday child stands by it", star and abs(star[0][0] - h[0]) < .2 and abs(star[0][2] - h[1]) < .2, (star, h))
+    s.wait(1)
+    sweets = s.js("count(P.Tester, 'bounce:party_candy') + ow.getEntities({type:'minecraft:item'}).filter(e => e.getComponent('minecraft:item').itemStack.typeId === 'bounce:party_candy').reduce((n, e) => n + e.getComponent('minecraft:item').itemStack.amount, 0)")
+    check("hall: it bursts and it rains sweets", q and q["hits"] == R["HITS"] and sweets == R["SWEETS"] and not s.js("ents('bounce:pinata')"), (q and q["hits"], sweets))
+    q = phase("after", 15)
+    gift = (PARTY["GIFT"] + PARTY["GIFT_STAR"] * s.dump()["park"]["stars"]) * R["TIMES"]
+    room_ = lambda: next((t for t in s.dump()["state"]["things"] if t["key"] == "party_room"), None)
+    check(f"hall: the present is three times as big: ${gift}", q and q["gift"] == gift and room_()["cash"] == gift and room_()["n"] == 1, (q and q["gift"], room_()))
+    x0, z0, x1, z1 = -5, -29, 5, -17
+
+    def inside():
+        return [v for v in s.js("ow.getEntities({type:'bounce:guest'}).map(e => v3(e.location))") if x0 <= v[0] < x1 + 1 and z0 <= v[2] < z1 + 1]
+    out = s.until(lambda: not inside() and all(w[0] != "act" for w in party()["who"]), 40, every=.5)
+    check("hall: everybody walks out by the door and goes to play", out, (inside(), party()["who"]))
+    end = s.until(lambda: not party()["on"], 60)
+    check("hall: afterwards nothing is left, and the next party comes sooner", end and not s.js("[...ents('bounce:party_table'), ...ents('bounce:pinata')]") and party()["nextIn"] <= R["EVERY"][1], party()["nextIn"])
+    # the room is packed up while they are singing
+    s.dbg("partyin 1")
+    q = phase("sing", 150)
+    check("hall: another party", q and q["hall"], party())
+    say = s.dbg(f"packup {p.ids['party_room']}")
+    s.until(lambda: not party()["on"] and not room_(), 30)
+    s.wait(4)
+    d = s.dump()
+    who = s.js("ow.getEntities({type:'bounce:guest'}).filter(e => e.getProperty('bounce:hat')).map(e => v3(e.location))")
+    check("hall: the room can be packed up in the middle of it, and nobody is lost", say is None and not d["party"]["on"] and not room_() and len(who) >= size // 2 and min(v[1] for v in who) > FLOOR - 1.1
+          and sum(v[1] > FLOOR + 1.1 for v in who) <= sum(g[0] == "use" for g in d["guests"]["list"])           # (some are bouncing already)
+          and all(g[0] != "act" for g in d["guests"]["list"]) and s.js("count(P.Tester, 'bounce:kit_party_room')") == 1, (say, d["party"]["on"], bool(room_()), size, s.js("count(P.Tester, 'bounce:kit_party_room')"), [v[1] for v in who], d["guests"]["list"]))
+    # without a room: an ordinary one on the grass
+    s.dbg("partyin 1")
+    q = s.until(lambda: (lambda q: q if q["on"] else None)(party()), 40, every=.5)
+    check("hall: without it a party is an ordinary one again", q and not q.get("hall") and q["size"] <= 9, party())
+    return s.park_errors()
+
+
+def bob(s, p):
+    p.put("checkin1", 0, 4)
+    s.cmd("scriptevent bounce:money 9000")
+    p.put("big_blob", 12, 4)
+    check("bob: the Big Blob is built", p.built(120))
+    look = lambda: s.js("ow.getEntities({type:'bounce:staff'}).map(e => e.getProperty('bounce:look')).filter(v => v)")
+    mine = s.until(look, 30)
+    s.js("(ow.getEntities({type:'bounce:staff'}).filter(e => e.getProperty('bounce:look')).forEach(e => e.setProperty('bounce:look', 38)), 1)")
+    old = s.until(lambda: look() == [38], 5)
+    s.restart()
+    s.until(lambda: s.dbg("dump"), 60)
+    s.js(f"spawn('Tester', 8.5, {FLOOR}, -6.5)")
+    check("bob: he has his own clothes on again after the game was closed", old and s.until(lambda: look() == mine and mine != [38], 60), (mine, old, look()))
+    return s.park_errors()
+
+
 def main():
-    for name, fn in (("start", start), ("play", play), ("wild", wild), ("new", new), ("new2", new2), ("room", room)):
+    for name, fn in (("start", start), ("play", play), ("wild", wild), ("new", new), ("new2", new2), ("room", room), ("ups", ups), ("hall", hall), ("bob", bob)):
         if PART and name != PART:
             continue
         with BounceServer(SERVER, port=PORT, deep=False) as s:

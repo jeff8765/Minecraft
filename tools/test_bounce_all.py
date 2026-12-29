@@ -49,6 +49,13 @@ def main():
         check("twenty stars", d["park"]["stars"] == 20, d["park"])
         names = {i: k for k, i in things.items()}
         check("guests can walk to every entrance", not d["guests"]["lost"], [names.get(i, i) for i in d["guests"]["lost"]])
+        # (a finished park has all its park upgrades too: more guests at once, so the speed is measured with them)
+        s.cmd("scriptevent bounce:money 300000")
+        for u in C.UPGRADES:
+            for _ in u["price"]:
+                s.dbg(f"improve {u['key']} any")
+        check("every park upgrade is bought", all(s.dump()["ups"][u["key"]][0] == len(u["price"]) for u in C.UPGRADES), s.dump()["ups"])
+        s.wait(20)
         t0, w0, a, r0 = s.tick_now(), s.worked(), st(), time.time()
         s.wait(90)
         t1, w1, b = s.tick_now(), s.worked(), st()

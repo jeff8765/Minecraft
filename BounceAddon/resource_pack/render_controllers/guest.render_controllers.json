@@ -43,7 +43,9 @@
             "Texture.look35",
             "Texture.look36",
             "Texture.look37",
-            "Texture.look38"
+            "Texture.look38",
+            "Texture.look39",
+            "Texture.look40"
           ]
         }
       },
@@ -54,7 +56,7 @@
         }
       ],
       "textures": [
-        "Array.skins[math.clamp(q.property('bounce:look'), 0, 38)]"
+        "Array.skins[math.clamp(q.property('bounce:look'), 0, 40)]"
       ],
       "part_visibility": [
         {
@@ -67,7 +69,7 @@
           "sunglasses": "q.property('bounce:look') == 9 || q.property('bounce:look') == 23 || q.property('bounce:look') == 24 || q.property('bounce:look') == 35 || q.property('bounce:look') == 36"
         },
         {
-          "cap": "(q.property('bounce:look') == 1 || q.property('bounce:look') == 5 || q.property('bounce:look') == 10 || q.property('bounce:look') == 20 || q.property('bounce:look') == 35 || q.property('bounce:look') == 38) && q.property('bounce:hat') == 0"
+          "cap": "(q.property('bounce:look') == 1 || q.property('bounce:look') == 5 || q.property('bounce:look') == 10 || q.property('bounce:look') == 20 || q.property('bounce:look') == 35 || q.property('bounce:look') == 40) && q.property('bounce:hat') == 0"
         },
         {
           "propeller": "(q.property('bounce:look') == 1) && q.property('bounce:hat') == 0"
@@ -82,10 +84,10 @@
           "flat_cap": "(q.property('bounce:look') == 12 || q.property('bounce:look') == 21 || q.property('bounce:look') == 22 || q.property('bounce:look') == 23 || q.property('bounce:look') == 24) && q.property('bounce:hat') == 0"
         },
         {
-          "moustache": "q.property('bounce:look') == 12 || q.property('bounce:look') == 17 || q.property('bounce:look') == 22 || q.property('bounce:look') == 24 || q.property('bounce:look') == 34 || q.property('bounce:look') == 38"
+          "moustache": "q.property('bounce:look') == 12 || q.property('bounce:look') == 17 || q.property('bounce:look') == 22 || q.property('bounce:look') == 24 || q.property('bounce:look') == 34 || q.property('bounce:look') == 38 || q.property('bounce:look') == 40"
         },
         {
-          "beard": "q.property('bounce:look') == 19 || q.property('bounce:look') == 26"
+          "beard": "q.property('bounce:look') == 19 || q.property('bounce:look') == 26 || q.property('bounce:look') == 39"
         },
         {
           "hat_sailor": "false"
@@ -152,6 +154,18 @@
         },
         {
           "carry_foam": "q.property('bounce:toy') == 4"
+        },
+        {
+          "muscle_chest": "q.property('bounce:look') == 38"
+        },
+        {
+          "muscle_r": "q.property('bounce:look') == 38"
+        },
+        {
+          "muscle_l": "q.property('bounce:look') == 38"
+        },
+        {
+          "cape": "q.property('bounce:look') == 39"
         },
         {
           "booster": false

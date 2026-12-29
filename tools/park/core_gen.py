@@ -13,7 +13,7 @@ import json
 from ocean import waterpark_gen as og
 from ocean import waterpark_models as om
 
-from . import blocks, people
+from . import blocks, people, upgrade_icons
 from .common import grid, hexc, outline, shade
 from .plan import PAY
 
@@ -86,6 +86,12 @@ SAFE = {
         # him freeze with fright.
         "thunder": {"name": "Thunder Legs", "stars": 0, "w": 2, "needs": "taser", "steps": 2, "bold": True, "reward": 20 * PAY,
                     "tip": "Thunder Legs is TWICE as fast as Fast Legs. Nobody can outrun him: zap him with your Taser!"},
+        # (asked for 2026-12-29) both take ALL the dollars. The Muscle Robber is slow, so a player can run him down; the Robber King has Thunder
+        # Legs' speeds, so he too only comes to a park with a Taser. one: there is never more than one of him, not even in the gang
+        "muscle": {"name": "Muscle Robber", "stars": 7, "w": 1.5, "share": 1.0, "walk": 1.5, "run": 2.7, "scared": 2.0, "reward": 20 * PAY,
+                   "tip": "A Muscle Robber carries off the whole money box: ALL your dollars! But he is slow. Run after him!"},
+        "king": {"name": "Robber King", "stars": 10, "w": 0.8, "needs": "taser", "steps": 2, "bold": True, "one": True, "share": 1.0, "reward": 60 * PAY,
+                 "tip": "The Robber King is as fast as Thunder Legs AND takes ALL your dollars. Zap him with your Taser before he gets away! There is a big reward."},
     },
     # the Taser: bought once for the whole park at the Check-In Desk (page Gate, parking, safety); a lost one is replaced for free.
     # reach: blocks; rest: seconds between zaps; wide: it still hits somebody this far beside the line you look along (blocks,
@@ -93,7 +99,7 @@ SAFE = {
     "TASER": {"price": 900, "stars": 3, "reach": 16, "rest": 1.5, "wide": [1.1, 0.2], "thunder": 12},
     "GANG_STARS": 6,         # from this many stars a raid is sometimes the Robber Gang...
     "GANG_CHANCE": 0.12,     # ...this often...
-    "GANG_EACH": 2,          # ...with this many of each kind (eight robbers; ten in a park with a Taser: Thunder Legs too)
+    "GANG_EACH": 2,          # ...with this many of each kind (eight robbers; with a Taser two Thunder Legs too; the Muscle Robbers and the one king once the park has their stars)
     "ROB_SHARE": 0.5,        # the part of the park's dollars a robber takes (the family's rule: half)
     "ROB_ONCE": 90,          # seconds the desk cannot be robbed again (three robbers in a raid take half, not 7/8;
                              # a Stealer among them: three quarters in all)
@@ -108,7 +114,8 @@ SAFE = {
     "STINK_NEAR": 14,        # guests this near a stink bomb run home
     "STINK_MOOD": -40,
 }
-SAFE["ROB_KINDS"]["thunder"].update({k: SAFE["ROB_KINDS"]["fast"][k] for k in ("walk", "run", "scared")})
+for _k in ("thunder", "king"):
+    SAFE["ROB_KINDS"][_k].update({k: SAFE["ROB_KINDS"]["fast"][k] for k in ("walk", "run", "scared")})
 
 # The Check-In Station's levels (its plans are in things/starter.py: checkin1 .. checkin5).
 CHECKIN = [
@@ -118,6 +125,36 @@ CHECKIN = [
     {"key": "checkin4", "fee": 9 * PAY, "most": 36, "price": 9000},
     {"key": "checkin5", "fee": 13 * PAY, "most": 48, "price": 25000},
 ]
+# Park upgrades (the desk's page of that name; scripts/upgrades.js): they need no ground, and work from the moment they are bought. For the
+# water park only: the winter park has a purse of its own. what each does, key by key:
+#   ads    how many more guests come (0.1 = 10%)            room   how many more guests fit in the park
+#   rides  how much more a go on a ride pays (shops too)    entry  how much more getting in pays       food   how much more food pays
+#   stay   how many more goes a guest wants                 mood   how much bigger tips are, and how much longer guests wait in a line
+#   party  how much sooner birthday parties come, and how much bigger their presents are
+#   safe   how much less a robber can take
+# steps: what it is at each level;  price, stars: what the level costs and needs;  does: "{n}" becomes the step (a part of 1: in %)
+UPGRADES = [
+    {"key": "ads", "name": "Posters and Flyers", "steps": [.12, .24, .36, .48, .6], "price": [300, 900, 2600, 7000, 16000], "stars": [1, 4, 8, 12, 16],
+     "does": "Guests come {n}% more often.", "says": "Put up posters all over town, so everybody hears about your park!"},
+    {"key": "room", "name": "Wider Paths", "steps": [2, 4, 6, 9, 12], "price": [500, 1500, 4000, 9000, 20000], "stars": [2, 5, 9, 13, 17],
+     "does": "{n} more guests fit in the park.", "says": "More elbow room for everybody, so more guests can be in the park at once."},
+    {"key": "rides", "name": "Golden Tickets", "steps": [.1, .2, .3, .4, .5], "price": [600, 1800, 5000, 12000, 26000], "stars": [2, 5, 9, 13, 17],
+     "does": "Guests pay {n}% more for every go on a ride, and in the shops.", "says": "Shiny golden tickets! Guests are happy to pay a little more for every ride."},
+    {"key": "entry", "name": "VIP Wristbands", "steps": [.15, .3, .45, .6, .75], "price": [400, 1200, 3500, 8000, 18000], "stars": [2, 5, 9, 13, 17],
+     "does": "Guests pay {n}% more to get in.", "says": "Every guest gets a sparkly wristband at the Check-In Station and feels like a star."},
+    {"key": "food", "name": "Secret Recipes", "steps": [.15, .3, .45, .6, .75], "price": [400, 1100, 3000, 7000, 15000], "stars": [3, 6, 10, 14, 18],
+     "does": "Guests pay {n}% more for food and drinks.", "says": "The cooks found Grandma's secret cookbook. Everything tastes even better!"},
+    {"key": "stay", "name": "Loyalty Cards", "steps": [1, 2, 3], "price": [900, 4500, 15000], "stars": [3, 8, 14],
+     "does": "Every guest does {n} more things before going home.", "says": "A stamp for every ride! Guests want to fill their cards, so they stay longer."},
+    {"key": "mood", "name": "Friendly Helpers", "steps": [.5, 1, 1.5], "price": [500, 2500, 9000], "stars": [3, 7, 12],
+     "does": "Tips are {n}% bigger, and guests wait {n}% longer in a line before they give up.", "says": "Your helpers learn jokes, magic tricks and everybody's name."},
+    {"key": "party", "name": "Party Planner", "steps": [.2, .35, .5], "price": [800, 3500, 11000], "stars": [3, 7, 12],
+     "does": "Birthday parties come {n}% sooner, and their presents are {n}% bigger.", "says": "Somebody who plans parties all day long. Cake, balloons, hats... all done!"},
+    {"key": "safe", "name": "Steel Safe", "steps": [.2, .4, .6], "price": [600, 3000, 10000], "stars": [2, 6, 11],
+     "does": "Robbers get {n}% less of your dollars.", "says": "A strong safe under the Check-In Desk. Robbers can only carry off what lies on top."},
+]
+for _u in UPGRADES:
+    _u["icon"] = "textures/park/items/up_" + _u["key"]          # (pictures: upgrade_icons.py)
 # park points needed for 1 .. 20 stars (each star can be reached with what the shop sells before it: check())
 STARS = [1, 14, 34, 62, 100, 130, 160, 190, 222, 255, 290, 325, 362, 400, 440, 480, 520, 560, 600, 640]
 STAR_WORDS = ["Nothing to do yet", "A tiny water park", "A nice little water park", "A fun water park",
@@ -215,6 +252,13 @@ GUIDE = [
         "they have done everything already.",
         "Happy guests leave a tip, and tell their friends: more guests come to a happy park!",
         "Leave room between things so guests can walk. They can't swim across or climb fences."]),
+    ("Park upgrades", [
+        "Tap the Check-In Desk and pick §lPark upgrades§r. They make your whole park better, and they don't need any ground!",
+        "§lPosters and Flyers§r bring more guests, §lWider Paths§r make room for them, and §lLoyalty Cards§r make them stay longer.",
+        "§lGolden Tickets§r, §lVIP Wristbands§r and §lSecret Recipes§r: more dollars for every ride, for getting in and for food.",
+        "§lFriendly Helpers§r get bigger tips, a §lParty Planner§r brings more birthday parties, and in a §lSteel Safe§r your dollars are safer from robbers.",
+        "Each has better levels. More stars let you buy the next one.",
+        "The §lParty Room§r is on that page too: a giant present for giant birthday parties!"]),
     ("Moving things", [
         "Tap a ride's sign (or find it under My Park at the Check-In Desk) to see how it is doing.",
         "Pack It Up takes it down and gives you its kit back, so you can build it somewhere else.",
@@ -229,9 +273,12 @@ GUIDE = [
         "shop under Gate, parking, safety. Put them close to your Check-In Station.",
         "§lFast Legs§r runs nearly as fast as you. A §lStealer§r takes three quarters of your dollars, not half. A §lSneaky Robber§r "
         "is invisible for five seconds out of every seven: look for his puffs of dust. Guards can't see him either, until he shows up.",
-        "And sometimes the whole §lRobber Gang§r comes: eight robbers, two of each kind!",
+        "In a park with seven stars watch out for the §lMuscle Robber§r: he takes ALL your dollars! But he is big and slow, so you can catch up with him.",
+        "And sometimes the whole §lRobber Gang§r comes: two of each kind!",
         "With three stars you can buy a §lTaser§r (page Gate, parking, safety). Hold it, look at a robber and use it: BZZZT, caught from far away!",
         "But watch out: once you have a Taser, §e§lThunder Legs§r comes too. He is twice as fast as Fast Legs! Zap him while he is busy at the desk.",
+        "With ten stars and a Taser the §6§lRobber King§r comes: as fast as Thunder Legs, and he takes ALL your dollars. Whoever catches him gets a big reward!",
+        "A §lSteel Safe§r (page Park upgrades) keeps part of your dollars safe from every robber.",
         "In a bigger park, sneaks in long coats and sunglasses walk in with the guests. One hides a sword, an "
         "axe or a stink bomb! Tap a sneak to catch him. An §lX-ray Machine§r catches every one of them at the "
         "Check-In Station.",
@@ -255,7 +302,9 @@ GUIDE = [
         "They gather round a big cake near the Check-In Station, sing and blow out the candles. Then the family gives "
         "your park a present in dollars, and everybody goes off to play.",
         "§lTap the cake§r when the candles are out to have a slice yourself.",
-        "They need a free, level place of 5 by 5 blocks near the Check-In Station, so leave a little lawn there."]),
+        "They need a free, level place of 5 by 5 blocks near the Check-In Station, so leave a little lawn there.",
+        "With a §lParty Room§r ($2000, on the page Park upgrades) the parties are held inside, and they are MUCH bigger. After the cake comes the "
+        "§lpi\u00f1ata§r: help the birthday child hit it, and catch the sweets!"]),
     ("Your turn!", [
         "The rides are for you too!",
         "Step onto the top of a slide to slide down. Tap a rubber ring to float round the Lazy River.",
@@ -409,6 +458,8 @@ def build_items(pack, things):
         icon = t.get("_icon") or crate
         pack.item(f"park:kit_{t['key']}", f"{t['name']} Kit", icon=pack.icon(f"kit_{t['key']}", icon), stack=16,
                   components={"minecraft:glint": False, "minecraft:hand_equipped": False})
+    for u in UPGRADES:
+        pack.icon(f"up_{u['key']}", upgrade_icons.ICONS[u["key"]]())
     pack.item(GUIDE_ID, "Park Guide", icon=guide_icon(), stack=1)
     pack.item(TASER_ID, "Taser", icon=taser_icon(), stack=1, components={
         "minecraft:hand_equipped": True, "minecraft:cooldown": {"category": "park_taser", "duration": float(SAFE["TASER"]["rest"])}})
@@ -420,6 +471,8 @@ def check(things):
     keys = [t["key"] for t in things]
     for c in CHECKIN:
         assert c["key"] in keys, c["key"]
+    for u in UPGRADES:
+        assert len(u["steps"]) == len(u["price"]) == len(u["stars"]) and u["steps"] == sorted(u["steps"]) and len(u["name"]) <= 26, u["key"]
     for k in ("EVERY", "MOST", "GOES"):
         assert len(PARK[k]) == len(STARS), k
     assert STARS == sorted(STARS) and len(STARS) == 20 and len(STAR_WORDS) == 21
@@ -441,6 +494,7 @@ def park_table_js(things):
     return ("// MADE BY tools/make_park.py from tools/park/core_gen.py - change it there, not here.\n"
             f"export const PARK = {json.dumps(PARK, indent=1)};\n"
             f"export const CHECKIN = {json.dumps(CHECKIN)};\n"
+            f"export const UPGRADES = {json.dumps(UPGRADES)};\n"
             f"export const SAFE = {json.dumps(SAFE, indent=1)};\n"
             f"export const STARS = {json.dumps(STARS)};\n"
             f"export const STAR_WORDS = {json.dumps(STAR_WORDS)};\n"

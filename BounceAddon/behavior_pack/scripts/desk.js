@@ -5,7 +5,7 @@ import { world, system } from "@minecraft/server";
 import { ActionFormData, MessageFormData } from "@minecraft/server-ui";
 import { tell, tellAll, title, ding, heldItem } from "./util.js";
 import { showForm } from "./ui.js";
-import { PARK, STAR_WORDS, GUIDE, IDS, SAFE } from "./park_table.js";
+import { PARK, STAR_WORDS, GUIDE, IDS, SAFE, UPGRADES } from "./park_table.js";
 import { THINGS, THING } from "./things_table.js";
 import { ADDONS, addonByKey, compose } from "./addons.js";
 import { state, saveState, money, spend, things, thingById, defOf, siteThing, $ } from "./state.js";
@@ -14,6 +14,7 @@ import { markDirty } from "./grid.js";
 import { brainOf, removeMobs, ensureMobs, forget } from "./rides.js";
 import { guestCount, mostWinterGuests, lostThings, whyNobody, wants, evictFrom, hooks } from "./guests.js";
 import { points, stars, starText, toNextStar, checkin, mostGuests, happiness, happyWord, parkingLot } from "./park.js";
+import { upgradeByKey, upLevel, nextUp, upWords, payTimes } from "./upgrades.js";
 import { kitKey, giveKit, packUp, mend } from "./kits.js";
 import { safetyTip, guardReach, hasTaser, buyTaser } from "./security.js";
 import { WINTER, LODGE, FLAKE_WORDS } from "./winter_table.js";
@@ -49,6 +50,9 @@ const sideOf = (def) => (def?.zone === "winter" ? WINTER_SIDE : WATER_SIDE);
 const many = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
 const tooFew = (S, name, need) => `The ${name} needs ${S.zone ? `${S.name} to have` : "a park with"} ${many(need, S.mark)}.`;
 const tooPoor = (S, name, price) => `Not enough ${S.coins}. The ${name} costs ${S.$(price)}§c; ${S.zone ? "you have" : "the park has"} ${S.$(S.has())}§c.`;
+/** What a guest pays at a thing now (with the park upgrades). */
+const ticketOf = (def) => Math.round(def.ticket * payTimes(def));
+const feeOf = (fee) => Math.round(fee * payTimes({ brain: "checkin" }));
 const iconOf = (def) => `textures/bounce/items/kit_${def.key}`;
 
 /** One helpful line for the desk: the thing most worth doing next. */
@@ -70,6 +74,7 @@ export function tip() {
     if (c.next && guestCount() >= c.now.most) return "§eThe park is full. A better Check-In Station lets more guests in.";
     if (!lot && first && stars() >= first.stars) return `§eThe park is full. A ${first.name} makes room for more guests.`;
     if (lot && defOf(lot).up) return "§eThe park is full. Make your parking lot better (My Park) and more guests fit.";
+    if (canImprove("room")) return `§eThe park is full. The park upgrade ${upgradeByKey("room").name} makes room for more guests.`;
   }
   if (stars() >= LODGE[0].stars && !lodge() && money() >= LODGE[0].price) return "§bBrrr! You can build a winter park now: look at the page Winter park.";
   for (const fn of tipExtras) {
@@ -77,6 +82,8 @@ export function tip() {
     if (words) return words;
   }
   if (points().beauty < 10) return "§eDecorations make the park prettier, and prettier parks get more stars.";
+  const up = UPGRADES.find((u) => canImprove(u.key));
+  if (up) return `§eYou can pay for a park upgrade: ${up.name}. Look at the page Park upgrades!`;
   return "§aYour park is doing well!";
 }
 
@@ -84,7 +91,7 @@ export function tip() {
 export function buyKit(player, key) {
   const def = THING[key];
   const S = sideOf(def);
-  if (!def || !S.pages.some(([group]) => group === def.group)) return "The shop does not sell that.";
+  if (!def || !(S.pages.some(([group]) => group === def.group) || (def.group === "upgrades" && !S.zone))) return "The shop does not sell that.";
   if (S.zone && !lodge()?.built) return "Build the Winter Lodge first.";
   if (S.marks() < def.stars) return tooFew(S, def.name, def.stars);
   if (!S.spend(def.price)) return tooPoor(S, def.name, def.price);
@@ -129,8 +136,14 @@ async function shopPage(player, group, name, S = WATER_SIDE) {
     tell(player, `§7${tooFew(S, def.name, def.stars)} ${S.zone ? "It" : "Yours"} has ${st}.`);
     return shopPage(player, group, name, S);
   }
+  if (await kitPage(player, def, S)) return;
+  return shopPage(player, group, name, S);
+}
+
+/** The page of one kit. -> true if it was bought */
+async function kitPage(player, def, S = WATER_SIDE) {
   const facts = [`Size: ${def.size[0]} x ${def.size[1]} blocks.`];
-  if (def.ticket) facts.push(`Guests pay ${S.$(def.ticket)} for ${def.SHOP ? "a present" : "a go"}.`);
+  if (def.ticket) facts.push(`Guests pay ${S.$(ticketOf(def))} for ${def.SHOP ? "a present" : "a go"}.`);
   if (def.PARKING) facts.push(`${def.PARKING.room} more guests fit in the park.`);
   if (def.cap) facts.push(`${def.cap} guest${def.cap > 1 ? "s" : ""} at once.`);
   if (def.fun + def.beauty) facts.push(`${S.zone ? "Winter" : "Park"} points: +${def.fun + def.beauty}.`);
@@ -142,10 +155,88 @@ async function shopPage(player, group, name, S = WATER_SIDE) {
   const a = await showForm(player, ask);
   if (a && !a.canceled && a.selection === 0) {
     const say = buyKit(player, def.key);
-    if (say) tell(player, `§c${say}§r`);
-    else return;
+    if (!say) return true;
+    tell(player, `§c${say}§r`);
   }
-  return shopPage(player, group, name, S);
+  return false;
+}
+
+// ------------------------------------------------------------------------------- park upgrades (upgrades.js)
+/** Can the park buy the next level of this upgrade now? */
+const canImprove = (key) => {
+  const next = nextUp(key);
+  return !!next && stars() >= next.stars && money() >= next.price;
+};
+/** Buy the next level of a park upgrade. -> what to say if it can't be done, or null */
+export function buyUpgrade(player, key, anyStars = false) {
+  const u = upgradeByKey(key);
+  if (!u) return "The shop does not sell that.";
+  const next = nextUp(key);
+  if (!next) return `${u.name}: that is as good as it gets!`;
+  if (stars() < next.stars && !anyStars) return `That needs a park with ${many(next.stars, "star")}.`;
+  if (!spend(next.price)) return `Not enough dollars. ${u.name} level ${next.level} costs ${$(next.price)}§c; the park has ${$(money())}§c.`;
+  const s = state();
+  s.ups = { ...s.ups, [key]: next.level };
+  saveState();
+  tellAll(`§aPark upgrade: §l${u.name}, level ${next.level}§r§a!§r ${upWords(key, next.level)}`);
+  if (player) {
+    title(player, `§a${u.name}!`, `§flevel ${next.level} of ${u.steps.length}`, 50);
+    ding(player, "random.levelup", 1.1);
+  }
+  return null;
+}
+
+/** All the park upgrades, and the buildings sold with them (the Party Room). */
+async function upgradesPage(player) {
+  const st = stars();
+  const houses = THINGS.filter((t) => t.group === "upgrades" && !t.zone);
+  const form = new ActionFormData().title("Park upgrades").body(`They make your whole park better. The park has ${$(money())}.`);
+  for (const def of houses) {
+    const got = things().some((th) => th.key === def.key);
+    form.button(st < def.stars ? `§8${def.name}\nneeds ${many(def.stars, "star")}` : `${def.name}\n${got ? "§8you have it" : `§2$${def.price}`}`, iconOf(def));
+  }
+  for (const u of UPGRADES) {
+    const next = nextUp(u.key);
+    const level = `level ${upLevel(u.key)} of ${u.steps.length}`;
+    if (!next) form.button(`${u.name}\n§1the best there is!`, u.icon);
+    else if (st < next.stars) form.button(`§8${u.name} (${level})\nneeds ${many(next.stars, "star")}`, u.icon);
+    else form.button(`${u.name}\n§2$${next.price}§8  ${level}`, u.icon);
+  }
+  form.button("Back");
+  const r = await showForm(player, form);
+  if (!r || r.canceled || r.selection === undefined) return;
+  const house = houses[r.selection];
+  const u = UPGRADES[r.selection - houses.length];
+  if (house) {
+    if (things().some((th) => th.key === house.key)) tell(player, `§7The park has its ${house.name} already.`);
+    else if (st < house.stars) tell(player, `§7${tooFew(WATER_SIDE, house.name, house.stars)} Yours has ${st}.`);
+    else if (await kitPage(player, house)) return;
+    return upgradesPage(player);
+  }
+  if (!u) return openDesk(player);
+  await upgradePageOf(player, u);
+  return upgradesPage(player);
+}
+
+async function upgradePageOf(player, u) {
+  const n = upLevel(u.key);
+  const next = nextUp(u.key);
+  const facts = [n ? `§lNow§r (level ${n}): ${upWords(u.key, n)}` : "You don't have it yet."];
+  if (!next) {
+    await showForm(player, new ActionFormData().title(u.name).body(`${u.says}\n\n${facts[0]}\n\nThat is the best there is!`).button("Back"));
+    return;
+  }
+  facts.push(`§lLevel ${next.level}§r: ${upWords(u.key, next.level)}`);
+  if (stars() < next.stars) facts.push(`§cIt needs a park with ${many(next.stars, "star")}; yours has ${stars()}.§r`);
+  const ask = new MessageFormData()
+    .title(u.name)
+    .body(`${u.says}\n\n${facts.join("\n")}\n\nPrice: ${$(next.price)}\nThe park has: ${$(money())}`)
+    .button1("Buy it!")
+    .button2("Not now");
+  const a = await showForm(player, ask);
+  if (!a || a.canceled || a.selection !== 0) return;
+  const say = buyUpgrade(player, u.key);
+  if (say) tell(player, `§c${say}§r`);
 }
 
 /** The Taser: bought once for the whole park; whoever lost theirs gets another for nothing. -> true if the player got one */
@@ -297,7 +388,7 @@ export async function thingPage(player, th) {
   else {
     if (def.PARKING) lines.push(`Cars parked so far: §l${th.n ?? 0}§r`, `${def.PARKING.room} more guests fit in the park because of it.`);
     else if (brainOf(def)) lines.push(`Goes so far: §l${th.n ?? 0}§r`);
-    if (def.ticket) lines.push(`${S.zone ? "Winter Bucks" : "Dollars"} earned: ${S.$(th.cash ?? 0)} (${S.$(def.ticket)} a go)`);
+    if (def.ticket) lines.push(`${S.zone ? "Winter Bucks" : "Dollars"} earned: ${S.$(th.cash ?? 0)} (${S.$(ticketOf(def))} a go)`);
     if (def.fun + def.beauty) lines.push(`${S.zone ? "Winter" : "Park"} points: ${def.fun + def.beauty}`);
     if (lostThings(S.zone).some((l) => l.id === th.id)) lines.push("§cGuests can't walk to its entrance!§r");
     if (th.broken) lines.unshift("§c§lIt is broken!§r§c Mend it to open it again.§r");
@@ -432,7 +523,7 @@ export function upgradeThing(player, th, agreed) {
     if (old.brain === "lodge") {
       const l = lodgeLevel();
       tellAll(`§b${WINTER.NAME} has a §l${def.name}§r§b!§r Getting in now costs ${W(l.fee)}, and ${l.most} guests can come at once.`);
-    } else if (c) tellAll(`§aThe park has a §l${def.name}§r§a!§r Getting in now costs ${$(c.fee)}, and ${c.most} guests can come at once.`);
+    } else if (c) tellAll(`§aThe park has a §l${def.name}§r§a!§r Getting in now costs ${$(feeOf(c.fee))}, and ${c.most} guests can come at once.`);
     else tellAll(`§aThe park has a §l${def.name}§r§a!§r`);
   });
   if (player) {
@@ -460,9 +551,9 @@ async function upgradePage(player, th) {
     facts.push(`Getting in: ${W(a.fee)} -> ${W(b.fee)}`, `Guests at once: up to ${a.most} -> up to ${b.most}`);
   } else if (old.brain === "checkin") {
     const c = checkin();
-    facts.push(`Getting in: ${$(c.now.fee)} -> ${$(c.next.fee)}`, `Guests at once: up to ${c.now.most} -> up to ${c.next.most}`);
+    facts.push(`Getting in: ${$(feeOf(c.now.fee))} -> ${$(feeOf(c.next.fee))}`, `Guests at once: up to ${c.now.most} -> up to ${c.next.most}`);
   } else {
-    if (def.ticket !== old.ticket) facts.push(`Guests pay: ${S.$(old.ticket)} -> ${S.$(def.ticket)}`);
+    if (def.ticket !== old.ticket) facts.push(`Guests pay: ${S.$(ticketOf(old))} -> ${S.$(ticketOf(def))}`);
     if (def.PARKING) facts.push(`More guests in the park: ${old.PARKING.room} -> ${def.PARKING.room}`, `Cars: ${old.PARKING.bays.length} -> ${def.PARKING.bays.length}${def.PARKING.bus ? ", and a bus" : ""}`);
     if (def.cap !== old.cap) facts.push(`Guests at once: ${old.cap} -> ${def.cap}`);
     if (def.fun + def.beauty !== old.fun + old.beauty) facts.push(`Park points: ${old.fun + old.beauty} -> ${def.fun + def.beauty}`);
@@ -506,7 +597,7 @@ export async function openDesk(player) {
     (more ? `§7${more} more point${more > 1 ? "s" : ""} for the next star (the park has ${points().total}).§r\n` : "") +
     `Guests in the park: §l${guestCount()}§r (room for ${mostGuests()})\n` +
     `Guests are: ${happyWord(happiness())}§r\n` +
-    `Getting in costs ${$(c.now?.fee ?? 0)}.\n\n` +
+    `Getting in costs ${$(feeOf(c.now?.fee ?? 0))}.\n\n` +
     tip();
   const form = new ActionFormData().title("Trampoline Park").body(body);
   const buttons = [];
@@ -514,6 +605,8 @@ export async function openDesk(player) {
     form.button(name, icon);
     buttons.push(() => shopPage(player, group, name));
   }
+  form.button("Park upgrades\n§8more guests, more dollars", UPGRADES[0].icon);
+  buttons.push(() => upgradesPage(player));
   if (THING.lodge1) {
     const ok = st >= LODGE[0].stars || lodge();
     form.button(lodge() ? `Winter park\n§1${many(flakes(), "snowflake")}, W$${bucks()}` : ok ? `Winter park\n§2$${LODGE[0].price}` : `§8Winter park\nneeds ${LODGE[0].stars} stars`, "textures/bounce/items/kit_lodge1");
@@ -702,6 +795,8 @@ addDebugCommand("wintershut", (player, words) => {
 });
 // addon <id> <key> [any] [clear]: build that add-on onto a cafeteria (any = however few stars the park has; clear = pack up what is in the way)
 addDebugCommand("addon", (player, words) => reply(buyAddon(player, thingById(Number(words[0])), words[1], words.includes("any"), words.includes("clear") ? "all" : undefined)));
+// improve <key> [any]: buy the next level of a park upgrade (any = however few stars the park has)
+addDebugCommand("improve", (player, words) => reply(buyUpgrade(player, words[0], words.includes("any"))));
 // room <id>: what is in the way of its next level, as its page says it
 addDebugCommand("room", (player, words) => {
   const th = thingById(Number(words[0]));

@@ -226,6 +226,7 @@ export const PARK = {
  ]
 };
 export const CHECKIN = [{"key": "checkin1", "fee": 6, "most": 8, "price": 0}, {"key": "checkin2", "fee": 12, "most": 16, "price": 300}, {"key": "checkin3", "fee": 18, "most": 24, "price": 1500}, {"key": "checkin4", "fee": 27, "most": 36, "price": 9000}, {"key": "checkin5", "fee": 39, "most": 48, "price": 25000}];
+export const UPGRADES = [{"key": "ads", "name": "Posters and Flyers", "steps": [0.12, 0.24, 0.36, 0.48, 0.6], "price": [300, 900, 2600, 7000, 16000], "stars": [1, 4, 8, 12, 16], "does": "Guests come {n}% more often.", "says": "Put up posters all over town, so everybody hears about your park!", "icon": "textures/bounce/items/up_ads"}, {"key": "room", "name": "Wider Paths", "steps": [2, 4, 6, 9, 12], "price": [500, 1500, 4000, 9000, 20000], "stars": [2, 5, 9, 13, 17], "does": "{n} more guests fit in the park.", "says": "More elbow room for everybody, so more guests can be in the park at once.", "icon": "textures/bounce/items/up_room"}, {"key": "rides", "name": "Golden Tickets", "steps": [0.1, 0.2, 0.3, 0.4, 0.5], "price": [600, 1800, 5000, 12000, 26000], "stars": [2, 5, 9, 13, 17], "does": "Guests pay {n}% more for every go on a ride, and in the shops.", "says": "Shiny golden tickets! Guests are happy to pay a little more for every ride.", "icon": "textures/bounce/items/up_rides"}, {"key": "entry", "name": "VIP Wristbands", "steps": [0.15, 0.3, 0.45, 0.6, 0.75], "price": [400, 1200, 3500, 8000, 18000], "stars": [2, 5, 9, 13, 17], "does": "Guests pay {n}% more to get in.", "says": "Every guest gets a sparkly wristband at the Check-In Station and feels like a star.", "icon": "textures/bounce/items/up_entry"}, {"key": "food", "name": "Secret Recipes", "steps": [0.15, 0.3, 0.45, 0.6, 0.75], "price": [400, 1100, 3000, 7000, 15000], "stars": [3, 6, 10, 14, 18], "does": "Guests pay {n}% more for food and drinks.", "says": "The cooks found Grandma's secret cookbook. Everything tastes even better!", "icon": "textures/bounce/items/up_food"}, {"key": "stay", "name": "Loyalty Cards", "steps": [1, 2, 3], "price": [900, 4500, 15000], "stars": [3, 8, 14], "does": "Every guest does {n} more things before going home.", "says": "A stamp for every ride! Guests want to fill their cards, so they stay longer.", "icon": "textures/bounce/items/up_stay"}, {"key": "mood", "name": "Friendly Helpers", "steps": [0.5, 1, 1.5], "price": [500, 2500, 9000], "stars": [3, 7, 12], "does": "Tips are {n}% bigger, and guests wait {n}% longer in a line before they give up.", "says": "Your helpers learn jokes, magic tricks and everybody's name.", "icon": "textures/bounce/items/up_mood"}, {"key": "party", "name": "Party Planner", "steps": [0.2, 0.35, 0.5], "price": [800, 3500, 11000], "stars": [3, 7, 12], "does": "Birthday parties come {n}% sooner, and their presents are {n}% bigger.", "says": "Somebody who plans parties all day long. Cake, balloons, hats... all done!", "icon": "textures/bounce/items/up_party"}, {"key": "safe", "name": "Steel Safe", "steps": [0.2, 0.4, 0.6], "price": [600, 3000, 10000], "stars": [2, 6, 11], "does": "Robbers get {n}% less of your dollars.", "says": "A strong safe under the Check-In Desk. Robbers can only carry off what lies on top.", "icon": "textures/bounce/items/up_safe"}];
 export const SAFE = {
  "ROB_STARS": 2,
  "ROB_MONEY": 150,
@@ -290,6 +291,32 @@ export const SAFE = {
    "bold": true,
    "reward": 60,
    "tip": "Thunder Legs is TWICE as fast as Fast Legs. Nobody can outrun him: zap him with your Taser!",
+   "walk": 3.0,
+   "run": 4.8,
+   "scared": 3.4
+  },
+  "muscle": {
+   "name": "Muscle Robber",
+   "stars": 7,
+   "w": 1.5,
+   "share": 1.0,
+   "walk": 1.5,
+   "run": 2.7,
+   "scared": 2.0,
+   "reward": 60,
+   "tip": "A Muscle Robber carries off the whole money box: ALL your dollars! But he is slow. Run after him!"
+  },
+  "king": {
+   "name": "Robber King",
+   "stars": 10,
+   "w": 0.8,
+   "needs": "taser",
+   "steps": 2,
+   "bold": true,
+   "one": true,
+   "share": 1.0,
+   "reward": 180,
+   "tip": "The Robber King is as fast as Thunder Legs AND takes ALL your dollars. Zap him with your Taser before he gets away! There is a big reward.",
    "walk": 3.0,
    "run": 4.8,
    "scared": 3.4
@@ -688,6 +715,17 @@ export const GUIDE = [
   ]
  ],
  [
+  "Park upgrades",
+  [
+   "Tap the Check-In Desk and pick \u00a7lPark upgrades\u00a7r. They make your whole park better, and they don't need any ground!",
+   "\u00a7lPosters and Flyers\u00a7r bring more guests, \u00a7lWider Paths\u00a7r make room for them, and \u00a7lLoyalty Cards\u00a7r make them stay longer.",
+   "\u00a7lGolden Tickets\u00a7r, \u00a7lVIP Wristbands\u00a7r and \u00a7lSecret Recipes\u00a7r: more dollars for every ride, for getting in and for food.",
+   "\u00a7lFriendly Helpers\u00a7r get bigger tips, a \u00a7lParty Planner\u00a7r brings more birthday parties, and in a \u00a7lSteel Safe\u00a7r your dollars are safer from robbers.",
+   "Each has better levels. More stars let you buy the next one.",
+   "The \u00a7lParty Room\u00a7r is on that page too: a giant present for giant birthday parties!"
+  ]
+ ],
+ [
   "Moving things",
   [
    "Tap a ride's sign (or find it under My Park at the Check-In Desk) to see how it is doing.",
@@ -703,9 +741,12 @@ export const GUIDE = [
    "\u00a7lTap a robber to catch him.\u00a7r If he reaches the desk he takes HALF your dollars and runs. Catch him before he gets away and you get them back.",
    "A Guard Dog, a Security Guard or a Watch Tower catches robbers who come near it. You buy them in the shop under Gate, parking, safety. Put them close to your Check-In Station.",
    "\u00a7lFast Legs\u00a7r runs nearly as fast as you. A \u00a7lStealer\u00a7r takes three quarters of your dollars, not half. A \u00a7lSneaky Robber\u00a7r is invisible for five seconds out of every seven: look for his puffs of dust. Guards can't see him either, until he shows up.",
-   "And sometimes the whole \u00a7lRobber Gang\u00a7r comes: eight robbers, two of each kind!",
+   "In a park with seven stars watch out for the \u00a7lMuscle Robber\u00a7r: he takes ALL your dollars! But he is big and slow, so you can catch up with him.",
+   "And sometimes the whole \u00a7lRobber Gang\u00a7r comes: two of each kind!",
    "With three stars you can buy a \u00a7lTaser\u00a7r (page Gate, parking, safety). Hold it, look at a robber and use it: BZZZT, caught from far away!",
    "But watch out: once you have a Taser, \u00a7e\u00a7lThunder Legs\u00a7r comes too. He is twice as fast as Fast Legs! Zap him while he is busy at the desk.",
+   "With ten stars and a Taser the \u00a76\u00a7lRobber King\u00a7r comes: as fast as Thunder Legs, and he takes ALL your dollars. Whoever catches him gets a big reward!",
+   "A \u00a7lSteel Safe\u00a7r (page Park upgrades) keeps part of your dollars safe from every robber.",
    "In a bigger park, sneaks in long coats and sunglasses walk in with the guests. One hides a sword, an axe or a stink bomb! Tap a sneak to catch him. An \u00a7lX-ray Machine\u00a7r catches every one of them at the Check-In Station.",
    "A Park Gate is where guests walk in. A grander gate brings more guests."
   ]
@@ -716,7 +757,8 @@ export const GUIDE = [
    "Every few minutes a birthday child comes to your park with friends and grown-ups. Look for the gold crown!",
    "They gather round a big cake near the Check-In Station, sing and blow out the candles. Then the family gives your park a present in dollars, and everybody goes off to play.",
    "\u00a7lTap the cake\u00a7r when the candles are out to have a slice yourself.",
-   "They need a free, level place of 5 by 5 blocks near the Check-In Station, so leave a little lawn there."
+   "They need a free, level place of 5 by 5 blocks near the Check-In Station, so leave a little lawn there.",
+   "With a \u00a7lParty Room\u00a7r ($2000, on the page Park upgrades) the parties are held inside, and they are MUCH bigger. After the cake comes the \u00a7lpi\u00f1ata\u00a7r: help the birthday child hit it, and catch the sweets!"
   ]
  ]
 ];
@@ -728,6 +770,6 @@ export const GROWN_UPS = [9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 33, 34, 35]
 export const STAFF_LOOK = 0;
 export const GUARD_LOOK = 20;
 export const ROBBER_LOOKS = [21, 22];
-export const KIND_LOOK = {"fast": 25, "stealer": 26, "sneaky": 27, "thunder": 37};
+export const KIND_LOOK = {"fast": 25, "stealer": 26, "sneaky": 27, "thunder": 37, "muscle": 38, "king": 39};
 export const UNSEEN_LOOK = 28;
 export const SNEAK_LOOKS = [23, 24];

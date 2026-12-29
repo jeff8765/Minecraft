@@ -232,6 +232,13 @@ def main():
         check("3 twenty stars", d["park"]["stars"] == 20, d["park"])
         names = {t["id"]: t["key"] for t in st["things"]}
         check("3 guests can walk to every entrance", not d["guests"]["lost"], [names.get(i, i) for i in d["guests"]["lost"]])
+        # (a finished park has all its park upgrades too: more guests at once, so the speed is measured with them)
+        s.cmd("scriptevent park:money 300000")
+        for u in C.UPGRADES:
+            for _ in u["price"]:
+                s.dbg(f"improve {u['key']} any")
+        check("3 every park upgrade is bought", all(s.dump()["ups"][u["key"]][0] == len(u["price"]) for u in C.UPGRADES), s.dump()["ups"])
+        s.wait(20)
         r3 = measure("3 everything", 3 if QUICK else 6)
         check("3 the full park earns much more than a small one", r3 > 2 * r2, (r2, r3))
         dear = max(t["price"] for t in THINGS)

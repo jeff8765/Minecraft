@@ -192,6 +192,8 @@ addBrain("blob", {
       if (now() % 20 !== 0) return;
       const e = mobNamed(th, "bob");
       if (!e) return;
+      // (his number in the list of looks moves when the Water Park gets a new one: a Bob from an older park would wear somebody else's clothes)
+      e.setProperty("park:look", BOB_LOOK);
       b.bob = { e, pos: W(th, B.bob), yaw: yawOf(th, 0), pose: "" };
       b.phase = "idle";
     }

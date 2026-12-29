@@ -6,6 +6,7 @@
 //             had on it; cash = dollars it has earned; adds = a cafeteria's add-ons (addons.js); rev = its plan's number;
 //             theme, of = the ride (key, id) whose exit a gift shop is at; stock = a shop's fresh things (brains/supply.js)
 //   site      the id of the Check-In Station (null until it is built)
+//   ups       the park upgrades: { key: level } (upgrades.js)
 //   best      the most stars the park has had;  land: the field made for a new world (land.js)
 //   area      where the park is kept loaded while somebody is near it (land.js)
 // Each player only remembers whether they have been welcomed.

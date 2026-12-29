@@ -19,6 +19,7 @@ import { waterGrid, makeGrid, FAR } from "./grid.js";
 import { setPose, say, isSaying, hush, place, face, glide, flush } from "./people.js";
 import { brainOf, rt, tickThings, ensureMobs } from "./rides.js";
 import { stars, checkin, mostGuests, gateMore, happiness, noteMood } from "./park.js";
+import { upAmount, payTimes, wholeDollars } from "./upgrades.js";
 import { WINTER, WINTER_SAYS, WINTER_KIDS, WINTER_GROWN_UPS } from "./winter_table.js";
 import { lodge, lodgeLevel, flakes, addBucks, winterOpen, noteWinterMood, winterMood } from "./winter.js";
 import { keepPark, keepWinter } from "./land.js";
@@ -37,7 +38,7 @@ const clock = () => ({ nextAt: 0, why: "", lost: new Set(), wantLog: [], homes: 
 const WARM = {
   ...clock(), grid: waterGrid, site: siteThing, says: SAYS, kids: KIDS, grownUps: GROWN_UPS, every: PARK.EVERY, goes: PARK.GOES, tip: PARK.TIP,
   level: stars, most: mostGuests, open: () => state().open, fee: () => checkin().now?.fee ?? 1, pay: addMoney, coin: "§a+$",
-  note: noteMood, happy: happiness, more: () => gateMore() * (1 + WINTER.MORE * flakes()),
+  note: noteMood, happy: happiness, more: () => gateMore() * (1 + WINTER.MORE * flakes()) * (1 + upAmount("ads")),
   desk: "the Check-In Station", first: "Guests won't come until there is something to do. Build the Baby Pool!",
 };
 const COLD = {
@@ -92,8 +93,9 @@ export const wants = (what, zone) => zoned(zone).wantLog.filter((w) => w === wha
 
 // ------------------------------------------------------------------------------- money
 let lastCoin = 0;
-/** A guest pays. th: the thing that earned it. */
-function pay(g, th, amount) {
+/** A guest pays. th: the thing that earned it; tip: it is a tip. (In the water park upgrades make it more.) */
+function pay(g, th, amount, tip = false) {
+  if (g.zone === WARM) amount = wholeDollars(amount * payTimes(defOf(th), tip));
   if (amount <= 0) return;
   th.cash = (th.cash ?? 0) + amount;
   g.zone.pay(amount);
@@ -182,7 +184,7 @@ function spawnGuest(who, Z = WARM) {
   }
   const s = Math.max(1, Z.level());
   const g = {
-    zone: Z, e: e2, id: e2.id, no: ++count, kid, look, mood: M.start, goes: randInt(...Z.goes[s - 1]), hungry: false, done: {}, skip: {},
+    zone: Z, e: e2, id: e2.id, no: ++count, kid, look, mood: M.start, goes: randInt(...Z.goes[s - 1]) + (Z === WARM ? upAmount("stay") : 0), hungry: false, done: {}, skip: {},
     state: "come", cell: c, home: homeFor(from === undefined ? c : cellAtSteps(F, PARK.FROM[0], PARK.FROM[1]), Z), pos, yaw: 0, wob: { x: rand(-0.22, 0.22), z: rand(-0.22, 0.22) }, next: -1,
     t: 0, pose: "", paid: 0, stuck: 0, moved: true, way, back: way.length ? [way[1], way[0]] : [], sneak: plan?.sneak,
     party: !!who?.party, car: who?.car, c0: c, way0: [...way],
@@ -352,7 +354,7 @@ export function goHome(g) {
   Z.note(g.mood);
   Z.wantLog = [...Z.wantLog, g.want ?? ""].slice(-12);
   if (g.mood >= M.tip && site) {
-    pay(g, site, Z.tip);
+    pay(g, site, Z.tip, true);
     say(g, pick(Z.says.tip));
   } else if (!isSaying(g) && Math.random() < 0.7) say(g, pick(byeWords(g.mood < M.sad ? 1 : s, Z)));
 }
@@ -467,7 +469,7 @@ function stepGuest(g) {
         if (roomAt(th, def, g)) begin(g, th, def);
         else {
           g.state = "wait";
-          g.t = now + PARK.PATIENCE * 20;
+          g.t = now + PARK.PATIENCE * 20 * (Z === WARM ? 1 + upAmount("mood") : 1);
           setPose(g, "stand");
           face(g, yawOf(th, 0));
         }

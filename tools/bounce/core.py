@@ -55,7 +55,7 @@ BYE = {1: ["It's a bit small, but bouncy.", "Not much to do yet."], 2: ["A nice 
        15: ["I came from far away to see this park!", "It's like magic here!"],
        20: ["The best trampoline park in the whole world!", "TWENTY STARS! I'll never forget this day!"]}
 
-GUIDE_KEEP = ("Dollars", "The Cafeteria", "The Parking Lot", "Happy guests", "Moving things", "Robbers!", "Birthday parties")
+GUIDE_KEEP = ("Dollars", "The Cafeteria", "The Parking Lot", "Happy guests", "Park upgrades", "Moving things", "Robbers!", "Birthday parties")
 GUIDE_NEW = {
     "first": ("Your trampoline park", [
         "You run your own trampoline park! Guests come, pay to get in, and pay for every go.",
@@ -294,7 +294,7 @@ def install():
     old = {name: (name, lines) for name, lines in C.GUIDE}
     N = GUIDE_NEW
     C.GUIDE[:] = [N["first"], N["bounce"], old["Dollars"], N["stars"], N["special"], N["special2"], N["socks"], old["The Cafeteria"], old["The Parking Lot"],
-                  old["Happy guests"], old["Moving things"], old["Robbers!"], old["Birthday parties"]]
+                  old["Happy guests"], old["Park upgrades"], old["Moving things"], old["Robbers!"], old["Birthday parties"]]
     C.check = check
     C.pack_icon = pack_icon
     dress_guests()

@@ -19,6 +19,7 @@ Numbers come from tools/park/core_gen.py SAFE and the things' own entries.
        plain robber's half), the Sneaky Robber is unseen five seconds of every seven, the gang is eight, two of each
     0  the Taser and Thunder Legs: what it needs and costs, he comes a few seconds after it is bought, exactly twice as fast
        as Fast Legs, zapped from afar with the item; a miss catches nobody; ten in the gang; kept after a restart
+    m  the Muscle Robber takes everything, and is slow; the Robber King takes everything as fast as Thunder Legs, with his crown on; what is caught comes back
     8  a restart: robbers gone, guards at their posts, the counts kept; no content-log errors
 """
 import math
@@ -41,7 +42,7 @@ args = [a for a in sys.argv[1:] if not a.startswith("--")]
 SERVER = args[0] if args else "server_water"
 ADDON = ROOT / "_work" / f"park_robbers_{SERVER}"         # (a copy for each server: two halves can run at the same time)
 PORT = int(args[1]) if len(args) > 1 else 19450
-PARTS = set(args[2:]) or set("0123456789")
+PARTS = set(args[2:]) or set("0123456789m")
 GROUND = park_bds.GROUND
 FLOOR = GROUND + 1
 THING = {t["key"]: plan_check(t) for mod in (starter, security) for t in mod.THINGS}
@@ -414,7 +415,7 @@ def main():
             n = s.dbg("raid gang")
             rows = robbers()
             kinds = sorted(r[6] for r in rows)
-            check("9 the Robber Gang: eight robbers, two of each kind (no Taser, no Thunder Legs)", n == 8 and kinds == sorted([k for k in K if "needs" not in K[k]] * 2), (n, kinds))
+            check("9 the Robber Gang: eight robbers, two of each kind (no Taser, no Thunder Legs)", n == 8 and kinds == sorted([k for k in K if "needs" not in K[k] and K[k]["stars"] <= S["GANG_STARS"]] * 2), (n, kinds))
             gone = no_robbers(150)
             check("9 ...left alone they take three quarters between them, and all of them go", gone and money() == 250 and not s.js(f"ents('{people.ROBBER_ID}')"), money())
 
@@ -520,7 +521,7 @@ def main():
             check("0 a lost Taser is replaced for free", s.dbg("taser") is None and has() == 1 and money() == m, (has(), money(), m))
             n = s.dbg("raid gang")
             kinds = sorted(r[6] for r in robbers())
-            check("0 the Robber Gang has two Thunder Legs too now", n == 10 and kinds == sorted(list(K) * 2), (n, kinds))
+            check("0 the Robber Gang has two Thunder Legs too now", n == 10 and kinds == sorted([k for k in K if K[k]["stars"] <= S["GANG_STARS"]] * 2), (n, kinds))
             no_robbers(150)
             s.restart()
             s.js(f"spawn('Tester', 3.5, {FLOOR}, -1.5)")
@@ -529,6 +530,53 @@ def main():
             check("0 after a restart the park still has its Taser", dump()["safe"].get("taser") is True and s.dbg("taser") is None and money() == m, dump()["safe"])
             errors = s.park_errors()
             check("0 no content-log errors", not errors, errors[:6])
+
+        # ------------------------------------------------------------ m everything!
+        if "m" in PARTS:
+            K = S["ROB_KINDS"]
+            s.dbg("raid off")
+            s.js("(globalThis.TR=[],mc.system.runInterval(()=>{const e=ow.getEntities({type:'%s'})[0];if(e)TR.push([e.location.x,e.location.z])},1),1)" % people.ROBBER_ID)
+
+            def rate():
+                """blocks a second, the middle of the last ticks' steps while he was moving"""
+                tr = s.js("TR.slice(-40).map((q)=>q.map((v)=>Math.round(v*1000)/1000))")
+                st = sorted(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(tr, tr[1:]))
+                st = [d for d in st if d > .01]                    # (not while he stands at the desk)
+                return round(st[len(st) // 2] * 20, 2) if st else 0
+
+            def steals(kind, get_away):
+                """-> (speed coming, speed running, what he took, what was left, how he looks)"""
+                s.until(lambda: not robbers(), 60)
+                set_money(1000)
+                s.js("(TR.length=0,1)")
+                s.until(lambda: s.dbg(f"raid {kind}") == 1, 40, every=2)
+                look = s.js(f"ow.getEntities({{type:'{people.ROBBER_ID}'}}).map((e) => [e.getProperty('park:look'), e.getProperty('park:hat')])")
+                s.wait(1.3)
+                a = rate()
+                got = s.until(lambda: (lambda r: r if r and r[0][0] == "run" and r[0][4] else None)(robbers()), 90, every=0.2)
+                left = money()
+                s.js("(TR.length=0,1)")
+                s.wait(1.3)
+                b = rate()
+                if not get_away:
+                    s.dbg("catch 0")
+                no_robbers(90)
+                return a, b, got and got[0][4], left, look
+            s.wait(S["ROB_ONCE"] + 2)                              # (the part before may just have robbed the desk)
+            fast = steals("thunder", False)
+            m = steals("muscle", False)
+            check("m the Muscle Robber takes ALL the dollars", m[2] == 1000 and m[3] == 0 and m[4] == [[people.KIND_LOOK["muscle"], 0]], m)
+            check("m ...he is slower than other robbers", 1 < m[0] < S["ROB_WALK"] and 2 < m[1] < S["ROB_RUN"], m)
+            check("m ...caught: everything comes back, with a reward", money() == 1000 + K["muscle"]["reward"], money())
+            m = steals("king", False)
+            check("m the Robber King takes ALL the dollars, with a crown on his head", m[2] == 1000 and m[3] == 0 and m[4] == [[people.KIND_LOOK["king"], people.HATS["crown"]]], m)
+            check("m ...he is as fast as Thunder Legs", all(.85 * y < x < 1.15 * y for x, y in zip(m[:2], fast[:2])) and m[1] > 7, (m, fast))
+            check("m ...caught: everything comes back, with a big reward", money() == 1000 + K["king"]["reward"], money())
+            s.wait(2)
+            m = steals("king", True)
+            check("m ...and if nobody catches him it is gone", m[2] == 1000 and money() == 0, (m, money()))
+            errors = s.park_errors()
+            check("m no content-log errors", not errors, errors[:6])
 
         # ------------------------------------------------------------ 8 a restart
         if "8" in PARTS:

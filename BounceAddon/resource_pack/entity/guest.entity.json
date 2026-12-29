@@ -45,7 +45,9 @@
         "look35": "textures/bounce/entity/guest_35",
         "look36": "textures/bounce/entity/guest_36",
         "look37": "textures/bounce/entity/guest_37",
-        "look38": "textures/bounce/entity/guest_38"
+        "look38": "textures/bounce/entity/guest_38",
+        "look39": "textures/bounce/entity/guest_39",
+        "look40": "textures/bounce/entity/guest_40"
       },
       "geometry": {
         "default": "geometry.bounce.guest"
@@ -83,6 +85,8 @@
       "scripts": {
         "pre_animation": [
           "v.size = (q.property('bounce:look') == 1 || q.property('bounce:look') == 2 || q.property('bounce:look') == 3 || q.property('bounce:look') == 4 || q.property('bounce:look') == 5 || q.property('bounce:look') == 6 || q.property('bounce:look') == 7 || q.property('bounce:look') == 8 || q.property('bounce:look') == 29 || q.property('bounce:look') == 30 || q.property('bounce:look') == 31 || q.property('bounce:look') == 32) ? 0.72 : 1.0;",
+          "v.size = q.property('bounce:look') == 38 ? 1.3 : v.size;",
+          "v.size = q.property('bounce:look') == 39 ? 1.12 : v.size;",
           "v.lift = 0.0;"
         ],
         "animate": [

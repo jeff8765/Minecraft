@@ -146,6 +146,9 @@
     "bounce_kit_parking3": {
       "textures": "textures/bounce/items/kit_parking3"
     },
+    "bounce_kit_party_room": {
+      "textures": "textures/bounce/items/kit_party_room"
+    },
     "bounce_kit_sock_shop": {
       "textures": "textures/bounce/items/kit_sock_shop"
     },
@@ -194,11 +197,41 @@
     "bounce_kit_gold_cup": {
       "textures": "textures/bounce/items/kit_gold_cup"
     },
+    "bounce_up_ads": {
+      "textures": "textures/bounce/items/up_ads"
+    },
+    "bounce_up_room": {
+      "textures": "textures/bounce/items/up_room"
+    },
+    "bounce_up_rides": {
+      "textures": "textures/bounce/items/up_rides"
+    },
+    "bounce_up_entry": {
+      "textures": "textures/bounce/items/up_entry"
+    },
+    "bounce_up_food": {
+      "textures": "textures/bounce/items/up_food"
+    },
+    "bounce_up_stay": {
+      "textures": "textures/bounce/items/up_stay"
+    },
+    "bounce_up_mood": {
+      "textures": "textures/bounce/items/up_mood"
+    },
+    "bounce_up_party": {
+      "textures": "textures/bounce/items/up_party"
+    },
+    "bounce_up_safe": {
+      "textures": "textures/bounce/items/up_safe"
+    },
     "bounce_guide": {
       "textures": "textures/bounce/items/guide"
     },
     "bounce_taser": {
       "textures": "textures/bounce/items/taser"
+    },
+    "bounce_party_candy": {
+      "textures": "textures/bounce/items/party_candy"
     },
     "bounce_birthday_cake": {
       "textures": "textures/bounce/items/birthday_cake"

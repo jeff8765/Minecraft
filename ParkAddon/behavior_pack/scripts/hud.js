@@ -3,6 +3,7 @@ import { system, world } from "@minecraft/server";
 import { recentToast, tellAll, title, sound } from "./util.js";
 import { THINGS } from "./things_table.js";
 import { ADDONS } from "./addons.js";
+import { UPGRADES } from "./park_table.js";
 import { state, saveState, siteThing } from "./state.js";
 import { enterOf } from "./build.js";
 import { stars, starShort, mostGuests } from "./park.js";
@@ -24,6 +25,8 @@ function newStar(n) {
   saveState();
   const fresh = THINGS.filter((t) => t.group !== "start" && !t.zone && t.stars > had && t.stars <= n).map((t) => t.name);
   fresh.push(...ADDONS.filter((a) => a.stars > had && a.stars <= n).map((a) => a.name));
+  const ups = UPGRADES.filter((u) => u.stars[0] > had && u.stars[0] <= n).length;
+  if (ups) fresh.unshift(`${ups} park upgrade${ups > 1 ? "s" : ""}`);
   for (const p of world.getAllPlayers()) {
     title(p, `§e\u2605 ${n} star${n > 1 ? "s" : ""}! \u2605`, fresh.length ? "§fNew things in the shop" : "§fYour park is getting better", 50);
     sound(p, "random.levelup", undefined, { volume: 0.8, pitch: 1.2 });

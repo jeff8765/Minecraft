@@ -81,8 +81,22 @@
         ]
       }
     },
+    "component_groups": {
+      "park:giant": {
+        "minecraft:scale": {
+          "value": 1.4
+        }
+      }
+    },
     "events": {
-      "park:tapped": {}
+      "park:tapped": {},
+      "park:big": {
+        "add": {
+          "component_groups": [
+            "park:giant"
+          ]
+        }
+      }
     }
   }
 }

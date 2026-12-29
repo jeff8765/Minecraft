@@ -10,7 +10,8 @@
 // KINDS (SAFE.ROB_KINDS): plain robbers; Fast Legs (quicker); the Stealer (takes three quarters); the Sneaky Robber
 // (invisible five seconds out of every seven; guards don't spot him then either). Now and then the Robber Gang comes:
 // two of each kind. Thunder Legs goes twice as fast as Fast Legs; he only comes to a park that has bought the Taser (the
-// first one a few seconds after it is bought).
+// first one a few seconds after it is bought). The Muscle Robber (slow) and the Robber King (as fast as Thunder Legs, also only where there
+// is a Taser) take ALL the dollars.
 // THE TASER (SAFE.TASER): an item bought once for the whole park at the Check-In Desk; using it catches the robber you
 // are looking at from some way off.
 //
@@ -27,6 +28,8 @@
 import { system, world, ItemStack } from "@minecraft/server";
 import { OW, pick, rand, tell, tellAll, title, sound, ding, particle, flat2, giveItem, countItem } from "./util.js";
 import { SAFE, IDS, POSES, SAYS, ROBBER_LOOKS, KIND_LOOK, UNSEEN_LOOK, SNEAK_LOOKS } from "./park_table.js";
+import { HATS } from "./party_table.js";
+import { upAmount } from "./upgrades.js";
 import { state, saveState, things, thingById, defOf, siteThing, addMoney, spend, money, $ } from "./state.js";
 import { enterOf, isBusy, pt, yawOf } from "./build.js";
 import { fieldTo, cellAtSteps, standAt, onMap, gridReady, FAR } from "./grid.js";
@@ -48,7 +51,8 @@ let forced; // tests: the next guest is a sneak with this
 const safe = () => (state().safe ??= { raids: 0, caught: 0, chased: 0, robbed: 0, lost: 0, sneaks: 0, snuck: 0 });
 const ITEM_NAME = { sword: "a sword", axe: "an axe", stink: "a stink bomb" };
 const kindOf = (r) => SAFE.ROB_KINDS[r.kind] ?? SAFE.ROB_KINDS.robber;
-const called = (kind, n = 1) => (n > 1 ? { robber: `${n} robbers`, fast: `${n} Fast Legs`, sneaky: `${n} Sneaky Robbers`, stealer: `${n} Stealers`, thunder: `${n} Thunder Legs` }[kind] : { robber: "a robber", fast: "Fast Legs", sneaky: "a Sneaky Robber", stealer: "a Stealer", thunder: "Thunder Legs" }[kind]);
+const CALLED = { muscle: "a Muscle Robber", king: "the Robber King" };
+const called = (kind, n = 1) => CALLED[kind] ? (n > 1 ? `${n} ${SAFE.ROB_KINDS[kind].name}s` : CALLED[kind]) : (n > 1 ? { robber: `${n} robbers`, fast: `${n} Fast Legs`, sneaky: `${n} Sneaky Robbers`, stealer: `${n} Stealers`, thunder: `${n} Thunder Legs` }[kind] : { robber: "a robber", fast: "Fast Legs", sneaky: "a Sneaky Robber", stealer: "a Stealer", thunder: "Thunder Legs" }[kind]);
 const cap = (text) => text[0].toUpperCase() + text.slice(1);
 const nearPlayers = (pos, r) => world.getAllPlayers().filter((p) => p.dimension.id === "minecraft:overworld" && flat2(p.location, pos) <= r * r);
 
@@ -91,6 +95,7 @@ function spawnRobber(pos, cell, home, look, loot = 0, kind = "robber") {
   try {
     e = OW().spawnEntity(IDS.robber, pos);
     e.setProperty("park:look", look);
+    if (kind === "king") e.setProperty("park:hat", HATS.crown);
   } catch {
     return undefined;
   }
@@ -108,13 +113,16 @@ const kindsHere = () => Object.entries(SAFE.ROB_KINDS).filter(([, k]) => !k.need
 /** Which robbers come next: plain ones, and the special kinds a park with this many stars gets. */
 function pickKinds(n, st) {
   const pool = kindsHere().filter(([, k]) => k.stars <= st);
-  return Array.from({ length: n }, () => {
-    let x = Math.random() * pool.reduce((sum, [, k]) => sum + k.w, 0);
-    return (pool.find(([, k]) => (x -= k.w) < 0) ?? pool[0])[0];
-  });
+  const out = [];
+  while (out.length < n) {
+    const left = pool.filter(([key, k]) => !k.one || !out.includes(key));
+    let x = Math.random() * left.reduce((sum, [, k]) => sum + k.w, 0);
+    out.push((left.find(([, k]) => (x -= k.w) < 0) ?? left[0])[0]);
+  }
+  return out;
 }
-/** The Robber Gang: two of each kind. */
-const gang = () => kindsHere().flatMap(([k]) => Array(SAFE.GANG_EACH).fill(k));
+/** The Robber Gang: two of each kind this park knows (but there is only one king). */
+const gang = () => kindsHere().filter(([, k]) => k.stars <= Math.max(stars(), SAFE.GANG_STARS)).flatMap(([key, k]) => Array(k.one ? 1 : SAFE.GANG_EACH).fill(key));
 
 /** Robbers of these kinds set off for the desk. -> how many */
 function raid(kinds, isGang = false) {
@@ -140,6 +148,8 @@ function raid(kinds, isGang = false) {
   const who = names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names.at(-1)}` : names[0];
   const many = made > 1;
   if (isGang) tellAll(`§4§lTHE ROBBER GANG!§r§c ${cap(who)} are coming for the Check-In Desk! §fTap them all!`);
+  else if (come.king) tellAll(`§6§lTHE ROBBER KING!§r§6 ${many ? `${cap(who)} are` : "He is"} racing to the Check-In Desk, and he wants ALL your dollars! §fZap him with your Taser!`);
+  else if (!many && come.muscle) tellAll("§c§lSTOMP! STOMP! STOMP!§r§c A Muscle Robber is coming for ALL your dollars! §fHe is slow: tap him to catch him!");
   else if (!many && come.thunder) tellAll("§e§lCRACK! BOOM!§r§e Thunder Legs is racing to the Check-In Desk! §fZap him with your Taser!");
   else tellAll(`§c§lRobbers!§r§c ${cap(who)} ${many ? "are" : "is"} sneaking up on the Check-In Desk. §fTap ${many ? "them to catch them" : "him to catch him"}!`);
   if (first) tellAll("§7A robber who gets to the desk takes half your dollars. Guard Dogs and guards catch robbers too: look in the shop under Gate and safety.");
@@ -153,10 +163,13 @@ function raid(kinds, isGang = false) {
   }
   saveState();
   for (const p of nearPlayers(e, 80)) {
-    if (!many && come.thunder) title(p, "§eThunder Legs!", "§fZap him with your Taser", 50);
+    if (come.king && !isGang) title(p, "§6The Robber King!", "§fZap him or lose everything", 60);
+    else if (!many && come.muscle) title(p, "§cMuscle Robber!", "§fHe wants ALL your dollars", 50);
+    else if (!many && come.thunder) title(p, "§eThunder Legs!", "§fZap him with your Taser", 50);
     else title(p, isGang ? "§4Robber Gang!" : "§cRobbers!", many ? "§fTap them to catch them" : "§fTap him to catch him", 50);
     ding(p, "block.bell.hit", isGang ? 0.8 : 1.2);
-    if (come.thunder) sound(p, "ambient.weather.thunder", undefined, { volume: 0.5, pitch: 1.3 });
+    if (come.king) sound(p, "raid.horn", undefined, { volume: 6, pitch: 1.2 });
+    if (come.thunder || come.king) sound(p, "ambient.weather.thunder", undefined, { volume: 0.5, pitch: 1.3 });
   }
   return made;
 }
@@ -243,6 +256,7 @@ function remove(r) {
 /** The dollars are gone from the desk: the robber (or a sneak with a sword) has them now.
  *  share: how much of what was there he takes. -> { loot, part: the share he really got } */
 function takeLoot(share = SAFE.ROB_SHARE) {
+  share *= 1 - upAmount("safe"); // (the Steel Safe)
   const s = state();
   // (a desk that was robbed a moment ago: he gets only what his share is bigger than the share that is gone already)
   if (system.currentTick - robbed.tick >= SAFE.ROB_ONCE * 20) Object.assign(robbed, { before: s.money, share: 0 });
@@ -256,13 +270,13 @@ function takeLoot(share = SAFE.ROB_SHARE) {
   saveState();
   return { loot, part };
 }
-const shareWords = (part) => (part >= 0.74 ? "three quarters of your dollars" : part >= 0.49 ? "half your dollars" : "even more of your dollars");
+const shareWords = (part) => (upAmount("safe") ? `${Math.round(part * 100)}% of your dollars (the rest was in the Steel Safe)` : robbed.share >= 0.99 ? (part >= 0.99 ? "§lALL your dollars§r§c" : "everything that was left") : part >= 0.74 ? "three quarters of your dollars" : part >= 0.49 ? "half your dollars" : "even more of your dollars");
 
 /** One tick of walking. (Thunder Legs takes several steps a tick, each as big as Fast Legs' one: exactly so many times as fast) */
 function stride(r, F, speed) {
   let res = "going";
   for (let i = kindOf(r).steps ?? 1; i > 0 && res === "going"; i--) res = walk(r, F, speed);
-  if (r.kind === "thunder" && system.currentTick % 3 === 0) particle(OW(), "minecraft:endrod", { x: r.pos.x, y: r.pos.y + 0.2, z: r.pos.z });
+  if ((kindOf(r).steps ?? 1) > 1 && system.currentTick % 3 === 0) particle(OW(), "minecraft:endrod", { x: r.pos.x, y: r.pos.y + 0.2, z: r.pos.z });
   return res;
 }
 

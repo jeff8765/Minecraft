@@ -31,7 +31,7 @@ from bounce import decor, parts, things as rides  # noqa: E402
 from park import core_gen, more_models, party, pools_models, winter_gen  # noqa: E402
 from park.common import Pack  # noqa: E402
 from park.plan import Table  # noqa: E402
-from park.things import cafeteria, more, parking, pools, security, starter  # noqa: E402
+from park.things import cafeteria, more, parking, partyroom, pools, security, starter  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 ADDON = ROOT / "BounceAddon"
@@ -149,7 +149,7 @@ def main():
     engine = [cafeteria, security, parking]
     for t in cafeteria.THINGS:
         t["rev"] += 1                                                 # (until 2026-12-28 our add-ons had no counters: build them again)
-    things = [*core.checkins(), *rides.THINGS, *cafeteria.THINGS, *security.THINGS, *parking.THINGS, *decor.THINGS]
+    things = [*core.checkins(), *rides.THINGS, *cafeteria.THINGS, *security.THINGS, *parking.THINGS, *partyroom.THINGS, *decor.THINGS]
     brains = [b for m in engine for b in getattr(m, "BRAINS", [])]
     own = sorted(OURS.glob("*.js"))
     copy_scripts(bp, brains, own)

@@ -1,0 +1,110 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.hamster.robber": {
+      "initial_state": "stand",
+      "states": {
+        "stand": {
+          "animations": [
+            "stand"
+          ],
+          "blend_transition": 0.15,
+          "transitions": [
+            {
+              "walk": "q.property('hamster:pose') == 1"
+            },
+            {
+              "point": "q.property('hamster:pose') == 2"
+            },
+            {
+              "sad": "q.property('hamster:pose') == 3"
+            },
+            {
+              "carry": "q.property('hamster:pose') == 4"
+            }
+          ]
+        },
+        "walk": {
+          "animations": [
+            "walk"
+          ],
+          "blend_transition": 0.15,
+          "transitions": [
+            {
+              "stand": "q.property('hamster:pose') == 0"
+            },
+            {
+              "point": "q.property('hamster:pose') == 2"
+            },
+            {
+              "sad": "q.property('hamster:pose') == 3"
+            },
+            {
+              "carry": "q.property('hamster:pose') == 4"
+            }
+          ]
+        },
+        "point": {
+          "animations": [
+            "point"
+          ],
+          "blend_transition": 0.15,
+          "transitions": [
+            {
+              "stand": "q.property('hamster:pose') == 0"
+            },
+            {
+              "walk": "q.property('hamster:pose') == 1"
+            },
+            {
+              "sad": "q.property('hamster:pose') == 3"
+            },
+            {
+              "carry": "q.property('hamster:pose') == 4"
+            }
+          ]
+        },
+        "sad": {
+          "animations": [
+            "sad"
+          ],
+          "blend_transition": 0.15,
+          "transitions": [
+            {
+              "stand": "q.property('hamster:pose') == 0"
+            },
+            {
+              "walk": "q.property('hamster:pose') == 1"
+            },
+            {
+              "point": "q.property('hamster:pose') == 2"
+            },
+            {
+              "carry": "q.property('hamster:pose') == 4"
+            }
+          ]
+        },
+        "carry": {
+          "animations": [
+            "carry"
+          ],
+          "blend_transition": 0.15,
+          "transitions": [
+            {
+              "stand": "q.property('hamster:pose') == 0"
+            },
+            {
+              "walk": "q.property('hamster:pose') == 1"
+            },
+            {
+              "point": "q.property('hamster:pose') == 2"
+            },
+            {
+              "sad": "q.property('hamster:pose') == 3"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

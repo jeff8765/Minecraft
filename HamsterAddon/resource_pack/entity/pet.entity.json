@@ -1,0 +1,72 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "hamster:pet",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "skin0": "textures/hamster/entity/pet_0",
+        "skin1": "textures/hamster/entity/pet_1",
+        "skin2": "textures/hamster/entity/pet_2",
+        "skin3": "textures/hamster/entity/pet_3",
+        "skin4": "textures/hamster/entity/pet_4",
+        "skin5": "textures/hamster/entity/pet_5",
+        "skin6": "textures/hamster/entity/pet_6",
+        "skin7": "textures/hamster/entity/pet_7",
+        "skin8": "textures/hamster/entity/pet_8",
+        "skin9": "textures/hamster/entity/pet_9",
+        "skin10": "textures/hamster/entity/pet_10",
+        "skin11": "textures/hamster/entity/pet_11",
+        "skin12": "textures/hamster/entity/pet_12",
+        "skin13": "textures/hamster/entity/pet_13",
+        "skin14": "textures/hamster/entity/pet_14",
+        "skin15": "textures/hamster/entity/pet_15",
+        "skin16": "textures/hamster/entity/pet_16",
+        "skin17": "textures/hamster/entity/pet_17",
+        "skin18": "textures/hamster/entity/pet_18",
+        "skin19": "textures/hamster/entity/pet_19",
+        "skin20": "textures/hamster/entity/pet_20",
+        "skin21": "textures/hamster/entity/pet_21",
+        "skin22": "textures/hamster/entity/pet_22",
+        "skin23": "textures/hamster/entity/pet_23",
+        "skin24": "textures/hamster/entity/pet_24",
+        "skin25": "textures/hamster/entity/pet_25",
+        "skin26": "textures/hamster/entity/pet_26",
+        "skin27": "textures/hamster/entity/pet_27",
+        "skin28": "textures/hamster/entity/pet_28",
+        "skin29": "textures/hamster/entity/pet_29"
+      },
+      "geometry": {
+        "default": "geometry.hamster.pet"
+      },
+      "render_controllers": [
+        "controller.render.hamster.pet"
+      ],
+      "animations": {
+        "stand": "animation.hamster.pet.stand",
+        "walk": "animation.hamster.pet.walk",
+        "run": "animation.hamster.pet.run",
+        "eat": "animation.hamster.pet.eat",
+        "sit": "animation.hamster.pet.sit",
+        "sleep": "animation.hamster.pet.sleep",
+        "bath": "animation.hamster.pet.bath",
+        "dance": "animation.hamster.pet.dance",
+        "dig": "animation.hamster.pet.dig",
+        "swim": "animation.hamster.pet.swim",
+        "float": "animation.hamster.pet.float",
+        "happy": "animation.hamster.pet.happy",
+        "scared": "animation.hamster.pet.scared",
+        "carried": "animation.hamster.pet.carried",
+        "bonk": "animation.hamster.pet.bonk",
+        "moves": "controller.animation.hamster.pet"
+      },
+      "scripts": {
+        "animate": [
+          "moves"
+        ]
+      }
+    }
+  }
+}

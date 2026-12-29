@@ -1,0 +1,78 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.hamster.pet": {
+      "arrays": {
+        "textures": {
+          "Array.skins": [
+            "Texture.skin0",
+            "Texture.skin1",
+            "Texture.skin2",
+            "Texture.skin3",
+            "Texture.skin4",
+            "Texture.skin5",
+            "Texture.skin6",
+            "Texture.skin7",
+            "Texture.skin8",
+            "Texture.skin9",
+            "Texture.skin10",
+            "Texture.skin11",
+            "Texture.skin12",
+            "Texture.skin13",
+            "Texture.skin14",
+            "Texture.skin15",
+            "Texture.skin16",
+            "Texture.skin17",
+            "Texture.skin18",
+            "Texture.skin19",
+            "Texture.skin20",
+            "Texture.skin21",
+            "Texture.skin22",
+            "Texture.skin23",
+            "Texture.skin24",
+            "Texture.skin25",
+            "Texture.skin26",
+            "Texture.skin27",
+            "Texture.skin28",
+            "Texture.skin29"
+          ]
+        }
+      },
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.skins[math.clamp(q.property('hamster:look') * 2 + q.property('hamster:dirty'), 0, 29)]"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "fur": "q.property('hamster:look') == 7"
+        },
+        {
+          "helmet": "q.property('hamster:look') == 13"
+        },
+        {
+          "armor": "q.property('hamster:look') == 13"
+        },
+        {
+          "mask": "q.property('hamster:look') == 14"
+        },
+        {
+          "crown": "q.property('hamster:look') == 12"
+        },
+        {
+          "snack": "q.property('hamster:pose') == 3"
+        },
+        {
+          "foam": "q.property('hamster:pose') == 5"
+        }
+      ]
+    }
+  }
+}

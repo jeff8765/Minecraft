@@ -1,0 +1,92 @@
+{
+  "resource_pack_name": "hamster_habitat",
+  "texture_name": "atlas.terrain",
+  "padding": 8,
+  "num_mip_levels": 4,
+  "texture_data": {
+    "hamster_port": {
+      "textures": "textures/hamster/blocks/port"
+    },
+    "hamster_computer": {
+      "textures": "textures/hamster/blocks/computer"
+    },
+    "hamster_nest": {
+      "textures": "textures/hamster/blocks/nest"
+    },
+    "hamster_bowl": {
+      "textures": "textures/hamster/blocks/bowl"
+    },
+    "hamster_bowl_some": {
+      "textures": "textures/hamster/blocks/bowl_some"
+    },
+    "hamster_bowl_full": {
+      "textures": "textures/hamster/blocks/bowl_full"
+    },
+    "hamster_bottle": {
+      "textures": "textures/hamster/blocks/bottle"
+    },
+    "hamster_bubbles": {
+      "textures": "textures/hamster/blocks/bubbles"
+    },
+    "hamster_puddle": {
+      "textures": "textures/hamster/blocks/puddle"
+    },
+    "hamster_shower": {
+      "textures": "textures/hamster/blocks/shower"
+    },
+    "hamster_balls": {
+      "textures": "textures/hamster/blocks/balls"
+    },
+    "hamster_veg_patch": {
+      "textures": "textures/hamster/blocks/veg_patch"
+    },
+    "hamster_veg_patch_ripe": {
+      "textures": "textures/hamster/blocks/veg_patch_ripe"
+    },
+    "hamster_berry_patch": {
+      "textures": "textures/hamster/blocks/berry_patch"
+    },
+    "hamster_berry_patch_ripe": {
+      "textures": "textures/hamster/blocks/berry_patch_ripe"
+    },
+    "hamster_nut_branch": {
+      "textures": "textures/hamster/blocks/nut_branch"
+    },
+    "hamster_cheese_maker": {
+      "textures": "textures/hamster/blocks/cheese_maker"
+    },
+    "hamster_nut_branch_ripe": {
+      "textures": "textures/hamster/blocks/nut_branch_ripe"
+    },
+    "hamster_cheese_maker_ripe": {
+      "textures": "textures/hamster/blocks/cheese_maker_ripe"
+    },
+    "hamster_cheese_block": {
+      "textures": "textures/hamster/blocks/cheese_block"
+    },
+    "hamster_disco_ball": {
+      "textures": "textures/hamster/blocks/disco_ball"
+    },
+    "hamster_big_screen": {
+      "textures": "textures/hamster/blocks/big_screen"
+    },
+    "hamster_statue": {
+      "textures": "textures/hamster/blocks/statue"
+    },
+    "hamster_alarm": {
+      "textures": "textures/hamster/blocks/alarm"
+    },
+    "hamster_honey_mat": {
+      "textures": "textures/hamster/blocks/honey_mat"
+    },
+    "hamster_camera": {
+      "textures": "textures/hamster/blocks/camera"
+    },
+    "hamster_cannon": {
+      "textures": "textures/hamster/blocks/cannon"
+    },
+    "hamster_decoy": {
+      "textures": "textures/hamster/blocks/decoy"
+    }
+  }
+}

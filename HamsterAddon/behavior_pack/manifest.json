@@ -1,0 +1,58 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Hamster Habitat (Behavior)",
+    "description": "Build a giant hamster home out of rooms and tubes, look after your hamsters, and keep the robbers out!",
+    "uuid": "a3c1d7e2-5b84-4f0e-9a6d-2e7f1c0b8d31",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      100
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "5e9f2b16-7c3a-4d58-8b1e-94a0d6c2f732",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "c80b4a6f-1d2e-4793-b5fa-6d3e9c7a0833",
+      "version": [
+        1,
+        0,
+        0
+      ],
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "17d6e3b9-a0c4-4b2f-8e75-f3b8a1d5c634",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.11.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.0.0"
+    }
+  ]
+}

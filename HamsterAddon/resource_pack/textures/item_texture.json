@@ -1,0 +1,231 @@
+{
+  "resource_pack_name": "hamster_habitat",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "hamster_carrot": {
+      "textures": "textures/hamster/items/carrot"
+    },
+    "hamster_broccoli": {
+      "textures": "textures/hamster/items/broccoli"
+    },
+    "hamster_cucumber": {
+      "textures": "textures/hamster/items/cucumber"
+    },
+    "hamster_corn": {
+      "textures": "textures/hamster/items/corn"
+    },
+    "hamster_peas": {
+      "textures": "textures/hamster/items/peas"
+    },
+    "hamster_pepper": {
+      "textures": "textures/hamster/items/pepper"
+    },
+    "hamster_apple": {
+      "textures": "textures/hamster/items/apple"
+    },
+    "hamster_strawberry": {
+      "textures": "textures/hamster/items/strawberry"
+    },
+    "hamster_blueberry": {
+      "textures": "textures/hamster/items/blueberry"
+    },
+    "hamster_banana": {
+      "textures": "textures/hamster/items/banana"
+    },
+    "hamster_watermelon": {
+      "textures": "textures/hamster/items/watermelon"
+    },
+    "hamster_pear": {
+      "textures": "textures/hamster/items/pear"
+    },
+    "hamster_sunflower": {
+      "textures": "textures/hamster/items/sunflower"
+    },
+    "hamster_pumpkin_seed": {
+      "textures": "textures/hamster/items/pumpkin_seed"
+    },
+    "hamster_peanut": {
+      "textures": "textures/hamster/items/peanut"
+    },
+    "hamster_walnut": {
+      "textures": "textures/hamster/items/walnut"
+    },
+    "hamster_hazelnut": {
+      "textures": "textures/hamster/items/hazelnut"
+    },
+    "hamster_cashew": {
+      "textures": "textures/hamster/items/cashew"
+    },
+    "hamster_cheddar": {
+      "textures": "textures/hamster/items/cheddar"
+    },
+    "hamster_swiss": {
+      "textures": "textures/hamster/items/swiss"
+    },
+    "hamster_mozzarella": {
+      "textures": "textures/hamster/items/mozzarella"
+    },
+    "hamster_gouda": {
+      "textures": "textures/hamster/items/gouda"
+    },
+    "hamster_cottage": {
+      "textures": "textures/hamster/items/cottage"
+    },
+    "hamster_parmesan": {
+      "textures": "textures/hamster/items/parmesan"
+    },
+    "hamster_home_kit": {
+      "textures": "textures/hamster/items/home_kit"
+    },
+    "hamster_handbook": {
+      "textures": "textures/hamster/items/handbook"
+    },
+    "hamster_sponge": {
+      "textures": "textures/hamster/items/sponge"
+    },
+    "hamster_hammer": {
+      "textures": "textures/hamster/items/hammer"
+    },
+    "hamster_blaster": {
+      "textures": "textures/hamster/items/blaster"
+    },
+    "hamster_look_golden": {
+      "textures": "textures/hamster/items/look_golden"
+    },
+    "hamster_look_cream": {
+      "textures": "textures/hamster/items/look_cream"
+    },
+    "hamster_look_gray": {
+      "textures": "textures/hamster/items/look_gray"
+    },
+    "hamster_look_cinnamon": {
+      "textures": "textures/hamster/items/look_cinnamon"
+    },
+    "hamster_look_panda": {
+      "textures": "textures/hamster/items/look_panda"
+    },
+    "hamster_look_snowball": {
+      "textures": "textures/hamster/items/look_snowball"
+    },
+    "hamster_look_spotty": {
+      "textures": "textures/hamster/items/look_spotty"
+    },
+    "hamster_look_fluffy": {
+      "textures": "textures/hamster/items/look_fluffy"
+    },
+    "hamster_look_midnight": {
+      "textures": "textures/hamster/items/look_midnight"
+    },
+    "hamster_look_strawberry": {
+      "textures": "textures/hamster/items/look_strawberry"
+    },
+    "hamster_look_blueberry": {
+      "textures": "textures/hamster/items/look_blueberry"
+    },
+    "hamster_look_rainbow": {
+      "textures": "textures/hamster/items/look_rainbow"
+    },
+    "hamster_look_royal": {
+      "textures": "textures/hamster/items/look_royal"
+    },
+    "hamster_look_knight": {
+      "textures": "textures/hamster/items/look_knight"
+    },
+    "hamster_look_ninja": {
+      "textures": "textures/hamster/items/look_ninja"
+    },
+    "hamster_room_home": {
+      "textures": "textures/hamster/items/room_home"
+    },
+    "hamster_room_kitchen": {
+      "textures": "textures/hamster/items/room_kitchen"
+    },
+    "hamster_room_bath": {
+      "textures": "textures/hamster/items/room_bath"
+    },
+    "hamster_room_burrow": {
+      "textures": "textures/hamster/items/room_burrow"
+    },
+    "hamster_room_wheel": {
+      "textures": "textures/hamster/items/room_wheel"
+    },
+    "hamster_room_ballpit": {
+      "textures": "textures/hamster/items/room_ballpit"
+    },
+    "hamster_room_garden": {
+      "textures": "textures/hamster/items/room_garden"
+    },
+    "hamster_room_nuttree": {
+      "textures": "textures/hamster/items/room_nuttree"
+    },
+    "hamster_room_playground": {
+      "textures": "textures/hamster/items/room_playground"
+    },
+    "hamster_room_cheese": {
+      "textures": "textures/hamster/items/room_cheese"
+    },
+    "hamster_room_disco": {
+      "textures": "textures/hamster/items/room_disco"
+    },
+    "hamster_room_movie": {
+      "textures": "textures/hamster/items/room_movie"
+    },
+    "hamster_room_pool": {
+      "textures": "textures/hamster/items/room_pool"
+    },
+    "hamster_room_castle": {
+      "textures": "textures/hamster/items/room_castle"
+    },
+    "hamster_room_space": {
+      "textures": "textures/hamster/items/room_space"
+    },
+    "hamster_room_palace": {
+      "textures": "textures/hamster/items/room_palace"
+    },
+    "hamster_tube_clear": {
+      "textures": "textures/hamster/items/tube_clear"
+    },
+    "hamster_tube_candy": {
+      "textures": "textures/hamster/items/tube_candy"
+    },
+    "hamster_tube_glow": {
+      "textures": "textures/hamster/items/tube_glow"
+    },
+    "hamster_tube_rainbow": {
+      "textures": "textures/hamster/items/tube_rainbow"
+    },
+    "hamster_tube_gold": {
+      "textures": "textures/hamster/items/tube_gold"
+    },
+    "hamster_shop_port": {
+      "textures": "textures/hamster/items/shop_port"
+    },
+    "hamster_shop_bowl_full": {
+      "textures": "textures/hamster/items/shop_bowl_full"
+    },
+    "hamster_shop_alarm": {
+      "textures": "textures/hamster/items/shop_alarm"
+    },
+    "hamster_shop_honey_mat": {
+      "textures": "textures/hamster/items/shop_honey_mat"
+    },
+    "hamster_shop_camera": {
+      "textures": "textures/hamster/items/shop_camera"
+    },
+    "hamster_shop_cannon": {
+      "textures": "textures/hamster/items/shop_cannon"
+    },
+    "hamster_shop_decoy": {
+      "textures": "textures/hamster/items/shop_decoy"
+    },
+    "hamster_lock_0": {
+      "textures": "textures/hamster/items/lock_0"
+    },
+    "hamster_lock_1": {
+      "textures": "textures/hamster/items/lock_1"
+    },
+    "hamster_lock_2": {
+      "textures": "textures/hamster/items/lock_2"
+    }
+  }
+}

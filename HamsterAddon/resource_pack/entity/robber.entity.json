@@ -1,0 +1,46 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "hamster:robber",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "skin0": "textures/hamster/entity/robber_0",
+        "skin1": "textures/hamster/entity/robber_1",
+        "skin2": "textures/hamster/entity/robber_2",
+        "skin3": "textures/hamster/entity/robber_3",
+        "skin4": "textures/hamster/entity/robber_4",
+        "skin5": "textures/hamster/entity/robber_5",
+        "skin6": "textures/hamster/entity/robber_6"
+      },
+      "geometry": {
+        "default": "geometry.hamster.robber"
+      },
+      "render_controllers": [
+        "controller.render.hamster.robber"
+      ],
+      "animations": {
+        "stand": "animation.hamster.robber.stand",
+        "walk": "animation.hamster.robber.walk",
+        "point": "animation.hamster.robber.point",
+        "sad": "animation.hamster.robber.sad",
+        "grow": "animation.hamster.robber.grow",
+        "carry": "animation.hamster.robber.carry",
+        "moves": "controller.animation.hamster.robber"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.size = 1.0;",
+          "v.size = q.property('hamster:look') == 4 ? 1.3 : v.size;",
+          " v.size = q.property('hamster:look') == 5 ? 1.12 : v.size;"
+        ],
+        "animate": [
+          "grow",
+          "moves"
+        ]
+      }
+    }
+  }
+}

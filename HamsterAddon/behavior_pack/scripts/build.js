@@ -1,0 +1,515 @@
+// The habitat's map and its blocks. Rooms stand on a grid of cells, 16 blocks apart and 10 blocks per floor; tubes join them.
+//
+// A room has a hatch in the middle of each wall and one in its roof (hamster:port, the green plus). Tap a hatch: a tube is built outward from
+// it. The tube ends in a hatch too: tap that one, and a room is built there. If there is a room already, the tube joins the two at once.
+// The first room has its front door on side home.front; nothing can be built in front of the door (robbers and guests come that way).
+import { system, world, BlockPermutation, BlockVolume } from "@minecraft/server";
+import { OW, blockAt, sound, particle } from "./util.js";
+import { RULES, PALETTE, ROOMS, TUBES, GROW, DOORS } from "./table.js";
+import { state, saveState, saveMap } from "./state.js";
+import { addDebugCommand, reply } from "./commands.js";
+
+export const ROOM = Object.fromEntries(ROOMS.map((r) => [r.key, r]));
+export const TUBE = Object.fromEntries(TUBES.map((t) => [t.key, t]));
+export const SIDES = [[0, 0, -1], [1, 0, 0], [0, 0, 1], [-1, 0, 0], [0, 1, 0]];
+export const back = (d) => (d + 2) % 4;
+const { STEP, UP, SIZE, HIGH, REACH, LEVELS } = RULES;
+const MID = 5; // the middle of a wall
+const GAP = STEP - SIZE;
+
+const PLANT = /log$|leaves|_wood$|grass$|fern|flower|bush|vine|mushroom|bamboo|cactus|sugar_cane|reeds|snow_layer|sapling|propagule|azalea|dandelion|poppy|orchid|allium|tulip|daisy|cornflower|lily_of_the_valley|rose|peony|lilac|sunflower|berry|pumpkin|melon|bee_nest|moss_carpet|petals|leaf_litter|cocoa|hanging_roots|torchflower|pitcher|lichen|wildflowers|web|seagrass|kelp|waterlily|lily_pad/;
+const GROUND = /dirt|grass_block|podzol|mycelium|sand$|sandstone$|gravel|clay|stone$|andesite|diorite|granite|deepslate|tuff|calcite|terracotta|mud$|moss_block|snow$|ice$|_ore|basalt|grass_path|farmland/;
+/** Air, water or a plant: nothing that matters is lost by building over it. */
+export const isSoft = (b) => b.isAir || b.isLiquid || PLANT.test(b.typeId);
+const isNatural = (b) => isSoft(b) || (GROUND.test(b.typeId) && !/polished|smooth|cut_|chiseled|brick|slab|stairs|wall|cobble/.test(b.typeId)) || /bedrock/.test(b.typeId);
+
+// ------------------------------------------------------------------------------- the map
+export const same = (a, b) => a[0] === b[0] && a[1] === b[1] && a[2] === b[2];
+export const step = (c, d) => [c[0] + SIDES[d][0], c[1] + SIDES[d][1], c[2] + SIDES[d][2]];
+export const roomAt = (c) => state().rooms.find((r) => same(r.c, c));
+export const roomById = (id) => state().rooms.find((r) => r.id === id);
+export const homeRoom = () => state().rooms[0];
+/** The world square of a cell's corner (its floor). */
+export function corner(c) {
+  const h = state().home;
+  return { x: h.x + c[0] * STEP, y: h.y + c[1] * UP, z: h.z + c[2] * STEP };
+}
+/** The tube that leaves cell c on side d (built from either end). d 5 = down */
+export function tubeAt(c, d) {
+  if (d === 5) {
+    const under = [c[0], c[1] - 1, c[2]];
+    return state().tubes.find((t) => t.d === 4 && same(t.a, under));
+  }
+  const n = step(c, d);
+  return state().tubes.find((t) => (t.d === d && same(t.a, c)) || (d < 4 && t.d === back(d) && same(t.a, n)));
+}
+/** The cell a tube leads to, seen from cell c. */
+export const farEnd = (t, c) => (same(t.a, c) ? step(c, t.d) : t.a);
+/** Is this cell in front of the front door? (nothing is built there) */
+function frontYard(c) {
+  const [dx, , dz] = SIDES[state().home.front];
+  return c[1] === 0 && (dx ? c[2] === 0 && c[0] * dx > 0 : c[0] === 0 && c[2] * dz > 0);
+}
+const inReach = (c) => Math.abs(c[0]) <= REACH && Math.abs(c[2]) <= REACH && c[1] >= 0 && c[1] < LEVELS;
+
+/** The room a place is in (undefined: not in a room). */
+export function roomHere(p) {
+  if (!state().home) return undefined;
+  const h = state().home;
+  const c = [Math.floor((p.x - h.x) / STEP), Math.floor((p.y - h.y) / UP), Math.floor((p.z - h.z) / STEP)];
+  const o = corner(c);
+  return p.x - o.x < SIZE && p.z - o.z < SIZE && p.y - o.y < HIGH ? roomAt(c) : undefined;
+}
+
+// ------------------------------------------------------------------------------- setting blocks
+const perms = new Map();
+export function perm(spec) {
+  const key = typeof spec === "string" ? spec : JSON.stringify(spec);
+  let p = perms.get(key);
+  if (!p) {
+    const id = spec.id ?? spec;
+    try {
+      p = BlockPermutation.resolve(id, spec.st);
+    } catch (e) {
+      console.warn(`[hamster] no block ${key}: ${e}`);
+      p = BlockPermutation.resolve("minecraft:glass");
+    }
+    perms.set(key, p);
+  }
+  return p;
+}
+const M = (id) => (id.includes(":") ? id : `minecraft:${id}`);
+export function fill(id, x0, y0, z0, x1 = x0, y1 = y0, z1 = z0) {
+  const p = typeof id === "string" ? perm(M(id)) : perm(id);
+  const lo = { x: Math.min(x0, x1), y: Math.min(y0, y1), z: Math.min(z0, z1) };
+  const hi = { x: Math.max(x0, x1), y: Math.max(y0, y1), z: Math.max(z0, z1) };
+  if (lo.x === hi.x && lo.y === hi.y && lo.z === hi.z) OW().getBlock(lo)?.setPermutation(p);
+  else OW().fillBlocks(new BlockVolume(lo, hi), p);
+}
+const LADDER = { id: "minecraft:ladder", st: { facing_direction: 4 } };
+
+/** A place at a wall: how far out from the wall's block (0 = in the wall), how far along it (0..10), how high. */
+function wallAt(o, d, out, along, y) {
+  if (d === 0) return [o.x + along, o.y + y, o.z - out];
+  if (d === 2) return [o.x + along, o.y + y, o.z + SIZE - 1 + out];
+  if (d === 1) return [o.x + SIZE - 1 + out, o.y + y, o.z + along];
+  return [o.x - out, o.y + y, o.z + along];
+}
+const fillWall = (id, o, d, out0, a0, y0, out1, a1, y1) => fill(id, ...wallAt(o, d, out0, a0, y0), ...wallAt(o, d, out1, a1, y1));
+
+/** Open or close a room's walls, its roof and floor, as its tubes ask for. */
+export function refreshRoom(r) {
+  const o = corner(r.c);
+  const color = `${ROOM[r.kind].color}_concrete`;
+  for (let d = 0; d < 4; d++) {
+    const door = r.kind === "home" && same(r.c, [0, 0, 0]) && d === state().home.front;
+    if (door) {
+      // the front door: a golden arch, a path, a sign
+      fillWall("gold_block", o, d, 0, 3, 1, 0, 7, 4);
+      fillWall("air", o, d, 0, 4, 1, 0, 6, 3);
+      fillWall(DOORS[state().door - 1]?.block ?? "gold_block", o, d, 0, MID, 4, 0, MID, 4);
+      fillWall("air", o, d, 1, 3, 1, GAP, 7, 5);
+      fillWall("orange_concrete", o, d, 1, 4, 0, GAP, 6, 0);
+      try {
+        const at = wallAt(o, d, 1, MID, 4);
+        fill({ id: "minecraft:wall_sign", st: { facing_direction: [2, 5, 3, 4][d] } }, ...at);
+        OW().getBlock({ x: at[0], y: at[1], z: at[2] })?.getComponent("minecraft:sign")?.setText("§lHamster\n§lHabitat");
+      } catch {}
+    } else if (tubeAt(r.c, d)) fillWall("air", o, d, 0, 4, 1, 0, 6, 3);
+    else {
+      fillWall(`${ROOM[r.kind].color}_stained_glass`, o, d, 0, 4, 1, 0, 6, 3);
+      fillWall("hamster:port", o, d, 0, MID, 2, 0, MID, 2);
+    }
+  }
+  // the ladder's corner: up through the roof, and down through the floor
+  const up = tubeAt(r.c, 4);
+  const down = tubeAt(r.c, 5);
+  const [x, z] = [o.x + 9, o.z + 8];
+  if (up) {
+    fill(color, x + 1, o.y + 1, z, x + 1, o.y + 6, z + 1);
+    fill(LADDER, x, o.y + 1, z, x, o.y + 6, z + 1);
+  } else fill("hamster:port", x, o.y + 6, z);
+  if (down) {
+    fill(color, x + 1, o.y, z, x + 1, o.y, z + 1);
+    fill(LADDER, x, o.y, z, x, o.y, z + 1);
+  }
+}
+
+function putTube(t) {
+  const kind = TUBE[t.kind];
+  const o = corner(t.a);
+  const end = roomAt(step(t.a, t.d));
+  if (t.d === 4) {
+    const [x, z] = [o.x + 9, o.z + 8];
+    for (let i = 0; i < UP - HIGH; i++) {
+      const y = o.y + HIGH + i;
+      fill(kind.glass[i], x - 1, y, z - 1, x + 1, y, z + 2);
+      fill(`${ROOM[roomAt(t.a).kind].color}_concrete`, x + 1, y, z, x + 1, y, z + 1);
+      fill(LADDER, x, y, z, x, y, z + 1);
+    }
+    if (!end) fill("hamster:port", x, o.y + UP, z, x, o.y + UP, z + 1);
+    return;
+  }
+  for (let i = 1; i <= GAP; i++) {
+    const glass = kind.glass[i - 1];
+    fillWall(kind.floor, o, t.d, i, 4, 0, i, 6, 0);
+    fillWall(glass, o, t.d, i, 3, 1, i, 7, 3);
+    fillWall(glass, o, t.d, i, 4, 4, i, 6, 4);
+    fillWall("air", o, t.d, i, 4, 1, i, 6, 3);
+  }
+  if (!end) {
+    fillWall(kind.glass[GAP - 1], o, t.d, GAP, 4, 1, GAP, 6, 3);
+    fillWall("hamster:port", o, t.d, GAP, MID, 2, GAP, MID, 2);
+  }
+}
+
+const jobs = new Set(); // rooms being built now
+export const isBusy = () => jobs.size > 0;
+
+/** Build a room block by block, from the floor up. now = all in one tick; mend = leave what players put in it */
+async function putRoom(r, now = false, mend = false) {
+  jobs.add(r.id);
+  try {
+    const def = ROOM[r.kind];
+    const o = corner(r.c);
+    for (let y = 0; y < HIGH; y++) {
+      if (y > 0 && !mend) fill("air", o.x, o.y + y, o.z, o.x + SIZE - 1, o.y + y, o.z + SIZE - 1);
+      for (const [p, x0, y0, z0, x1, y1, z1] of def.blocks) if (y0 <= y && y1 >= y) fill(PALETTE[p], o.x + x0, o.y + y, o.z + z0, o.x + x1, o.y + y, o.z + z1);
+      if (now) continue;
+      const at = { x: o.x + 5.5, y: o.y + y + 0.5, z: o.z + 5.5 };
+      sound(OW(), "use.wood", at, { volume: 1, pitch: 0.8 + y * 0.1 });
+      for (const [dx, dz] of [[-6, -6], [6, -6], [-6, 6], [6, 6]]) particle(OW(), "minecraft:villager_happy", { x: at.x + dx, y: at.y, z: at.z + dz });
+      await system.waitTicks(3);
+    }
+    legs(r);
+    refreshRoom(r);
+    r.bowls.forEach((_, i) => showBowl(r, i));
+    r.grown.forEach((_, i) => showGrow(r, i));
+  } catch (e) {
+    console.warn(`[hamster] room ${r.id}: ${e}`);
+  } finally {
+    jobs.delete(r.id);
+  }
+}
+/** A room over a hole or a slope stands on four legs. */
+function legs(r) {
+  if (r.c[1] > 0 && roomAt([r.c[0], r.c[1] - 1, r.c[2]])) return;
+  const o = corner(r.c);
+  const low = OW().heightRange.min;
+  for (const [x, z] of [[0, 0], [10, 0], [0, 10], [10, 10]]) {
+    for (let y = o.y - 1; y > Math.max(low, o.y - 50); y--) {
+      const b = blockAt(OW(), { x: o.x + x, y, z: o.z + z });
+      if (!b || !isSoft(b)) break;
+      b.setPermutation(perm(`minecraft:${ROOM[r.kind].color}_concrete`));
+    }
+  }
+}
+
+// ------------------------------------------------------------------------------- bowls and things that grow
+export const spotOf = (r, at) => {
+  const o = corner(r.c);
+  return { x: o.x + at[0], y: o.y + at[1], z: o.z + at[2] };
+};
+export function showBowl(r, i) {
+  const n = r.bowls[i].length;
+  const p = spotOf(r, ROOM[r.kind].bowls[i].at);
+  try {
+    fill(n === 0 ? "hamster:bowl" : n < RULES.BOWL * 0.6 ? "hamster:bowl_some" : "hamster:bowl_full", p.x, p.y, p.z);
+  } catch {}
+}
+export function showGrow(r, i) {
+  const g = ROOM[r.kind].grow[i];
+  const p = spotOf(r, g.at);
+  const name = `hamster:${GROW[g.what]}${r.grown[i] <= 0 ? "_ripe" : ""}`;
+  try {
+    fill(g.what === "cheese" ? { id: name, st: { "minecraft:cardinal_direction": "south" } } : name, p.x, p.y, p.z);
+  } catch {}
+}
+
+// ------------------------------------------------------------------------------- may it be built?
+/** Something somebody built in this box? -> its name, "" (free) or undefined (not loaded) */
+function inTheWay(x0, y0, z0, x1, y1, z1, own) {
+  for (let x = x0; x <= x1; x++)
+    for (let z = z0; z <= z1; z++)
+      for (let y = y0; y <= y1; y++) {
+        const b = blockAt(OW(), { x, y, z });
+        if (!b) return undefined;
+        if (!isNatural(b) && !own?.(x, y, z)) return b.typeId.replace(/^[a-z_]+:/, "").replace(/_/g, " ");
+      }
+  return "";
+}
+const wayWords = (way) => (way === undefined ? "That place isn't loaded yet. Go a little closer." : way ? `Something is in the way: ${way}.` : "");
+
+/** Why no room can be there ("" = it can). */
+export function whyNoRoom(c) {
+  if (!inReach(c)) return "That is too far from your first room.";
+  if (frontYard(c)) return "That would block the way to the front door.";
+  if (roomAt(c)) return "There is a room already.";
+  const o = corner(c);
+  // (the tubes that end here poke into nothing; legs of rooms above are ours)
+  return wayWords(inTheWay(o.x, o.y + 1, o.z, o.x + SIZE - 1, o.y + HIGH - 1, o.z + SIZE - 1, (x, y, z) => ours({ x, y, z })));
+}
+export function whyNoTube(c, d) {
+  const to = step(c, d);
+  if (tubeAt(c, d)) return "There is a tube already.";
+  if (!inReach(to)) return d === 4 ? "Your habitat can't go any higher." : "That is too far from your first room.";
+  if (frontYard(to) || (same(c, [0, 0, 0]) && d === state().home.front)) return "That would block the way to the front door.";
+  const o = corner(c);
+  if (d === 4) return wayWords(inTheWay(o.x + 8, o.y + HIGH, o.z + 7, o.x + 10, o.y + UP, o.z + 10, (x, y, z) => ours({ x, y, z })));
+  const a = wallAt(o, d, 1, 3, 1);
+  const b = wallAt(o, d, GAP, 7, 4);
+  return wayWords(inTheWay(Math.min(a[0], b[0]), o.y + 1, Math.min(a[2], b[2]), Math.max(a[0], b[0]), o.y + 4, Math.max(a[2], b[2])));
+}
+/** What a further room of this kind costs. */
+export const roomPrice = (key) => Math.round(ROOM[key].price * RULES.SAME_ROOM ** state().rooms.filter((r) => r.kind === key).length);
+
+/** Which block of the habitat is this? -> "room", "tube", "leg", "path" or undefined */
+export function ours(p) {
+  const h = state().home;
+  if (!h) return undefined;
+  const c = [Math.floor((p.x - h.x) / STEP), Math.floor((p.y - h.y) / UP), Math.floor((p.z - h.z) / STEP)];
+  const o = corner(c);
+  const [x, y, z] = [p.x - o.x, p.y - o.y, p.z - o.z];
+  const r = roomAt(c);
+  if (r && x < SIZE && z < SIZE && y < HIGH) {
+    if (x === 0 || z === 0 || x === 10 || z === 10 || y === 0 || y === 6) return "room";
+    if (x === 9 && z >= 8 && z <= 9 && tubeAt(c, 4)) return "tube";
+    return ROOM[r.kind].blocks.some(([, x0, y0, z0, x1, y1, z1]) => x >= x0 && x <= x1 && y >= y0 && y <= y1 && z >= z0 && z <= z1) ? "room" : undefined;
+  }
+  for (const t of state().tubes) {
+    const q = corner(t.a);
+    if (t.d === 4) {
+      if (p.x >= q.x + 8 && p.x <= q.x + 10 && p.z >= q.z + 7 && p.z <= q.z + 10 && p.y >= q.y + HIGH && p.y <= q.y + UP) return "tube";
+      continue;
+    }
+    const a = wallAt(q, t.d, 1, 3, 0);
+    const b = wallAt(q, t.d, GAP, 7, 4);
+    if (p.x >= Math.min(a[0], b[0]) && p.x <= Math.max(a[0], b[0]) && p.z >= Math.min(a[2], b[2]) && p.z <= Math.max(a[2], b[2]) && p.y >= q.y && p.y <= q.y + 4) return "tube";
+  }
+  // (legs under a room; the path and the sign in front of the door)
+  if ((x === 0 || x === 10) && (z === 0 || z === 10)) for (let k = c[1] + 1; k < LEVELS; k++) if (roomAt([c[0], k, c[2]])) return "leg";
+  const a = wallAt(corner([0, 0, 0]), h.front, 1, 4, 0);
+  const b = wallAt(corner([0, 0, 0]), h.front, GAP, 6, 0);
+  if (p.y === h.y && p.x >= Math.min(a[0], b[0]) && p.x <= Math.max(a[0], b[0]) && p.z >= Math.min(a[2], b[2]) && p.z <= Math.max(a[2], b[2])) return "path";
+  const s = wallAt(corner([0, 0, 0]), h.front, 1, MID, 4);
+  return p.x === s[0] && p.y === s[1] && p.z === s[2] ? "path" : undefined;
+}
+
+// ------------------------------------------------------------------------------- building
+export const onBuilt = []; // other files: fn(room)
+const newRoom = (kind, c) => ({ id: state().next++, kind, c, bowls: ROOM[kind].bowls.map(() => []), grown: ROOM[kind].grow.map(() => 0) });
+
+/** Where the first room would stand if a player looking along side `look` tapped this square: the doorstep. */
+export function homeFor(t, look) {
+  const front = back(look);
+  const at = { 0: [t.x - MID, t.z], 2: [t.x - MID, t.z - 10], 3: [t.x, t.z - MID], 1: [t.x - 10, t.z - MID] }[front];
+  return { x: at[0], y: t.y, z: at[1], front };
+}
+/** -> why not ("" = fine) */
+export function whyNoHome(h) {
+  const dim = OW();
+  if (h.y + LEVELS * UP > dim.heightRange.max - 5 || h.y - 2 < dim.heightRange.min) return "Too high up or too deep down. Find another place.";
+  let bumpy = 0;
+  for (let x = 0; x < SIZE; x += 2)
+    for (let z = 0; z < SIZE; z += 2) {
+      let k = 6;
+      while (k > -6) {
+        const b = blockAt(dim, { x: h.x + x, y: h.y + k, z: h.z + z });
+        if (!b) return "That place isn't loaded yet. Go a little closer.";
+        if (!isSoft(b)) break;
+        k--;
+      }
+      if (Math.abs(k) > 3) bumpy++;
+    }
+  if (bumpy > 6) return "The ground is too bumpy here. Find a flatter place.";
+  return wayWords(inTheWay(h.x, h.y, h.z, h.x + SIZE - 1, h.y + HIGH - 1, h.z + SIZE - 1));
+}
+export function buildHome(h, now = false) {
+  const why = state().home ? "You already have a habitat." : whyNoHome(h);
+  if (why) return why;
+  const s = state();
+  s.home = h;
+  keepLoaded(true);
+  const r = newRoom("home", [0, 0, 0]);
+  s.rooms.push(r);
+  r.bowls[0] = ["carrot", "sunflower", "apple"];
+  saveMap();
+  putRoom(r, now).then(() => onBuilt.forEach((fn) => fn(r)));
+  return "";
+}
+/** Build a tube. (paying is the menu's business) -> why not ("" = done) */
+export function buildTube(c, d, kind) {
+  const why = !roomAt(c) ? "There is no room here." : whyNoTube(c, d);
+  if (why) return why;
+  const t = { id: state().next++, kind, a: c, d };
+  state().tubes.push(t);
+  saveMap();
+  putTube(t);
+  refreshRoom(roomAt(c));
+  const end = roomAt(step(c, d));
+  if (end) refreshRoom(end);
+  const o = corner(c);
+  sound(OW(), "random.pop", { x: o.x + 5, y: o.y + 2, z: o.z + 5 }, { volume: 1, pitch: 0.7 });
+  return "";
+}
+export function buildRoom(c, kind, now = false) {
+  const why = state().rooms.length >= RULES.MOST_ROOMS ? "Your habitat is as big as it can get!" : whyNoRoom(c);
+  if (why) return why;
+  if (![0, 1, 2, 3, 5].some((d) => tubeAt(c, d))) return "A room needs a tube that leads to it.";
+  const r = newRoom(kind, c);
+  state().rooms.push(r);
+  saveMap();
+  putRoom(r, now).then(() => {
+    // (the tubes that ended here are open now)
+    for (const d of [0, 1, 2, 3, 5]) {
+      const t = tubeAt(c, d);
+      if (t) putTube(t);
+    }
+    refreshRoom(r);
+    onBuilt.forEach((fn) => fn(r));
+  });
+  return "";
+}
+
+/** What a hatch at this place is for. -> { c, d, to, what: "tube" | "room" } or undefined */
+export function hatchAt(p) {
+  for (const r of state().rooms) {
+    const o = corner(r.c);
+    for (let d = 0; d < 4; d++) {
+      const w = wallAt(o, d, 0, MID, 2);
+      if (p.x === w[0] && p.y === w[1] && p.z === w[2]) return { c: r.c, d, to: step(r.c, d), what: "tube" };
+    }
+    if (p.x === o.x + 9 && p.y === o.y + 6 && p.z === o.z + 8) return { c: r.c, d: 4, to: step(r.c, 4), what: "tube" };
+  }
+  for (const t of state().tubes) {
+    const o = corner(t.a);
+    const to = step(t.a, t.d);
+    if (t.d === 4) {
+      if (p.x === o.x + 9 && p.y === o.y + UP && (p.z === o.z + 8 || p.z === o.z + 9)) return { c: t.a, d: 4, to, what: "room" };
+      continue;
+    }
+    const w = wallAt(o, t.d, GAP, MID, 2);
+    if (p.x === w[0] && p.y === w[1] && p.z === w[2]) return { c: t.a, d: t.d, to, what: "room" };
+  }
+  return undefined;
+}
+
+/** Put every block of the habitat back where it belongs. */
+export async function mendAll() {
+  for (const r of [...state().rooms]) {
+    await putRoom(r, true, true);
+    await system.waitTicks(2);
+  }
+  for (const t of [...state().tubes]) putTube(t);
+  for (const r of state().rooms) refreshRoom(r);
+}
+
+// ------------------------------------------------------------------------------- ways through the habitat
+/** The cells' directions from one room to another, or undefined if no tubes lead there. */
+export function route(from, to) {
+  if (from.id === to.id) return [];
+  const seen = new Map([[from.id, null]]);
+  const queue = [from];
+  while (queue.length) {
+    const r = queue.shift();
+    for (const d of [0, 1, 2, 3, 4, 5]) {
+      const t = tubeAt(r.c, d);
+      const n = t && roomAt(farEnd(t, r.c));
+      if (!n || seen.has(n.id)) continue;
+      seen.set(n.id, [r, d]);
+      if (n.id === to.id) {
+        const out = [];
+        for (let k = n; seen.get(k.id); k = seen.get(k.id)[0]) out.unshift([k, seen.get(k.id)[1]]);
+        return out;
+      }
+      queue.push(n);
+    }
+  }
+  return undefined;
+}
+/** Points to walk from the middle of a room to the middle of another: [{ x, y, z, room }]. off: how far beside the middle of the way */
+export function ways(from, to, off = 0) {
+  const legs_ = route(from, to);
+  if (!legs_) return undefined;
+  const mid = (r) => {
+    const o = corner(r.c);
+    return { x: o.x + 5.5 + off, y: o.y + 1, z: o.z + 5.5 + off, room: r.id, mid: true };
+  };
+  const out = [mid(from)];
+  let at = from;
+  for (const [r, d] of legs_) {
+    if (d >= 4) {
+      const a = corner(at.c);
+      const b = corner(r.c);
+      out.push({ x: a.x + 8.4, y: a.y + 1, z: a.z + 9, room: at.id }, { x: a.x + 9.4, y: a.y + 1.2, z: a.z + 9, room: at.id }, { x: b.x + 9.4, y: b.y + 1.2, z: b.z + 9, room: r.id }, { x: b.x + 8.2, y: b.y + 1, z: b.z + 9, room: r.id });
+    }
+    out.push(mid(r));
+    at = r;
+  }
+  return out;
+}
+/** Just outside the front door, `out` blocks from it. */
+export function doorPoint(out = 1, along = 0) {
+  const h = state().home;
+  const [x, y, z] = wallAt(corner([0, 0, 0]), h.front, out, MID + along, 1);
+  return { x: x + 0.5, y, z: z + 0.5 };
+}
+export const frontYaw = () => [180, -90, 0, 90][state().home.front]; // looking out of the door
+
+// ------------------------------------------------------------------------------- keeping it loaded
+/** While somebody is near, the whole habitat stays loaded (hamsters live at its other end, too). */
+export function keepLoaded(on) {
+  const s = state();
+  if (!s.home || !!s.area === on) return;
+  try {
+    if (on) {
+      const R = REACH * STEP;
+      const n = OW().runCommand(`tickingarea add ${s.home.x - R} 0 ${s.home.z - R} ${s.home.x + R + SIZE - 1} 0 ${s.home.z + R + SIZE - 1} hamsterhome`).successCount;
+      if (!n) console.warn("[hamster] no ticking area left: the far end of the habitat may stand still");
+    } else OW().runCommand("tickingarea remove hamsterhome");
+  } catch {}
+  s.area = on;
+  saveState();
+}
+/** Is somebody near enough for the habitat to be awake? */
+let awakeAt = -1;
+let isAwake = false;
+export function awake() {
+  if (system.currentTick - awakeAt < 20 && awakeAt >= 0) return isAwake;
+  awakeAt = system.currentTick;
+  const h = state().home;
+  isAwake = !!h && world.getAllPlayers().some((p) => {
+    try {
+      return p.dimension.id === "minecraft:overworld" && (p.location.x - h.x - 5) ** 2 + (p.location.z - h.z - 5) ** 2 < RULES.FAR ** 2;
+    } catch {
+      return false;
+    }
+  });
+  if (h) keepLoaded(isAwake);
+  return isAwake;
+}
+
+// ------------------------------------------------------------------------------- tests
+addDebugCommand("home", (player, w) => reply(buildHome({ x: Number(w[0]), y: Number(w[1]), z: Number(w[2]), front: Number(w[3] ?? 0) }, w[4] === "now")));
+addDebugCommand("tube", (player, w) => reply(buildTube([w[0], w[1], w[2]].map(Number), Number(w[3]), w[4] ?? "clear")));
+addDebugCommand("room", (player, w) => reply(buildRoom([w[0], w[1], w[2]].map(Number), w[3], w[4] === "now")));
+addDebugCommand("hatch", (player, w) => reply(hatchAt({ x: Number(w[0]), y: Number(w[1]), z: Number(w[2]) }) ?? null));
+addDebugCommand("ours", (player, w) => reply(ours({ x: Number(w[0]), y: Number(w[1]), z: Number(w[2]) }) ?? null));
+addDebugCommand("fix", async () => {
+  await mendAll();
+  reply("mended");
+});
+addDebugCommand("busy", () => reply(jobs.size));
+addDebugCommand("route", (player, w) => reply(route(roomById(Number(w[0])), roomById(Number(w[1])))?.map(([r, d]) => [r.id, d]) ?? null));
+// every block the tables name: does the game know it, and is it what we asked for?
+addDebugCommand("blocks", () => {
+  const bad = [];
+  for (const spec of [...PALETTE, LADDER, ...TUBES.flatMap((t) => [...t.glass, t.floor].map(M)), ...ROOMS.flatMap((r) => [`minecraft:${r.color}_concrete`, `minecraft:${r.color}_stained_glass`]), ...DOORS.map((d) => d.block)]) {
+    try {
+      if (BlockPermutation.resolve(spec.id ?? spec, spec.st).type.id !== (spec.id ?? spec)) bad.push(spec);
+    } catch (e) {
+      bad.push([spec, `${e}`]);
+    }
+  }
+  reply(bad);
+});

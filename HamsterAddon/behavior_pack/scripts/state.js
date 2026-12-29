@@ -1,0 +1,61 @@
+// Everything the Hamster Habitat remembers. The habitat is shared by everyone who plays in the world.
+//   money, earned
+//   home    { x, y, z, front }: the world square of the first room's corner (its floor), and the side its door is on
+//   rooms   [{ id, kind, c: [cx, cy, cz], bowls: [[food, ...], ...], grown: [seconds left, ...] }]   (c: the cell; the first room is [0, 0, 0])
+//   tubes   [{ id, kind, a: [cx, cy, cz], d }]   from cell a in direction d (0 north, 1 east, 2 south, 3 west, 4 up)
+//   hams    [{ id, name, kind, fav, knows, food, joy, clean, room, ate: [food groups] }]
+//   lost    [{ ham, price, at: seconds until the rescue has found it }]      hamsters that robbers got away with
+//   door    how good the lock is (0 = none);  guards: [keys];  blocks: [{ key, x, y, z }] the safety blocks players placed
+//   raids   { n, caught, stolen, off, met: [kinds] };   land, area, kits: see land.js and gear.js
+import { load, save } from "./util.js";
+import { RULES } from "./table.js";
+import { addDebug } from "./commands.js";
+
+const KEYS = { main: "hamster:main", map: "hamster:map", hams: "hamster:hams" }; // (one saved text may be 32000 letters at most)
+const MAP = ["rooms", "tubes"];
+const HAMS = ["hams", "lost"];
+export const $ = (n) => `§a$${n}§r`;
+
+const fresh = () => ({ money: 0, earned: 0, home: null, rooms: [], tubes: [], hams: [], lost: [], door: 0, guards: [], blocks: [], raids: { n: 0, caught: 0, stolen: 0, met: [] }, next: 1, kits: false });
+
+let cache;
+export function state() {
+  cache ??= { ...fresh(), ...load(KEYS.main, {}), ...load(KEYS.map, {}), ...load(KEYS.hams, {}) };
+  return cache;
+}
+const only = (s, keys) => Object.fromEntries(keys.map((k) => [k, s[k]]));
+export function saveState() {
+  const s = state();
+  const rest = { ...s };
+  for (const k of [...MAP, ...HAMS]) delete rest[k];
+  save(KEYS.main, rest);
+  save(KEYS.hams, only(s, HAMS));
+}
+export function saveMap() {
+  save(KEYS.map, only(state(), MAP));
+  saveState();
+}
+/** (land.js asks whether anything has been built) */
+export const things = () => state().rooms;
+export const parts = () => state().rooms.length + state().tubes.length;
+
+export const money = () => state().money;
+export function addMoney(n) {
+  const s = state();
+  s.money = Math.max(0, Math.round(s.money + n));
+  if (n > 0) s.earned += Math.round(n);
+  saveState();
+  return s.money;
+}
+/** Take money if there is enough. -> true if it was paid */
+export function spend(n) {
+  const s = state();
+  if (s.money < n) return false;
+  s.money -= n;
+  saveState();
+  return true;
+}
+export const poor = (name, price) => `Not enough money. ${name} costs ${$(price)}§c; you have ${$(money())}§c.`;
+export const START = RULES.START_MONEY;
+
+addDebug("state", () => state());

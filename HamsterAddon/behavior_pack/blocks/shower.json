@@ -1,0 +1,50 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:block": {
+    "description": {
+      "identifier": "hamster:shower",
+      "menu_category": {
+        "category": "none"
+      }
+    },
+    "components": {
+      "minecraft:geometry": "geometry.hamster.shower",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "hamster_shower",
+          "render_method": "alpha_test"
+        }
+      },
+      "minecraft:collision_box": {
+        "origin": [
+          -5,
+          11,
+          -5
+        ],
+        "size": [
+          10,
+          5.0,
+          10
+        ]
+      },
+      "minecraft:selection_box": {
+        "origin": [
+          -5,
+          11,
+          -5
+        ],
+        "size": [
+          10,
+          5.0,
+          10
+        ]
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0.6
+      },
+      "minecraft:destructible_by_explosion": false,
+      "minecraft:loot": "loot_tables/hamster/empty.json"
+    }
+  }
+}

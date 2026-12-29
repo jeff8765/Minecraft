@@ -1,0 +1,87 @@
+{
+  "format_version": "1.21.40",
+  "hamster:port": {
+    "sound": "stone"
+  },
+  "hamster:computer": {
+    "sound": "wood"
+  },
+  "hamster:nest": {
+    "sound": "grass"
+  },
+  "hamster:bowl": {
+    "sound": "stone"
+  },
+  "hamster:bowl_some": {
+    "sound": "stone"
+  },
+  "hamster:bowl_full": {
+    "sound": "stone"
+  },
+  "hamster:bottle": {
+    "sound": "glass"
+  },
+  "hamster:bubbles": {
+    "sound": "slime"
+  },
+  "hamster:puddle": {
+    "sound": "slime"
+  },
+  "hamster:shower": {
+    "sound": "metal"
+  },
+  "hamster:balls": {
+    "sound": "cloth"
+  },
+  "hamster:veg_patch": {
+    "sound": "grass"
+  },
+  "hamster:veg_patch_ripe": {
+    "sound": "grass"
+  },
+  "hamster:berry_patch": {
+    "sound": "grass"
+  },
+  "hamster:berry_patch_ripe": {
+    "sound": "grass"
+  },
+  "hamster:nut_branch": {
+    "sound": "grass"
+  },
+  "hamster:cheese_maker": {
+    "sound": "metal"
+  },
+  "hamster:nut_branch_ripe": {
+    "sound": "grass"
+  },
+  "hamster:cheese_maker_ripe": {
+    "sound": "metal"
+  },
+  "hamster:cheese_block": {
+    "sound": "cloth"
+  },
+  "hamster:disco_ball": {
+    "sound": "glass"
+  },
+  "hamster:big_screen": {
+    "sound": "metal"
+  },
+  "hamster:statue": {
+    "sound": "metal"
+  },
+  "hamster:alarm": {
+    "sound": "metal"
+  },
+  "hamster:honey_mat": {
+    "sound": "honey_block"
+  },
+  "hamster:camera": {
+    "sound": "metal"
+  },
+  "hamster:cannon": {
+    "sound": "metal"
+  },
+  "hamster:decoy": {
+    "sound": "cloth"
+  }
+}

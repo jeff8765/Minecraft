@@ -7,6 +7,7 @@
 | [Fishing Shack](OceanAddon/README.md) | Fishing, sea creatures, boss battles and an aquarium |
 | [Water Park](ParkAddon/README.md) | Build and run a water park, with a winter park too |
 | [Trampoline Park](BounceAddon/README.md) | Build and run a trampoline park, and bounce on everything |
+| [Hamster Habitat](HamsterAddon/README.md) | Build rooms and tubes, take care of hamsters and keep robbers away |
 
 # End Adventures — a Minecraft Bedrock add-on
 

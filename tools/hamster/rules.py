@@ -1,0 +1,98 @@
+"""The numbers of the Hamster Habitat: money, hamsters, robbers, safety things. (rooms and tubes: rooms.py, food: foods.py)
+
+Prices are dollars. `pay` is what a room or tube brings in every PAY_EVERY seconds. `need` = how many rooms and tubes (together) the
+habitat must have before the shop sells it.
+"""
+RULES = {
+    "PAY_EVERY": 5,             # seconds between pay-days
+    "START_MONEY": 100,
+    "SAME_ROOM": 1.5,           # every further room of a kind you already have costs this many times more
+    "REACH": 4,                 # rooms each way from the first one
+    "LEVELS": 4,                # floors
+    "MOST_ROOMS": 70,
+    "BEDS": 2,                  # hamsters a room has space for (a room can say its own number)
+    "MOST_HAMSTERS": 24,
+    "LAND": 80, "LAND_NEW": 6000,   # (land.js: the flat field in a brand-new world)
+    # ---- looking after hamsters: every number is 0..100; what they lose every 5 seconds while somebody is near
+    "HUNGER": 0.9, "DIRT": 0.6, "BORED": 0.5,
+    "HUNGRY": 40, "DIRTY": 35, "HAPPY": 50,
+    "PET_JOY": 6, "PET_REST": 5,        # stroking: joy, and seconds before it helps again
+    "FAV_JOY": 25, "FAV_TIP": 15,       # the favorite food
+    "BALANCED_JOY": 20, "BALANCED_TIP": 40,     # something from every food group
+    "BOWL": 8,                          # portions in a full bowl
+    "FILL_PRICE": 1,                    # dollars a portion for "Fill every bowl"
+    "WASH": 100, "WASH_TIP": 5,
+    "WALK": 2.4,                        # blocks a second
+    "GROW": 180,                        # seconds until a garden patch, a nut branch or a cheese maker is ready again
+    "FAR": 100,                         # blocks from the habitat at which it rests (nobody gets hungry)
+    # ---- robbers
+    "RAID": [240, 420],                 # seconds between raids
+    "FIRST_RAID": 150,                  # seconds from the second hamster to the first robber
+    "RAID_FROM": [30, 38],              # blocks in front of the door
+    "GRAB": 2.0, "BONK_REST": 8,        # seconds to pick a hamster up; ticks between two hits by one player
+    "RESCUE": 0.4, "RESCUE_LEAST": 20, "RESCUE_WAIT": 20,   # getting a stolen hamster back: part of its price, seconds
+}
+
+HAMSTERS = [    # bonus: how much more money the whole habitat makes while this hamster is happy
+    dict(key="golden", name="Golden Hamster", price=40, bonus=.05, main="d9964a", belly="fff1dc", pattern="belly", what="The classic: soft, golden and always hungry."),
+    dict(key="cream", name="Cream Hamster", price=50, bonus=.05, main="f0d9ae", belly="fffaf0", pattern="belly", what="The color of vanilla ice cream."),
+    dict(key="gray", name="Dwarf Hamster", price=80, bonus=.05, main="8d9099", belly="f4f4f4", pattern="stripe", mark="4a4d55", what="Gray, with a dark stripe down the back."),
+    dict(key="cinnamon", name="Cinnamon Hamster", price=120, bonus=.06, main="b8592a", belly="ffe2c4", pattern="belly", what="Smells a bit like cookies."),
+    dict(key="panda", name="Panda Hamster", price=200, bonus=.07, main="fbfbf6", belly="ffffff", pattern="panda", mark="26262c", what="A tiny panda. Does not eat bamboo."),
+    dict(key="snowball", name="Snowball Hamster", price=300, bonus=.07, main="f6faff", belly="ffffff", pattern="plain", what="White all over. Do not throw!"),
+    dict(key="spotty", name="Spotty Hamster", price=450, bonus=.08, main="fff6e6", belly="ffffff", pattern="spots", mark="8a4a22", what="No two spots are the same."),
+    dict(key="fluffy", name="Teddy Bear Hamster", price=700, bonus=.09, main="c98a52", belly="f6dcb8", pattern="fluffy", mark="e6b47c", what="Extra long, extra soft fur."),
+    dict(key="midnight", name="Midnight Hamster", price=1000, bonus=.1, main="2a2a3a", belly="4a4a66", pattern="stars", mark="ffe88a", what="Dark as the night, with little stars in the fur."),
+    dict(key="strawberry", name="Strawberry Hamster", price=1500, bonus=.12, main="ff6f8a", belly="ffe0e6", pattern="seeds", mark="ffe88a", what="Pink, with strawberry seeds."),
+    dict(key="blueberry", name="Blueberry Hamster", price=2200, bonus=.14, main="4f7fe0", belly="dcecff", pattern="belly", what="Must have eaten a LOT of blueberries."),
+    dict(key="rainbow", name="Rainbow Hamster", price=4000, bonus=.18, main="ff5a5a", belly="ffffff", pattern="rainbow", what="Every color at once!"),
+    dict(key="royal", name="Solid Gold Hamster", price=8000, bonus=.25, main="ffc82a", belly="ffe98a", pattern="gold", what="The rarest hamster in the world. Very shiny."),
+]
+GUARDS = [      # hamsters that fight robbers; they live next to the door
+    dict(key="knight", name="Sir Nibbles", price=600, need=6, hit=1, rest=1.6, speed=5.5, reach=14, main="d9964a", belly="fff1dc", pattern="belly",
+         what="A brave knight hamster. He guards the door and bonks robbers on the toes."),
+    dict(key="ninja", name="Ninja Nutmeg", price=1800, need=16, hit=2, rest=1.2, speed=8, reach=20, main="3a3a48", belly="d8d8e0", pattern="belly",
+         what="A ninja hamster: twice as fast, twice as strong. Hi-YA!"),
+]
+NAMES = ["Nibbles", "Peanut", "Biscuit", "Pumpkin", "Whiskers", "Cheeks", "Waffles", "Pickles", "Muffin", "Button", "Popcorn", "Noodle", "Squeaky", "Hazel",
+         "Marble", "Pebbles", "Cookie", "Sprout", "Ziggy", "Fuzzball", "Maple", "Doodle", "Tater Tot", "Pudding", "Bubbles", "Mochi", "Acorn", "Cupcake",
+         "Turbo", "Snickers", "Churro", "Pretzel", "Gizmo", "Olive", "Clover", "Taco", "Bean", "Jellybean", "Scooter", "Captain Fluff"]
+
+ROBBERS = [     # hp: bonks he can take; walk / run: blocks a second (you walk 4.3 and sprint 5.6); w: how often
+    dict(key="robber", name="Robber", looks=["robber", "robber_b"], hp=3, walk=2.6, run=3.2, reward=25, need=0, w=10),
+    dict(key="fast", name="Fast Legs", looks=["robber_fast"], hp=2, walk=4.0, run=4.8, reward=50, need=8, w=6, tip="Fast Legs is quick! Honey Mats slow him down."),
+    dict(key="sneaky", name="Sneaky Robber", looks=["robber_sneaky"], hp=3, walk=2.6, run=3.2, reward=60, need=14, w=6, unseen=True,
+         tip="A Sneaky Robber is invisible until a Security Camera sees him, or until somebody bonks him."),
+    dict(key="muscle", name="Muscle Robber", looks=["robber_muscle"], hp=8, walk=2.0, run=2.5, reward=90, need=20, w=4, tip="A Muscle Robber is slow, but it takes eight bonks to stop him!"),
+    dict(key="king", name="Robber King", looks=["robber_king"], hp=10, walk=3.4, run=4.2, reward=300, need=28, w=3, tip="The Robber King! He is fast AND strong. You will need all your security."),
+]
+SAY = {
+    "hungry": ["My tummy is rumbling!", "Is it snack time?", "So... hungry...", "Feed me, please!"],
+    "dirty": ["I smell funny.", "I need a bath!", "Ew, sticky paws!"],
+    "happy": ["Squeak!", "Best home ever!", "Wheee!", "I love it here!", "Squeak squeak!"],
+    "pet": ["Hee hee!", "That tickles!", "More, please!", "Aww!"],
+    "yum": ["Yum!", "Crunch crunch!", "Into my cheeks!", "Delicious!"],
+    "bath": ["Rub-a-dub-dub!", "Bubbles!", "So clean!"],
+    "help": ["HELP!", "Squeeeak!", "Put me DOWN!", "Save me!"],
+    "robber": ["Heh heh heh...", "Here, hamster hamster!", "So fluffy!", "You're coming with me!"],
+    "ouch": ["Ouch!", "Hey!", "My toe!", "Stop that!"],
+    "caught": ["You got me!", "I just wanted a pet...", "Rats! I mean, hamsters!"],
+    "stuck": ["Eww, sticky!", "My shoes!", "What IS this?"],
+}
+# ---- safety: blocks you place yourself (block), things you hold (item), and things bought once (once)
+SAFETY = [
+    dict(key="alarm", kind="block", name="Squeaky Alarm", price=80, need=0, reach=60, most=1, what="Squeaks as soon as a robber comes near your home. Without it you only find out when he is at the door!"),
+    dict(key="hammer", kind="item", name="Squeaky Hammer", price=100, need=0, hit=2, what="Hit robbers with it: it bonks twice as hard as your hand."),
+    dict(key="honey_mat", kind="block", name="Honey Mat", price=60, need=2, stick=4, rest=20, most=12, what="Put it where robbers walk, for example in front of the door. They get stuck for 4 seconds!"),
+    dict(key="decoy", kind="block", name="Toy Hamster", price=90, need=4, most=6, what="A robber can't tell it from a real hamster. He steals the toy, and your hamsters are safe! It works one time."),
+    dict(key="camera", kind="block", name="Security Camera", price=220, need=5, reach=24, most=6, what="Shows you which room the robbers are in, and sees Sneaky Robbers who are invisible."),
+    dict(key="blaster", kind="item", name="Seed Blaster", price=350, need=6, hit=1, reach=24, rest=.6, what="Shoots sunflower seeds at robbers from far away. It never runs out!"),
+    dict(key="cannon", kind="block", name="Seed Cannon", price=500, need=10, hit=1, reach=12, rest=3, most=4, what="Shoots every robber who comes within 12 blocks, all by itself. You can have four."),
+]
+DOORS = [       # the lock on the front door: a robber needs this long to open it
+    dict(name="Strong Lock", price=250, need=3, seconds=8, block="minecraft:iron_block"),
+    dict(name="Super Lock", price=900, need=12, seconds=15, block="minecraft:emerald_block"),
+    dict(name="Mega Lock", price=2500, need=22, seconds=25, block="minecraft:diamond_block"),
+]
+POSES = ["stand", "walk", "run", "eat", "sleep", "bath", "dance", "dig", "swim", "sit", "float", "happy", "scared", "carried", "bonk"]
+MAN_POSES = ["stand", "walk", "point", "sad", "carry"]

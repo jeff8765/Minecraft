@@ -2,7 +2,7 @@
 //   money, earned
 //   home    { x, y, z, front }: the world square of the first room's corner (its floor), and the side its door is on
 //   rooms   [{ id, kind, c: [cx, cy, cz], bowls: [[food, ...], ...], grown: [seconds left, ...] }]   (c: the cell; the first room is [0, 0, 0])
-//   tubes   [{ id, kind, a: [cx, cy, cz], d }]   from cell a in direction d (0 north, 1 east, 2 south, 3 west, 4 up)
+//   tubes   [{ id, kind, a: [cx, cy, cz], d }]   from cell a in direction d (0 north, 1 east, 2 south, 3 west, 4 up);  s: 1 / -1 = a spiral that also goes a floor up / down
 //   hams    [{ id, name, kind, fav, knows, food, joy, clean, room, ate: [food groups] }]
 //   lost    [{ ham, price, at: seconds until the rescue has found it }]      hamsters that robbers got away with
 //   door    how good the lock is (0 = none);  guards: [keys];  blocks: [{ key, x, y, z }] the safety blocks players placed

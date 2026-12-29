@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 LOGS = ROOT / "_work" / "hamster_logs"
 SERVERS = [("server_water", 19450), ("server_animals", 19470)]
-PARTS = sys.argv[1:] or ["safety", "robbers", "bonk", "land", "care", "big", "build"]      # (the longest first)
+PARTS = sys.argv[1:] or ["safety", "spiral", "spiral2", "robbers", "bonk", "land", "care", "big", "build"]      # (the longest first)
 
 
 def lane(server, port, todo):

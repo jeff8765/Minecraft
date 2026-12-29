@@ -2,10 +2,11 @@
 //
 // A room has a hatch in the middle of each wall and one in its roof (hamster:port, the green plus). Tap a hatch: a tube is built outward from
 // it. The tube ends in a hatch too: tap that one, and a room is built there. If there is a room already, the tube joins the two at once.
+// A tube from a wall can also be a spiral: then it leads to the next cell one floor up or down.
 // The first room has its front door on side home.front; nothing can be built in front of the door (robbers and guests come that way).
 import { system, world, BlockPermutation, BlockVolume } from "@minecraft/server";
 import { OW, blockAt, sound, particle } from "./util.js";
-import { RULES, PALETTE, ROOMS, TUBES, GROW, DOORS } from "./table.js";
+import { RULES, PALETTE, ROOMS, TUBES, GROW, DOORS, SPIRAL } from "./table.js";
 import { state, saveState, saveMap } from "./state.js";
 import { addDebugCommand, reply } from "./commands.js";
 
@@ -34,6 +35,11 @@ export function corner(c) {
   const h = state().home;
   return { x: h.x + c[0] * STEP, y: h.y + c[1] * UP, z: h.z + c[2] * STEP };
 }
+/** The cell a tube was built toward. (a spiral tube, s = 1 or -1, goes to the next cell AND a floor up or down) */
+const headOf = (t) => {
+  const n = step(t.a, t.d);
+  return t.s ? [n[0], n[1] + t.s, n[2]] : n;
+};
 /** The tube that leaves cell c on side d (built from either end). d 5 = down */
 export function tubeAt(c, d) {
   if (d === 5) {
@@ -41,10 +47,10 @@ export function tubeAt(c, d) {
     return state().tubes.find((t) => t.d === 4 && same(t.a, under));
   }
   const n = step(c, d);
-  return state().tubes.find((t) => (t.d === d && same(t.a, c)) || (d < 4 && t.d === back(d) && same(t.a, n)));
+  return state().tubes.find((t) => (t.d === d && same(t.a, c)) || (d < 4 && t.d === back(d) && t.a[0] === n[0] && t.a[2] === n[2] && t.a[1] + (t.s ?? 0) === c[1]));
 }
 /** The cell a tube leads to, seen from cell c. */
-export const farEnd = (t, c) => (same(t.a, c) ? step(c, t.d) : t.a);
+export const farEnd = (t, c) => (same(t.a, c) ? headOf(t) : t.a);
 /** Is this cell in front of the front door? (nothing is built there) */
 function frontYard(c) {
   const [dx, , dz] = SIDES[state().home.front];
@@ -135,7 +141,66 @@ export function refreshRoom(r) {
   }
 }
 
+// A spiral tube is a tower in the gap between two rooms, one of them a floor higher: 5 x 5, a lamp post in the middle, and a ramp of slabs
+// that winds down round it, half a block a step. All of it is counted from the TOP room's side: out 1..5, along 3..7, y 4..-10.
+const RING = [[2, 5], [2, 6], [3, 6], [4, 6], [4, 5], [4, 4], [3, 4], [2, 4]];
+const TURNS = UP * 2; // steps from the top (at the upper room's opening) to the bottom (at the lower room's)
+/** -> the top cell, and the side of it the tower is on */
+const topOf = (t) => (t.s < 0 ? { c: t.a, d: t.d } : { c: headOf(t), d: back(t.d) });
+function putSpiral(t) {
+  const kind = TUBE[t.kind];
+  const top = topOf(t);
+  const o = corner(top.c);
+  const end = roomAt(headOf(t));
+  for (let y = 4; y >= -UP; y--) {
+    fillWall(y === -UP ? kind.floor : kind.glass[(4 - y) % GAP], o, top.d, 1, 3, y, GAP, 7, y);
+    if (y > -UP && y < 4) fillWall("air", o, top.d, 2, 4, y, 4, 6, y);
+  }
+  fillWall("sea_lantern", o, top.d, 3, MID, -UP + 1, 3, MID, 3);
+  for (let i = 0; i <= TURNS; i++) {
+    const [out, along] = RING[i % 8];
+    fillWall({ id: M(kind.slab), st: { "minecraft:vertical_half": i % 2 ? "bottom" : "top" } }, o, top.d, out, along, -Math.floor(i / 2), out, along, -Math.floor(i / 2));
+  }
+  fillWall(kind.floor, o, top.d, 1, 4, 0, 1, 6, 0);
+  fillWall("air", o, top.d, 1, 4, 1, 1, 6, 3);
+  fillWall("air", o, top.d, GAP, 4, 1 - UP, GAP, 6, 3 - UP);
+  if (end) return;
+  const [out, y] = t.s < 0 ? [GAP, -UP] : [1, 0];
+  fillWall(kind.glass[0], o, top.d, out, 4, y + 1, out, 6, y + 3);
+  fillWall("hamster:port", o, top.d, out, MID, y + 2, out, MID, y + 2);
+}
+/** The middle of every step of a spiral tube, from the top down (or from the bottom up). */
+function spiralSteps(t, down) {
+  const top = topOf(t);
+  const o = corner(top.c);
+  const at = (out, along, y) => {
+    const [x, , z] = wallAt(o, top.d, out, along, 0);
+    return { x: x + 0.5, y: o.y + y, z: z + 0.5 };
+  };
+  const out = [at(0, MID, 1)];
+  for (let i = 0; i <= TURNS; i++) out.push(at(...RING[i % 8], 1 - i / 2));
+  out.push(at(GAP + 1, MID, 1 - UP));
+  return down ? out : out.reverse();
+}
+/** Where a spiral tube stands: [x0, y0, z0, x1, y1, z1]. */
+function towerBox(t) {
+  const top = topOf(t);
+  const o = corner(top.c);
+  const a = wallAt(o, top.d, 1, 3, -UP);
+  const b = wallAt(o, top.d, GAP, 7, 4);
+  return [Math.min(a[0], b[0]), a[1], Math.min(a[2], b[2]), Math.max(a[0], b[0]), b[1], Math.max(a[2], b[2])];
+}
+/** Does a tube between these cells need the same gap as this one? */
+function sameGap(t, u) {
+  if (t.d > 3 || u.d > 3 || t.d % 2 !== u.d % 2) return false;
+  const [a, b, c, d] = [t.a, headOf(t), u.a, headOf(u)];
+  const flat = (p, q) => p[0] === q[0] && p[2] === q[2];
+  if (!((flat(a, c) && flat(b, d)) || (flat(a, d) && flat(b, c)))) return false;
+  return Math.max(Math.min(a[1], b[1]), Math.min(c[1], d[1])) <= Math.min(Math.max(a[1], b[1]), Math.max(c[1], d[1]));
+}
+
 function putTube(t) {
+  if (t.s) return putSpiral(t);
   const kind = TUBE[t.kind];
   const o = corner(t.a);
   const end = roomAt(step(t.a, t.d));
@@ -222,7 +287,7 @@ export function showGrow(r, i) {
   const p = spotOf(r, g.at);
   const name = `hamster:${GROW[g.what]}${r.grown[i] <= 0 ? "_ripe" : ""}`;
   try {
-    fill(g.what === "cheese" ? { id: name, st: { "minecraft:cardinal_direction": "south" } } : name, p.x, p.y, p.z);
+    fill(g.what === "cheese" ? { id: name, st: { "minecraft:cardinal_direction": g.side ?? "south" } } : name, p.x, p.y, p.z);
   } catch {}
 }
 
@@ -249,17 +314,26 @@ export function whyNoRoom(c) {
   // (the tubes that end here poke into nothing; legs of rooms above are ours)
   return wayWords(inTheWay(o.x, o.y + 1, o.z, o.x + SIZE - 1, o.y + HIGH - 1, o.z + SIZE - 1, (x, y, z) => ours({ x, y, z })));
 }
-export function whyNoTube(c, d) {
-  const to = step(c, d);
+/** s: 0 = straight, 1 = a spiral going up, -1 = a spiral going down */
+export function whyNoTube(c, d, s = 0) {
+  const t = { a: c, d, s };
+  const to = headOf(t);
   if (tubeAt(c, d)) return "There is a tube already.";
+  if (s && d > 3) return "A spiral starts at a hatch in a wall.";
+  if (s < 0 && c[1] === 0) return "You are on the ground floor already. From here a spiral can only go UP.";
+  if (s > 0 && c[1] === LEVELS - 1) return "Your habitat can't go any higher.";
+  if (d < 4 && (tubeAt(to, back(d)) || state().tubes.some((u) => sameGap(t, u)))) return "Another tube is in the way there.";
   if (!inReach(to)) return d === 4 ? "Your habitat can't go any higher." : "That is too far from your first room.";
-  if (frontYard(to) || (same(c, [0, 0, 0]) && d === state().home.front)) return "That would block the way to the front door.";
+  if (frontYard(to) || (same(c, [0, 0, 0]) && d === state().home.front) || (d < 4 && same(to, [0, 0, 0]) && back(d) === state().home.front)) return "That would block the way to the front door.";
+  if (s) return wayWords(inTheWay(...towerBox(t).map((n, i) => (i === 1 ? n + 1 : n)), (x, y, z) => ours({ x, y, z }) === "leg"));
   const o = corner(c);
   if (d === 4) return wayWords(inTheWay(o.x + 8, o.y + HIGH, o.z + 7, o.x + 10, o.y + UP, o.z + 10, (x, y, z) => ours({ x, y, z })));
   const a = wallAt(o, d, 1, 3, 1);
   const b = wallAt(o, d, GAP, 7, 4);
   return wayWords(inTheWay(Math.min(a[0], b[0]), o.y + 1, Math.min(a[2], b[2]), Math.max(a[0], b[0]), o.y + 4, Math.max(a[2], b[2])));
 }
+export const tubePrice = (key, s = 0) => TUBE[key].price * (s ? SPIRAL : 1);
+export const tubePay = (t) => TUBE[t.kind].pay * (t.s ? SPIRAL : 1);
 /** What a further room of this kind costs. */
 export const roomPrice = (key) => Math.round(ROOM[key].price * RULES.SAME_ROOM ** state().rooms.filter((r) => r.kind === key).length);
 
@@ -280,6 +354,11 @@ export function ours(p) {
     const q = corner(t.a);
     if (t.d === 4) {
       if (p.x >= q.x + 8 && p.x <= q.x + 10 && p.z >= q.z + 7 && p.z <= q.z + 10 && p.y >= q.y + HIGH && p.y <= q.y + UP) return "tube";
+      continue;
+    }
+    if (t.s) {
+      const w = towerBox(t);
+      if (p.x >= w[0] && p.y >= w[1] && p.z >= w[2] && p.x <= w[3] && p.y <= w[4] && p.z <= w[5]) return "tube";
       continue;
     }
     const a = wallAt(q, t.d, 1, 3, 0);
@@ -338,15 +417,16 @@ export function buildHome(h, now = false) {
   return "";
 }
 /** Build a tube. (paying is the menu's business) -> why not ("" = done) */
-export function buildTube(c, d, kind) {
-  const why = !roomAt(c) ? "There is no room here." : whyNoTube(c, d);
+export function buildTube(c, d, kind, s = 0) {
+  const why = !roomAt(c) ? "There is no room here." : whyNoTube(c, d, s);
   if (why) return why;
   const t = { id: state().next++, kind, a: c, d };
+  if (s) t.s = s;
   state().tubes.push(t);
   saveMap();
   putTube(t);
   refreshRoom(roomAt(c));
-  const end = roomAt(step(c, d));
+  const end = roomAt(headOf(t));
   if (end) refreshRoom(end);
   const o = corner(c);
   sound(OW(), "random.pop", { x: o.x + 5, y: o.y + 2, z: o.z + 5 }, { volume: 1, pitch: 0.7 });
@@ -383,7 +463,13 @@ export function hatchAt(p) {
   }
   for (const t of state().tubes) {
     const o = corner(t.a);
-    const to = step(t.a, t.d);
+    const to = headOf(t);
+    if (t.s) {
+      const top = topOf(t);
+      const w = t.s < 0 ? wallAt(corner(top.c), top.d, GAP, MID, 2 - UP) : wallAt(corner(top.c), top.d, 1, MID, 2);
+      if (p.x === w[0] && p.y === w[1] && p.z === w[2]) return { c: t.a, d: t.d, to, what: "room" };
+      continue;
+    }
     if (t.d === 4) {
       if (p.x === o.x + 9 && p.y === o.y + UP && (p.z === o.z + 8 || p.z === o.z + 9)) return { c: t.a, d: 4, to, what: "room" };
       continue;
@@ -438,6 +524,11 @@ export function ways(from, to, off = 0) {
   const out = [mid(from)];
   let at = from;
   for (const [r, d] of legs_) {
+    const t = tubeAt(at.c, d);
+    if (t.s) {
+      const steps = spiralSteps(t, r.c[1] < at.c[1]);
+      steps.forEach((p, i) => out.push({ ...p, room: i < steps.length / 2 ? at.id : r.id }));
+    }
     if (d >= 4) {
       const a = corner(at.c);
       const b = corner(r.c);
@@ -491,7 +582,8 @@ export function awake() {
 
 // ------------------------------------------------------------------------------- tests
 addDebugCommand("home", (player, w) => reply(buildHome({ x: Number(w[0]), y: Number(w[1]), z: Number(w[2]), front: Number(w[3] ?? 0) }, w[4] === "now")));
-addDebugCommand("tube", (player, w) => reply(buildTube([w[0], w[1], w[2]].map(Number), Number(w[3]), w[4] ?? "clear")));
+addDebugCommand("tube", (player, w) => reply(buildTube([w[0], w[1], w[2]].map(Number), Number(w[3]), w[4] ?? "clear", Number(w[5] ?? 0))));
+addDebugCommand("steps", (player, w) => reply(spiralSteps(state().tubes.filter((t) => t.s)[Number(w[0])], w[1] !== "up").map((p) => [p.x, p.y, p.z])));
 addDebugCommand("room", (player, w) => reply(buildRoom([w[0], w[1], w[2]].map(Number), w[3], w[4] === "now")));
 addDebugCommand("hatch", (player, w) => reply(hatchAt({ x: Number(w[0]), y: Number(w[1]), z: Number(w[2]) }) ?? null));
 addDebugCommand("ours", (player, w) => reply(ours({ x: Number(w[0]), y: Number(w[1]), z: Number(w[2]) }) ?? null));
@@ -504,7 +596,7 @@ addDebugCommand("route", (player, w) => reply(route(roomById(Number(w[0])), room
 // every block the tables name: does the game know it, and is it what we asked for?
 addDebugCommand("blocks", () => {
   const bad = [];
-  for (const spec of [...PALETTE, LADDER, ...TUBES.flatMap((t) => [...t.glass, t.floor].map(M)), ...ROOMS.flatMap((r) => [`minecraft:${r.color}_concrete`, `minecraft:${r.color}_stained_glass`]), ...DOORS.map((d) => d.block)]) {
+  for (const spec of [...PALETTE, LADDER, ...TUBES.flatMap((t) => [...t.glass, t.floor, t.slab].map(M)), ...ROOMS.flatMap((r) => [`minecraft:${r.color}_concrete`, `minecraft:${r.color}_stained_glass`]), ...DOORS.map((d) => d.block)]) {
     try {
       if (BlockPermutation.resolve(spec.id ?? spec, spec.st).type.id !== (spec.id ?? spec)) bad.push(spec);
     } catch (e) {

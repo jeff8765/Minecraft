@@ -15,6 +15,8 @@ COLOURS = {"birch_planks": "c8b77a", "oak_planks": "a88754", "spruce_planks": "7
            "polished_andesite": "88908e", "end_stone": "dfe0a8", "end_rod": "fff6e6", "sea_lantern": "dff0ee", "ochre_froglight": "fff0b0", "verdant_froglight": "dff7dc", "pearlescent_froglight": "f3e2f0", "glass": "d8eef4",
            "nest": "e0bb62", "bowl": "e8463c", "bottle": "8fd0f0", "computer": "ff9f3a", "bubbles": "bfe6ff", "shower": "c9cfd4", "puddle": "5fb8f0", "balls": "ff5fa8", "veg_patch": "6b4a2c", "berry_patch": "8a3f5a", "nut_branch": "a8763a",
            "cheese_maker": "c9cfd4", "cheese_block": "ffcf3a", "disco_ball": "d8d8f0", "big_screen": "ffffff", "statue": "ffc82a", "port": "5fd06a"}
+COLOURS.update({"carved_pumpkin": "e08a1f", "snow": "f4fafa", "packed_ice": "9dbdf5", "spruce_log": "4a3520", "spruce_leaves": "3a5f3a", "moss_block": "5f7a30", "jungle_planks": "a87a55", "prismarine": "6aa89c", "dark_prismarine": "33594b",
+                "sponge": "c8c34a", "blackstone": "2e282f", "shroomlight": "f8a04a", "quartz_slab": "ece6df", "crimson_slab": "7a3850", "prismarine_slab": "6aa89c", "purpur_slab": "a87aa8", "bamboo_slab": "d8bc50"})
 for d, h in DYE.items():
     for kind in ("concrete", "wool", "carpet", "stained_glass"):
         COLOURS[f"{d}_{kind}"] = h
@@ -86,6 +88,26 @@ def tube_picture(t, size=64):
     return im
 
 
+def spiral_picture(up, size=64):
+    """A tower with a ramp winding round it, and an arrow that says which way."""
+    k = 4
+    S = size * k
+    im = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    x0, x1, e = S * .08, S * .66, S * .07
+    d.rounded_rectangle([x0, S * .05, x1, S * .95], S * .08, fill=(191, 226, 240, 150), outline=hexc("5f9ab8"), width=k * 2)
+    d.rectangle([(x0 + x1) / 2 - S * .03, S * .08, (x0 + x1) / 2 + S * .03, S * .92], fill=hexc("fff6d8"))
+    for i in range(3):
+        y = S * (.16 + i * .27)
+        d.line([(x1 - e, y), (x0 + e, y + S * .13)], fill=hexc("a87aa8"), width=int(S * .035))
+        d.line([(x0 + e, y + S * .13), (x1 - e, y + S * .27)], fill=hexc("e85fa8"), width=int(S * .075))
+    a, b = (S * .12, S * .88) if up else (S * .88, S * .12)
+    m, w, h = S * .84, S * .13, (S * .22 if up else -S * .22)
+    d.line([(m, a + h * .8), (m, b)], fill=hexc("4faa3a"), width=int(S * .1))
+    d.polygon([(m, a), (m - w, a + h), (m + w, a + h)], fill=hexc("4faa3a"))
+    return im.resize((size, size), Image.LANCZOS)
+
+
 def hamster_picture(look_i, pose="stand", t=.4, size=64, yaw=-28, dirty=False, model=None, bg=(0, 0, 0, 0)):
     bones, skins = model
     lk = mobs.LOOKS[look_i]
@@ -98,6 +120,18 @@ def hamster_picture(look_i, pose="stand", t=.4, size=64, yaw=-28, dirty=False, m
         for x in range(im.width):
             if px[x, y][:3] == (1, 2, 3):
                 px[x, y] = bg
+    return im.resize((size, size), Image.LANCZOS)
+
+
+def robber_picture(i, model, size=64):
+    """A robber's head and shoulders."""
+    bones, skins = model
+    lk = mobs.MEN[i]
+    k = 3
+    sc = rm.Scene(yaw=-26, pitch=8, zoom=size * k / 17, size=(size * k, size * k), centre=(.5, 2.02), bg=(1, 2, 3, 255))
+    sc.model(bones, skins[i], rm._pose_at([mobs.man_anims()["stand"]], .4), mobs.man_hidden(lk))
+    im = sc.draw().convert("RGBA")
+    im.putdata([(0, 0, 0, 0) if p[:3] == (1, 2, 3) else p for p in im.getdata()])
     return im.resize((size, size), Image.LANCZOS)
 
 

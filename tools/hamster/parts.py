@@ -261,8 +261,13 @@ def build(pack):
         pack.icon(f"look_{lk['key']}", render.hamster_picture(i, model=model))
     for r in rooms.ROOMS:
         pack.icon(f"room_{r['key']}", render.room_picture(r))
+    men = mobs.man_model()
+    for r in rules.ROBBERS:
+        pack.icon(f"robber_{r['key']}", render.robber_picture(next(i for i, m in enumerate(mobs.MEN) if m["key"] == r["looks"][0]), men))
     for t in rooms.TUBES:
         pack.icon(f"tube_{t['key']}", render.tube_picture(t))
+    for way in ("up", "down"):
+        pack.icon(f"tube_spiral_{way}", render.spiral_picture(way == "up"))
     for key, boxes in SHOP_BLOCKS.items():
         pack.icon(f"shop_{key}", block_icon(boxes))
     for i, col in enumerate(("c9cfd4", "ffd23f", "62ece6")):

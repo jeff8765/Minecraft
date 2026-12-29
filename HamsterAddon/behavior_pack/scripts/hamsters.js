@@ -14,7 +14,7 @@ export const FOOD = Object.fromEntries(FOODS.map((f) => [f.key, f]));
 const live = new Map(); // hamster id -> h
 export const hamById = (id) => live.get(id);
 export const allHams = () => live.values();
-const clamp = (n) => Math.max(0, Math.min(100, n));
+const clamp = (n) => Math.round(Math.max(0, Math.min(100, n)) * 100) / 100; // (short numbers: they are saved)
 
 // ------------------------------------------------------------------------------- how they feel
 export const isHungry = (r) => r.food < RULES.HUNGRY;

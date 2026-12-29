@@ -11,7 +11,7 @@ RULES = {
     "LEVELS": 4,                # floors
     "MOST_ROOMS": 70,
     "BEDS": 2,                  # hamsters a room has space for (a room can say its own number)
-    "MOST_HAMSTERS": 24,
+    "MOST_HAMSTERS": 100,               # (however many beds there are; all of them are saved as one text of at most 32000 letters)
     "LAND": 80, "LAND_NEW": 6000,   # (land.js: the flat field in a brand-new world)
     # ---- looking after hamsters: every number is 0..100; what they lose every 5 seconds while somebody is near
     "HUNGER": 0.9, "DIRT": 0.6, "BORED": 0.5,
@@ -56,8 +56,15 @@ GUARDS = [      # hamsters that fight robbers; they live next to the door
 ]
 NAMES = ["Nibbles", "Peanut", "Biscuit", "Pumpkin", "Whiskers", "Cheeks", "Waffles", "Pickles", "Muffin", "Button", "Popcorn", "Noodle", "Squeaky", "Hazel",
          "Marble", "Pebbles", "Cookie", "Sprout", "Ziggy", "Fuzzball", "Maple", "Doodle", "Tater Tot", "Pudding", "Bubbles", "Mochi", "Acorn", "Cupcake",
-         "Turbo", "Snickers", "Churro", "Pretzel", "Gizmo", "Olive", "Clover", "Taco", "Bean", "Jellybean", "Scooter", "Captain Fluff"]
+         "Turbo", "Snickers", "Churro", "Pretzel", "Gizmo", "Olive", "Clover", "Taco", "Bean", "Jellybean", "Scooter", "Captain Fluff",
+         "Dumpling", "Snowflake", "Sesame", "Truffle", "Crumpet", "Bagel", "Toffee", "Caramel", "Sprinkles", "Domino", "Rascal", "Twinkle", "Skittles",
+         "Pippin", "Walnut", "Cashew", "Almond", "Chestnut", "Butterscotch", "Marshmallow", "Nugget", "Pancake", "Tumbleweed", "Peaches", "Mango", "Kiwi",
+         "Coconut", "Cocoa", "Ginger", "Nutmeg", "Pepper", "Radish", "Turnip", "Teddy", "Fidget", "Zoomer", "Rocket", "Comet", "Cosmo", "Jupiter",
+         "Pixel", "Bingo", "Bongo", "Banjo", "Ziti", "Ravioli", "Meatball", "Nacho", "Tofu", "Wasabi", "Bramble", "Thistle", "Daisy", "Poppy", "Willow",
+         "Snuggles", "Wiggles", "Giggles", "Sneezy", "Bumble", "Fudge", "Brownie", "Macaroon"]
 
+SPIRAL = 2              # a spiral tube costs and earns this many times what a straight one does
+CALL = dict(MOST=6, GANG=3)              # calling robbers from the menu: how many can be about at once, how many come in a gang
 ROBBERS = [     # hp: bonks he can take; walk / run: blocks a second (you walk 4.3 and sprint 5.6); w: how often
     dict(key="robber", name="Robber", looks=["robber", "robber_b"], hp=3, walk=2.6, run=3.2, reward=25, need=0, w=10),
     dict(key="fast", name="Fast Legs", looks=["robber_fast"], hp=2, walk=4.0, run=4.8, reward=50, need=8, w=6, tip="Fast Legs is quick! Honey Mats slow him down."),

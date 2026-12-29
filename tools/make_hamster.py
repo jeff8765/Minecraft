@@ -66,7 +66,7 @@ def table_js():
     parts_ = {"RULES": {**rules.RULES, "PACK": foods.PACK, "SIZE": rooms.SIZE, "HIGH": rooms.HIGH, "STEP": rooms.STEP, "UP": rooms.UP}, "PALETTE": palette, "ROOMS": room_rows, "TUBES": rooms.TUBES, "GROW": rooms.GROW,
               "HAMSTERS": [{k: v for k, v in h.items() if k in ("key", "name", "price", "bonus", "what")} for h in rules.HAMSTERS], "GUARDS": [{k: v for k, v in g.items() if k not in ("main", "belly", "pattern")} for g in rules.GUARDS],
               "LOOK": {lk["key"]: i for i, lk in enumerate(mobs.LOOKS)}, "POSES": {p: i for i, p in enumerate(rules.POSES)}, "MAN_POSES": {p: i for i, p in enumerate(rules.MAN_POSES)}, "NAMES": rules.NAMES,
-              "ROBBERS": [{**{k: v for k, v in r.items() if k != "looks"}, "looks": [next(i for i, m in enumerate(mobs.MEN) if m["key"] == n) for n in r["looks"]]} for r in rules.ROBBERS], "UNSEEN": mobs.UNSEEN,
+              "ROBBERS": [{**{k: v for k, v in r.items() if k != "looks"}, "looks": [next(i for i, m in enumerate(mobs.MEN) if m["key"] == n) for n in r["looks"]]} for r in rules.ROBBERS], "UNSEEN": mobs.UNSEEN, "CALL": rules.CALL, "SPIRAL": rules.SPIRAL,
               "SAY": rules.SAY, "SAFETY": rules.SAFETY, "DOORS": rules.DOORS, "FOODS": foods.FOODS, "FOOD_GROUPS": [dict(key=k, name=n, what=w) for k, n, w in foods.GROUPS], "VANILLA": {f"minecraft:{k}": v for k, v in foods.VANILLA.items()},
               "ITEMS": sorted(seen)}
     return "// MADE BY tools/make_hamster.py from tools/hamster/*.py: change it there.\n" + "".join(f"export const {k} = {json.dumps(v, separators=(',', ':'))};\n" for k, v in parts_.items())

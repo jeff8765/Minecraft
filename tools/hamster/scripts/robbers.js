@@ -8,7 +8,7 @@
 // Alarm says that he is coming, a Security Camera says where he is and sees Sneaky Robbers.
 import { system, world } from "@minecraft/server";
 import { OW, tellAll, title, sound, ding, particle, rand, pick, heldItem, blockAt } from "./util.js";
-import { RULES, ROBBERS, UNSEEN, MAN_POSES, SAY, SAFETY, DOORS } from "./table.js";
+import { RULES, ROBBERS, CALL, UNSEEN, MAN_POSES, SAY, SAFETY, DOORS } from "./table.js";
 import { state, saveState, addMoney, parts } from "./state.js";
 import { ROOM, awake, homeRoom, roomById, roomHere, corner, ways, doorPoint, isSoft, isBusy } from "./build.js";
 import { KIND, hamById, allHams, setPose as petPose, say as petSay, glide, flush, guardLive, guardPost, GUARD, yawTo, dropHamster } from "./hamsters.js";
@@ -74,7 +74,8 @@ function pickKinds(n) {
   }
   return out;
 }
-export function raid(kinds) {
+/** called: a player called them (menu.js) */
+export function raid(kinds, called = false) {
   if (!homeRoom() || isBusy()) return 0;
   const s = state();
   let n = 0;
@@ -92,7 +93,7 @@ export function raid(kinds) {
       console.warn(`[hamster] no robber: ${err}`);
       continue;
     }
-    const r = { id: e.id, e, kind, look, pos: from, start: { ...from }, yaw: 0, pose: "", hp: def.hp, state: "come", room: 0, path: [], stuck: 0, mats: {}, hidden: false, born: system.currentTick, moved: true };
+    const r = { id: e.id, e, kind, look, pos: from, start: { ...from }, yaw: 0, pose: "", hp: def.hp, reward: called ? callReward(kind) : def.reward, state: "come", room: 0, path: [], stuck: 0, mats: {}, hidden: false, born: system.currentTick, moved: true };
     robbers.set(e.id, r);
     pose(r, "walk");
     hearts(r);
@@ -109,6 +110,21 @@ export function raid(kinds) {
   }
   saveState();
   return n;
+}
+/** What a robber somebody called pays: one who would not come by himself yet only pays what the plain robber does. */
+export const callReward = (kind) => (KINDS[kind].need <= parts() ? KINDS[kind].reward : ROBBERS[0].reward);
+/** A player calls a robber, or a "gang". It works with robbers switched off as well. -> why not ("" = they are coming) */
+export function callRobbers(player, kind) {
+  if (!homeRoom()) return "Build your habitat first.";
+  if (!awake()) return "You are too far away. Go back to your habitat first.";
+  if (isBusy()) return "The builders are still busy. Just a moment!";
+  const kinds = kind === "gang" ? pickKinds(CALL.GANG) : [kind];
+  if (robbers.size + kinds.length > CALL.MOST) return `There are ${robbers.size} robbers here already! Catch some first.`;
+  if (!raid(kinds, true)) return "No robber can get here just now. Try again in a moment.";
+  const name = KINDS[kind]?.name;
+  tellAll(`§6${player?.name ?? "Somebody"} has called ${kind === "gang" ? "a whole gang of robbers" : kind === "fast" ? name : kind === "king" ? `the ${name}` : `a ${name}`}!§r Get ready at the front door!`);
+  for (const p of world.getAllPlayers()) ding(p, "block.bell.hit", 0.8);
+  return "";
 }
 let told = 0;
 /** Everybody hears that robbers are here (once a raid). */
@@ -151,6 +167,7 @@ const letGo = (r) => {
   const h = typeof r.target === "number" ? hamById(r.target) : undefined;
   r.target = undefined;
   if (!h) return;
+  if (!r.loot && h.doing === "walk") return void (h.held = undefined); // (in a tube perhaps: let it get where it is going)
   h.held = undefined;
   h.doing = "stand";
   h.path = [];
@@ -415,7 +432,7 @@ export function bonk(r, hit, by) {
   } catch {}
   pose(r, "sad");
   talk(r, pick(SAY.caught), 3);
-  const reward = def.reward;
+  const reward = r.reward;
   addMoney(reward);
   state().raids.caught++;
   saveState();
@@ -565,6 +582,7 @@ addDebugCommand("raid", (player, w) => {
   if (w[0] === "when") return reply(nextRaid ? Math.round((nextRaid - system.currentTick) / 20) : null);
   reply(raid(w));
 });
+addDebugCommand("call", (player, w) => reply(callRobbers(player, w[0])));
 addDebugCommand("bonk", (player, w) => {
   const r = [...robbers.values()][0];
   reply(r ? bonk(r, Number(w[0] ?? 1), player) : null);

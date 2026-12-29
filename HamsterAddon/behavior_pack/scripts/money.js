@@ -4,7 +4,7 @@ import { system, world } from "@minecraft/server";
 import { recentToast, ding, tellAll } from "./util.js";
 import { RULES } from "./table.js";
 import { state, addMoney, saveMap } from "./state.js";
-import { ROOM, TUBE, awake, homeRoom, showGrow, spotOf } from "./build.js";
+import { ROOM, tubePay, awake, homeRoom, showGrow, spotOf } from "./build.js";
 import { KIND, isHappy, isHungry, needs, runners } from "./hamsters.js";
 import { addDebug, addCommand, addDebugCommand, reply } from "./commands.js";
 import { robberWords } from "./robbers.js";
@@ -14,7 +14,7 @@ import { OW, particle } from "./util.js";
 export function pay() {
   const s = state();
   const rooms = s.rooms.reduce((n, r) => n + ROOM[r.kind].pay, 0);
-  const tubes = s.tubes.reduce((n, t) => n + TUBE[t.kind].pay, 0);
+  const tubes = s.tubes.reduce((n, t) => n + tubePay(t), 0);
   const times = 1 + s.hams.filter(isHappy).reduce((n, h) => n + KIND[h.kind].bonus, 0);
   const wheel = runners() * (ROOM.wheel.extra ?? 0);
   return { rooms, tubes, times, wheel, all: Math.max(1, Math.round((rooms + tubes) * times)) + wheel };

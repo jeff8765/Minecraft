@@ -15,18 +15,24 @@ from park.things import slides as SL
 BALL, ROO, SEAT = "park:ball", "park:kangaroo", "park:seat"
 DODGEBALL, SOCKS = "park:dodgeball", "park:bouncy_socks"
 POOF, SPARK, FLAME = "park:poof", "park:sparkle", "park:blast"
+EMBER, POPS, BEAM, SLIME = "park:ember", "park:popcorn_pop", "park:beam", "park:slime"
 HOOP, BELL, RACK, SOCK_STAND = "park:hoop", "park:big_bell", "park:ball_rack", "park:sock_stand"
 
 COLOURS = {"red": "e8463c", "orange": "ff8a2a", "yellow": "ffd23f", "lime": "7be04a", "blue": "3f9be8", "purple": "9a6ae0", "pink": "ff6fb5",
            "white": "f6f6f0", "teal": "23c2b4", "grey": "9aa0aa"}
-MATS = {"black": "2a2c34", "blue": "2f6fd0", "pink": "e0559a", "lime": "55b83a", "purple": "7a4ac8", "orange": "f07a1a", "grey": "b9bdc8"}
-GLOW = {"pink": "ff4fb8", "lime": "8cff3a", "blue": "3ad8ff", "yellow": "ffe83a"}
+MATS = {"black": "2a2c34", "blue": "2f6fd0", "pink": "e0559a", "lime": "55b83a", "purple": "7a4ac8", "orange": "f07a1a", "grey": "b9bdc8",
+        "white": "f0f0ea", "red": "e04a5a", "yellow": "f2c230", "teal": "1fb0a2"}
+GLOW = {"pink": "ff4fb8", "lime": "8cff3a", "blue": "3ad8ff", "yellow": "ffe83a", "orange": "ff7a14"}
 mat = lambda c: f"park:mat_{c}"                 # a whole block: a trampoline let into the floor (you bounce on its top)
 low = lambda c: f"park:low_mat_{c}"             # half a block high
 puff = lambda c: f"park:puff_{c}"               # inflatable walls and pads
 half = lambda c: f"park:low_puff_{c}"
 glow = lambda c: f"park:glow_{c}"
 foam = lambda i: f"park:foam_{i % 4}"
+lava = lambda i: f"park:lava_foam_{i % 2}"      # orange foam that glows a little
+HOLDS = {"red": "e8463c", "yellow": "ffd23f", "lime": "7be04a", "blue": "3f9be8", "pink": "ff6fb5"}
+hold = lambda c: f"park:hold_{c}"               # a grip on the climbing wall (its back, +z, sits on the wall)
+POPCORN = "park:giant_popcorn"
 CLOUD, FUZZ = "park:cloud", "park:fuzz"         # a cloud to bounce on; the Sticky Wall's fuzzy side
 
 
@@ -65,6 +71,13 @@ def _cloud(face, x, y, w, h):
     return shade(hexc("f4f8ff"), -3 * n - (10 if face != "top" else 0))
 
 
+def _popcorn(face, x, y, w, h):
+    """Popped corn: white puffs with buttery yellow between them."""
+    a, b = (x + 2 * (y // 5)) % 5 - 2, y % 5 - 2
+    r = a * a + b * b
+    return shade(hexc("fffbe8"), 0 if r < 3 else -10) if r < 5 else shade(hexc("ffd86a"), -14 if (x + y) % 3 == 0 else 0)
+
+
 def _glow(c):
     k = hexc(c)
     return lambda face, x, y, w, h: shade(k, -70) if min(x, w - 1 - x, y, h - 1 - y) == 0 else shade(k, 20 if (x + y) % 4 == 0 else 0)
@@ -83,6 +96,20 @@ def foam_boxes(i):
              [(-8, 0, -6), (0, 0, -8), (-6, 0, 1), (1, 1, 0), (-7, 8, -7), (0, 8, -1), (-5, 7, 1)],
              [(-7, 1, -8), (1, 0, -7), (-8, 0, 0), (0, 0, 1), (-3, 8, -8), (-7, 8, 0), (1, 8, 0)]][i]
     return [{"origin": s, "size": (7, 7, 7), "paint": _flat(cols[n % 2], (n * 7) % 13 - 6)} for n, s in enumerate(spots)]
+
+
+def lava_boxes(i):
+    """The Lava Foam Pit's cubes: the same heaps in orange, with a hot yellow or a red one here and there."""
+    cols = [["ff8a1a", "ff6a10", "ffb02a", "ff7a14", "ff8a1a", "e8461c", "ff9a22"], ["ff7a14", "ffc83a", "ff8a1a", "e8461c", "ff9a22", "ff6a10", "ff8a1a"]][i]
+    return [{**b, "paint": _flat(cols[n], (n * 7) % 13 - 6)} for n, b in enumerate(foam_boxes(i))]
+
+
+def hold_boxes(colour, i):
+    """A climbing grip: a fat knob with a lip to hold on to. Every colour has its own shape."""
+    k, dark = _flat(colour), _flat(colour, -34)
+    o, s = [((-5, 4, 5), (10, 7, 3)), ((-4, 3, 5), (8, 9, 3)), ((-6, 5, 5), (12, 5, 3)), ((-3, 4, 5), (7, 8, 3)), ((-5, 5, 5), (9, 6, 3))][i]
+    o2, s2 = [((-4, 8, 2), (8, 3, 3)), ((-3, 9, 2), (6, 3, 3)), ((-5, 7, 2), (10, 3, 3)), ((-3, 9, 1), (7, 3, 4)), ((-4, 8, 2), (7, 3, 3))][i]
+    return [{"origin": o, "size": s, "paint": dark}, {"origin": o2, "size": s2, "paint": k}]
 
 
 def hoop_boxes():
@@ -135,6 +162,11 @@ def build_blocks(pack):
         add(glow(c), "Glowing Mat", [{**whole, "paint": _glow(h)}], sound="slime", light=9, material="opaque")
     for i in range(4):
         add(foam(i), "Foam Cubes", foam_boxes(i), collision=False, sound="cloth")
+    for i in range(2):
+        add(lava(i), "Lava Foam", lava_boxes(i), collision=False, sound="cloth", light=9)
+    for i, (c, h) in enumerate(HOLDS.items()):
+        add(hold(c), "Climbing Grip", hold_boxes(h, i), collision=False, turn=True, sound="stone")
+    add(POPCORN, "Giant Popcorn", [{**whole, "paint": _popcorn}], sound="cloth", material="opaque")
     add(CLOUD, "Bouncy Cloud", [{**whole, "paint": _cloud}], sound="snow", light=3, material="opaque")
     add(FUZZ, "Sticky Wall", [{**whole, "paint": _fuzz}], sound="cloth", material="opaque")
     add(HOOP, "Hoop", hoop_boxes(), collision=False, turn=True, sound="metal")
@@ -304,6 +336,10 @@ def build_particles(pack):
     Image.new("RGBA", (8, 8), (255, 255, 255, 255)).save(folder / "dot.png")
     pack.json(pack.rp / "particles/poof.json", _particle(POOF, 22, (2.0, 5.0), (0.6, 1.2), 0.11, list(COLOURS.values())[:7], gravity=-9.0))
     pack.json(pack.rp / "particles/sparkle.json", _particle(SPARK, 14, (1.0, 3.0), (0.4, 0.9), 0.05, ["ffffff", "ffd23f", "ff6fb5", "6fd8ff"], gravity=-1.0))
+    pack.json(pack.rp / "particles/ember.json", _particle(EMBER, 24, (3.0, 8.0), (0.7, 1.5), 0.12, ["fff2a0", "ffb01f", "ff7a14", "e8463c"], gravity=-9.0, radius=0.5))
+    pack.json(pack.rp / "particles/popcorn_pop.json", _particle(POPS, 14, (3.0, 6.5), (0.6, 1.3), 0.14, ["ffffff", "fffbe8", "ffe9a0", "ffffff"], gravity=-11.0, radius=0.6))
+    pack.json(pack.rp / "particles/beam.json", _particle(BEAM, 8, (0.2, 1.0), (0.8, 1.6), 0.07, ["d8ffc0", "8cff3a", "3affb0"], gravity=5.0, radius=1.2))
+    pack.json(pack.rp / "particles/slime.json", _particle(SLIME, 20, (2.0, 5.0), (0.5, 1.0), 0.1, ["7be04a", "b8f08a", "55b83a", "e8f8d8"], gravity=-9.0))
     pack.json(pack.rp / "particles/blast.json", _particle(FLAME, 26, (2.0, 6.0), (0.3, 0.8), 0.13, ["fff2a0", "ffb01f", "e8463c", "8a8a92"], gravity=-2.0, radius=0.8))
 
 

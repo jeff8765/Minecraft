@@ -1,0 +1,65 @@
+{
+  "format_version": "1.10.0",
+  "particle_effect": {
+    "description": {
+      "identifier": "bounce:beam",
+      "basic_render_parameters": {
+        "material": "particles_alpha",
+        "texture": "textures/bounce/particle/dot"
+      }
+    },
+    "components": {
+      "minecraft:emitter_rate_instant": {
+        "num_particles": 8
+      },
+      "minecraft:emitter_lifetime_once": {
+        "active_time": 0.1
+      },
+      "minecraft:emitter_shape_sphere": {
+        "radius": 1.2,
+        "direction": "outwards"
+      },
+      "minecraft:particle_initial_speed": "math.random(0.2, 1.0)",
+      "minecraft:particle_motion_dynamic": {
+        "linear_acceleration": [
+          0,
+          5.0,
+          0
+        ],
+        "linear_drag_coefficient": 1.0
+      },
+      "minecraft:particle_lifetime_expression": {
+        "max_lifetime": "math.random(0.8, 1.6)"
+      },
+      "minecraft:particle_appearance_billboard": {
+        "size": [
+          0.07,
+          0.07
+        ],
+        "facing_camera_mode": "rotate_xyz",
+        "uv": {
+          "texture_width": 8,
+          "texture_height": 8,
+          "uv": [
+            0,
+            0
+          ],
+          "uv_size": [
+            8,
+            8
+          ]
+        }
+      },
+      "minecraft:particle_appearance_tinting": {
+        "color": {
+          "interpolant": "v.particle_random_3",
+          "gradient": {
+            "0.0": "#FFD8FFC0",
+            "0.5": "#FF8CFF3A",
+            "1.0": "#FF3AFFB0"
+          }
+        }
+      }
+    }
+  }
+}

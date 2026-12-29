@@ -16,6 +16,7 @@ In all these files names begin with "park:" like the engine's. The last step (ow
 "bounce" name and the Water Park's words into ours (core.WORDS), so both add-ons can be in one world.
 """
 import argparse
+import json
 import re
 import shutil
 import sys
@@ -27,10 +28,10 @@ from bounce import core  # noqa: E402
 
 core.install()                                                      # (before the other modules read the tables)
 from bounce import decor, parts, things as rides  # noqa: E402
-from park import core_gen, party, winter_gen  # noqa: E402
+from park import core_gen, more_models, party, pools_models, winter_gen  # noqa: E402
 from park.common import Pack  # noqa: E402
 from park.plan import Table  # noqa: E402
-from park.things import cafeteria, parking, security  # noqa: E402
+from park.things import cafeteria, more, parking, pools, security, starter  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 ADDON = ROOT / "BounceAddon"
@@ -118,6 +119,26 @@ def left_over(root):
     return sorted(set(out))
 
 
+def build_food(pack):
+    """The Cafeteria's add-ons: their counters, treats and pictures come from modules whose other things we do not sell."""
+    starter.build(pack), pools_models.build_food(pack), more_models.build_food(pack)
+    icons = {f"kit_{t['key']}": t["_icon"] for m in (starter, pools, more) for t in m.THINGS}
+    for a in cafeteria.ADDONS:
+        name = a["icon"].split("/")[-1]
+        if name in icons:
+            pack.icon(name, icons[name])
+
+
+def check_blocks(root):
+    """Is every block and picture that the tables name in the packs? (a missing one leaves a hole in a building, without a word)"""
+    have = {json.loads(p.read_bytes())["minecraft:block"]["description"]["identifier"] for p in (root / "behavior_pack/blocks").glob("*.json")}
+    text = "".join((root / f"behavior_pack/scripts/{n}_table.js").read_text(encoding="utf-8") for n in ("things", "cafeteria"))
+    used = set(re.findall(r'\{"(?:k": "[a-z]+", ")?id": "(bounce:[a-z0-9_]+)"', text.split("export const THINGS")[0] + text.split("WING_SPECS")[1].split("\n")[0]))
+    assert used and not used - have, f"blocks that do not exist: {used - have}"
+    gone = [a["icon"] for a in cafeteria.ADDONS if not (root / "resource_pack" / (a["icon"].replace("/park/", "/bounce/") + ".png")).exists()]
+    assert not gone, f"pictures that do not exist: {gone}"
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--check", action="store_true")
@@ -126,6 +147,8 @@ def main():
     bp, rp = STAGE / "behavior_pack", STAGE / "resource_pack"
     pack = Pack(bp, rp)
     engine = [cafeteria, security, parking]
+    for t in cafeteria.THINGS:
+        t["rev"] += 1                                                 # (until 2026-12-28 our add-ons had no counters: build them again)
     things = [*core.checkins(), *rides.THINGS, *cafeteria.THINGS, *security.THINGS, *parking.THINGS, *decor.THINGS]
     brains = [b for m in engine for b in getattr(m, "BRAINS", [])]
     own = sorted(OURS.glob("*.js"))
@@ -142,12 +165,14 @@ def main():
             m.build(pack)
         if hasattr(m, "table_js"):
             pack.text(bp / f"scripts/{m.__name__.split('.')[-1]}_table.js", m.table_js())
+    build_food(pack)
     parts.build(pack)
     pack.text(bp / "scripts/bounce_table.js", rides.table_js())
     pack.text(bp / "scripts/brains_index.js", "// MADE BY tools/make_bounce.py: the brain files.\n"
               + "".join(f'import "./{b}";\n' for b in [*brains, *(f"brains/{f.name}" for f in own)]))
     pack.finish()
     own_names(STAGE)
+    check_blocks(STAGE)
     for name in ("behavior_pack", "resource_pack"):
         (ADDON / name).mkdir(parents=True, exist_ok=True)
         print(f"{name}: {sync(STAGE / name, ADDON / name)} files changed")

@@ -81,3 +81,11 @@ page, where "Make it better" is. Tapping a table opens the page too.
   in the preview.
 - Whether the umbrellas and roofs leave enough headroom to look right with real guests.
 - The "Make it better" page and button. The tests use the `upgrade` debug command.
+
+## Something in the way (2026-12-28)
+
+Asked for by the family: a cafeteria is hard to make bigger once the park stands round it. `build.js` `makeRoom()` finds which of the park's things
+have to go (it asks `canPlace` again and again, each time without the thing that was in the way); the page lists them (`desk.js` `roomFacts`) and its button
+becomes "Pack up and build!". The things go back into their kits, then the building is made better. Nothing is packed up if the dollars are not
+enough, or if something is in the way that is not ours (a player's own blocks, the Check-In Station). It works for every building with levels and for
+the add-ons (the side where the least is in the way). Tests: `tools/test_bounce.py --part room`; debug `room <id>`, `upgrade <id> clear`, `addon <id> <key> any clear`.

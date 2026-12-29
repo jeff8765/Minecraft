@@ -19,11 +19,11 @@
     "park_ice_cream_stand": {
       "textures": "textures/park/blocks/ice_cream_stand"
     },
-    "park_giant_cone": {
-      "textures": "textures/park/blocks/giant_cone"
-    },
     "park_snack_counter": {
       "textures": "textures/park/blocks/snack_counter"
+    },
+    "park_giant_cone": {
+      "textures": "textures/park/blocks/giant_cone"
     },
     "park_jelly_pad": {
       "textures": "textures/park/blocks/jelly_pad"

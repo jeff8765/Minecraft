@@ -77,6 +77,36 @@
     "bounce_kit_mega_arena": {
       "textures": "textures/bounce/items/kit_mega_arena"
     },
+    "bounce_kit_lava_pit": {
+      "textures": "textures/bounce/items/kit_lava_pit"
+    },
+    "bounce_kit_rainbow_piano": {
+      "textures": "textures/bounce/items/kit_rainbow_piano"
+    },
+    "bounce_kit_popcorn_popper": {
+      "textures": "textures/bounce/items/kit_popcorn_popper"
+    },
+    "bounce_kit_birthday_cake": {
+      "textures": "textures/bounce/items/kit_birthday_cake"
+    },
+    "bounce_kit_boing_box": {
+      "textures": "textures/bounce/items/kit_boing_box"
+    },
+    "bounce_kit_boing_rock": {
+      "textures": "textures/bounce/items/kit_boing_rock"
+    },
+    "bounce_kit_human_pinball": {
+      "textures": "textures/bounce/items/kit_human_pinball"
+    },
+    "bounce_kit_circus_cannon": {
+      "textures": "textures/bounce/items/kit_circus_cannon"
+    },
+    "bounce_kit_hungry_frog": {
+      "textures": "textures/bounce/items/kit_hungry_frog"
+    },
+    "bounce_kit_ufo_beam": {
+      "textures": "textures/bounce/items/kit_ufo_beam"
+    },
     "bounce_kit_cafeteria1": {
       "textures": "textures/bounce/items/kit_cafeteria1"
     },
@@ -196,6 +226,45 @@
     },
     "bounce_sundae": {
       "textures": "textures/bounce/items/sundae"
+    },
+    "bounce_lemonade": {
+      "textures": "textures/bounce/items/lemonade"
+    },
+    "bounce_ice_cream": {
+      "textures": "textures/bounce/items/ice_cream"
+    },
+    "bounce_hot_dog": {
+      "textures": "textures/bounce/items/hot_dog"
+    },
+    "bounce_popcorn": {
+      "textures": "textures/bounce/items/popcorn"
+    },
+    "bounce_cotton_candy": {
+      "textures": "textures/bounce/items/cotton_candy"
+    },
+    "bounce_smoothie": {
+      "textures": "textures/bounce/items/smoothie"
+    },
+    "bounce_donut": {
+      "textures": "textures/bounce/items/donut"
+    },
+    "bounce_kit_lemonade": {
+      "textures": "textures/bounce/items/kit_lemonade"
+    },
+    "bounce_kit_ice_cream": {
+      "textures": "textures/bounce/items/kit_ice_cream"
+    },
+    "bounce_kit_popcorn": {
+      "textures": "textures/bounce/items/kit_popcorn"
+    },
+    "bounce_kit_cotton_candy": {
+      "textures": "textures/bounce/items/kit_cotton_candy"
+    },
+    "bounce_kit_smoothie": {
+      "textures": "textures/bounce/items/kit_smoothie"
+    },
+    "bounce_kit_donuts": {
+      "textures": "textures/bounce/items/kit_donuts"
     },
     "bounce_dodgeball": {
       "textures": "textures/bounce/items/dodgeball"

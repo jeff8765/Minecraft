@@ -28,7 +28,10 @@ PS.COLOURS.update({"foam_0": "ff8a2a", "foam_1": "7be04a", "foam_2": "ffd23f", "
                    "sock_stand": "ff6fb5", "iron_block": "d8d8d8", "iron_bars": "9a9a9a", "gold_block": "f2c230", "sea_lantern": "dff0ee", "oak_planks": "a88754", "stripped_oak_log": "b8945a",
                    "acacia_log": "68615a", "acacia_leaves": "5a8a2a", "acacia_fence": "a85a32", "red_sand": "be6621", "hardened_clay": "985e44", "quartz_stairs": "ece6df", "quartz_pillar": "ece6df",
                    "birch_wall_sign": "d7c185", "smooth_stone": "9a9a9a", "azalea_leaves": "5f8a3a", "azalea_leaves_flowered": "c878c0", "oak_leaves": "4a8a2a", "spruce_stairs": "7a5a36",
-                   "poppy": "e8463c", "dandelion": "ffd23f", "cornflower": "4f7fe0"})
+                   "poppy": "e8463c", "lava_foam_0": "ff8a1a", "lava_foam_1": "ff9a22", "giant_popcorn": "fff0b8", "blackstone": "2a2430", "polished_blackstone": "35303c", "smooth_basalt": "48484e",
+                   "polished_blackstone_stairs": "4a4452", "stone": "7d7d7d", "andesite": "88888a", "moss_block": "596d2d", "oak_stairs": "a88754", "dandelion": "ffd23f", "cornflower": "4f7fe0"})
+PS.COLOURS.update({f"hold_{c}": h for c, h in parts.HOLDS.items()})
+PS.THIN.update({f"hold_{c}": (.2, .8, .5, 1) for c in parts.HOLDS})
 for n in [k for k in PS.COLOURS if k.endswith("_pane")]:
     PS.THIN[n] = (.4, .6, .4, .6)
 for n in ("birch_wall_sign", "acacia_fence", "iron_bars", "hoop", "big_bell"):

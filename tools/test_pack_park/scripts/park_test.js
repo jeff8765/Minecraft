@@ -167,6 +167,7 @@ const each = (ticks, fn) =>
       done(got);
     }, 1);
   });
+G.each = each;
 // tops(p, seconds, floor, mash): the highest point of every jump, in blocks over the floor (mash: jump whenever that is possible)
 G.tops = async (p, seconds, floor, mash) => {
   const tops = [];

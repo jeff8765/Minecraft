@@ -2,8 +2,9 @@
 //   GUESTS   the brain "bounce": a guest takes a free lane (def.LANES) and goes through its steps one by one: walk there,
 //            jump there (an arc worked out in Python), stay a while, a puff of particles, a dunk. runLegs() does it for the
 //            other brains too (games.js: the Big Blob).
-//   PLAYERS  def.PLAY of every thing: pads that throw you up (each bounce higher), foam, the Sticky Wall, hoops, bells and
-//            the Moon's slow falling. And flips: press jump in the air; land them on a trampoline and guests who watch throw dollars.
+//   PLAYERS  def.PLAY of every thing: pads that throw you up (each bounce higher), foam, the Sticky Wall, hoops, bells,
+//            the Moon's slow falling, a trampoline on the ceiling, a wall to climb, pinball bumpers, a beam that lifts you, and
+//            places that shoot you through the air (the cannon, the frog's mouth). And flips: press jump in the air; land them on a trampoline and guests who watch throw dollars.
 // Near a trampoline (and in Bouncy Socks) falling never hurts.
 import { system, world, ItemStack, InputButton, ButtonState, EntityDamageCause, EquipmentSlot } from "@minecraft/server";
 import { OW, playersNow, pick, actionBar, ding, sound, particle, tellAll, turn } from "../util.js";
@@ -18,7 +19,9 @@ import { B_IDS, PUFFS, SNDS, FLIP, TRICKS } from "../bounce_table.js";
 
 const now = () => system.currentTick;
 export const W = (th, p) => pt(th, p[0], p[1], p[2]);
-export const snd = (name, where, volume = 1) => SNDS[name] && sound(OW(), SNDS[name][0], where, { pitch: SNDS[name][1] + (Math.random() - 0.5) * 0.15, volume: SNDS[name][2] * volume });
+const isNote = (name) => /^n\d+$/.test(name ?? ""); // ("n7": a note, 7 half steps over the lowest key of the Rainbow Piano)
+const note = (name, where, volume = 1) => sound(OW(), "note.harp", where, { pitch: 2 ** ((Number(name.slice(1)) - 6) / 12), volume });
+export const snd = (name, where, volume = 1) => isNote(name) ? note(name, where, volume) : SNDS[name] && sound(OW(), SNDS[name][0], where, { pitch: SNDS[name][1] + (Math.random() - 0.5) * 0.15, volume: SNDS[name][2] * volume });
 export const puff = (kind, where) => particle(OW(), PUFFS[kind], where);
 export const stat = (th, name, n = 1) => {
   const r = rt(th);
@@ -70,7 +73,13 @@ export function runLegs(th, def, g, u, legs) {
         if ((to.x - g.pos.x) ** 2 + (to.z - g.pos.z) ** 2 > 0.1) u.yaw = u.pose === "backflip" ? yawTo(to, g.pos) : yawTo(g.pos, to);
         else u.yaw = g.yaw + (Math.random() - 0.5) * 60;
         setPose(g, u.pose);
-        if (noise) snd(noise, g.pos, 0.6);
+        if (isNote(noise)) {
+          // (one tune at a time: whoever else is on the piano only goes boing)
+          const r = rt(th);
+          if (!r.tune || r.tune === g || !r.riders.has(r.tune) || r.tune.use?.home) r.tune = g;
+          snd(r.tune === g ? noise : "boing", g.pos, r.tune === g ? 0.9 : 0.15);
+          stat(th, "notes");
+        } else if (noise) snd(noise, g.pos, 0.6);
         stat(th, "jumps");
         if (u.turns) {
           stat(th, "flips");
@@ -150,6 +159,14 @@ addBrain("bounce", {
   },
   tick(th, def, T) {
     if (def.BEAT && T % 5 === 0) beat(th, def, T / 5);
+    // now and then a puff of something (the volcano, the popcorn): `busy` = only while somebody is on it
+    for (const [i, s] of (def.SPURTS ?? []).entries()) {
+      if ((T + th.id * 7 + i * 13) % s.every || (s.busy && !rt(th).riders.size)) continue;
+      const b = s.box;
+      const p = W(th, [0, 1, 2].map((k) => b[k] + Math.random() * (b[k + 3] - b[k])));
+      puff(s.puff, p);
+      if (s.snd) snd(s.snd, p, s.volume ?? 0.5);
+    }
     for (const [i, p] of (def.PUFFS ?? []).entries()) if ((T + th.id * 7 + i * 6) % 90 < 12 && T % 4 === 0) particle(OW(), "minecraft:basic_smoke_particle", W(th, p));
   },
 });
@@ -283,8 +300,8 @@ export function launch(th, p, high, push) {
   keepSafe(p, 50 + Math.round(high * 6)); // (as long as the flight takes, and a little more)
 }
 /** Fly a player along an arc on an unseen seat: they land exactly there (a sideways push is different for every player). */
-export function flyPlayer(p, to, high, done) {
-  const from = { ...p.location };
+export function flyPlayer(p, to, high, done, start) {
+  const from = { ...(start ?? p.location) };
   let seat;
   try {
     seat = OW().spawnEntity(B_IDS.SEAT, from);
@@ -389,6 +406,7 @@ function bounce(th, def, p, q, r, vy, sneak) {
     r.n = 0;
     r.flips = 0;
     r.wait = 0;
+    r.top = undefined;
     return;
   }
   if (now() - r.last < 5) return;
@@ -412,19 +430,143 @@ function bounce(th, def, p, q, r, vy, sneak) {
   landed(th, p, r);
   if (now() - r.last > 100 || r.pad !== `${th.id}`) r.n = 0; // (somebody new, or after a rest: start low again)
   const [first, step, most] = pad.high;
-  const high = Math.min(most, first + step * r.n);
+  let high = Math.min(most, first + step * r.n);
+  // (Boing Rock's big one: whoever falls onto it from high up is thrown nearly as high again)
+  if (pad.spring) high = Math.max(high, Math.min(pad.spring, ((r.top ?? 0) - p.location.y) * 0.85));
+  r.top = undefined;
   r.n++;
   r.pad = `${th.id}`;
   r.last = now();
   r.rung.clear();
   r.dunks.clear();
   launch(th, p, high, pad.push);
-  snd("boing", p.location);
+  snd(pad.note ?? "boing", p.location);
+  if (pad.puff) puff(pad.puff, { ...p.location, y: p.location.y + 0.4 });
   stat(th, "bounces");
+  if (pad.note) stat(th, "mynotes");
   if (r.n === 3 && !r.told) {
     r.told = true;
     actionBar(p, "§bPress jump in the air to do a flip! §7(sneak to stop)");
   }
+}
+
+const strike = (p, x, z, up) => {
+  try {
+    p.applyKnockback({ x, z }, up);
+  } catch (e) {
+    console.warn(`[park] knock: ${e}`);
+  }
+};
+/** A trampoline on the ceiling: your head hits it, and down you go. */
+function ceiling(th, roof, q, p, r, vy) {
+  if (now() - (r.roofAt ?? -99) < 6 || now() - r.last > 60 || q.y + 1.8 < roof.y - 0.3 || vy < -0.1) return;
+  const b = roof.box;
+  if (q.x < b[0] || q.z < b[1] || q.x > b[2] || q.z > b[3]) return;
+  r.rally = now() - (r.roofAt ?? -99) < 80 ? (r.rally ?? 0) + 1 : 1;
+  r.roofAt = now();
+  strike(p, 0, 0, -roof.down);
+  snd("bonk", p.location);
+  snd("boing", p.location, 0.8);
+  puff("sparkle", { ...p.location, y: p.location.y + 1.8 });
+  actionBar(p, `§b§lBOING!§r §f${r.rally} in a row`);
+  stat(th, "roofs");
+}
+/** A wall to climb: walk against it (or hold jump) and up you go; stand still and you slide down slowly; sneak lets go. */
+function climb(th, wall, p, q, r, vy) {
+  let on = false;
+  try {
+    on = p.inputInfo.getMovementVector().y > 0.2 || jumping(p);
+  } catch {}
+  on ||= (r.push ?? 0) > now(); // (a test player has no keys to press)
+  if (vy > 0.4) return; // (still flying up from the trampoline)
+  try {
+    if (on) p.addEffect("levitation", 4, { amplifier: wall.speed, showParticles: false });
+    else p.addEffect("slow_falling", 5, { amplifier: 0, showParticles: false });
+  } catch {}
+  keepSafe(p, 100);
+  if (on && now() - (r.gripAt ?? -99) >= 9) {
+    r.gripAt = now();
+    snd("grip", p.location, 0.6);
+    stat(th, "grips");
+  }
+  if (now() - (r.wallAt ?? -999) > 100) actionBar(p, "§aWalk against the wall to climb! §7(sneak to let go)");
+  r.wallAt = now();
+}
+/** Pinball: a round bumper throws you away from its middle, and you score. */
+function bumpers(th, def, p, q, r) {
+  if (now() - (r.bumpAt ?? -99) < 7) return;
+  const b = def.PLAY.bump.find((m) => (q.x - m.at[0]) ** 2 + (q.z - m.at[1]) ** 2 < (m.r + 0.55) ** 2 && q.y < m.top + 0.4);
+  if (!b) return;
+  r.bumpAt = now();
+  const dx = q.x - b.at[0], dz = q.z - b.at[1];
+  const d = Math.hypot(dx, dz) || 1;
+  const [x, z] = turn((dx / d) * 0.9, (dz / d) * 0.9, th.f);
+  strike(p, x, z, 0.5);
+  keepSafe(p, 60);
+  r.score = (r.score ?? 0) + b.points;
+  r.table = { th, at: now() };
+  ding(p, "random.orb", 0.8 + Math.min(1.2, r.score / 3000), 0.8);
+  snd("bump", p.location);
+  puff("sparkle", { ...p.location, y: p.location.y + 1 });
+  actionBar(p, `§e§l+${b.points}!§r §f${r.score} points`);
+  stat(th, "bumps");
+}
+/** Off the pinball table (or no bumper for a long while): the score counts. */
+function gameOver(p, r) {
+  const { th } = r.table;
+  const n = r.score;
+  r.table = undefined;
+  r.score = 0;
+  if (n < 300) return;
+  const s = state();
+  if (n > (s.pinball?.n ?? 0)) {
+    s.pinball = { n, by: p.name };
+    saveState();
+    tellAll(`§e${p.name} scored ${n} at Human Pinball: a new high score!§r`);
+  } else actionBar(p, `§eGame over! ${n} points§r §7(the high score is ${s.pinball.n})`);
+  stat(th, "games");
+}
+/** A place that shoots you through the air: stand in it, wait, and off you go (the Circus Cannon, the Hungry Frog). */
+function shooter(th, s, p, r) {
+  if (r.shot?.s === s && now() - r.shot.seen <= 5) {
+    r.shot.seen = now();
+    r.shot.t++;
+  } else if (now() - (r.shotAt ?? -99) < 60) return;
+  else {
+    r.shot = { s, t: 0, seen: now() };
+    if (s.in) {
+      actionBar(p, s.in);
+      if (s.in_snd) snd(s.in_snd, p.location);
+    }
+    if (s.grab) {
+      try {
+        p.teleport(W(th, s.grab));
+      } catch {}
+    }
+    if (s.dark) {
+      try {
+        p.addEffect("blindness", s.wait + 10, { amplifier: 0, showParticles: false });
+      } catch {}
+    }
+  }
+  const left = s.wait - r.shot.t;
+  if (s.count && left > 0 && r.shot.t % 17 === 0) {
+    actionBar(p, `§6§l${Math.ceil(left / 17)}...§r`);
+    ding(p, SNDS.tick[0], 1 + r.shot.t / 60, SNDS.tick[2]);
+  }
+  if (left > 0) return;
+  r.shot = undefined;
+  r.shotAt = now();
+  const from = W(th, s.from);
+  puff(s.puff, from);
+  snd(s.snd, from);
+  actionBar(p, s.out);
+  const to = W(th, s.to);
+  flyPlayer(p, to, s.high, () => {
+    puff("sparkle", to);
+    stat(th, "landed");
+  }, from);
+  stat(th, "shots");
 }
 
 function stick(th, spec, p, q, r) {
@@ -499,6 +641,8 @@ system.runInterval(() => {
     const press = jumping(p);
     if (press && !r.held && !ground && r.safe > T && !r.seat && T - r.flipAt >= FLIP * 0.7 && T - r.last > 3) flip(p, r);
     r.held = press;
+    r.top = Math.max(r.top ?? l.y, l.y);
+    if (r.table && T - r.table.at > 160) gameOver(p, r);
     let here = false;
     for (const th of places) {
       const def = defOf(th);
@@ -509,6 +653,23 @@ system.runInterval(() => {
       const q = local(th, l);
       const P = def.PLAY;
       bounce(th, def, p, q, r, vy, sneak);
+      if (P.roof) ceiling(th, P.roof, q, p, r, vy);
+      if (P.bump) bumpers(th, def, p, q, r);
+      if (!sneak) for (const c of P.climb ?? []) if (inBox(q, c.box)) climb(th, c, p, q, r, vy);
+      if (!sneak) for (const b of P.lift ?? []) if (inBox(q, b.box)) {
+        try {
+          p.addEffect("levitation", 4, { amplifier: b.speed, showParticles: false });
+        } catch {}
+        keepSafe(p, 120);
+        if (T % 6 === 0) puff("beam", l);
+        if (T - (r.liftAt ?? -99) > 60) {
+          snd("beam", l);
+          actionBar(p, "§aWooooOOOOooooo... §7(sneak to drop out of the beam)");
+          stat(th, "lifts");
+        }
+        r.liftAt = T;
+      }
+      if (!r.seat) for (const s of P.shoot ?? []) if (inBox(q, s.box)) shooter(th, s, p, r);
       for (const b of P.slow ?? []) if (vy < -0.05 && inBox(q, b)) {
         try {
           p.addEffect("slow_falling", 8, { amplifier: 0, showParticles: false });
@@ -518,9 +679,9 @@ system.runInterval(() => {
       if (foam && !r.foam) {
         if (r.fell < -0.35) {
           landed(th, p, r);
-          puff("poof", { x: l.x, y: l.y + 0.8, z: l.z });
+          puff(P.foam_puff ?? "poof", { x: l.x, y: l.y + 0.8, z: l.z });
           snd("foam", l);
-          if (!r.flips) actionBar(p, `§b${pick(["POOF!", "Squish!", "So soft!"])}§r`);
+          if (!r.flips) actionBar(p, `§b${pick(P.foam_words ?? ["POOF!", "Squish!", "So soft!"])}§r`);
           stat(th, "poofs");
         }
       }
@@ -537,13 +698,16 @@ system.runInterval(() => {
         if (r.rung.has(i) || (q.x - b[0]) ** 2 + (q.z - b[2]) ** 2 > 4 || q.y + 1.9 < b[1] || q.y > b[1] + 2) return;
         r.rung.add(i);
         const at = W(th, b);
-        snd("bell", at);
-        puff("sparkle", at);
-        actionBar(p, "§e§lDING DING DING!§r §fYou made it to the top!");
+        const B = P.bell ?? {}; // (the Birthday Cake has a candle instead)
+        snd(B.snd ?? "bell", at);
+        puff(B.puff ?? "sparkle", at);
+        actionBar(p, B.words ?? "§e§lDING DING DING!§r §fYou made it to the top!");
         stat(th, "bells");
       });
     }
     if (!here) r.foam = false;
+    if (r.table && !things().some((th) => th === r.table.th)) r.table = undefined;
+    if (ground && T - r.last > 3 && T - (r.touch?.at ?? -99) > 4) r.top = l.y; // (standing somewhere that is no trampoline)
     if (ground && T - r.last > 6 && r.flips && !r.settle) r.flips = 0; // (landed beside the trampoline)
     r.fell = vy;
   }
@@ -603,7 +767,7 @@ world.afterEvents.playerLeave.subscribe((ev) => {
 // ------------------------------------------------------------------------------- tests
 addDebug("bounce", (player) => {
   const r = player && who.get(player.id);
-  return { flips: state().flips ?? null, balls: flying.size, me: r ? { n: r.n, flips: r.flips, stuck: !!r.seat, safe: r.safe > now(), socks: !!r.socks } : null };
+  return { flips: state().flips ?? null, pinball: state().pinball ?? null, balls: flying.size, me: r ? { n: r.n, flips: r.flips, score: r.score ?? 0, rally: r.rally ?? 0, stuck: !!r.seat, safe: r.safe > now(), socks: !!r.socks } : null };
 });
 // stats <id>: what has happened at a thing      flip: the player does a flip (a test player has no jump button)
 addDebugCommand("stats", (player, words) => {
@@ -615,6 +779,11 @@ addDebugCommand("lanes", () => reply(Object.fromEntries(things().filter((t) => d
   const left = defOf(t).LANES.map((_, i) => i).filter((i) => !rt(t).went?.has(i));
   return [t.key, left.length ? left : 0];
 }))));
+// climb <seconds>: as if the player walked against a climbing wall
+addDebugCommand("climb", (player, words) => {
+  rec(player).push = now() + Number(words[0]) * 20;
+  reply(true);
+});
 addDebugCommand("flip", (player) => {
   flip(player);
   reply(rec(player).flips);

@@ -9,7 +9,7 @@ import { PARK, STAR_WORDS, GUIDE, IDS, SAFE } from "./park_table.js";
 import { THINGS, THING } from "./things_table.js";
 import { ADDONS, addonByKey, compose } from "./addons.js";
 import { state, saveState, money, spend, things, thingById, defOf, siteThing, $ } from "./state.js";
-import { thingAt, canPlace, originFor, enterOf, clearThing, buildThing, isBusy, isLoaded } from "./build.js";
+import { thingAt, canPlace, makeRoom, originFor, enterOf, clearThing, buildThing, isBusy, isLoaded } from "./build.js";
 import { markDirty } from "./grid.js";
 import { brainOf, removeMobs, ensureMobs, forget } from "./rides.js";
 import { guestCount, mostWinterGuests, lostThings, whyNobody, wants, evictFrom, hooks } from "./guests.js";
@@ -171,9 +171,54 @@ function addonButton(form, a, st, got) {
   form.button(got ? `§8${a.name}\nyou have it` : st < a.stars ? `§8${a.name}\nneeds ${a.stars} stars` : `${a.name}\n§2$${a.price}§8 add-on`, a.icon);
 }
 
-/** Build an add-on onto a cafeteria, on the side with fewer of them (or the other one if there is no room).
+// ---- making room: what stands in the way of a bigger building goes back into its kit first
+const names = (list) => {
+  const n = new Map();
+  for (const th of list) n.set(defOf(th).name, (n.get(defOf(th).name) ?? 0) + 1);
+  return [...n].map(([name, k]) => (k > 1 ? `${k} x ${name}` : name)).join(", ");
+};
+/** The words on a "Buy it!" page about what has to go, or [] */
+function roomFacts(room) {
+  if (!room) return [];
+  if (!room.ok) return [`§c${room.why}§r`];
+  if (!room.clear.length) return [];
+  const ids = room.clear.map((th) => th.id);
+  const shops = things().filter((s) => ids.includes(s.of) && !ids.includes(s.id)); // (a ride takes the gift shop at its exit along)
+  const paid = [...room.clear, ...shops].some((th) => defOf(th).retired || defOf(th).REFUND || th.adds?.length);
+  return ["", `§6§lIn the way:§r ${names([...room.clear, ...shops])}.`, `The builders can pack ${ids.length > 1 ? "them" : "it"} up first. You get the kit${ids.length > 1 ? "s" : ""} back and can build ${ids.length > 1 ? "them" : "it"} somewhere else.${paid ? " (Add-ons, gift shops and old stands give their dollars back.)" : ""}`];
+}
+const buyWords = (room) => (room?.ok && room.clear.length ? "Pack up and build!" : "Buy it!");
+/** Did the player say yes to packing up all of these? (agreed: a list of ids, or "all") */
+const mayClear = (clear, agreed) => agreed === "all" || clear.every((th) => agreed?.includes(th.id));
+/** Pack things up (their kits go to the player); go() when the last one is gone. go() -> what to say if it can't be done, or null */
+function packAll(player, list, go) {
+  const ids = list.map((th) => th.id);
+  for (const th of list) if (th.built && !isBusy(th)) packUp(player, th); // (a gift shop may have gone with its ride)
+  let left = 400;
+  const run = system.runInterval(() => {
+    if (things().some((th) => ids.includes(th.id)) && --left > 0) return;
+    system.clearRun(run);
+    const say = left > 0 ? go() : "The builders could not pack everything up. Try again.";
+    if (say && player?.isValid) tell(player, `§c${say}§r`);
+  }, 3);
+}
+
+/** Where an add-on would go: the side with fewer of them, else the other one, else (makeRoom) the side where the least has to be
+ *  packed up. -> { ok, adds, def, o, clear } or { ok: false, why } */
+function addonPlace(th, key) {
+  const wide = (side) => (th.adds ?? []).reduce((n, [k, s]) => n + (s === side ? addonByKey(k)?.width ?? 0 : 0), 0);
+  const tries = (wide("l") < wide("r") ? ["l", "r"] : ["r", "l"]).map((side) => {
+    const adds = [...(th.adds ?? []), [key, side]];
+    const def = compose(THING[th.key], adds);
+    const o = originFor(def, enterOf(th), th.f);
+    return { adds, def, o, ...makeRoom(def, o, th.id) };
+  });
+  return tries.filter((t) => t.ok).sort((a, b) => a.clear.length - b.clear.length)[0] ?? { ok: false, why: tries[0].why };
+}
+
+/** Build an add-on onto a cafeteria. agreed: the ids of the things that may be packed up to make room for it (or "all").
  *  -> what to say if it can't be done, or null */
-export function buyAddon(player, th, key, anyStars = false) {
+export function buyAddon(player, th, key, anyStars = false, agreed = undefined) {
   const a = addonByKey(key);
   const old = th && defOf(th);
   if (!a || !old?.ADDONS) return "That goes onto a Cafeteria.";
@@ -181,26 +226,20 @@ export function buyAddon(player, th, key, anyStars = false) {
   if (stars() < a.stars && !anyStars) return `The ${a.name} needs a park with ${a.stars} stars.`;
   if (!th.built || isBusy(th)) return "The builders are still busy with it.";
   if (!isLoaded(th)) return "It is too far away. Go closer first.";
-  const wide = (side) => (th.adds ?? []).reduce((n, [k, s]) => n + (s === side ? addonByKey(k)?.width ?? 0 : 0), 0);
-  let why;
-  for (const side of wide("l") < wide("r") ? ["l", "r"] : ["r", "l"]) {
-    const adds = [...(th.adds ?? []), [key, side]];
-    const def = compose(THING[th.key], adds);
-    const o = originFor(def, enterOf(th, old), th.f);
-    const res = canPlace(def, o, th.id);
-    if (!res.ok) {
-      why ??= res.why;
-      continue;
-    }
-    if (!spend(a.price)) return `Not enough dollars. The ${a.name} costs $${a.price}; the park has $${money()}.`;
-    rebuildAs(th, old, def, o, { adds }, () => tellAll(`§aThe ${def.name} has a §l${a.name}§r§a!§r`));
-    if (player) {
-      title(player, `§a${a.name}!`, "§fThe builders are at work", 50);
-      ding(player, "random.levelup", 1.1);
-    }
+  const { ok, why, adds, def, o, clear } = addonPlace(th, key);
+  if (!ok || !mayClear(clear, agreed)) return `The ${a.name} needs ${a.width} free blocks beside the ${old.name}, all the way back, on either side. ${why ?? `In the way: ${names(clear)}.`}`;
+  if (money() < a.price) return `Not enough dollars. The ${a.name} costs $${a.price}; the park has $${money()}.`;
+  if (clear.length) {
+    packAll(player, clear, () => (thingById(th.id) ? buyAddon(player, th, key, anyStars) : null));
     return null;
   }
-  return `The ${a.name} needs ${a.width} free blocks beside the ${old.name}, all the way back, on either side. ${why}`;
+  spend(a.price);
+  rebuildAs(th, old, def, o, { adds }, () => tellAll(`§aThe ${def.name} has a §l${a.name}§r§a!§r`));
+  if (player) {
+    title(player, `§a${a.name}!`, "§fThe builders are at work", 50);
+    ding(player, "random.levelup", 1.1);
+  }
+  return null;
 }
 
 /** The page of one add-on. -> true if it was bought */
@@ -219,15 +258,16 @@ async function addonPage(player, a, th) {
     tell(player, `§7The ${a.name} needs a park with ${a.stars} stars. Yours has ${stars()}.`);
     return false;
   }
-  const facts = [`An add-on for your ${defOf(to).name}: it needs ${a.width} free blocks beside it.`, `Guests pay $${a.ticket} more there, and 2 more can sit.`, `Park points: +${a.fun}.`];
+  const room = to.built && !isBusy(to) && isLoaded(to) ? addonPlace(to, a.key) : undefined;
+  const facts = [`An add-on for your ${defOf(to).name}: it needs ${a.width} free blocks beside it.`, `Guests pay $${a.ticket} more there, and 2 more can sit.`, `Park points: +${a.fun}.`, ...roomFacts(room)];
   const ask = new MessageFormData()
     .title(a.name)
     .body(`${a.says}\n\n${facts.join("\n")}\n\nPrice: ${$(a.price)}\nThe park has: ${$(money())}`)
-    .button1("Buy it!")
+    .button1(buyWords(room))
     .button2("Not now");
   const r = await showForm(player, ask);
   if (!r || r.canceled || r.selection !== 0) return false;
-  const say = buyAddon(player, to, a.key);
+  const say = buyAddon(player, to, a.key, false, room?.clear?.map((x) => x.id));
   if (say) tell(player, `§c${say}§r`);
   return true;
 }
@@ -366,8 +406,9 @@ function rebuildAs(th, old, def, o, change, then) {
   }, old);
 }
 
-/** Make a thing one level better. -> what to say if it can't be done, or null */
-export function upgradeThing(player, th) {
+/** Make a thing one level better. agreed: the ids of the things that may be packed up to make room for it (or "all").
+ *  -> what to say if it can't be done, or null */
+export function upgradeThing(player, th, agreed) {
   const old = defOf(th);
   const up = nextLevel(th);
   if (!old || !up) return `The ${old?.name ?? "thing"} is as good as it gets!`;
@@ -375,9 +416,16 @@ export function upgradeThing(player, th) {
   if (!isLoaded(th)) return "It is too far away. Go closer first.";
   const def = compose(THING[up.key], th.adds);
   const o = originFor(def, enterOf(th, old), th.f);
-  const res = canPlace(def, o, th.id);
-  if (!res.ok) return `The ${def.name} needs more room (${def.size[0]} x ${def.size[1]} blocks). ${res.why}`;
+  const res = agreed ? makeRoom(def, o, th.id) : canPlace(def, o, th.id);
+  const more = `The ${def.name} needs more room (${def.size[0]} x ${def.size[1]} blocks).`;
+  if (!res.ok) return `${more} ${res.why}`;
   const S = sideOf(old);
+  if (res.clear?.length) {
+    if (!mayClear(res.clear, agreed)) return `${more} In the way: ${names(res.clear)}.`;
+    if (S.has() < up.price) return tooPoor(S, def.name, up.price);
+    packAll(player, res.clear, () => (thingById(th.id) ? upgradeThing(player, th) : null));
+    return null;
+  }
   if (!S.spend(up.price)) return tooPoor(S, def.name, up.price);
   const c = old.brain === "checkin" ? checkin().next : undefined;
   rebuildAs(th, old, def, o, { key: def.key }, () => {
@@ -420,14 +468,16 @@ async function upgradePage(player, th) {
     if (def.fun + def.beauty !== old.fun + old.beauty) facts.push(`Park points: ${old.fun + old.beauty} -> ${def.fun + def.beauty}`);
   }
   facts.push(`Size: ${def.size[0]} x ${def.size[1]} blocks, built round the same entrance.`);
+  const room = th.built && !isBusy(th) && isLoaded(th) ? makeRoom(def, originFor(def, enterOf(th, old), th.f), th.id) : undefined;
+  facts.push(...roomFacts(room));
   const ask = new MessageFormData()
     .title(def.name)
     .body(`${def.says}\n\n${facts.join("\n")}\n\nPrice: ${S.$(up.price)}\n${S.zone ? "You have" : "The park has"}: ${S.$(S.has())}`)
-    .button1("Buy it!")
+    .button1(buyWords(room))
     .button2("Not now");
   const a = await showForm(player, ask);
   if (!a || a.canceled || a.selection !== 0) return;
-  const say = upgradeThing(player, th);
+  const say = upgradeThing(player, th, room?.clear?.map((x) => x.id));
   if (say) tell(player, `§c${say}§r`);
 }
 
@@ -650,12 +700,21 @@ addDebugCommand("wintershut", (player, words) => {
   saveState();
   reply(winterOpen());
 });
-// addon <id> <key> [any]: build that add-on onto a cafeteria (any = however few stars the park has)
-addDebugCommand("addon", (player, words) => reply(buyAddon(player, thingById(Number(words[0])), words[1], words[2] === "any")));
-// upgrade: the Check-In Station;  upgrade <id>: that thing
+// addon <id> <key> [any] [clear]: build that add-on onto a cafeteria (any = however few stars the park has; clear = pack up what is in the way)
+addDebugCommand("addon", (player, words) => reply(buyAddon(player, thingById(Number(words[0])), words[1], words.includes("any"), words.includes("clear") ? "all" : undefined)));
+// room <id>: what is in the way of its next level, as its page says it
+addDebugCommand("room", (player, words) => {
+  const th = thingById(Number(words[0]));
+  const up = th && nextLevel(th);
+  if (!up) return reply(null);
+  const def = compose(THING[up.key], th.adds);
+  const room = makeRoom(def, originFor(def, enterOf(th), th.f), th.id);
+  reply({ ok: room.ok, why: room.why ?? null, clear: (room.clear ?? []).map((t) => t.id), facts: roomFacts(room), button: buyWords(room) });
+});
+// upgrade: the Check-In Station;  upgrade <id> [clear]: that thing
 addDebugCommand("upgrade", (player, words) => {
   const th = /^\d+$/.test(words[0] ?? "") ? thingById(Number(words[0])) : undefined;
-  reply(th ? upgradeThing(player, th) : upgradeCheckin(player));
+  reply(th ? upgradeThing(player, th, words.includes("clear") ? "all" : undefined) : upgradeCheckin(player));
 });
 addDebugCommand("packup", (player, words) => {
   const th = thingById(Number(words[0]));

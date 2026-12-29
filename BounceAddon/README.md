@@ -21,6 +21,9 @@ It is its own add-on, next to the Water Park. Both can be in one world: they hav
 - **Sneak** to stop bouncing.
 - Falling never hurts near a trampoline.
 - Jump at the **Sticky Wall** and you stick to it. Jump up under a **hoop** for a slam dunk. Ring the **bells**.
+- **Boing Rock**: walk against the climbing wall to climb it, ring the bell, then jump off: the higher you fall from, the higher the
+  trampoline throws you. The **Rainbow Piano** plays a note for every bounce. **Human Pinball** remembers the high score.
+- Stand in the **Circus Cannon's** barrel, in the **Hungry Frog's** mouth or in the **UFO's** green beam and see what happens.
 - The **ball rack** of the Dodgeball Court gives you dodgeballs. Throw them at guests, anywhere in the park. Bonk!
 - Tap the **Sock Shop** for your own **Bouncy Socks**: with them on your feet you jump higher, no fall hurts, and you can flip more.
 
@@ -29,31 +32,43 @@ It is its own add-on, next to the Water Park. Both can be in one world: they hav
   The white sparkle is the entrance: guests walk to that square, so leave room to walk between things.
 - Tap the **Check-In Desk** for the shop, **My Park** (pack up, mend, make better) and a better Check-In Station.
 - **Stars** come from having lots of different things. More stars: more guests, and new things in the shop.
+- **Something in the way of a better Cafeteria or an add-on?** Its page lists what. Pick *Pack up and build!* and the builders put those things
+  back into their kits (they go to your bag) and then build. It works for the gate, the parking lot and the Check-In Station as well.
 - Guests get hungry (build a **Cafeteria**, then make it better) and tired (Bean Bags, benches). Birthday parties, robbers,
   guards and the parking lot work as in the Water Park. The **Park Guide** (the book you start with) tells you about it all.
 
 ## The trampolines
 | Thing | Price | Stars needed | What it is |
 | --- | --- | --- | --- |
-| Mini Trampoline | $120 |  | A little trampoline with a soft blue edge. Boing, boing! Step on it yourself: every bounce goes higher. |
 | Bouncy Dots | $60 |  | Four springy dots in a row. Hop from one to the next without touching the floor! |
+| Mini Trampoline | $120 |  | A little trampoline with a soft blue edge. Boing, boing! Step on it yourself: every bounce goes higher. |
 | Bouncy Castle | $250 |  | A blow-up castle with four towers and a bouncy floor. Kids love it, and you may come in too. |
 | Big Trampoline | $350 |  | A big trampoline with a net round it. Up to five blocks high! Press jump in the air to do a flip. |
 | Foam Pit | $500 | 1 | Run, bounce, flip... and dive into a pit full of soft foam cubes. POOF! There are steps at the far end. |
+| Lava Foam Pit | $700 | 1 | The floor is LAVA! Bounce off the black trampoline, over the edge, and dive into glowing orange foam. The volcano behind it goes BLUB. |
 | Trampoline Court | $750 | 1 | Nine trampolines side by side. Bounce from one to the next, all over the place! |
 | Tumble Track | $900 | 2 | A long, long trampoline. Guests do flip after flip after flip. How many can YOU do before the end? |
+| Rainbow Piano | $1000 | 2 | Eight trampolines, and every one plays a note: do, re, mi, fa, so, la, ti, DO! Guests know three songs. Can you play one with your feet? |
 | Slam Dunk | $1100 | 2 | Two hoops, high up over the trampolines. Bounce, reach... SLAM DUNK! You can do it too: jump up under a hoop. |
 | Dodgeball Court | $1600 | 3 | Orange against blue! Everybody bounces, everybody throws. Tap the ball rack to get balls of your own: they work on guests anywhere in the park. |
 | Sticky Wall | $1900 | 4 | Put on the fuzzy suit, bounce, and jump at the wall. SPLAT! You stick to it like a fly. Sneak to come off. |
+| Popcorn Popper | $2200 | 4 | A giant box of popcorn, and YOU are the corn! Pop, pop, POP: every bounce makes the popcorn fly. |
 | Wall Runner | $2600 | 5 | A tall wall with a trampoline in front. Bounce off it higher and higher until you land on top, and ring the bell! |
+| Bouncy Birthday Cake | $3000 | 5 | A cake as big as a house! Bounce from layer to layer on the soft icing, all the way up, and blow out the candle. Make a wish! |
 | Moon Bounce | $3500 | 6 | Under this dome you are on the Moon! You float up, up, up... and come down so slowly. |
+| Boing Box | $4000 | 7 | One trampoline on the floor, and another one on the CEILING! Boing up, boing down, boing up, boing down... How many can you do in a row? |
 | Big Blob | $4500 | 7 | A huge air cushion. You sit on the far end. Big Bob jumps off his tower onto the other end... and you FLY into the foam! |
+| Boing Rock | $5000 | 8 | A climbing wall with a trampoline under it! Bounce onto the wall, climb up and ring the bell. The best way down? JUMP! The trampoline throws you almost all the way back up. |
 | Glow Bounce | $5500 | 8 | A pitch-dark hall where everything glows, with a beat that makes you bounce. Disco! |
+| Human Pinball | $6200 | 9 | A pinball table as big as a house, and YOU are the ball! Bumpers throw you all over the place. Ding ding ding! The park remembers the high score. |
 | Kangaroo Hop | $7000 | 10 | Four friendly kangaroos hop round and round a big tree, with a joey in every pouch. Tap a kangaroo to ride it! |
 | Bounce Tower | $9000 | 11 | Six trampolines, one above the other. Bounce from floor to floor all the way up and ring the golden bell. Then down again: wheee! |
+| Circus Cannon | $10500 | 12 | Up the stairs, into the barrel, and... BOOM! Through the ring of fire, right onto the bullseye of a giant trampoline. (The fire is not real. The BOOM is.) |
 | Cloud Hop | $12000 | 13 | Hop from cloud to cloud, higher and higher, to the rainbow at the top. If you fall off, you just float down. |
+| Hungry Frog | $13500 | 14 | Freddy the giant frog sticks out his bouncy tongue. Bounce, bounce... GULP! He swallows you. But guests taste of socks, so... BUUURP! Out you fly, onto the lily pad. |
 | Rocket Bounce | $15000 | 15 | Stand on the launch pad. 3... 2... 1... BLAST OFF! Up into the sky, high over your whole park, and back down on the mat. |
 | Dragon Castle | $21000 | 17 | The biggest bouncy castle in the world, with a friendly green dragon asleep on top. Bounce up the green steps to her balcony! |
+| UFO Beam | $25000 | 18 | A real flying saucer has landed in your park! Its green beam lifts you up, up, up to Zorp the pilot. Say hello, then drop through the hatch onto the trampoline. |
 | Mega Bounce Arena | $30000 | 20 | The greatest trampoline hall in the whole world: eight big trampolines, a hoop, a foam pit, and a wall with a bell. All in one! |
 
 ## Decorations and the Sock Shop
@@ -115,4 +130,4 @@ It is its own add-on, next to the Water Park. Both can be in one world: they hav
 
 Checks: `python tools/check_park_scripts.py BounceAddon`, pictures with `python tools/preview_bounce.py` and `preview_bounce_mobs.py`.
 Server tests (each through `python tools/server_slot.py`, which keeps it to two servers at once):
-`tools/test_bounce.py --part start`, `--part play`, `--part wild`, and `tools/test_bounce_all.py` (the whole park).
+`tools/test_bounce.py --part start`, `--part new`, `--part new2`, `--part room` (packing up what is in the way), `--part play`, `--part wild`, and `tools/test_bounce_all.py` (the whole park).

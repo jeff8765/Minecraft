@@ -461,17 +461,77 @@
     "hamster_tube_clear": {
       "textures": "textures/hamster/items/tube_clear"
     },
+    "hamster_tube_leaf": {
+      "textures": "textures/hamster/items/tube_leaf"
+    },
     "hamster_tube_candy": {
       "textures": "textures/hamster/items/tube_candy"
+    },
+    "hamster_tube_bee": {
+      "textures": "textures/hamster/items/tube_bee"
     },
     "hamster_tube_glow": {
       "textures": "textures/hamster/items/tube_glow"
     },
+    "hamster_tube_melon": {
+      "textures": "textures/hamster/items/tube_melon"
+    },
+    "hamster_tube_ocean": {
+      "textures": "textures/hamster/items/tube_ocean"
+    },
     "hamster_tube_rainbow": {
       "textures": "textures/hamster/items/tube_rainbow"
     },
+    "hamster_tube_cheese": {
+      "textures": "textures/hamster/items/tube_cheese"
+    },
+    "hamster_tube_bubble": {
+      "textures": "textures/hamster/items/tube_bubble"
+    },
     "hamster_tube_gold": {
       "textures": "textures/hamster/items/tube_gold"
+    },
+    "hamster_tube_piano": {
+      "textures": "textures/hamster/items/tube_piano"
+    },
+    "hamster_tube_cherry": {
+      "textures": "textures/hamster/items/tube_cherry"
+    },
+    "hamster_tube_frozen": {
+      "textures": "textures/hamster/items/tube_frozen"
+    },
+    "hamster_tube_lava": {
+      "textures": "textures/hamster/items/tube_lava"
+    },
+    "hamster_tube_turbo": {
+      "textures": "textures/hamster/items/tube_turbo"
+    },
+    "hamster_tube_spooky": {
+      "textures": "textures/hamster/items/tube_spooky"
+    },
+    "hamster_tube_crystal": {
+      "textures": "textures/hamster/items/tube_crystal"
+    },
+    "hamster_tube_disco": {
+      "textures": "textures/hamster/items/tube_disco"
+    },
+    "hamster_tube_emerald": {
+      "textures": "textures/hamster/items/tube_emerald"
+    },
+    "hamster_tube_diamond": {
+      "textures": "textures/hamster/items/tube_diamond"
+    },
+    "hamster_tube_galaxy": {
+      "textures": "textures/hamster/items/tube_galaxy"
+    },
+    "hamster_tube_royal": {
+      "textures": "textures/hamster/items/tube_royal"
+    },
+    "hamster_tube_rocket": {
+      "textures": "textures/hamster/items/tube_rocket"
+    },
+    "hamster_tube_wonder": {
+      "textures": "textures/hamster/items/tube_wonder"
     },
     "hamster_tube_spiral_up": {
       "textures": "textures/hamster/items/tube_spiral_up"

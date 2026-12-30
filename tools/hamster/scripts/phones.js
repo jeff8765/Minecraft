@@ -13,6 +13,7 @@ import { addDebugCommand, reply } from "./commands.js";
 export const log = []; // the last texts, the newest first: { from, to, text }
 let queue = []; // texts that are still to come: { from, to, text }
 let next = 0; // when something happens again (tick)
+let alarmed = false; // they know about the robber who is in the habitat
 let shown; // what is on the screen: { text, until }
 
 export const owners = () => state().hams.filter((h) => h.phone);
@@ -68,6 +69,10 @@ function send() {
 system.runInterval(() => {
   const now = system.currentTick;
   if (!awake() || state().texts === "off") return void (queue = []);
+  // (a robber: that can't wait until the next chat)
+  const danger = !!robberHere();
+  if (danger && !alarmed && chat("robber")) next = now;
+  alarmed = danger;
   if (now < next) return;
   if (!queue.length && !chat()) return void (next = now + 100);
   send();

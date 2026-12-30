@@ -22,6 +22,7 @@ RULES = {
     "BOWL": 8,                          # portions in a full bowl
     "FILL_PRICE": 1,                    # dollars a portion for "Fill every bowl"
     "WASH": 100, "WASH_TIP": 5,
+    "TUBE_WASH": 85,                    # a hamster less clean than this is washed by a tube that washes
     "WALK": 2.4,                        # blocks a second
     "GROW": 180,                        # seconds until a garden patch, a nut branch or a cheese maker is ready again
     "FAR": 100,                         # blocks from the habitat at which it rests (nobody gets hungry)

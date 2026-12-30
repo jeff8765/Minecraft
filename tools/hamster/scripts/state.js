@@ -20,7 +20,7 @@ export const commas = (n) => `${n}`.replace(/\B(?=(\d{3})+$)/g, ",");
 export const $ = (n) => `§a$${commas(n)}§r`;
 
 const fresh = () => ({ money: 0, earned: 0, home: null, rooms: [], tubes: [], hams: [], lost: [], door: 0, guards: [], blocks: [], raids: { n: 0, caught: 0, stolen: 0, met: [] }, next: 1, kits: false });
-// (floors: 1 = the floors of sand of the first version have been replaced, see build.js)
+// (floors: 1 = the floors of sand of the first version have been replaced; hatches: 1 = the hatches in the floors are there; see build.js)
 
 // The map of a big habitat is longer than one saved text may be: it goes on in KEYS.map + 1, + 2...
 const PIECE = 30000;

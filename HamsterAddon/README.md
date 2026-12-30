@@ -16,6 +16,7 @@ It is its own add-on, next to the Water Park and the Trampoline Park, with its o
 ## Building
 - **Tap a green + hatch** in a wall to build a **tube**. Then **tap the + at the end of the tube** to build a **room**.
 - The hatch in the roof goes **UP**: a ladder tube to the next floor. Eight floors, up to 300 rooms.
+- A room with another room right below it has a hatch in its **floor**: that one joins the two from above.
 - A tube from a wall can go **straight**, or be a **spiral** that winds **UP** or **DOWN** to the room one floor higher or lower next door.
   Run down it, or up! It costs and earns twice what a straight tube does.
 - If there is a room on the other side already, the tube joins the two.
@@ -99,8 +100,37 @@ It is its own add-on, next to the Water Park and the Trampoline Park, with its o
 | Super Mega Coaster (a roller coaster round the whole room. Beds for ten) | $250,000,000 | +$1,000,000 | 154 |
 | Center of the Universe (flying hamsters. Beds for twelve) | $1,000,000,000 | +$3,500,000 | 165 |
 
-A second room of the same kind costs one and a half times as much. Tubes: Clear $25 (+$1), Candy Cane $100 (+$3), Glow $250 (+$6),
-Rainbow $600 (+$13), Golden $1500 (+$30).
+A second room of the same kind costs one and a half times as much.
+
+| Tube | Price | Every 5 s | Needs rooms and tubes |
+| --- | --- | --- | --- |
+| Clear Tube | $25 | +$1 |  |
+| Leafy Tube | $50 | +$2 | 2 |
+| Candy Cane Tube | $100 | +$3 | 4 |
+| Bumblebee Tube | $150 | +$4 | 6 |
+| Glow Tube | $250 | +$6 | 8 |
+| Watermelon Tube | $320 | +$7 | 10 |
+| Ocean Tube | $450 | +$10 | 12 |
+| Rainbow Tube | $600 | +$13 | 14 |
+| Cheese Tube | $850 | +$18 | 17 |
+| Bubble Tube (washes hamsters) | $1,200 | +$24 | 21 |
+| Golden Tube | $1,500 | +$30 | 24 |
+| Piano Tube (every step plays a note) | $2,500 | +$48 | 28 |
+| Cherry Blossom Tube | $4,000 | +$70 | 32 |
+| Frozen Tube | $7,000 | +$115 | 36 |
+| Lava Tube | $12,000 | +$185 | 41 |
+| Turbo Tube (everybody runs 3 times as fast, you too) | $25,000 | +$350 | 47 |
+| Spooky Tube | $45,000 | +$580 | 53 |
+| Crystal Tube | $80,000 | +$950 | 60 |
+| Disco Tube (every step plays a note) | $150,000 | +$1,600 | 68 |
+| Emerald Tube | $300,000 | +$2,800 | 76 |
+| Diamond Tube | $750,000 | +$6,000 | 85 |
+| Galaxy Tube | $2,000,000 | +$13,000 | 96 |
+| Royal Tube (every step plays a note) | $8,000,000 | +$40,000 | 112 |
+| Rocket Tube (everybody runs 5 times as fast, you too) | $30,000,000 | +$120,000 | 130 |
+| Tube of Wonders (everybody runs 3 times as fast, you too; washes hamsters; every step plays a note) | $100,000,000 | +$330,000 | 150 |
+
+Tubes always cost the same, however many you build. A spiral costs and earns twice as much.
 
 ## Taking care of hamsters
 - **Feed them**: hold food and tap a hamster, or tap a **bowl** to put food in it. They eat from the bowls by themselves.

@@ -74,6 +74,15 @@
         },
         {
           "foam": "q.property('hamster:pose') == 5"
+        },
+        {
+          "kart": "q.property('hamster:pose') == 16"
+        },
+        {
+          "board": "q.property('hamster:pose') == 17"
+        },
+        {
+          "cape": "q.property('hamster:pose') == 18"
         }
       ]
     }

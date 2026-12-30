@@ -509,7 +509,7 @@ onBuilt.push((r) => {
   }, 5);
 });
 
-addDebug("live", () => [...live.values()].map((h) => ({ id: h.id, name: h.rec.name, pos: [h.pos.x, h.pos.y, h.pos.z].map((n) => Math.round(n * 100) / 100), doing: h.doing, pose: h.pose, held: h.held ?? "", room: h.rec.room, valid: h.e.isValid })));
+addDebug("live", () => [...live.values()].map((h) => ({ id: h.id, name: h.rec.name, pos: [h.pos.x, h.pos.y, h.pos.z].map((n) => Math.round(n * 100) / 100), doing: h.doing, pose: h.pose, held: h.held ?? "", room: h.rec.room, goal: h.goal ?? "", valid: h.e.isValid })));
 addDebugCommand("newham", (player, w) => {
   const rec = newHamster(w[0], w[1]);
   gather();

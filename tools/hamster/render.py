@@ -19,6 +19,7 @@ COLOURS.update({"arcade": "8a3fd0", "slime": "7ac46a", "brick_block": "96604f", 
                 "calcite": "dfe0dc", "redstone_block": "b01a0a", "waxed_copper": "c26b4f", "polished_deepslate": "48484a", "lapis_block": "1f4a9e", "warped_wart_block": "177a7a", "netherite_block": "433f41"})
 COLOURS.update({"carved_pumpkin": "e08a1f", "snow": "f4fafa", "packed_ice": "9dbdf5", "spruce_log": "4a3520", "spruce_leaves": "3a5f3a", "moss_block": "5f7a30", "jungle_planks": "a87a55", "prismarine": "6aa89c", "dark_prismarine": "33594b",
                 "sponge": "c8c34a", "blackstone": "2e282f", "shroomlight": "f8a04a", "quartz_slab": "ece6df", "crimson_slab": "7a3850", "prismarine_slab": "6aa89c", "purpur_slab": "a87aa8", "bamboo_slab": "d8bc50"})
+COLOURS.update({"web": "f0f0f0", "lit_pumpkin": "ffb23f", "honeycomb_block": "e5941e", "honey_block": "f5b53a", "iron_bars": "9a9da0", "bamboo_planks": "d8bc50", "birch_log": "e0ddd0", "cherry_log": "4a2a38", "cherry_leaves": "f3b0cf"})
 for d, h in DYE.items():
     for kind in ("concrete", "wool", "carpet", "stained_glass"):
         COLOURS[f"{d}_{kind}"] = h
@@ -74,6 +75,9 @@ def room_picture(r, size=64, spots=False, bg=(0, 0, 0, 0)):
             d.ellipse([a[0] - u * .42, a[1] - u * .42, a[0] + u * .42, a[1] + u * .42], fill=hexc("5a45e8"), outline=hexc("17141c"), width=max(1, int(u * .07)))
     if spots:
         for s in r["spots"]:
+            way = [P(p["x"], p["y"], p["z"]) for p in s.get("loop", [])]
+            if way:
+                d.line([*way, way[0]], fill=(255, 0, 90, 150), width=3)
             a, b = P(s["x"], s["y"], s["z"]), P(s["x"], s["y"] + .8, s["z"])
             d.line([a, b], fill=(255, 0, 90, 255), width=5)
             d.text((b[0] + 6, b[1] - 6), s["do"], fill=(0, 0, 0, 255))

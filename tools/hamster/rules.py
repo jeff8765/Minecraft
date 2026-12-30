@@ -70,7 +70,8 @@ TEXTS = {
     "any": [("Hi {you}! What are you doing?", ["Just squeaking around in the {room}.", "Nothing. Nap time soon!", "Looking for snacks. As always."]), ("I'm in the {room}! Come over!", ["On my way!", "Race you there!", "Two more minutes..."]),
             ("Guess what I dreamed about?", ["{food}?", "A tube that never ends?", "Me? Hee hee!"]), ("Do you have any {food}?", ["I ate it. Sorry!", "It's hidden in my cheeks.", "Only if you share!"]), ("Knock knock!", ["Who's there?", "Is it cheese?"]),
             ("You are my best friend, {you}.", ["Awww! You're mine too!", "Best friends furever!"]), ("How do I turn this thing off?", ["Try nibbling it.", "No! Don't nibble it!"]), ("LOL", ["What's so funny?", "Hee hee hee!"]),
-            ("My cheeks are SO full right now.", ["Send a picture!", "How many nuts?", "New record?"]), ("Our human is the best!", ["Yes! So many snacks!", "And so many tubes!"]), ("Who wants to go bowling?", ["Me! Me! Me!", "I still have sore paws.", "I will beat you, {me}!"]), ("Movie night?", ["Only if there's popcorn.", "Not the scary one with the cat!"])],
+            ("My cheeks are SO full right now.", ["Send a picture!", "How many nuts?", "New record?"]), ("Our human is the best!", ["Yes! So many snacks!", "And so many tubes!"]), ("Who wants to go bowling?", ["Me! Me! Me!", "I still have sore paws.", "I will beat you, {me}!"]), ("Race you on the go-karts?", ["You will only see my tail!", "Vroom vroom!", "Not after lunch."]), ("I can FLY! Well, almost.", ["Do you have your cape?", "That was a jump, {me}."]),
+            ("Movie night?", ["Only if there's popcorn.", "Not the scary one with the cat!"])],
     "hungry": [("So hungry... is there food anywhere?", ["Look in the kitchen!", "Ask our human!", "I'm hungry too now."]), ("My tummy says GRRRR.", ["I heard that from here!", "Eat something, {me}!"])],
     "dirty": [("I think I stepped in something.", ["Ew! Bath time!", "I can smell it from the {room}."]), ("Do I smell funny?", ["Yes.", "Umm... a little?", "Go take a bath, {me}!"])],
     "robber": [("ROBBER! ROBBER! Hide!!", ["Eeeek! Where?", "Where is our human?!", "I'm under the bed."]), ("There's a {robber} here! HELP!", ["Stay calm! And RUN!", "Bonk him!", "Don't let him see you!"])],
@@ -116,5 +117,5 @@ DOORS = [       # the lock on the front door: a robber needs this long to open i
     dict(name="Super Lock", price=900, need=12, seconds=15, block="minecraft:emerald_block"),
     dict(name="Mega Lock", price=2500, need=22, seconds=25, block="minecraft:diamond_block"),
 ]
-POSES = ["stand", "walk", "run", "eat", "sleep", "bath", "dance", "dig", "swim", "sit", "float", "happy", "scared", "carried", "bonk", "text"]
+POSES = ["stand", "walk", "run", "eat", "sleep", "bath", "dance", "dig", "swim", "sit", "float", "happy", "scared", "carried", "bonk", "text", "drive", "board", "fly"]
 MAN_POSES = ["stand", "walk", "point", "sad", "carry"]

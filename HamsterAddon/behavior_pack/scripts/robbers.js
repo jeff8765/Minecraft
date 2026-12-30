@@ -147,6 +147,7 @@ const toMiddle = (id) => {
 };
 /** Something worth stealing: a Toy Hamster if there is one, else a hamster nobody has yet (never the last one). */
 function choose(r) {
+  r.via = undefined;
   const claimed = new Set([...robbers.values()].filter((x) => x !== r).map((x) => x.target));
   for (const b of blocksOf("decoy")) {
     const room = roomHere({ x: b.x, y: b.y, z: b.z });
@@ -189,7 +190,7 @@ const letGo = (r) => {
 function home(r) {
   // out: through the rooms to the door, over the yard, away
   const in_ = r.room ? ways(roomById(r.room), homeRoom()) ?? [toMiddle(homeRoom().id)] : [];
-  r.path = [...in_, ...(r.room ? [{ ...doorPoint(0), room: homeRoom().id }] : []), { ...doorPoint(4), room: 0 }, { ...r.start, room: 0 }];
+  r.path = [...(r.exit ?? []), ...in_, ...(r.room ? [{ ...doorPoint(0), room: homeRoom().id }] : []), { ...doorPoint(4), room: 0 }, { ...r.start, room: 0 }];
 }
 function walkOn(r, speed) {
   const p = r.path[0];
@@ -295,14 +296,20 @@ function hunt(r, def) {
     const w = ways(roomById(r.room) ?? homeRoom(), roomById(roomId));
     if (!w) r.target = r.decoy = undefined;
     // (one room at a time, from middle to middle: the hamster may still be on its way somewhere)
-    else r.path = w.slice(0, w.findIndex((p, i) => i > 0 && p.mid) + 1);
+    else r.path = [...(r.exit ?? []), ...w.slice(0, w.findIndex((p, i) => i > 0 && p.mid) + 1)];
+    r.exit = undefined;
     return;
   }
   const at = r.decoy ? { x: r.decoy.x + 0.5, y: r.decoy.y, z: r.decoy.z + 0.5 } : h.pos;
   if (!r.decoy && h.doing === "walk") return pose(r, "stand"); // (wait until it sits still)
   if (Math.hypot(at.x - r.pos.x, at.z - r.pos.z) > 1.3) {
-    const k = 1 - 1.2 / Math.hypot(at.x - r.pos.x, at.z - r.pos.z);
-    r.path = [{ x: r.pos.x + (at.x - r.pos.x) * k, y: corner(roomById(roomId).c).y + 1, z: r.pos.z + (at.z - r.pos.z) * k, room: roomId }];
+    // (to a toy in the Grand Playroom: along the aisles, as the hamster went)
+    const via = h?.exit && !r.decoy && r.via !== h.id ? [...h.exit].reverse() : [];
+    if (via.length) Object.assign(r, { via: h.id, exit: h.exit });
+    const from = via.at(-1) ?? r.pos;
+    const far = Math.hypot(at.x - from.x, at.z - from.z) || 1;
+    const k = Math.max(0, 1 - 1.2 / far);
+    r.path = [...via, { x: from.x + (at.x - from.x) * k, y: corner(roomById(roomId).c).y + 1, z: from.z + (at.z - from.z) * k, room: roomId }];
     return;
   }
   r.yaw = yawTo(r.pos, at);
@@ -332,6 +339,7 @@ function take(r) {
     h.held = "carried";
     h.doing = "";
     h.goal = undefined;
+    h.exit = undefined;
     r.loot = "ham";
     petPose(h, "carried");
     petSay(h, pick(SAY.help), 4);
@@ -395,6 +403,8 @@ function see(r) {
   } catch {}
   particle(OW(), "minecraft:large_explosion", { x: r.pos.x, y: r.pos.y + 1, z: r.pos.z });
 }
+/** The kind of a robber who is inside the habitat (undefined: none). */
+export const robberHere = () => [...robbers.values()].find((r) => r.room && r.state !== "caught")?.kind;
 /** Words for the action bar while robbers are about ("" = none, or nobody knows yet). */
 export function robberWords() {
   const list = [...robbers.values()].filter((r) => r.state !== "caught");

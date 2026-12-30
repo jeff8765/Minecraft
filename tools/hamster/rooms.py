@@ -4,7 +4,7 @@
     corner A = x 1..3, z 1..3    corner B = x 7..9, z 1..3    corner C = x 1..3, z 7..9    for the furniture
     corner D = x 7..9, z 7..9    stays empty: the ladder of the tube that goes up is there
 
-spots: where hamsters do things: (x, y, z, yaw, what). yaw 0 looks toward +z, 90 toward -x, 180 toward -z, -90 toward +x.
+spots: where hamsters do things: (x, y, z, yaw, what[, {"time": seconds, "bowl": True}]). yaw 0 looks toward +z, 90 toward -x, 180 toward -z, -90 toward +x.
 bowls: food bowls (the block, and where the hamster stands).   grow: blocks that give food: (x, y, z, what[, side it faces]).
 Order counts: a later block replaces an earlier one.
 """
@@ -52,7 +52,7 @@ ROOMS = []
 
 def room(key, name, price, pay, need, color, floor, what, blocks, spots, floor2=None, lamp="sea_lantern", glass=None, bowls=(), grow=(), props=(), joy=6, beds=2, **more):
     ROOMS.append(dict(key=key, name=name, price=price, pay=pay, need=need, color=color, what=what, blocks=shell(color, floor, floor2, lamp, glass) + list(blocks),
-                      spots=[dict(x=x, y=y, z=z, yaw=yaw, do=do) for x, y, z, yaw, do in spots], bowls=[dict(at=b[:3], x=b[3], z=b[4], yaw=b[5]) for b in bowls],
+                      spots=[dict(x=s[0], y=s[1], z=s[2], yaw=s[3], do=s[4], **(s[5] if len(s) > 5 else {})) for s in spots], bowls=[dict(at=b[:3], x=b[3], z=b[4], yaw=b[5]) for b in bowls],
                       grow=[dict(at=g[:3], what=g[3], **({"side": g[4]} if len(g) > 4 else {})) for g in grow], props=[dict(id=H + p[0], x=p[1], y=p[2], z=p[3], yaw=p[4]) for p in props], joy=joy, beds=beds, **more))
 
 
@@ -186,6 +186,71 @@ room("moon", "Cheese Moon", 25000, 460, 38, "yellow", H + "cheese_block", "The m
       ours("cheese_maker", 2, 1, 9, "north"), box("end_rod", 1, 1, 9), box("end_rod", 3, 1, 9), box(H + "cheese_block", 1, 1, 7)],
      [(3.4, 2.4, 3.4, -45, "float"), (8.2, 2.8, 3.2, 45, "float"), (2.6, 2, 2.4, -45, "eat"), (2.5, 1, 8.2, 0, "eat"), (4.6, 3, 7.4, 0, "float")], floor2="end_stone", glass="black", joy=18, beds=4,
      grow=[(2, 1, 9, "cheese", "north")])
+# rooms into the millions (2026-12-30). (No pumpkin on iron or copper blocks, and copper only waxed: those come to life or turn green)
+room("bowling", "Bowling Alley", 5500, 118, 26, "red", "cyan_concrete", "Two real lanes with ten pins each. Roll the ball, knock them all down... STRIKE!",
+     [*[b for x in (1, 7) for b in (box("black_concrete", x, 0, 1, x + 2, 0, 6), box("birch_planks", x + 1, 0, 1, x + 1, 0, 6), box("red_concrete", x, 2, 1, x + 2, 2, 1), box("black_concrete", x, 3, 1, x + 2, 4, 1),
+                                    ours("big_screen", x + 1, 3, 2))],
+      box("red_wool", 1, 1, 7, 1, 1, 9), box("white_wool", 1, 1, 8), box("smooth_quartz", 2, 1, 9, 3, 1, 9), box("cake", 3, 2, 9), box("lime_carpet", 2, 1, 7, 3, 1, 8), box(H + "disco_ball", 5, 5, 5)],
+     [(2.5, 1, 6.6, 180, "happy", {"time": 16, "bowl": True}), (8.5, 1, 6.6, 180, "happy", {"time": 16, "bowl": True}), (1.5, 2, 7.5, -90, "sit"), (1.5, 2, 8.5, -90, "sit"), (3.4, 1.1, 7.6, 160, "dance")],
+     floor2="white_concrete", lamp="ochre_froglight", glass="light_blue", props=[("lane", 2.5, 1, 3.85, 180), ("lane", 8.5, 1, 3.85, 180)], joy=15)
+room("pizza", "Pizza Place", 160, 6, 3, "red", "white_concrete", "Hamster-size pizza with extra cheese, fresh from the oven.",
+     [box("red_concrete", 1, 1, 1, 3, 1, 1), box("orange_concrete", 1, 2, 1), box(H + "cheese_block", 2, 2, 1), box("furnace", 9, 1, 1), box("brick_block", 8, 1, 1, 8, 2, 1), box("brick_block", 9, 2, 1, 9, 4, 1), box("barrel", 1, 1, 9), box("red_carpet", 2, 1, 7, 3, 1, 8), box("lantern", 1, 2, 9)],
+     [(2.5, 1, 2.8, 180, "eat"), (8.5, 1, 2.8, 180, "sit"), (2.8, 1.1, 7.8, 90, "eat"), (3.6, 1, 3.6, -45, "happy")], floor2="lime_concrete", lamp="ochre_froglight", joy=8)
+room("lab", "Science Lab", 1500, 40, 17, "cyan", "white_concrete", "Professor Nibbles mixes something green. It bubbles! Stand back!",
+     [box("iron_block", 1, 1, 1, 3, 1, 1), box("lime_stained_glass", 1, 2, 1), box("magenta_stained_glass", 2, 2, 1), box("yellow_stained_glass", 3, 2, 1), box("white_concrete", 7, 1, 1, 9, 1, 1), ours("big_screen", 8, 2, 1), box("lime_wool", 1, 1, 7), box("lime_stained_glass", 1, 1, 9, 1, 3, 9),
+      box("sea_lantern", 1, 4, 9), box("iron_block", 2, 1, 9)],
+     [(2.5, 1, 2.8, 180, "happy"), (8.4, 1, 2.8, 180, "sit"), (2.8, 1, 8, 90, "dance"), (3.6, 1, 3.8, -45, "sit")], floor2="light_gray_concrete", joy=12)
+room("museum", "Dinosaur Museum", 3600, 82, 23, "gray", "smooth_sandstone", "The Nibblesaurus lived a very long time ago. Look at those teeth!",
+     [box("bone_block", 1, 1, 1, 1, 3, 1), box("bone_block", 2, 3, 1, 3, 3, 1), box("bone_block", 3, 1, 1, 3, 2, 1), box("bone_block", 1, 4, 1), box("bone_block", 1, 4, 2), box("stone_bricks", 7, 1, 1, 9, 1, 1), box("bone_block", 8, 2, 1), box("glass", 7, 2, 1), box("glass", 9, 2, 1),
+      box("smooth_sandstone_slab", 1, 1, 7, 3, 1, 9), box("bone_block", 1, 1, 9), box("red_carpet", 8, 1, 3)],
+     [(2.6, 1, 2.8, 180, "scared"), (8.5, 1.1, 3.3, 180, "sit"), (2.8, 1.5, 7.8, 135, "dig"), (3.7, 1, 3.7, -45, "happy")], floor2="polished_andesite", joy=13)
+room("ice", "Ice Palace", 40000, 700, 42, "light_blue", "packed_ice", "Towers of blue ice, and a slide for brave little bottoms.",
+     [box("blue_ice", 1, 1, 1, 1, 5, 1), box("blue_ice", 2, 1, 1, 2, 3, 1), box("blue_ice", 1, 1, 2, 1, 3, 2), box("sea_lantern", 2, 4, 1), box("blue_ice", 9, 1, 1, 9, 5, 1), box("blue_ice", 8, 1, 1, 8, 2, 1), box("blue_ice", 9, 1, 2, 9, 2, 2), box("sea_lantern", 8, 3, 1),
+      box("diamond_block", 1, 1, 9), box("blue_ice", 1, 2, 9, 1, 4, 9), box("light_blue_carpet", 2, 1, 7, 3, 1, 8), box("snow", 3, 1, 9)],
+     [(2.8, 1, 2.8, -45, "dance"), (8.2, 1, 2.9, 45, "happy"), (2.8, 1.1, 7.8, -135, "sit"), (3.8, 1, 3.4, 0, "dance")], floor2="blue_ice", glass="white", joy=18, beds=4)
+room("dragon", "Dragon's Lair", 65000, 1050, 46, "red", "polished_blackstone", "A friendly dragon guards the gold. He only breathes warm air.",
+     [box("red_wool", 1, 1, 1, 3, 2, 2), box("red_wool", 2, 3, 1, 3, 4, 2), box("yellow_wool", 2, 5, 1), box("yellow_wool", 3, 5, 1), box("black_concrete", 3, 4, 2), box("orange_wool", 3, 3, 2), box("yellow_wool", 1, 3, 1),
+      box("gold_block", 7, 1, 1, 9, 1, 2), box("gold_block", 8, 2, 1, 9, 2, 1), box("emerald_block", 9, 3, 1), box("gold_block", 1, 1, 8, 2, 1, 9), box("shroomlight", 1, 2, 9), box("raw_gold_block", 3, 1, 9)],
+     [(8.4, 2, 2.5, 45, "happy"), (2.6, 2, 8.4, -135, "sit"), (3.4, 1, 3.6, 135, "scared"), (7.6, 1, 3.4, 0, "dance")], floor2="blackstone", lamp="shroomlight", glass="orange", joy=18, beds=4)
+room("race", "Race Track", 100000, 1500, 50, "white", "black_concrete", "Three wheels, one winner! Every runner makes 3 extra dollars.",
+     [], [(2.5, 1.32, 2.5, 0, "run"), (8.5, 1.32, 2.5, 0, "run"), (2.5, 1.32, 8.5, 180, "run"), (4.6, 1, 4.6, -45, "happy"), (6.4, 1, 6.4, 135, "dance")], floor2="white_concrete", glass="red",
+     props=[("wheel", 2.5, 1, 2.5, 0), ("wheel", 8.5, 1, 2.5, 180), ("wheel", 2.5, 1, 8.5, 0)], joy=19, beds=4)
+room("wizard", "Wizard Tower", 160000, 2200, 55, "purple", "purpur_block", "Books of spells and a bubbling pot. Abra-ca-SQUEAK!",
+     [box("bookshelf", 1, 1, 1, 3, 4, 1), box("bookshelf", 1, 1, 2, 1, 3, 2), box("amethyst_block", 1, 4, 2), box("obsidian", 8, 1, 1, 9, 1, 2), box("purple_stained_glass", 8, 2, 1), box("lime_stained_glass", 9, 2, 1), box("end_rod", 9, 2, 2), box("crying_obsidian", 1, 1, 9, 1, 2, 9), box("end_rod", 1, 3, 9),
+      box("purple_carpet", 2, 1, 7, 3, 1, 8), box("lantern", 3, 1, 9)],
+     [(3.2, 2.4, 3.2, -45, "float"), (8.2, 1, 3.3, 180, "dance"), (2.8, 1.1, 7.8, -135, "sit"), (4.6, 2.8, 7, 0, "float")], floor2="purple_concrete", lamp="pearlescent_froglight", glass="magenta", joy=20, beds=4)
+room("crystal", "Crystal Cave", 250000, 3200, 60, "magenta", "calcite", "Everything glitters. The crystals hum when a hamster walks by.",
+     [box("amethyst_block", 1, 1, 1, 1, 4, 1), box("amethyst_block", 2, 1, 1, 2, 2, 1), box("amethyst_block", 1, 1, 2, 1, 2, 2), box("magenta_stained_glass", 1, 5, 1), box("magenta_stained_glass", 2, 3, 1), box("magenta_stained_glass", 1, 3, 2), box("amethyst_block", 9, 1, 1, 9, 3, 1),
+      box("light_blue_stained_glass", 9, 4, 1), box("diamond_block", 8, 1, 1), box("light_blue_stained_glass", 8, 2, 1), box("amethyst_block", 1, 1, 9, 1, 2, 9), box("pink_stained_glass", 1, 3, 9), box("emerald_block", 2, 1, 9), box("lime_stained_glass", 2, 2, 9), box("pearlescent_froglight", 5, 0, 5)],
+     [(3, 1, 2.8, -45, "happy"), (8.2, 1, 2.8, 45, "dance"), (2.8, 1, 8, -135, "dig"), (3.8, 1, 7.2, 0, "sit")], floor2="amethyst_block", lamp="pearlescent_froglight", glass="purple", joy=20, beds=4)
+room("robot", "Robot Factory", 400000, 4700, 66, "light_gray", "iron_block", "Beep boop squeak! These robots brush, tickle and dance.",
+     [box("light_gray_concrete", 2, 1, 1, 2, 2, 1), box("iron_block", 1, 3, 1, 3, 3, 1), box("cyan_concrete", 2, 4, 1), box("redstone_block", 2, 5, 1), box("light_gray_concrete", 8, 1, 1, 8, 2, 1), box("waxed_copper", 7, 3, 1, 9, 3, 1), box("lime_concrete", 8, 4, 1), box("sea_lantern", 8, 5, 1),
+      box("yellow_concrete", 1, 1, 9), box("black_concrete", 2, 1, 9), box("yellow_concrete", 3, 1, 9), box("waxed_copper", 1, 1, 7), box("redstone_block", 1, 2, 9)],
+     [(2.5, 1, 2.8, 0, "dance"), (8.5, 1, 2.8, 0, "dance"), (2.8, 1, 7.8, 0, "happy"), (3.7, 1, 3.7, -45, "sit")], floor2="gray_concrete", glass="cyan", joy=21, beds=4)
+room("vault", "Treasure Vault", 650000, 7000, 72, "black", "polished_deepslate", "Mountains of gold and jewels. Even the Robber King only dreams of this.",
+     [box("gold_block", 1, 1, 1, 3, 1, 3), box("gold_block", 1, 2, 1, 2, 2, 2), box("gold_block", 1, 3, 1), box("diamond_block", 3, 2, 1), box("diamond_block", 7, 1, 1, 9, 1, 2), box("diamond_block", 8, 2, 1, 9, 2, 1), box("emerald_block", 9, 3, 1),
+      box("emerald_block", 1, 1, 8, 2, 1, 9), box("lapis_block", 1, 2, 9), box("redstone_block", 3, 1, 9), box("gold_block", 5, 0, 5)],
+     [(2.6, 2, 3.4, -45, "dig"), (8.4, 2, 2.5, 45, "happy"), (2.6, 2, 8.5, -135, "happy"), (3.7, 1, 7.4, 0, "dance")], floor2="gold_block", lamp="ochre_froglight", glass="yellow", joy=22, beds=4)
+room("rainbow", "Rainbow Kingdom", 1000000, 10000, 80, "pink", "white_wool", "ONE MILLION DOLLARS! At the end of the rainbow live the happiest hamsters.",
+     [*[box(f"{c}_wool", 1, 1 + i, 1, 3, 1 + i, 1) for i, c in enumerate(("purple", "light_blue", "lime", "yellow", "red"))], *[box(f"{c}_wool", 7, 1 + i, 1, 9, 1 + i, 1) for i, c in enumerate(("purple", "light_blue", "lime", "yellow", "red"))],
+      *[box(f"{c}_wool", 1, 1 + i, 9) for i, c in enumerate(("purple", "light_blue", "lime", "yellow", "red"))], box("gold_block", 2, 1, 9), box("pearlescent_froglight", 3, 1, 9), box("pearlescent_froglight", 5, 0, 5)],
+     [(3, 2.6, 3.2, -45, "float"), (8, 2.8, 3.2, 45, "float"), (2.8, 1, 7.8, -135, "dance"), (3.8, 1, 3.8, -45, "happy"), (7.2, 1, 3.8, 45, "happy")], floor2="pink_wool", lamp="pearlescent_froglight", glass="light_blue", joy=24, beds=6)
+room("alien", "Alien Planet", 2500000, 20000, 90, "lime", "warped_wart_block", "Greetings, Earth hamster! We come in peace. Do you have cheese?",
+     [box("light_gray_concrete", 1, 3, 1, 3, 3, 3), box("lime_stained_glass", 2, 4, 2), box("lime_stained_glass", 2, 1, 2, 2, 2, 2), box("lime_concrete", 8, 1, 1, 8, 2, 1), box("lime_concrete", 7, 3, 1, 9, 4, 1), box("black_concrete", 7, 4, 1), box("black_concrete", 9, 4, 1), box("verdant_froglight", 8, 5, 1),
+      box("purple_wool", 1, 1, 9, 1, 2, 9), box("shroomlight", 1, 3, 9), box("magenta_wool", 3, 1, 9), box("verdant_froglight", 5, 0, 5)],
+     [(3.4, 1.8, 3.6, -45, "float"), (8.4, 1, 2.8, 180, "happy"), (2.8, 1, 7.8, 0, "dance"), (4.8, 3, 7.2, 0, "float")], floor2="purple_concrete", lamp="verdant_froglight", glass="green", joy=25, beds=6)
+room("time", "Time Machine", 5000000, 35000, 100, "blue", "waxed_copper", "Back to the dinosaurs, or off to the year 3000? Tick, tock, squeak!",
+     [box("gold_block", 1, 1, 1, 3, 1, 1), box("white_concrete", 1, 2, 1, 3, 4, 1), box("black_concrete", 2, 3, 1), box("black_concrete", 2, 4, 1), box("gold_block", 1, 5, 1, 3, 5, 1), box("light_blue_stained_glass", 7, 1, 1, 9, 4, 1), box("sea_lantern", 8, 1, 1, 8, 4, 1), box("gold_block", 7, 5, 1, 9, 5, 1),
+      box("waxed_copper", 1, 1, 9), box("redstone_block", 2, 1, 9), box("end_rod", 1, 2, 9), box("lapis_block", 3, 1, 9)],
+     [(2.5, 1, 2.8, 180, "sit"), (8.2, 2.4, 3.2, 180, "float"), (2.8, 1, 7.8, 0, "happy"), (4.6, 2.8, 4.6, 0, "float")], floor2="blue_concrete", glass="light_blue", joy=26, beds=6)
+room("diamond", "Diamond Palace", 10000000, 60000, 115, "cyan", "diamond_block", "TEN MILLION DOLLARS! Every single floor tile is a diamond.",
+     [ours("statue", 2, 3, 2, "south"), box("diamond_block", 2, 1, 2, 2, 2, 2), box("diamond_block", 1, 1, 1, 1, 5, 1), ours("statue", 8, 3, 2, "south"), box("diamond_block", 8, 1, 2, 8, 2, 2), box("diamond_block", 9, 1, 1, 9, 5, 1), box("diamond_block", 1, 1, 9, 1, 5, 9),
+      nest(2, 8), nest(3, 9), box("blue_carpet", 4, 1, 4, 6, 1, 6)],
+     [(3.6, 1, 3.6, 135, "happy"), (7.4, 1, 3.6, -135, "happy"), (2.5, 1.25, 8.5, 180, "sleep"), (3.5, 1.25, 9.4, 180, "sleep"), (4.4, 1.1, 5.2, 0, "dance"), (6.6, 1.1, 5.8, 180, "dance")], floor2="quartz_block", glass="white", joy=28, beds=8)
+room("legend", "Hall of Legends", 25000000, 130000, 130, "white", "quartz_block", "TWENTY-FIVE MILLION! Only the greatest hamster keepers of all time have ever seen this room.",
+     [*[b for x, z in ((2, 2), (8, 2)) for b in (box("gold_block", x, 1, z), box("diamond_block", x, 2, z), ours("statue", x, 3, z, "south"))], box("emerald_block", 1, 1, 1, 1, 5, 1), box("emerald_block", 9, 1, 1, 9, 5, 1), box("netherite_block", 3, 1, 1), box("netherite_block", 7, 1, 1),
+      box("gold_block", 2, 1, 8), ours("statue", 2, 2, 8, "east"), box("emerald_block", 1, 1, 9, 1, 5, 9), nest(3, 9), box("red_carpet", 4, 1, 1, 6, 1, 9), box("gold_block", 5, 0, 5)],
+     [(3.7, 1, 3.7, 135, "happy"), (7.3, 1, 3.7, -135, "happy"), (3.8, 1, 7.4, 90, "dance"), (3.5, 1.25, 9.4, 180, "sleep"), (4.8, 3, 5.4, 0, "float"), (6.3, 1.1, 6.2, 180, "dance")], floor2="gold_block", lamp="pearlescent_froglight", glass="yellow", joy=30, beds=8)
 ROOMS.sort(key=lambda r: r["price"])      # (the shop's order)
 
 RAINBOW = ["red", "orange", "yellow", "lime", "light_blue"]
@@ -230,15 +295,17 @@ def check():
 GROW = {"veg": "veg_patch", "fruit": "berry_patch", "nut": "nut_branch", "cheese": "cheese_maker"}      # (ready: the block's name + "_ripe")
 
 
-def table():
-    """What the scripts get: the rooms with a palette, so that the file stays small."""
-    palette, rooms = [], []
-    for r in ROOMS:
-        rows = []
-        for spec, *at in r["blocks"]:
-            spec = {"id": spec} if isinstance(spec, str) else spec
-            if spec not in palette:
-                palette.append(spec)
-            rows.append([palette.index(spec), *at])
-        rooms.append({**r, "blocks": rows})
-    return palette, rooms
+def table(*more):
+    """What the scripts get: the rooms (and other lists of things with blocks) with one palette, so that the file stays small."""
+    palette, out = [], []
+    for things in (ROOMS, *more):
+        out.append([])
+        for r in things:
+            rows = []
+            for spec, *at in r["blocks"]:
+                spec = {"id": spec} if isinstance(spec, str) else spec
+                if spec not in palette:
+                    palette.append(spec)
+                rows.append([palette.index(spec), *at])
+            out[-1].append({**r, "blocks": rows})
+    return palette, *out

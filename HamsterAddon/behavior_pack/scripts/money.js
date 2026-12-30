@@ -3,17 +3,18 @@
 import { system, world } from "@minecraft/server";
 import { recentToast, ding, tellAll } from "./util.js";
 import { RULES } from "./table.js";
-import { state, addMoney, saveMap } from "./state.js";
-import { ROOM, tubePay, awake, homeRoom, showGrow, spotOf } from "./build.js";
+import { state, commas, addMoney, saveMap } from "./state.js";
+import { ROOM, roomPay, tubePay, awake, homeRoom, showGrow, spotOf } from "./build.js";
 import { KIND, isHappy, isHungry, needs, runners } from "./hamsters.js";
 import { addDebug, addCommand, addDebugCommand, reply } from "./commands.js";
 import { robberWords } from "./robbers.js";
+import { phoneWords } from "./phones.js";
 import { OW, particle } from "./util.js";
 
 /** What one pay-day brings: { rooms, tubes, times, wheel, all } */
 export function pay() {
   const s = state();
-  const rooms = s.rooms.reduce((n, r) => n + ROOM[r.kind].pay, 0);
+  const rooms = s.rooms.reduce((n, r) => n + roomPay(r), 0);
   const tubes = s.tubes.reduce((n, t) => n + tubePay(t), 0);
   const times = 1 + s.hams.filter(isHappy).reduce((n, h) => n + KIND[h.kind].bonus, 0);
   const wheel = runners() * (ROOM.wheel.extra ?? 0);
@@ -47,7 +48,7 @@ function payDay() {
   for (const l of state().lost) {
     if (l.at <= 0) continue;
     l.at -= RULES.PAY_EVERY;
-    if (l.at <= 0) tellAll(`§b\u2709 The Hamster Rescue has found ${l.ham.name}!§r Open your Handbook to bring ${l.ham.name} home for §a$${l.price}§r.`);
+    if (l.at <= 0) tellAll(`§b\u2709 The Hamster Rescue has found ${l.ham.name}!§r Open your Handbook to bring ${l.ham.name} home for §a$${commas(l.price)}§r.`);
   }
 }
 system.runInterval(payDay, RULES.PAY_EVERY * 20);
@@ -58,10 +59,11 @@ system.runInterval(() => {
   const alarm = robberWords();
   const happy = s.hams.filter(isHappy).length;
   const hungry = s.hams.filter(isHungry).length;
-  const plus = system.currentTick < flash ? `§2§l+$${last}§r` : `§7+$${pay().all} every ${RULES.PAY_EVERY} s§r`;
-  const text = alarm || `§a$${s.money}§r  ${plus}  §d\u2665 ${happy}/${s.hams.length} happy§r${hungry ? `  §c${hungry} hungry§r` : ""}`;
+  const plus = system.currentTick < flash ? `§2§l+$${commas(last)}§r` : `§7+$${commas(pay().all)} every ${RULES.PAY_EVERY} s§r`;
+  const phone = phoneWords();
+  const text = (phone ? `${phone}\n` : "") + (alarm || `§a$${commas(s.money)}§r  ${plus}  §d\u2665 ${happy}/${s.hams.length} happy§r${hungry ? `  §c${hungry} hungry§r` : ""}`);
   for (const p of world.getAllPlayers()) {
-    if (p.dimension.id !== "minecraft:overworld" || (!alarm && recentToast(p, 30))) continue;
+    if (p.dimension.id !== "minecraft:overworld" || (!alarm && !phone && recentToast(p, 30))) continue;
     if ((p.location.x - s.home.x) ** 2 + (p.location.z - s.home.z) ** 2 > RULES.FAR ** 2) continue;
     try {
       p.onScreenDisplay.setActionBar(text);

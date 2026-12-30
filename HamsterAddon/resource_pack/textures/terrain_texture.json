@@ -70,6 +70,9 @@
     "hamster_big_screen": {
       "textures": "textures/hamster/blocks/big_screen"
     },
+    "hamster_arcade": {
+      "textures": "textures/hamster/blocks/arcade"
+    },
     "hamster_statue": {
       "textures": "textures/hamster/blocks/statue"
     },

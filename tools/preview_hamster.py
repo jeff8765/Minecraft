@@ -5,7 +5,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from PIL import Image  # noqa: E402
-from hamster import foods, mobs, parts, render, rooms, rules  # noqa: E402
+from hamster import foods, mobs, parts, render, rooms, rules, toys  # noqa: E402
 from ocean import restaurant_models as rm  # noqa: E402
 from park.common import Pack  # noqa: E402
 
@@ -28,6 +28,10 @@ def hamsters():
     pics = [(render.hamster_picture(i, "stand", .4, 170, model=m, bg=BG), lk["name"]) for i, lk in enumerate(mobs.LOOKS)]
     pics.append((render.hamster_picture(0, "stand", .4, 170, model=m, bg=BG, dirty=True), "dirty"))
     sheet(pics, 8, "hamsters.png")
+
+
+def toys_():
+    sheet([(render.toy_picture(t, 220, BG), t["name"]) for t in toys.TOYS], 5, "toys.png")
 
 
 def poses():
@@ -83,7 +87,7 @@ class NoFiles(Pack):
         pass
 
 
-SHEETS = {"rooms": rooms_, "hamsters": hamsters, "poses": poses, "robbers": robbers, "food": food, "blocks": blocks}
+SHEETS = {"toys": toys_, "rooms": rooms_, "hamsters": hamsters, "poses": poses, "robbers": robbers, "food": food, "blocks": blocks}
 
 
 def one(name):

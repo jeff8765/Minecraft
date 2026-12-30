@@ -15,7 +15,9 @@ import { addDebug } from "./commands.js";
 const KEYS = { main: "hamster:main", map: "hamster:map", hams: "hamster:hams" }; // (one saved text may be 32000 letters at most)
 const MAP = ["rooms", "tubes"];
 const HAMS = ["hams", "lost"];
-export const $ = (n) => `§a$${n}§r`;
+/** 25000000 -> 25,000,000 */
+export const commas = (n) => `${n}`.replace(/\B(?=(\d{3})+$)/g, ",");
+export const $ = (n) => `§a$${commas(n)}§r`;
 
 const fresh = () => ({ money: 0, earned: 0, home: null, rooms: [], tubes: [], hams: [], lost: [], door: 0, guards: [], blocks: [], raids: { n: 0, caught: 0, stolen: 0, met: [] }, next: 1, kits: false });
 // (floors: 1 = the floors of sand of the first version have been replaced, see build.js)

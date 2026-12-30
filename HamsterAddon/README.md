@@ -27,6 +27,7 @@ It is its own add-on, next to the Water Park and the Trampoline Park, with its o
 | Snack Kitchen (3 big bowls) | $60 | +$3 |  |
 | Bath Room (dirty hamsters wash here by themselves) | $90 | +$4 |  |
 | Sleepy Burrow (beds for six) | $120 | +$5 | 2 |
+| Pizza Place | $160 | +$6 | 3 |
 | Wheel Room (+$3 for every hamster that runs) | $180 | +$7 | 3 |
 | Story Corner | $220 | +$8 | 4 |
 | Ball Pit | $280 | +$10 | 5 |
@@ -37,34 +38,79 @@ It is its own add-on, next to the Water Park and the Trampoline Park, with its o
 | Music Room | $650 | +$19 | 10 |
 | Playground | $750 | +$22 | 11 |
 | Snow Cabin | $850 | +$25 | 12 |
-| Cheese Cellar (makes free cheese) | $1000 | +$28 | 13 |
-| Jungle Room | $1250 | +$33 | 15 |
-| Disco Den | $1500 | +$39 | 16 |
-| Arcade | $1800 | +$46 | 18 |
-| Movie Theater | $2200 | +$54 | 19 |
-| Pirate Ship | $2700 | +$63 | 21 |
-| Splash Pool (gets hamsters clean, too) | $3200 | +$74 | 22 |
-| Under the Sea (gets hamsters clean, too) | $4000 | +$88 | 24 |
-| Hamster Castle | $4800 | +$105 | 25 |
-| Volcano Cave | $6000 | +$128 | 27 |
-| Space Station (they float!) | $7500 | +$155 | 28 |
-| Hamster Gym (+$3 for every hamster that runs) | $9500 | +$190 | 29 |
-| Golden Palace (beds for four) | $12000 | +$235 | 30 |
-| Cloud Nine (they float! Beds for four) | $18000 | +$340 | 34 |
-| Cheese Moon (they float! Beds for four, free cheese) | $25000 | +$460 | 38 |
+| Cheese Cellar (makes free cheese) | $1,000 | +$28 | 13 |
+| Jungle Room | $1,250 | +$33 | 15 |
+| Disco Den | $1,500 | +$39 | 16 |
+| Science Lab | $1,500 | +$40 | 17 |
+| Arcade | $1,800 | +$46 | 18 |
+| Movie Theater | $2,200 | +$54 | 19 |
+| Pirate Ship | $2,700 | +$63 | 21 |
+| Splash Pool (gets hamsters clean, too) | $3,200 | +$74 | 22 |
+| Dinosaur Museum | $3,600 | +$82 | 23 |
+| Under the Sea (gets hamsters clean, too) | $4,000 | +$88 | 24 |
+| Hamster Castle | $4,800 | +$105 | 25 |
+| Bowling Alley (two real lanes: they roll the ball and the pins fly) | $5,500 | +$118 | 26 |
+| Volcano Cave | $6,000 | +$128 | 27 |
+| Space Station (they float!) | $7,500 | +$155 | 28 |
+| Hamster Gym (+$3 for every hamster that runs) | $9,500 | +$190 | 29 |
+| Golden Palace (beds for four) | $12,000 | +$235 | 30 |
+| Cloud Nine (they float! Beds for four) | $18,000 | +$340 | 34 |
+| Cheese Moon (they float! Beds for four, free cheese) | $25,000 | +$460 | 38 |
+| Ice Palace | $40,000 | +$700 | 42 |
+| Dragon's Lair | $65,000 | +$1,050 | 46 |
+| Race Track (+$3 for every hamster that runs) | $100,000 | +$1,500 | 50 |
+| Wizard Tower | $160,000 | +$2,200 | 55 |
+| Crystal Cave | $250,000 | +$3,200 | 60 |
+| Robot Factory | $400,000 | +$4,700 | 66 |
+| Treasure Vault | $650,000 | +$7,000 | 72 |
+| Rainbow Kingdom | $1,000,000 | +$10,000 | 80 |
+| Alien Planet | $2,500,000 | +$20,000 | 90 |
+| Time Machine | $5,000,000 | +$35,000 | 100 |
+| Diamond Palace | $10,000,000 | +$60,000 | 115 |
+| Hall of Legends | $25,000,000 | +$130,000 | 130 |
 
 A second room of the same kind costs one and a half times as much. Tubes: Clear $25 (+$1), Candy Cane $100 (+$3), Glow $250 (+$6),
 Rainbow $600 (+$13), Golden $1500 (+$30).
 
 ## Taking care of hamsters
 - **Feed them**: hold food and tap a hamster, or tap a **bowl** to put food in it. They eat from the bowls by themselves.
-- **24 foods in four groups**: vegetables, fruits, nuts and seeds, and six kinds of cheese. Something from **all four groups** makes a
-  healthy meal (+$40). Minecraft's own carrots, apples and so on work as well.
+- **36 foods in six groups**: vegetables, fruits, nuts and seeds, cheeses, bugs and protein, greens and grains. A vegetable, a fruit, a nut and a cheese
+  make a healthy meal (+$40). Bugs are special treats with extra joy. Minecraft's own carrots, apples, dandelions, wheat and so on work as well.
 - Every hamster has **one favorite food**. Its page gives a hint. Find it: hearts, and a tip!
 - **Bath**: they get dirty. In the Bath Room and the pool they wash by themselves; or use the **Bubble Sponge**.
 - **Stroke** them with an empty hand. **Sneak and tap** for a hamster's page: how it feels, a bath, a new name.
-- 13 kinds, from the Golden Hamster ($40) to the Solid Gold Hamster ($8000). Every room has beds for two, the Sleepy Burrow for six and the Golden Palace for four; 100 hamsters at most.
+- 13 kinds, from the Golden Hamster ($40) to the Solid Gold Hamster ($8000). Every room has beds for two hamsters, the expensive ones for four to eight, the Sleepy Burrow for six; 100 hamsters at most.
 - A **happy** hamster (fed, clean, not bored) makes the whole habitat earn more. A hungry one is only sad: hamsters never die.
+
+## The Grand Playroom
+
+A gigantic hall **under** your habitat (43 x 43 blocks), dug from the computer (**Grand Playroom**): $10,000, from 20 rooms and tubes on, +$250 every 5 seconds, beds for 10 hamsters. A ladder in the Cozy Home leads down.
+If somebody built something down there, you are told what and where first. It needs 11 blocks of ground under the habitat, so it does not fit in a normal superflat world.
+
+There is space for 18 toys. Buy them on the same page; the builders find the next free place. A second toy of the same kind costs half as much again, and a toy can be sold for half its price.
+
+| Toy | Price | Every 5 s | What |
+|---|---|---|---|
+| Trampoline | $300 | +$8 | Boing! Boing! You can jump on it, too. |
+| Arcade Games | $500 | +$12 | Three machines: Nut Invaders, Cheese Racer and Whack-a-Robber. |
+| Giant Wheels | $900 | +$20 | Two big wheels. Every runner makes 3 extra dollars! |
+| Ball Pool | $1,400 | +$30 | Five times five blocks of soft balls. Dive in! |
+| Giant Slide | $2,500 | +$50 | Up the tower and wheeee, down again! |
+| Dance Stage | $4,000 | +$75 | A stage that glows. Tonight: The Squeakers, live! |
+| Merry-Go-Round | $7,000 | +$125 | Round and round under the striped roof. |
+| Climbing Tower | $12,000 | +$200 | Who is first at the top? |
+| Bubble Pool | $18,000 | +$290 | A pool full of bubbles. Hamsters come out squeaky clean. |
+| Hamster Train | $30,000 | +$460 | All aboard! Next stop: right here. |
+| Bouncy Castle | $50,000 | +$720 | The bounciest castle in the kingdom. Jump on, there is space for you! |
+| Ferris Wheel | $120,000 | +$1,600 | Up, up, up! From the top you can see all the other toys. |
+| Rocket Ride | $250,000 | +$3,100 | Three, two, one... SQUEAK-OFF! |
+| Roller Coaster | $600,000 | +$6,800 | Hold on to your whiskers! |
+| Flying Saucer | $1,500,000 | +$15,000 | It beams hamsters up, flies them round and puts them back. Mostly. |
+
+## Phones
+
+A phone costs $250 for one hamster (on its own page, or on the computer: **Hamster phones**, also for everybody at once). As soon as two hamsters have one, they text each other, and the texts show up on your screen: about snacks, naps, baths, toys in the Grand Playroom, and robbers!
+On the **Hamster phones** page you can read the last texts again, and choose: on the screen, on the screen and in the chat, or off.
 
 ## Robbers
 Every four to seven minutes a robber walks up to the front door, goes in through the tubes, puts a hamster on his head and runs.
@@ -102,5 +148,6 @@ Everything is made by `python tools/make_hamster.py`; don't edit the packs by ha
 - `tools/hamster/rules.py`: prices, pay, hunger, robbers, hamsters, safety, names and what everybody says.
 - `tools/hamster/rooms.py`: the rooms (11 x 11 blocks) and tubes. `foods.py`: the food. `mobs.py`: hamsters, robbers, wheels. `parts.py`: blocks, items and icons.
 - `tools/hamster/scripts/`: the game itself. `util.js`, `ui.js`, `commands.js` and `land.js` come from the Water Park.
+- The Grand Playroom and its toys: `tools/hamster/toys.py`. What hamsters text each other: `TEXTS` in `tools/hamster/rules.py` (add your own!).
 - Pictures: `python tools/preview_hamster.py` -> `HamsterAddon/design/`. How fast does the money come in? `python tools/money_hamster.py`.
 - Tests: `python tools/test_hamster_all.py` (all, two servers at a time), or some: `python tools/test_hamster_all.py care robbers`.

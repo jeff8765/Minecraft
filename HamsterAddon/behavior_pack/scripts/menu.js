@@ -4,12 +4,14 @@ import { system, ItemStack } from "@minecraft/server";
 import { ActionFormData, ModalFormData, MessageFormData } from "@minecraft/server-ui";
 import { tell, tellAll, ding, giveItem, countItem, pick, title } from "./util.js";
 import { showForm } from "./ui.js";
-import { RULES, ROOMS, TUBES, HAMSTERS, GUARDS, FOODS, FOOD_GROUPS, SAFETY, DOORS, ROBBERS, CALL, SPIRAL } from "./table.js";
-import { state, saveState, saveMap, spend, money, poor, parts } from "./state.js";
-import { ROOM, TUBE, roomPrice, tubePrice, roomAt, buildRoom, buildTube, whyNoRoom, whyNoTube, refreshRoom, mendAll, showBowl, homeRoom, isBusy } from "./build.js";
-import { KIND, FOOD, beds, newHamster, gather, hamById, isHappy, isDirty, moodWord, sendToBath } from "./hamsters.js";
+import { RULES, ROOMS, TUBES, HAMSTERS, GUARDS, FOODS, FOOD_GROUPS, SAFETY, DOORS, ROBBERS, CALL, SPIRAL, HALL, TOYS, PHONE } from "./table.js";
+import { state, commas, saveState, saveMap, addMoney, spend, money, poor, parts } from "./state.js";
+import { ROOM, TUBE, roomPrice, tubePrice, roomAt, buildRoom, buildTube, whyNoRoom, whyNoTube, refreshRoom, mendAll, showBowl, homeRoom, isBusy, hallRoom, buildHall, TOY } from "./build.js";
+import { MEAL, KIND, FOOD, beds, newHamster, gather, hamById, isHappy, isDirty, moodWord, sendToBath } from "./hamsters.js";
 import { pay } from "./money.js";
 import { setRobbers, callRobbers, callReward } from "./robbers.js";
+import { toysOf, toyPrice, toyBack, addToy, removeToy } from "./play.js";
+import { log, owners, givePhone, nextMode } from "./phones.js";
 import { addCommand, addDebugCommand, reply } from "./commands.js";
 
 const ICON = "textures/hamster/items/";
@@ -42,7 +44,7 @@ export function buyFood(player, key, bags = 1) {
 }
 const MIX = 25;
 export function buyMix(player) {
-  return buy(MIX, "The Healthy Mix", "", () => FOOD_GROUPS.forEach((g) => giveItem(player, new ItemStack(`hamster:${pick(FOODS.filter((f) => f.group === g.key)).key}`, 3))));
+  return buy(MIX, "The Healthy Mix", "", () => MEAL.forEach((g) => giveItem(player, new ItemStack(`hamster:${pick(FOODS.filter((f) => f.group === g.key)).key}`, 3))));
 }
 const roomInBowls = () => state().rooms.reduce((n, r) => n + r.bowls.reduce((m, b) => m + RULES.BOWL - b.length, 0), 0);
 export function fillAll() {
@@ -92,6 +94,23 @@ export function rescue(i) {
   });
 }
 
+export const buyHall = (anyway) => buy(HALL.price, "The Grand Playroom", need(HALL.need) || (isBusy() ? "The builders are still busy. Just a moment!" : ""), () => buildHall(anyway));
+export const buyToy = (key) => buy(toyPrice(key), `The ${TOY[key].name}`, "", () => addToy(key));
+export function sellToy(s) {
+  const t = toysOf().find((x) => x.s === s);
+  const back = t ? toyBack(t.key) : 0;
+  const why = removeToy(s);
+  if (!why) addMoney(back);
+  return why;
+}
+/** Phones for these hamsters. */
+export function buyPhones(list) {
+  return buy(PHONE.PRICE * list.length, list.length === 1 ? `A phone for ${list[0].name}` : "Phones for everybody", list.length ? "" : "They all have a phone already!", () => {
+    list.forEach(givePhone);
+    saveState();
+  });
+}
+
 // ------------------------------------------------------------------------------- pages
 /** Show a page of buttons. rows: [text, icon, fn]; fn may answer with a reason (then it is told and the page opens again). */
 let seen; // (tests: the page that was made last)
@@ -110,7 +129,7 @@ async function page(player, name, body, rows, again) {
   } else ding(player, "random.orb", 1.2);
   if (again) again();
 }
-const price = (n, needs) => (parts() < needs ? `§8Needs ${needs} rooms and tubes` : money() < n ? `§4$${n}` : `§2$${n}`);
+const price = (n, needs) => (parts() < needs ? `§8Needs ${needs} rooms and tubes` : money() < n ? `§4$${commas(n)}` : `§2$${commas(n)}`);
 
 export function openMain(player) {
   const s = state();
@@ -122,7 +141,7 @@ export function openMain(player) {
   }
   const p = pay();
   const happy = s.hams.filter(isHappy).length;
-  const body = `§fYou have §a$${s.money}§f.\n${many(s.rooms.length, "room")} §7(+$${p.rooms})§f and ${many(s.tubes.length, "tube")} §7(+$${p.tubes})§f\n§d${happy} of ${s.hams.length} hamsters are happy §7(x${p.times.toFixed(2)})§f\n= §a$${p.all}§f every ${RULES.PAY_EVERY} seconds\n\n${tip()}`;
+  const body = `§fYou have §a$${commas(s.money)}§f.\n${many(s.rooms.length, "room")} §7(+$${commas(p.rooms)})§f and ${many(s.tubes.length, "tube")} §7(+$${commas(p.tubes)})§f\n§d${happy} of ${s.hams.length} hamsters are happy §7(x${p.times.toFixed(2)})§f\n= §a$${commas(p.all)}§f every ${RULES.PAY_EVERY} seconds\n\n${tip()}`;
   const back = () => openMain(player);
   const rows = [
     ["My hamsters", `${ICON}look_golden`, () => openHamsters(player)],
@@ -130,6 +149,8 @@ export function openMain(player) {
     ["Food", `${ICON}cheddar`, () => openFood(player)],
     [`Fill every bowl\n${roomInBowls() ? price(roomInBowls() * RULES.FILL_PRICE, 0) : "§2All full"}`, `${ICON}shop_bowl_full`, fillAll],
     ["Rooms and tubes", `${ICON}room_wheel`, () => openRooms(player)],
+    [hallRoom() ? "Grand Playroom\n§8Toys for the hamsters" : `Grand Playroom\n${price(HALL.price, HALL.need)}`, `${ICON}shop_arcade`, () => openHall(player)],
+    ["Hamster phones", `${ICON}phone`, () => openPhones(player)],
     ["Safety", `${ICON}shop_alarm`, () => openSafety(player)],
     ["Call a robber", `${ICON}robber_robber`, () => openCall(player)],
   ];
@@ -156,8 +177,8 @@ function openTubes(player, h, s) {
   const why = whyNoTube(h.c, h.d, s);
   if (why) return tell(player, `§c${why}`);
   const joins = roomAt([h.to[0], h.to[1] + s, h.to[2]]);
-  return page(player, s ? `Build a spiral ${s > 0 ? "UP" : "DOWN"}` : "Build a tube", `A new tube ${HATCH[h.d]}${s ? `, winding ${s > 0 ? "UP" : "DOWN"} to another floor` : ""}. ${joins ? `It will join the ${ROOM[joins.kind].name}!` : "At its end you can build a room."}\n\n§fYou have §a$${money()}§f.`,
-    TUBES.map((t) => [`${t.name}  §1+$${t.pay * (s ? SPIRAL : 1)}\n${price(tubePrice(t.key, s), t.need)}`, `${ICON}tube_${t.key}`, () => buyTube(h, t.key, s)]));
+  return page(player, s ? `Build a spiral ${s > 0 ? "UP" : "DOWN"}` : "Build a tube", `A new tube ${HATCH[h.d]}${s ? `, winding ${s > 0 ? "UP" : "DOWN"} to another floor` : ""}. ${joins ? `It will join the ${ROOM[joins.kind].name}!` : "At its end you can build a room."}\n\n§fYou have §a$${commas(money())}§f.`,
+    TUBES.map((t) => [`${t.name}  §1+$${commas(t.pay * (s ? SPIRAL : 1))}\n${price(tubePrice(t.key, s), t.need)}`, `${ICON}tube_${t.key}`, () => buyTube(h, t.key, s)]));
 }
 const HATCH = ["to the north", "to the east", "to the south", "to the west", "going UP"];
 export function openHatch(player, h) {
@@ -165,18 +186,26 @@ export function openHatch(player, h) {
   if (h.what === "tube") {
     if (h.d === 4) return openTubes(player, h, 0);
     const go = (s) => () => openTubes(player, h, s);
-    return page(player, "Build a tube", `Which way will it go?\n\n§fYou have §a$${money()}§f.`, [
+    return page(player, "Build a tube", `Which way will it go?\n\n§fYou have §a$${commas(money())}§f.`, [
       ["Straight\n§8to a room next door", `${ICON}tube_clear`, go(0)],
       ["Spiral UP\n§8to the floor above", `${ICON}tube_spiral_up`, go(1)],
       ["Spiral DOWN\n§8to the floor below", `${ICON}tube_spiral_down`, go(-1)]]);
   }
   const why = whyNoRoom(h.to);
   if (why) return tell(player, `§c${why}`);
-  return page(player, "Build a room", `What will be at the end of this tube?\n\n§fYou have §a$${money()}§f. (+$ = what it earns every ${RULES.PAY_EVERY} seconds)`,
-    ROOMS.filter((r) => r.key !== "home").map((r) => [`${r.name}  §1+$${r.pay}\n${price(roomPrice(r.key), r.need)}`, `${ICON}room_${r.key}`, () => confirmRoom(player, h, r)]));
+  return page(player, "Build a room", `What will be at the end of this tube?\n\n§fYou have §a$${commas(money())}§f. (+$ = what it earns every ${RULES.PAY_EVERY} seconds)`,
+    shopRooms().map((r) => [`${isNew(r) ? "§5NEW! §r" : ""}${r.name}  §1+$${commas(r.pay)}\n${price(roomPrice(r.key), r.need)}`, `${ICON}room_${r.key}`, () => confirmRoom(player, h, r)]));
+}
+/** A room that can be built by now, but never was. */
+const isNew = (r) => parts() >= r.need && !state().rooms.some((x) => x.kind === r.key);
+/** The rooms for sale: the new ones first (the finest on top), then the ones you know, then those your habitat is too small for. */
+function shopRooms() {
+  const all = ROOMS.filter((r) => r.key !== "home");
+  const known = all.filter((r) => parts() >= r.need && !isNew(r));
+  return [...all.filter(isNew).reverse(), ...known.reverse(), ...all.filter((r) => parts() < r.need)];
 }
 async function confirmRoom(player, h, r) {
-  const form = new MessageFormData().title(r.name).body(`${r.what}\n\nPrice: §a$${roomPrice(r.key)}§r (you have §a$${money()}§r)\nEarns: §a$${r.pay}§r every ${RULES.PAY_EVERY} seconds\nBeds for ${r.beds} more hamsters${parts() < r.need ? `\n\n§cNeeds ${r.need} rooms and tubes; you have ${parts()}.` : ""}`).button1("Back").button2("Build it!");
+  const form = new MessageFormData().title(r.name).body(`${r.what}\n\nPrice: §a$${commas(roomPrice(r.key))}§r (you have §a$${commas(money())}§r)\nEarns: §a$${commas(r.pay)}§r every ${RULES.PAY_EVERY} seconds\nBeds for ${r.beds} more hamsters${parts() < r.need ? `\n\n§cNeeds ${r.need} rooms and tubes; you have ${parts()}.` : ""}`).button1("Back").button2("Build it!");
   const got = await showForm(player, form);
   if (!got || got.canceled) return undefined;
   if (got.selection === 0) return openHatch(player, h);
@@ -186,23 +215,23 @@ function openRooms(player) {
   const s = state();
   const list = ROOMS.map((r) => {
     const n = s.rooms.filter((x) => x.kind === r.key).length;
-    return `${n ? `§a\u2714 ${r.name}${n > 1 ? ` x${n}` : ""}` : parts() >= r.need ? `§f${r.name} §7($${roomPrice(r.key)})` : `§8${r.name} (at ${r.need} rooms and tubes)`}§r`;
+    return `${n ? `§a\u2714 ${r.name}${n > 1 ? ` x${n}` : ""}` : parts() >= r.need ? `§f${r.name} §7($${commas(roomPrice(r.key))})` : `§8${r.name} (at ${r.need} rooms and tubes)`}§r`;
   });
   return page(player, "Rooms and tubes", `§eHow to build:§r tap a §agreen +§r in a wall for a tube. Then tap the §agreen +§r at the end of the tube for a room. The one in the roof goes UP! A tube from a wall can also be a spiral that winds up or down to another floor.\n\n${list.join("\n")}`, [["Back", undefined, () => openMain(player)]]);
 }
 function openShop(player) {
   const s = state();
-  return page(player, "Buy a hamster", `Beds: ${s.hams.length + s.lost.length} of ${beds()} taken${beds() >= RULES.MOST_HAMSTERS ? " (the most there can be)" : ""}. A happy hamster makes your whole habitat earn more.\n\n§fYou have §a$${s.money}§f.`, [
+  return page(player, "Buy a hamster", `Beds: ${s.hams.length + s.lost.length} of ${beds()} taken${beds() >= RULES.MOST_HAMSTERS ? " (the most there can be)" : ""}. A happy hamster makes your whole habitat earn more.\n\n§fYou have §a$${commas(s.money)}§f.`, [
     ...HAMSTERS.map((h) => [`${h.name}  §1+${Math.round(h.bonus * 100)}%\n${price(h.price, 0)}`, `${ICON}look_${h.key}`, () => buyHamster(h.key)]), ["Back", undefined, () => openMain(player)]], () => openShop(player));
 }
 function openFood(player) {
-  return page(player, "Food", `Feed a hamster by hand (hold food and tap it) or put food in the bowls.\n§eSomething from all four groups makes a healthy meal: +$${RULES.BALANCED_TIP}!§r\nEvery hamster has one favorite food. Can you find it?\n\n§fYou have §a$${money()}§f.`, [
-    [`Healthy Mix: 3 of each group\n${price(MIX, 0)}`, `${ICON}shop_bowl_full`, () => buyMix(player)],
-    ...FOOD_GROUPS.map((g) => [`${g.name}\n§8${g.what}`, `${ICON}${{ veg: "broccoli", fruit: "strawberry", nut: "peanut", cheese: "swiss" }[g.key]}`, () => openGroup(player, g)]),
+  return page(player, "Food", `Feed a hamster by hand (hold food and tap it) or put food in the bowls.\n§eA vegetable, a fruit, a nut and a cheese make a healthy meal: +$${commas(RULES.BALANCED_TIP)}!§r Bugs give the most joy.\nEvery hamster has one favorite food. Can you find it?\n\n§fYou have §a$${commas(money())}§f.`, [
+    [`Healthy Mix: 3 each of the 4 for a meal\n${price(MIX, 0)}`, `${ICON}shop_bowl_full`, () => buyMix(player)],
+    ...FOOD_GROUPS.map((g) => [`${g.name}\n§8${g.what}`, `${ICON}${{ veg: "broccoli", fruit: "strawberry", nut: "peanut", cheese: "swiss", bug: "mealworm", green: "dandelion" }[g.key]}`, () => openGroup(player, g)]),
     [`Bubble Sponge (to wash hamsters)\n${price(SPONGE, 0)}`, `${ICON}sponge`, () => buySponge(player)], ["Back", undefined, () => openMain(player)]], () => openFood(player));
 }
 function openGroup(player, g) {
-  return page(player, g.name, `Bags of ${RULES.PACK}.\n\n§fYou have §a$${money()}§f.`, [
+  return page(player, g.name, `Bags of ${RULES.PACK}.\n\n§fYou have §a$${commas(money())}§f.`, [
     ...FOODS.filter((f) => f.group === g.key).map((f) => [`${f.name}\n${price(f.price, 0)}`, `${ICON}${f.key}`, () => buyFood(player, f.key)]), ["Back", undefined, () => openFood(player)]], () => openGroup(player, g));
 }
 function openSafety(player) {
@@ -211,17 +240,58 @@ function openSafety(player) {
   const rows = SAFETY.map((d) => [`${d.name}\n${price(d.price, d.need)}`, `${ICON}${d.kind === "item" ? d.key : `shop_${d.key}`}`, () => confirmSafety(player, d.name, d.what, d.price, () => buySafety(player, d.key))]);
   if (lock) rows.push([`${lock.name} for the front door\n${price(lock.price, lock.need)}`, `${ICON}lock_${s.door}`, () => confirmSafety(player, lock.name, `Robbers need ${lock.seconds} seconds to open the front door. Time to bonk them!`, lock.price, buyDoor)]);
   for (const g of GUARDS) if (!s.guards.includes(g.key)) rows.push([`${g.name}\n${price(g.price, g.need)}`, `${ICON}look_${g.key}`, () => confirmSafety(player, g.name, g.what, g.price, () => buyGuard(g.key))]);
-  return page(player, "Safety", `${s.raids.off ? "§7Robbers are switched off (Mend and settings).§r" : `Robbers come through the front door and steal hamsters! Bonk them.\nCaught: §a${s.raids.caught}§r   Got away with a hamster: §c${s.raids.stolen}§r`}\n\n§fYou have §a$${s.money}§f.`,
+  return page(player, "Safety", `${s.raids.off ? "§7Robbers are switched off (Mend and settings).§r" : `Robbers come through the front door and steal hamsters! Bonk them.\nCaught: §a${s.raids.caught}§r   Got away with a hamster: §c${s.raids.stolen}§r`}\n\n§fYou have §a$${commas(s.money)}§f.`,
     [...rows, ["Back", undefined, () => openMain(player)]], () => openSafety(player));
+}
+/** Pays and digs; if somebody built something down there, it asks first. */
+async function digHall(player) {
+  const why = buyHall(false);
+  if (!why.startsWith("Something is in the way")) return why;
+  const sure = await showForm(player, new MessageFormData().title("Something is down there").body(`${why}\n\nThe hall is dug right under your habitat, 43 blocks wide and 10 deep. §cEverything that was built down there will be gone!§r If you have a chest or a secret room there, empty it first.`).button1("Wait, not yet!").button2("Dig anyway"));
+  return sure?.selection === 1 ? buyHall(true) : undefined;
+}
+function openHall(player) {
+  if (!hallRoom()) {
+    return page(player, HALL.name, `${HALL.what}\n\nEarns: §a$${commas(HALL.pay)}§r every ${RULES.PAY_EVERY} seconds, and every toy earns more\nBeds for ${HALL.beds} more hamsters\n\nYou have §a$${commas(money())}§r.${parts() < HALL.need ? `\n§cNeeds ${HALL.need} rooms and tubes; you have ${parts()}.` : ""}`, [
+      [`Dig it!\n${price(HALL.price, HALL.need)}`, `${ICON}shop_arcade`, () => digHall(player)], ["Back", undefined, () => openMain(player)]], () => openHall(player));
+  }
+  const toys = toysOf();
+  const free = HALL.stations.length - toys.length;
+  return page(player, HALL.name, `Down the ladder in the Cozy Home. ${free ? `Space for ${many(free, "more toy")}.` : "§eEvery place is taken. Sell a toy to make space.§r"}\nToys earn §a$${commas(toys.reduce((n, t) => n + TOY[t.key].pay, 0))}§r every ${RULES.PAY_EVERY} seconds.\n\n§fYou have §a$${commas(money())}§f.`, [
+    ...TOYS.map((t) => {
+      const n = toys.filter((x) => x.key === t.key).length;
+      return [`${t.name}${n ? ` (you have ${n})` : ""}  §1+$${commas(t.pay)}\n${price(toyPrice(t.key), 0)}`, `${ICON}toy_${t.key}`, () => confirmToy(player, t)];
+    }),
+    ["Sell a toy", `${ICON}hammer`, () => openSell(player)], ["Back", undefined, () => openMain(player)]], () => openHall(player));
+}
+async function confirmToy(player, t) {
+  const got = await showForm(player, new MessageFormData().title(t.name).body(`${t.what}\n\nPrice: §a$${commas(toyPrice(t.key))}§r (you have §a$${commas(money())}§r)\nEarns: §a$${commas(t.pay)}§r every ${RULES.PAY_EVERY} seconds\nFor ${many(t.spots.length, "hamster")} at a time`).button1("Back").button2("Buy it!"));
+  if (!got || got.canceled) return undefined;
+  return got.selection === 1 ? buyToy(t.key) : openHall(player);
+}
+function openSell(player) {
+  return page(player, "Sell a toy", "You get back half of what the last toy of that kind cost.", [
+    ...toysOf().map((t) => [`${TOY[t.key].name}\n§2+$${commas(toyBack(t.key))}`, `${ICON}toy_${t.key}`, () => sellToy(t.s)]), ["Back", undefined, () => openHall(player)]], () => openSell(player));
+}
+function openPhones(player) {
+  const s = state();
+  const without = s.hams.filter((h) => !h.phone);
+  const mode = { on: "on the screen", chat: "on the screen and in the chat", off: "OFF" }[s.texts ?? "on"];
+  const news = log.length ? log.slice(0, 10).map((m) => `§e${m.from}§7 to §e${m.to}§7:§f ${m.text}`).join("\n") : "§7No texts yet.";
+  const rows = [];
+  if (without.length) rows.push([`A phone for ${without[0].name}\n${price(PHONE.PRICE, 0)}`, `${ICON}phone`, () => buyPhones([without[0]])]);
+  if (without.length > 1) rows.push([`Phones for all ${without.length} without one\n${price(PHONE.PRICE * without.length, 0)}`, `${ICON}phone`, () => buyPhones(without)]);
+  return page(player, "Hamster phones", `Hamsters who have a phone text each other, and you can read it!\n§d${owners().length} of ${s.hams.length} hamsters have a phone.§r${owners().length < 2 ? "\n§eIt takes two to text.§r" : ""}\n\n§lThe last texts§r\n${news}`, [
+    ...rows, [`Texts: ${mode}\n§8Tap to change`, `${ICON}handbook`, () => (nextMode(), "")], ["Back", undefined, () => openMain(player)]], () => openPhones(player));
 }
 function openCall(player) {
   return page(player, "Call a robber", `Feeling brave? Choose who comes to your front door. Bonk them for the reward!\n\n§eWatch out:§r they really steal hamsters, just like the robbers who come by themselves.${state().raids.off ? "\n§7(This works with robbers switched off, too.)§r" : ""}`, [
-    ...ROBBERS.map((r) => [`${r.name}\n§8${many(r.hp, "bonk")}, §2+$${callReward(r.key)}`, `${ICON}robber_${r.key}`, () => callRobbers(player, r.key)]),
+    ...ROBBERS.map((r) => [`${r.name}\n§8${many(r.hp, "bonk")}, §2+$${commas(callReward(r.key))}`, `${ICON}robber_${r.key}`, () => callRobbers(player, r.key)]),
     [`A surprise gang!\n§8${CALL.GANG} robbers at once`, `${ICON}shop_alarm`, () => callRobbers(player, "gang")],
     ["Back", undefined, () => openMain(player)]]);
 }
 async function confirmSafety(player, name, what, cost, act) {
-  const got = await showForm(player, new MessageFormData().title(name).body(`${what}\n\nPrice: §a$${cost}§r (you have §a$${money()}§r)`).button1("Back").button2("Buy it!"));
+  const got = await showForm(player, new MessageFormData().title(name).body(`${what}\n\nPrice: §a$${commas(cost)}§r (you have §a$${commas(money())}§r)`).button1("Back").button2("Buy it!"));
   if (!got || got.canceled) return undefined;
   return got.selection === 1 ? act() : openSafety(player);
 }
@@ -232,11 +302,12 @@ function openHamsters(player) {
 }
 const bar = (n) => `§a${"|".repeat(Math.round(n / 5))}§8${"|".repeat(20 - Math.round(n / 5))}§r ${Math.round(n)}%`;
 export function openHamster(player, h) {
-  const left = FOOD_GROUPS.filter((g) => !h.ate.includes(g.key)).map((g) => g.name.toLowerCase());
+  const left = MEAL.filter((g) => !h.ate.includes(g.key)).map((g) => g.name.toLowerCase());
   const fav = FOOD[h.fav];
-  const hint = h.knows ? `§d${fav.name}!§r` : `§7??? (a hint: one of the ${FOOD_GROUPS.find((g) => g.key === fav.group).name.toLowerCase()})§r`;
+  const hint = h.knows ? `§d${fav.name}!§r` : `§7??? (a hint: look at the ${FOOD_GROUPS.find((g) => g.key === fav.group).name.toLowerCase()})§r`;
   return page(player, h.name, `${KIND[h.kind].name}, ${moodWord(h)}§r\n\nTummy  ${bar(h.food)}\nJoy  ${bar(h.joy)}\nClean  ${bar(h.clean)}\n\nFavorite food: ${hint}\nFor a healthy meal still needs: ${left.join(", ")}\nHappy: your habitat earns ${Math.round(KIND[h.kind].bonus * 100)}% more`, [
     ["Take a bath, please!", `${ICON}room_bath`, () => (hamById(h.id) ? sendToBath(hamById(h.id)) : "Just a moment...")],
+    ...(h.phone ? [] : [[`Buy a phone\n${price(PHONE.PRICE, 0)}`, `${ICON}phone`, () => buyPhones([h])]]),
     ["Give a new name", `${ICON}handbook`, () => rename(player, h)],
     ["Back", undefined, () => openHamsters(player)]]);
 }
@@ -272,9 +343,10 @@ function openHelp(player) {
   return page(player, "How to play", [
     "§6§lBuild§r\nTap a green + hatch to build a tube, then tap the + at its end to build a room. The hatch in the roof goes up to the next floor. Spiral tubes wind up or down to another floor: run down them!",
     `§6§lMoney§r\nEvery ${RULES.PAY_EVERY} seconds each room and tube earns dollars. Happy hamsters make it more!`,
-    "§6§lFood§r\nHold food and tap a hamster, or tap a bowl to fill it. They eat from bowls by themselves. Vegetables, fruit, nuts and cheese together make a healthy meal. Each hamster has one favorite food.",
+    "§6§lFood§r\nHold food and tap a hamster, or tap a bowl to fill it. They eat from bowls by themselves. Vegetables, fruit, nuts and cheese together make a healthy meal. Bugs are special treats, and they love greens and grains. Each hamster has one favorite food.",
     "§6§lBath§r\nHamsters get dirty. In the Bath Room they wash by themselves, or you wash them with a Bubble Sponge.",
     "§6§lLove§r\nTap a hamster with an empty hand to stroke it. Sneak and tap it to see its page and change its name.",
+    "§6§lPlay§r\nDig the Grand Playroom under your home and fill it with toys: trampolines, arcade games, rides. Buy phones, and your hamsters text each other!",
     "§6§lRobbers§r\nNow and then a robber comes in through the front door and grabs a hamster. Bonk him until he gives up! The Safety page has alarms, locks, honey mats, cannons and brave guard hamsters. If one gets away, the Hamster Rescue finds your hamster. Can't wait? Call a robber from the menu!",
   ].join("\n\n"), [["Back", undefined, () => openMain(player)]]);
 }
@@ -289,7 +361,7 @@ addDebugCommand("buy", (player, w) => {
     const D = [[0, 0, -1], [1, 0, 0], [0, 0, 1], [-1, 0, 0], [0, 1, 0]][d];
     return { c, d, to: [c[0] + D[0], c[1] + D[1], c[2] + D[2]] };
   };
-  const acts = { tube: () => buyTube(hatch(), key, Number(w[6] ?? 0)), room: () => buyRoom(hatch(), key), hamster: () => buyHamster(key), food: () => buyFood(player, key), mix: () => buyMix(player), fill: fillAll, safety: () => buySafety(player, key), door: buyDoor, guard: () => buyGuard(key), sponge: () => buySponge(player), rescue: () => rescue(Number(key)) };
+  const acts = { tube: () => buyTube(hatch(), key, Number(w[6] ?? 0)), room: () => buyRoom(hatch(), key), hamster: () => buyHamster(key), food: () => buyFood(player, key), mix: () => buyMix(player), fill: fillAll, safety: () => buySafety(player, key), door: buyDoor, hall: () => buyHall(key === "anyway"), toy: () => buyToy(key), selltoy: () => sellToy(Number(key)), phones: () => buyPhones(state().hams.filter((h) => !h.phone).slice(0, Number(key))), guard: () => buyGuard(key), sponge: () => buySponge(player), rescue: () => rescue(Number(key)) };
   reply(acts[what]());
 });
 // page <name>: make that page (a test player cannot see it) -> its words and pictures
@@ -299,7 +371,7 @@ addDebugCommand("page", (player, w) => {
   // (a hatch where a spiral up can be built)
   const free = s.rooms.flatMap((r) => [0, 1, 2, 3].map((d) => ({ c: r.c, d, what: "tube" }))).find((x) => !whyNoTube(x.c, x.d, 1));
   if (free) free.to = [free.c[0] + [0, 1, 0, -1][free.d], free.c[1], free.c[2] + [-1, 0, 1, 0][free.d]];
-  const pages = { main: () => openMain(player), hamsters: () => openHamsters(player), hamster: () => openHamster(player, h), shop: () => openShop(player), food: () => openFood(player), rooms: () => openRooms(player), spiral: () => openTubes(player, free, 1), ways: () => openHatch(player, free), safety: () => openSafety(player), call: () => openCall(player),
+  const pages = { main: () => openMain(player), hamsters: () => openHamsters(player), hamster: () => openHamster(player, h), shop: () => openShop(player), food: () => openFood(player), rooms: () => openRooms(player), spiral: () => openTubes(player, free, 1), ways: () => openHatch(player, free), safety: () => openSafety(player), call: () => openCall(player), hall: () => openHall(player), sell: () => openSell(player), phones: () => openPhones(player),
     lost: () => openLost(player), settings: () => openSettings(player), help: () => openHelp(player), tube: () => openHatch(player, { c: [0, 0, 0], d: 4, to: [0, 1, 0], what: "tube" }), room: () => openHatch(player, { c: [0, 0, 0], d: 3, to: [-1, 0, 0], what: "room" }) };
   for (const g of FOOD_GROUPS) pages[g.key] = () => openGroup(player, g);
   seen = undefined;
@@ -307,6 +379,7 @@ addDebugCommand("page", (player, w) => {
   const rows = seen?.rows ?? [];
   reply({ name: seen?.name ?? null, body: (seen?.body ?? "").length, bad: /undefined|NaN|\[object/.test(JSON.stringify(seen ?? "undefined")), rows: rows.length, icons: rows.map((r) => r[1]).filter(Boolean).map((i) => i.split("/").pop()) });
 });
+addDebugCommand("price", (player, w) => reply([roomPrice(w[0]), price(roomPrice(w[0]), ROOM[w[0]].need)]));
 addDebugCommand("tip", () => reply(tip()));
 addDebugCommand("name", (player, w) => reply(setName(state().hams.find((h) => h.id === Number(w[0])), w.slice(1).join(" "))));
 addDebugCommand("bath", (player, w) => reply(sendToBath(hamById(Number(w[0])))));

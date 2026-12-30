@@ -6,11 +6,12 @@
 // The first room has its front door on side home.front; nothing can be built in front of the door (robbers and guests come that way).
 import { system, world, BlockPermutation, BlockVolume } from "@minecraft/server";
 import { OW, blockAt, sound, particle } from "./util.js";
-import { RULES, PALETTE, ROOMS, TUBES, GROW, DOORS, SPIRAL } from "./table.js";
+import { RULES, PALETTE, ROOMS, TUBES, GROW, DOORS, SPIRAL, HALL, TOYS } from "./table.js";
 import { state, saveState, saveMap } from "./state.js";
 import { addDebugCommand, reply } from "./commands.js";
 
-export const ROOM = Object.fromEntries(ROOMS.map((r) => [r.key, r]));
+export const ROOM = Object.fromEntries([...ROOMS, HALL].map((r) => [r.key, r])); // (the Grand Playroom is a room, too: a big one under the first)
+export const TOY = Object.fromEntries(TOYS.map((t) => [t.key, t]));
 export const TUBE = Object.fromEntries(TUBES.map((t) => [t.key, t]));
 export const SIDES = [[0, 0, -1], [1, 0, 0], [0, 0, 1], [-1, 0, 0], [0, 1, 0]];
 export const back = (d) => (d + 2) % 4;
@@ -22,7 +23,7 @@ const PLANT = /log$|leaves|_wood$|grass$|fern|flower|bush|vine|mushroom|bamboo|c
 const GROUND = /dirt|grass_block|podzol|mycelium|sand$|sandstone$|gravel|clay|stone$|andesite|diorite|granite|deepslate|tuff|calcite|terracotta|mud$|moss_block|snow$|ice$|_ore|basalt|grass_path|farmland/;
 /** Air, water or a plant: nothing that matters is lost by building over it. */
 export const isSoft = (b) => b.isAir || b.isLiquid || PLANT.test(b.typeId);
-const isNatural = (b) => isSoft(b) || (GROUND.test(b.typeId) && !/polished|smooth|cut_|chiseled|brick|slab|stairs|wall|cobble/.test(b.typeId)) || /bedrock/.test(b.typeId);
+const isNatural = (b) => isSoft(b) || /dripstone|obsidian|amethyst|magma|sculk|basalt|glowstone/.test(b.typeId) || (GROUND.test(b.typeId) && !/polished|smooth|cut_|chiseled|brick|slab|stairs|wall|cobble/.test(b.typeId)) || /bedrock/.test(b.typeId);
 
 // ------------------------------------------------------------------------------- the map
 export const same = (a, b) => a[0] === b[0] && a[1] === b[1] && a[2] === b[2];
@@ -62,10 +63,22 @@ function frontYard(c) {
 }
 const inReach = (c) => corner(c).y + UP < OW().heightRange.max && Math.abs(c[0]) <= REACH && Math.abs(c[2]) <= REACH && c[1] >= 0 && c[1] < LEVELS;
 
+// ---- the Grand Playroom: a hall at cell [0, -1, 0], wider than its cell
+export const hallRoom = () => roomAt([0, -1, 0]);
+function inHall(p) {
+  if (!hallRoom()) return false;
+  const o = corner([0, -1, 0]);
+  const [x0, z0, x1, z1, high] = HALL.box;
+  return p.x >= o.x + x0 && p.x < o.x + x1 + 1 && p.z >= o.z + z0 && p.z < o.z + z1 + 1 && p.y >= o.y && p.y < o.y + high;
+}
+/** What every pay-day brings from one room, its toys included. */
+export const roomPay = (r) => ROOM[r.kind].pay + (r.toys ?? []).reduce((n, t) => n + TOY[t.key].pay, 0);
+
 /** The room a place is in (undefined: not in a room). */
 export function roomHere(p) {
   if (!state().home) return undefined;
   const h = state().home;
+  if (inHall(p)) return hallRoom();
   const c = [Math.floor((p.x - h.x) / STEP), Math.floor((p.y - h.y) / UP), Math.floor((p.z - h.z) / STEP)];
   const o = corner(c);
   return p.x - o.x < SIZE && p.z - o.z < SIZE && p.y - o.y < HIGH ? roomAt(c) : undefined;
@@ -110,8 +123,9 @@ const fillWall = (id, o, d, out0, a0, y0, out1, a1, y1) => fill(id, ...wallAt(o,
 /** Open or close a room's walls, its roof and floor, as its tubes ask for. */
 export function refreshRoom(r) {
   const o = corner(r.c);
+  const big = !!ROOM[r.kind].box; // (no hatches in the walls of the hall)
   const color = `${ROOM[r.kind].color}_concrete`;
-  for (let d = 0; d < 4; d++) {
+  for (let d = 0; d < 4 && !big; d++) {
     const door = r.kind === "home" && same(r.c, [0, 0, 0]) && d === state().home.front;
     if (door) {
       // the front door: a golden arch, a path, a sign
@@ -232,6 +246,7 @@ function putTube(t) {
   }
 }
 
+export const onPut = []; // other files: fn(room), when its blocks have been put there (or mended)
 const jobs = new Set(); // rooms being built now
 export const isBusy = () => jobs.size > 0;
 
@@ -241,8 +256,9 @@ async function putRoom(r, now = false, mend = false) {
   try {
     const def = ROOM[r.kind];
     const o = corner(r.c);
-    for (let y = 0; y < HIGH; y++) {
-      if (y > 0 && !mend) fill("air", o.x, o.y + y, o.z, o.x + SIZE - 1, o.y + y, o.z + SIZE - 1);
+    const [bx0, bz0, bx1, bz1, high] = def.box ?? [0, 0, SIZE - 1, SIZE - 1, HIGH];
+    for (let y = 0; y < high; y++) {
+      if (y > 0 && !mend) fill("air", o.x + bx0, o.y + y, o.z + bz0, o.x + bx1, o.y + y, o.z + bz1);
       for (const [p, x0, y0, z0, x1, y1, z1] of def.blocks) if (y0 <= y && y1 >= y) fill(PALETTE[p], o.x + x0, o.y + y, o.z + z0, o.x + x1, o.y + y, o.z + z1);
       if (now) continue;
       const at = { x: o.x + 5.5, y: o.y + y + 0.5, z: o.z + 5.5 };
@@ -250,8 +266,9 @@ async function putRoom(r, now = false, mend = false) {
       for (const [dx, dz] of [[-6, -6], [6, -6], [-6, 6], [6, 6]]) particle(OW(), "minecraft:villager_happy", { x: at.x + dx, y: at.y, z: at.z + dz });
       await system.waitTicks(3);
     }
-    legs(r);
+    if (!def.box) legs(r);
     refreshRoom(r);
+    onPut.forEach((fn) => fn(r));
     r.bowls.forEach((_, i) => showBowl(r, i));
     r.grown.forEach((_, i) => showGrow(r, i));
   } catch (e) {
@@ -348,6 +365,15 @@ export function ours(p) {
   const c = [Math.floor((p.x - h.x) / STEP), Math.floor((p.y - h.y) / UP), Math.floor((p.z - h.z) / STEP)];
   const o = corner(c);
   const [x, y, z] = [p.x - o.x, p.y - o.y, p.z - o.z];
+  if (inHall(p)) {
+    const q = corner([0, -1, 0]);
+    const [hx, hy, hz] = [p.x - q.x, p.y - q.y, p.z - q.z];
+    const [x0, z0, x1, z1, high] = HALL.box;
+    if (hy === 0 || hy === high - 1 || hx === x0 || hx === x1 || hz === z0 || hz === z1) return "room";
+    if (hx >= 8 && hx <= 10 && hz >= 7 && hz <= 10 && (hy >= HIGH || (hx >= 9 && hz >= 8 && hz <= 9))) return "tube";
+    if ((hallRoom().toys ?? []).some((t) => Math.abs(hx - 5 - HALL.stations[t.s].x) <= 2 && Math.abs(hz - 5 - HALL.stations[t.s].z) <= 2)) return "room";
+    return HALL.blocks.some(([, a0, b0, c0, a1, b1, c1]) => hx >= a0 && hx <= a1 && hy >= b0 && hy <= b1 && hz >= c0 && hz <= c1) ? "room" : undefined;
+  }
   const r = roomAt(c);
   if (r && x < SIZE && z < SIZE && y < HIGH) {
     if (x === 0 || z === 0 || x === 10 || z === 10 || y === 0 || y === 6) return "room";
@@ -456,9 +482,36 @@ export function buildRoom(c, kind, now = false) {
   return "";
 }
 
+/** Dig the Grand Playroom under the first room. anyway: whatever somebody built down there goes. -> why not ("" = they are digging) */
+export function buildHall(anyway = false, now = false) {
+  const s = state();
+  if (!s.home) return "Build your habitat first.";
+  if (hallRoom()) return "You already have a Grand Playroom.";
+  const [x0, z0, x1, z1, high] = HALL.box;
+  const o = corner([0, -1, 0]);
+  if (o.y - 1 < OW().heightRange.min) return "There is not enough ground under your habitat to dig a basement (this world is too flat).";
+  if (!anyway) {
+    const way = inTheWay(o.x + x0, o.y, o.z + z0, o.x + x1, o.y + high - 1, o.z + z1, (x, y, z) => ours({ x, y, z }) === "leg");
+    if (way) return wayWords(way);
+  }
+  const t = { id: s.next++, kind: "clear", a: [0, -1, 0], d: 4 };
+  const r = { ...newRoom("playroom", [0, -1, 0]), toys: [] };
+  s.rooms.push(r);
+  s.tubes.push(t);
+  saveMap();
+  putRoom(r, now).then(() => {
+    putTube(t);
+    refreshRoom(r);
+    refreshRoom(homeRoom());
+    onBuilt.forEach((fn) => fn(r));
+  });
+  return "";
+}
+
 /** What a hatch at this place is for. -> { c, d, to, what: "tube" | "room" } or undefined */
 export function hatchAt(p) {
   for (const r of state().rooms) {
+    if (ROOM[r.kind].box) continue;
     const o = corner(r.c);
     for (let d = 0; d < 4; d++) {
       const w = wallAt(o, d, 0, MID, 2);
@@ -639,6 +692,7 @@ export function awake() {
 
 // ------------------------------------------------------------------------------- tests
 addDebugCommand("home", (player, w) => reply(buildHome({ x: Number(w[0]), y: Number(w[1]), z: Number(w[2]), front: Number(w[3] ?? 0) }, w[4] === "now")));
+addDebugCommand("dig", (player, w) => reply(buildHall(w[0] === "anyway", true)));
 addDebugCommand("tube", (player, w) => reply(buildTube([w[0], w[1], w[2]].map(Number), Number(w[3]), w[4] ?? "clear", Number(w[5] ?? 0))));
 addDebugCommand("steps", (player, w) => reply(spiralSteps(state().tubes.filter((t) => t.s)[Number(w[0])], w[1] !== "up").map((p) => [p.x, p.y, p.z])));
 addDebugCommand("room", (player, w) => reply(buildRoom([w[0], w[1], w[2]].map(Number), w[3], w[4] === "now")));
@@ -669,9 +723,11 @@ addDebugCommand("wrong", () => {
     const want = new Map();
     for (const [p, x0, y0, z0, x1, y1, z1] of def.blocks) for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) for (let z = z0; z <= z1; z++) want.set(`${x},${y},${z}`, PALETTE[p].id ?? PALETTE[p]);
     for (const b of [...def.bowls, ...def.grow]) want.delete(`${b.at}`);
+    const [x0, z0, x1, z1, high] = def.box ?? [0, 0, 10, 10, HIGH];
     for (const [key, id] of want) {
       const [x, y, z] = key.split(",").map(Number);
-      if (x < 1 || z < 1 || x > 9 || z > 9 || y > 5 || (x === 9 && z >= 8)) continue;
+      if (x <= x0 || z <= z0 || x >= x1 || z >= z1 || y > high - 2 || (x === 9 && z >= 8 && z <= 9)) continue;
+      if (y === 0 && (r.toys ?? []).some((t) => Math.abs(x - 5 - HALL.stations[t.s].x) <= 2 && Math.abs(z - 5 - HALL.stations[t.s].z) <= 2)) continue; // (a toy may have its own floor: wrongtoys looks)
       const got = blockAt(OW(), { x: o.x + x, y: o.y + y, z: o.z + z })?.typeId;
       if (got !== id && !(id === "minecraft:grass_block" && got === "minecraft:dirt")) out.push([r.kind, key, id, got ?? null]);
     }

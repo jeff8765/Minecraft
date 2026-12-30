@@ -15,6 +15,8 @@ COLOURS = {"birch_planks": "c8b77a", "oak_planks": "a88754", "spruce_planks": "7
            "polished_andesite": "88908e", "end_stone": "dfe0a8", "end_rod": "fff6e6", "sea_lantern": "dff0ee", "ochre_froglight": "fff0b0", "verdant_froglight": "dff7dc", "pearlescent_froglight": "f3e2f0", "glass": "d8eef4",
            "nest": "e0bb62", "bowl": "e8463c", "bottle": "8fd0f0", "computer": "ff9f3a", "bubbles": "bfe6ff", "shower": "c9cfd4", "puddle": "5fb8f0", "balls": "ff5fa8", "veg_patch": "6b4a2c", "berry_patch": "8a3f5a", "nut_branch": "a8763a",
            "cheese_maker": "c9cfd4", "cheese_block": "ffcf3a", "disco_ball": "d8d8f0", "big_screen": "ffffff", "statue": "ffc82a", "port": "5fd06a"}
+COLOURS.update({"arcade": "8a3fd0", "slime": "7ac46a", "brick_block": "96604f", "bone_block": "e3dfcb", "blue_ice": "74a8fd", "polished_blackstone": "35313a", "raw_gold_block": "dda93a", "purpur_block": "a87aa8", "amethyst_block": "8a63c4", "obsidian": "1a1226", "crying_obsidian": "3a1270",
+                "calcite": "dfe0dc", "redstone_block": "b01a0a", "waxed_copper": "c26b4f", "polished_deepslate": "48484a", "lapis_block": "1f4a9e", "warped_wart_block": "177a7a", "netherite_block": "433f41"})
 COLOURS.update({"carved_pumpkin": "e08a1f", "snow": "f4fafa", "packed_ice": "9dbdf5", "spruce_log": "4a3520", "spruce_leaves": "3a5f3a", "moss_block": "5f7a30", "jungle_planks": "a87a55", "prismarine": "6aa89c", "dark_prismarine": "33594b",
                 "sponge": "c8c34a", "blackstone": "2e282f", "shroomlight": "f8a04a", "quartz_slab": "ece6df", "crimson_slab": "7a3850", "prismarine_slab": "6aa89c", "purpur_slab": "a87aa8", "bamboo_slab": "d8bc50"})
 for d, h in DYE.items():
@@ -63,6 +65,13 @@ def room_picture(r, size=64, spots=False, bg=(0, 0, 0, 0)):
         if c[3] < 255:
             im.alpha_composite(over)
             d = ImageDraw.Draw(im)
+    for p in r["props"]:
+        if p["id"] == "hamster:lane":           # (a ball and its pins)
+            for px, pz in ((0, 1.5), (.35, 1.5), (-.35, 1.5), (0, 2.1)):
+                a, b = P(p["x"] + px, 1, pz), P(p["x"] + px, 1.85, pz)
+                d.line([a, b], fill=hexc("ffffff"), width=int(u * .34)), d.line([(b[0], b[1] + u * .24), (b[0], b[1] + u * .42)], fill=hexc("e8463c"), width=int(u * .34))
+            a = P(p["x"], 1.35, 5.2)
+            d.ellipse([a[0] - u * .42, a[1] - u * .42, a[0] + u * .42, a[1] + u * .42], fill=hexc("5a45e8"), outline=hexc("17141c"), width=max(1, int(u * .07)))
     if spots:
         for s in r["spots"]:
             a, b = P(s["x"], s["y"], s["z"]), P(s["x"], s["y"] + .8, s["z"])
@@ -72,6 +81,49 @@ def room_picture(r, size=64, spots=False, bg=(0, 0, 0, 0)):
             a = P(b["x"], 1, b["z"])
             d.ellipse([a[0] - 6, a[1] - 6, a[0] + 6, a[1] + 6], fill=(0, 90, 255, 255))
     return im if spots else im.resize((size, size), Image.LANCZOS)
+
+
+def toy_picture(t, size=64, bg=(0, 0, 0, 0)):
+    """A toy of the Grand Playroom from its front, with little hamsters where they play."""
+    S = size * 4
+    im = Image.new("RGBA", (S, S), bg)
+    d = ImageDraw.Draw(im)
+    tall = max(b[5] for b in t["blocks"])          # (a tall toy is drawn smaller, so that all of it is on the picture)
+    u = S / max(11.5, 6.6 + 1.12 * (tall + 1))
+    base = S - 3.2 * u
+    P = lambda x, y, z: (S / 2 + (x - z) * u, base + (x + z) * u * .5 - y * u * 1.05)
+    floor = {(x, 0, z): "white_concrete" for x in range(-2, 3) for z in range(-2, 3)}
+    have = {**floor, **cells(t)}
+    things = [((x + z + y, y), "block", (x, y, z), name) for (x, y, z), name in have.items()]
+    for p in t["props"]:
+        things.append(((p["x"] + p["z"] + 1.1, 1), "wheel", (p["x"], 2.2, p["z"]), None))
+    for i, s in enumerate(t["spots"]):
+        n = len(s.get("loop", [])) or 1
+        x, y, z = s["loop"][i * n // max(1, len(t["spots"]))] if "loop" in s else (s["x"], s["y"] + (.9 * (i % 3) if s["do"] == "bounce" else 0), s["z"])
+        things.append(((x + z + y + .6, y), "ham", (x, y, z), None))
+    for _, kind, (x, y, z), name in sorted(things, key=lambda q: q[0]):
+        if kind == "block":
+            c = hexc(COLOURS[name])
+            top = next((v for k, v in LOW.items() if k in name), 1.7 if name == "arcade" else 1.0)
+            x0, x1, z0, z1, y1 = x - .5, x + .5, z - .5, z + .5, y + top
+            a = 130 if "glass" in name else 255
+            over = Image.new("RGBA", im.size, (0, 0, 0, 0))
+            e = ImageDraw.Draw(over)
+            e.polygon([P(x0, y1, z0), P(x1, y1, z0), P(x1, y1, z1), P(x0, y1, z1)], fill=(*shade(c, 16)[:3], a))
+            e.polygon([P(x0, y1, z1), P(x1, y1, z1), P(x1, y, z1), P(x0, y, z1)], fill=(*shade(c, -14)[:3], a))
+            e.polygon([P(x1, y1, z0), P(x1, y1, z1), P(x1, y, z1), P(x1, y, z0)], fill=(*shade(c, -36)[:3], a))
+            if name == "arcade":
+                e.polygon([P(x0 + .15, y + 1.4, z1), P(x1 - .15, y + 1.4, z1), P(x1 - .15, y + .8, z1), P(x0 + .15, y + .8, z1)], fill=(23, 20, 44, 255))
+            im.alpha_composite(over)
+        elif kind == "wheel":
+            a, b_ = P(x, y, z)
+            d.ellipse([a - u * 1.0, b_ - u * 1.2, a + u * 1.0, b_ + u * 1.2], outline=hexc("3f9be8"), width=int(u * .22))
+        else:
+            a, b_ = P(x, y + .4, z)
+            r = u * .46
+            d.ellipse([a - r, b_ - r * .9, a + r, b_ + r * .9], fill=hexc("e8a050"), outline=hexc("8a5a20"), width=max(1, int(u * .06)))
+            d.ellipse([a - r * .5, b_ - r * .4, a - r * .2, b_], fill=hexc("17141c")), d.ellipse([a + r * .2, b_ - r * .4, a + r * .5, b_], fill=hexc("17141c"))
+    return im.resize((size, size), Image.LANCZOS)
 
 
 def tube_picture(t, size=64):

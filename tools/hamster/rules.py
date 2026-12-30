@@ -63,6 +63,21 @@ NAMES = ["Nibbles", "Peanut", "Biscuit", "Pumpkin", "Whiskers", "Cheeks", "Waffl
          "Pixel", "Bingo", "Bongo", "Banjo", "Ziti", "Ravioli", "Meatball", "Nacho", "Tofu", "Wasabi", "Bramble", "Thistle", "Daisy", "Poppy", "Willow",
          "Snuggles", "Wiggles", "Giggles", "Sneezy", "Bumble", "Fudge", "Brownie", "Macaroon"]
 
+PHONE = dict(PRICE=250, JOY=10, REST=[12, 22], READ=5)      # REST: seconds between two chats; READ: how long a text stays on the screen
+# What hamsters text each other: when -> [(what one writes, what the other may answer)].
+# {me} {you}: their names, {room}: the room the writer is in, {food}: the writer's favorite food, {toy}: a toy in the Grand Playroom, {robber}
+TEXTS = {
+    "any": [("Hi {you}! What are you doing?", ["Just squeaking around in the {room}.", "Nothing. Nap time soon!", "Looking for snacks. As always."]), ("I'm in the {room}! Come over!", ["On my way!", "Race you there!", "Two more minutes..."]),
+            ("Guess what I dreamed about?", ["{food}?", "A tube that never ends?", "Me? Hee hee!"]), ("Do you have any {food}?", ["I ate it. Sorry!", "It's hidden in my cheeks.", "Only if you share!"]), ("Knock knock!", ["Who's there?", "Is it cheese?"]),
+            ("You are my best friend, {you}.", ["Awww! You're mine too!", "Best friends furever!"]), ("How do I turn this thing off?", ["Try nibbling it.", "No! Don't nibble it!"]), ("LOL", ["What's so funny?", "Hee hee hee!"]),
+            ("My cheeks are SO full right now.", ["Send a picture!", "How many nuts?", "New record?"]), ("Our human is the best!", ["Yes! So many snacks!", "And so many tubes!"]), ("Who wants to go bowling?", ["Me! Me! Me!", "I still have sore paws.", "I will beat you, {me}!"]), ("Movie night?", ["Only if there's popcorn.", "Not the scary one with the cat!"])],
+    "hungry": [("So hungry... is there food anywhere?", ["Look in the kitchen!", "Ask our human!", "I'm hungry too now."]), ("My tummy says GRRRR.", ["I heard that from here!", "Eat something, {me}!"])],
+    "dirty": [("I think I stepped in something.", ["Ew! Bath time!", "I can smell it from the {room}."]), ("Do I smell funny?", ["Yes.", "Umm... a little?", "Go take a bath, {me}!"])],
+    "robber": [("ROBBER! ROBBER! Hide!!", ["Eeeek! Where?", "Where is our human?!", "I'm under the bed."]), ("There's a {robber} here! HELP!", ["Stay calm! And RUN!", "Bonk him!", "Don't let him see you!"])],
+    "night": [("Are you still awake?", ["Hamsters are ALWAYS awake at night.", "Now I am.", "Zzzzzz..."]), ("Good night, {you}!", ["Sweet dreams!", "Night night, {me}!"])],
+    "toy": [("I'm going on the {toy} again!", ["Again?! Wait for me!", "That's 12 times today."]), ("Meet me at the {toy}!", ["YES!", "Last one there is a rotten nut!"]), ("The {toy} is the best thing ever.", ["I got dizzy.", "I want to go again!"])],
+    "happy": [("Best. Day. Ever.", ["Every day is the best day here!", "Squeak yeah!"]), ("I just had {food}. Yummm!", ["No fair!", "Save some for me!"])],
+}
 SPIRAL = 2              # a spiral tube costs and earns this many times what a straight one does
 CALL = dict(MOST=6, GANG=3)              # calling robbers from the menu: how many can be about at once, how many come in a gang
 ROBBERS = [     # hp: bonks he can take; walk / run: blocks a second (you walk 4.3 and sprint 5.6); w: how often
@@ -101,5 +116,5 @@ DOORS = [       # the lock on the front door: a robber needs this long to open i
     dict(name="Super Lock", price=900, need=12, seconds=15, block="minecraft:emerald_block"),
     dict(name="Mega Lock", price=2500, need=22, seconds=25, block="minecraft:diamond_block"),
 ]
-POSES = ["stand", "walk", "run", "eat", "sleep", "bath", "dance", "dig", "swim", "sit", "float", "happy", "scared", "carried", "bonk"]
+POSES = ["stand", "walk", "run", "eat", "sleep", "bath", "dance", "dig", "swim", "sit", "float", "happy", "scared", "carried", "bonk", "text"]
 MAN_POSES = ["stand", "walk", "point", "sad", "carry"]

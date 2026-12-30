@@ -31,6 +31,7 @@ def hamster_bones():
     for side, x in (("r", -4.4), ("l", 1.9)):
         B(b, f"arm_{side}", "body", (x + 1.2, 3, -4), cubes=[C((x, 0, -5.4), (2.5, 3, 2.8), "paw")])
         B(b, f"leg_{side}", "body", (x + 1.2, 3, 5), cubes=[C((x - .4, 0, 2.6), (3, 3, 4), "paw")])
+    B(b, "phone", "head", (0, 3, -12), cubes=[C((-2.4, -2.6, -12.6), (4.8, 7, 1), "phone")])
     B(b, "snack", "head", (0, 3, -12), cubes=[C((-1.6, .6, -13.4), (3.2, 3, 2), "snack")])
     # bubbles in the bath, long fur, guards' things
     foam = [((-4, 12, -2), (5, 2.5, 5)), ((0, 12.4, 1), (4.5, 3, 4.5)), ((-6.8, 7, 0), (1.6, 4, 4)), ((5.2, 6, -3), (1.6, 4, 5)), ((-2, 11, -9), (4, 3, 4))]
@@ -78,6 +79,9 @@ def coat(look, dirty=False):
             k = hexc("fffbe8")
         elif part == "snack":
             k = hexc("ffd23f") if wg.speck(x, y, z, 2) > .25 else hexc("f0a81f")
+        elif part == "phone":
+            edge = abs(x) > 1.8 or y < -1.8 or y > 3.6
+            k = hexc("26262c") if edge else hexc("8fe0ff") if face == "back" else hexc("ff6fb5") if face == "front" and wg.speck(x, y, z, 2) > .1 else hexc("26262c")
         elif part == "foam":
             k = hexc("ffffff") if wg.speck(x, y, z, 3) > .3 else hexc("d4efff")
         elif part == "steel":
@@ -132,6 +136,7 @@ def hamster_anims():
     up = {"body": {"rotation": (-48, 0, 0), "position": (0, 1.5, 0)}, "arm_r": {"rotation": (40, 0, 0)}, "arm_l": {"rotation": (40, 0, 0)}, "leg_r": {"rotation": (48, 0, 0)}, "leg_l": {"rotation": (48, 0, 0)}}
     out["eat"] = {"length": .6, "step": .05, "bones": {**up, "head": {"rotation": lambda t: (40 + sin(t, .2, 5), 0, 0)}}}
     out["sit"] = {"length": 4.0, "step": .1, "bones": {**up, "head": {"rotation": lambda t: (42 + sin(t, 1.0, 2), sin(t, 4, 18), 0)}}}
+    out["text"] = {"length": 1.2, "step": .05, "bones": {**up, "head": {"rotation": lambda t: (46 + sin(t, 1.2, 2), 0, 0)}, "arm_r": {"rotation": lambda t: (34 + sin(t, .2, 6), 0, 0)}, "arm_l": {"rotation": lambda t: (34 - sin(t, .2, 6), 0, 0)}}}
     out["sleep"] = {"length": 2.4, "step": .1, "bones": {"body": {"position": (0, -1.4, 0), "scale": lambda t: (1.04 + sin(t, 2.4, .03), .9 + sin(t, 2.4, .05), 1)}, "head": {"rotation": (16, 24, 8), "position": (0, -1, 2)},
                                                           "arm_r": {"rotation": (-60, 0, 0)}, "arm_l": {"rotation": (-60, 0, 0)}}}
     out["bath"] = {"length": .8, "step": .05, "bones": {"body": {"rotation": lambda t: (-20, 0, sin(t, .8, 9)), "position": (0, .5, 0)}, "arm_r": {"rotation": lambda t: (-70 + sin(t, .4, 40), 0, 0)}, "arm_l": {"rotation": lambda t: (-70 - sin(t, .4, 40), 0, 0)},
@@ -149,7 +154,7 @@ def hamster_anims():
     return out
 
 
-HAMSTER_SHOW = {"snack": lambda look, pose: pose == "eat", "foam": lambda look, pose: pose == "bath"}
+HAMSTER_SHOW = {"phone": lambda look, pose: pose == "text", "snack": lambda look, pose: pose == "eat", "foam": lambda look, pose: pose == "bath"}
 
 
 def hamster_hidden(look, pose):
@@ -174,6 +179,74 @@ def wheel_colour(part, face, x, y, z):
     if part.startswith("tread") and face == "top" and math.floor(z) % 2:
         return shade(hexc(k), -24)
     return shade(hexc(k), wg.LIGHT[face])
+
+
+# ================================================================ a bowling lane: a ball and ten pins (they stand toward -z)
+PINS = [(4.4 * (i - row / 2), -30 - 4.4 * row) for row in range(4) for i in range(row + 1)]      # (x, z)
+BALL_Z, BALL_R, THROW = 27.0, 4.5, 4.0           # two throws: THROW seconds each. The first one is a strike; after the second two pins still stand
+LEFT = (6, 9)                                    # these two
+
+
+def lane_bones():
+    b = []
+    B(b, "ball", None, (0, BALL_R, BALL_Z), cubes=[C((-3, 0, BALL_Z - 3), (6, 9, 6), "ball"), C((-4.5, 1.5, BALL_Z - 3), (9, 6, 6), "ball"), C((-3, 1.5, BALL_Z - 4.5), (6, 6, 9), "ball"), C((-4, .5, BALL_Z - 4), (8, 8, 8), "ball")])
+    for i, (x, z) in enumerate(PINS):
+        B(b, f"pin{i}", None, (x, 0, z), cubes=[C((x - 1.5, 0, z - 1.5), (3, 7, 3), "pin"), C((x - 1, 7, z - 1), (2, 2, 2), "neck"), C((x - 1.25, 9, z - 1.25), (2.5, 3, 2.5), "pin")])
+    return b
+
+
+def lane_colour(part, face, x, y, z):
+    if part == "ball":
+        k = hexc("3a2fd0") if wg.speck(x, y, z, 5) > .35 else hexc("7a5cff")
+        if face == "top" and abs(x) < 2 and abs(z - BALL_Z) < 1:
+            k = hexc("17141c")
+        return shade(k, wg.LIGHT[face])
+    return shade(hexc({"pin": "fbfbf4", "neck": "e8463c"}[part]), wg.LIGHT[face])
+
+
+def lane_anims():
+    """One loop of two throws. In each: a moment to aim, the ball rolls, the pins fly, everything is lifted and new pins come down."""
+    AIM, HIT, GONE, DOWN = .5, 1.6, 2.7, 3.2
+    mix = lambda a, b, k: a + (b - a) * max(0, min(1, k))
+    end = -52.0
+
+    def ball(t):
+        k = t % THROW
+        if k < AIM:
+            return (0, 0, 0)
+        if k < 2.0:
+            return (0, 0, mix(0, end + 4 - BALL_Z, (k - AIM) / (2.0 - AIM)))
+        return (0, 0, 0)
+
+    def ball_size(t):
+        k = t % THROW
+        return (0, 0, 0) if 2.0 <= k < 3.4 else (mix(0, 1, (k - 3.4) / .3),) * 3 if k >= 3.4 else (1, 1, 1)
+
+    def pin(i):
+        x, z = PINS[i]
+        hit = HIT - .35 + (-30 - z) * .012
+        side = (1 if x > .1 else -1 if x < -.1 else (1 if i % 2 else -1))
+        falls = lambda t: not (t % (2 * THROW) >= THROW and i in LEFT)
+
+        def turn(t):
+            k = t % THROW
+            f = max(0, min(1, (k - hit) / .35))
+            return (0, 0, 0) if not falls(t) or k >= GONE else (-80 * f, 0, side * (30 + 9 * (i % 4)) * f)
+
+        def move(t):
+            k = t % THROW
+            if k >= GONE:
+                return (0, mix(18, 0, (k - DOWN) / .5), 0)
+            if not falls(t) or k < hit:
+                return (0, 0, 0)
+            f = min(1, (k - hit) / .45)
+            return (side * (2 + i % 3) * f, 9 * f * (1 - f) * 2 + 1.4 * f, -min(5.0, 47 + z) * f)
+
+        def size(t):
+            k = t % THROW
+            return (0, 0, 0) if GONE <= k < DOWN else (1, 1, 1)
+        return {"rotation": turn, "position": move, "scale": size}
+    return {"spin": {"length": 2 * THROW, "step": .1, "bones": {"ball": {"position": ball, "rotation": lambda t: (-ball(t)[2] / BALL_R * 57.3, 0, 0), "scale": ball_size}, **{f"pin{i}": pin(i) for i in range(10)}}}}
 
 
 # ================================================================ robbers
@@ -264,6 +337,11 @@ def wheel_model():
     return bones, [wg.paint(bones, wg.layout(bones), wheel_colour)]
 
 
+def lane_model():
+    bones = lane_bones()
+    return bones, [wg.paint(bones, wg.layout(bones), lane_colour)]
+
+
 def man_model():
     bones = man_bones()
     h = wg.layout(bones)
@@ -275,13 +353,16 @@ def build(pack):
     look, pose = "q.property('hamster:look')", "q.property('hamster:pose')"
     bones, skins = hamster_model()
     show = [{b: _bool([f"{look} == {i}" for i, lk in enumerate(LOOKS) if lk["key"] in keys])} for b, keys in EXTRA.items()]
-    show += [{"snack": f"{pose} == {POSES.index('eat')}"}, {"foam": f"{pose} == {POSES.index('bath')}"}]
+    show += [{"phone": f"{pose} == {POSES.index('text')}"}, {"snack": f"{pose} == {POSES.index('eat')}"}, {"foam": f"{pose} == {POSES.index('bath')}"}]
     _write(pack, "pet", bones, skins, hamster_anims(), POSES, show, {"skin": f"{look} * 2 + q.property('hamster:dirty')", "scripts": {"animate": ["moves"]}}, (3, 2.5, .7))
     _behavior(pack, "pet", "Hamster", {"look": len(LOOKS) - 1, "pose": len(POSES) - 1, "dirty": 1}, .95, .95, tap="Stroke or feed")
     bones, skins = wheel_model()
     _write(pack, "wheel", bones, skins, {"spin": {"length": SPIN, "step": SPIN / 8, "bones": {"ring": {"rotation": lambda t: (360 * t / SPIN, 0, 0)}}}}, None, [],
            {"scripts": {"animate": [{"spin": "q.property('hamster:spin') == 1"}]}}, (4, 4, 1.2))
     _behavior(pack, "wheel", "Hamster Wheel", {"spin": 1}, .1, .1, named=False)
+    bones, skins = lane_model()
+    _write(pack, "lane", bones, skins, lane_anims(), None, [], {"scripts": {"animate": [{"spin": "q.property('hamster:spin') == 1"}]}}, (8, 3, 1))
+    _behavior(pack, "lane", "Bowling Lane", {"spin": 1}, .1, .1, named=False)
     bones, skins = man_model()
     names = [b["name"] for b in bones]
     show = []

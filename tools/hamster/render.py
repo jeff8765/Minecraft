@@ -130,6 +130,9 @@ def toy_picture(t, size=64, bg=(0, 0, 0, 0)):
     return im.resize((size, size), Image.LANCZOS)
 
 
+COLOURS.update({"cherry_planks": "e2b3ac"})
+
+
 def tube_picture(t, size=64):
     im = Image.new("RGBA", (size, size), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
@@ -139,6 +142,8 @@ def tube_picture(t, size=64):
         x = 3 + i * w
         d.rounded_rectangle([x, size * .22, x + w * 1.15, size * .8], 5, fill=c, outline=shade(c, -50), width=2)
         d.rectangle([x + 3, size * .28, x + 5, size * .5], fill=(255, 255, 255, 190))
+        floor = t["floor"] if isinstance(t["floor"], list) else [t["floor"]]
+        d.rectangle([x + 2, size * .66, x + w * 1.15 - 2, size * .77], fill=hexc(COLOURS[floor[i % len(floor)].split(":")[-1]]))
     d.ellipse([size - w * 1.6, size * .2, size - 2, size * .82], fill=hexc("fbfbf4"), outline=hexc("3a3f4c"), width=2)
     d.ellipse([size - w * 1.35, size * .3, size - 6, size * .72], fill=hexc("4a4032"))
     return im

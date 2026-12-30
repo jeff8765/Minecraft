@@ -15,6 +15,7 @@
     hall     the Grand Playroom under the habitat: digging it, every toy, who plays there, robbers, selling
     phones   phones for hamsters, and what they text each other
     rides    every room with a ride or something to bounce on: somebody goes there, really moves, and gets off again
+    tubes    the special tubes: fast ones, one that washes, ones that play music; floors and slabs in patterns
     huge     as many rooms as there can be, on every floor, with 100 hamsters: saving, the way to each, how much work for the game
 """
 import json
@@ -98,7 +99,7 @@ class Game:
                 n = (c[0] + dx, c[1] + dy, c[2] + dz)
                 if not left or n in seen or max(abs(n[0]), abs(n[2])) > 2 or n[1] > 5:
                     continue
-                if self.tube(c, d, rooms.TUBES[k % 5]["key"]) == "" and self.room(n, left[0]) == "":
+                if self.tube(c, d, rooms.TUBES[k % len(rooms.TUBES)]["key"]) == "" and self.room(n, left[0]) == "":
                     left.pop(0), seen.add(n), todo.append(n)
                     k += 1
         return left
@@ -173,7 +174,7 @@ def build(g):
     # every kind of room
     have = {r["kind"] for r in g.st()["rooms"]}
     left = g.grow([r["key"] for r in rooms.ROOMS if r["key"] not in have])
-    check(f"all {len(rooms.ROOMS)} kinds of rooms and 5 kinds of tubes can be built", not left and {r["kind"] for r in g.st()["rooms"]} == {r["key"] for r in rooms.ROOMS} and len({x["kind"] for x in g.st()["tubes"]}) == 5, left)
+    check(f"all {len(rooms.ROOMS)} kinds of rooms and {len(rooms.TUBES)} kinds of tubes can be built", not left and {r["kind"] for r in g.st()["rooms"]} == {r["key"] for r in rooms.ROOMS} and len({x["kind"] for x in g.st()["tubes"]}) == len(rooms.TUBES), left)
     s.wait(2)
     w = s.dbg("wrong")
     check("nothing has fallen, melted or withered in any room, upstairs or down", w["n"] == 0, w)
@@ -256,8 +257,9 @@ def care(g):
     # bowls
     rid = g.st()["rooms"][0]["id"]
     s.js("give(P.Tester, 'hamster:peas', 8)")
+    n = len(g.st()["rooms"][0]["bowls"][0])               # (3 to begin with; it may have had a bite already)
     got = s.dbg(f"fillbowl {rid} 0")
-    check("food goes into a bowl", got == [4, 7], got)
+    check("food goes into a bowl", n in (2, 3) and got[0] == 4 and got[1] in (n + 4, n + 3), (n, got))
     s.js(f"(tap(P.Tester, 2, {FLOOR}, 8), 1)")
     s.dbg(f"feel {first} 10 60 100")
     ok = s.until(lambda: g.ham(first)["food"] > 60, 45, .5)
@@ -286,12 +288,25 @@ def care(g):
     # every page of the menu
     g.s.dbg("tube 0 0 0 3 candy")
     broken, icons = [], set()
-    for name in ("main", "hamsters", "hamster", "shop", "food", "veg", "fruit", "nut", "cheese", "bug", "green", "rooms", "safety", "call", "hall", "sell", "phones", "lost", "settings", "help", "tube", "room", "ways", "spiral"):
+    for name in ("main", "hamsters", "hamster", "shop", "food", "veg", "fruit", "nut", "cheese", "bug", "green", "rooms", "safety", "call", "hall", "sell", "phones", "lost", "settings", "help", "tube", "down", "room", "ways", "spiral"):
         q = s.dbg(f"page {name}") or {}
         icons |= set(q.get("icons", []))
-        if not q.get("rows") or q.get("bad") or not q.get("body"):
+        if not q.get("rows") or q.get("bad") or not q.get("body") or q.get("cut"):
             broken.append((name, q))
-    check("every page of the menu can be made", not broken, broken)
+    check("every page of the menu can be made, and no button has a line that is too long", not broken, broken)
+    q = s.dbg("labels")
+    check(f"all {q['n']} lines of the shop's buttons fit, so the price is always there", not q["cut"] and "$" in q["last"][-1] and q["fit"].endswith(".."), q)
+    unsorted, sizes = [], {}
+    for name in ("shop", "veg", "fruit", "nut", "cheese", "bug", "green", "safety", "tube", "spiral", "room"):
+        rows = s.dbg(f"page {name}")["first"]
+        cost = [(x, int(x.split("\n")[1].split("$")[1].split(" ")[0].replace(",", ""))) for x in rows if "\n" in x]
+        old, new = [c for x, c in cost if "NEW!" not in x], [c for x, c in cost if "NEW!" in x]
+        sizes[name] = (len(new), len(old))
+        if old != sorted(old) or new != sorted(new, reverse=True) or any("NEW!" in x for x, _ in cost[len(new):]):
+            unsorted.append((name, new, old))
+    check("every price list goes from low to high, below what is new", not unsorted and sizes["room"][1] > 50 and sizes["tube"][0] > 0, (sizes, unsorted))
+    q = s.dbg("page tube")["first"]
+    check("a button has the name on top and the price below, before what it earns", any(x.endswith("Clear Tube\n§2$25  §1+$1") for x in q) and any(x == "Tube of Wonders\n§8$100,000,000  needs 150" for x in q), q)
     lost = [i for i in icons if not (s.addon / f"resource_pack/textures/hamster/items/{i}.png").exists()]
     check(f"all {len(icons)} pictures on them exist", len(icons) > 60 and not lost, lost)
     # wheels
@@ -526,6 +541,22 @@ def spiral(g):
     ok = s.until(lambda: [r for r in g.robbers() if r["loot"] == "decoy"], 90, .5)
     check("a robber finds the way through it as well", ok, g.robbers())
     s.until(lambda: not g.robbers(), 90, .5)
+    # a ladder to the room below, from above
+    g.tube((1, 0, 0), 1), g.room((2, 0, 0), "library")
+    up2 = [s.dbg("tube 2 0 0 2 clear 1"), g.room((2, 1, 1), "music"), g.tube((2, 1, 1), 1), g.room((3, 1, 1), "kitchen"), g.tube((3, 1, 1), 0), g.room((3, 1, 0), "candy"), g.tube((3, 1, 0), 3), g.room((2, 1, 0), "art")]
+    a = (41, GROUND + 10, 8)
+    check("a room above one that is there already has a hatch in its floor", up2 == [""] * 8 and g.block(*a) == "hamster:port", (up2, g.block(*a)))
+    s.dbg("oldhatches")
+    ok = s.until(lambda: g.block(*a) == "hamster:port", 15, .5)
+    check("rooms of an older habitat get theirs by themselves", ok, g.block(*a))
+    h = s.dbg(f"hatch {a[0]} {a[1]} {a[2]}")
+    check("it knows that it leads down", h == {"c": [2, 0, 0], "d": 4, "to": [2, 1, 0], "what": "tube", "down": True}, h)
+    got = s.dbg("buy tube clear 2 0 0 4")
+    check("the ladder tube joins the two, all the way", got == "" and s.js(f"countBlocks('minecraft:ladder',41,{FLOOR},8,41,{GROUND + 10},9)") == 20 and "already" in s.dbg("buy tube clear 2 0 0 4"), got)
+    # (and the other way round: the room below comes later)
+    before = g.block(57, GROUND + 10, 8)
+    got = [g.tube((2, 0, 0), 1), g.room((3, 0, 0), "ballpit")]
+    check("a new room below brings the hatch to the one above", got == [""] * 2 and before != "hamster:port" and g.block(57, GROUND + 10, 8) == "hamster:port", (got, before, g.block(57, GROUND + 10, 8)))
 
 
 def spiral2(g):
@@ -709,10 +740,12 @@ def phones(g):
     n = s.until(lambda: [x for x in s.dbg("texts")["log"] if "robber" in x["text"].lower()], 60, .5)
     check("when a robber is in the habitat they warn each other", n, s.dbg("texts"))
     s.dbg("raid off")
+    had = s.dbg("texts")["owners"]                        # (2 if he got away with one of them)
     s.restart()
     s.js("spawn('Tester', 5.5, -60, -6.5)")
     s.until(lambda: g.live(), 40)
-    check("they still have their phones after a restart", s.dbg("texts")["owners"] == 3)
+    got = s.dbg("texts")["owners"]
+    check("they still have their phones after a restart", had >= 2 and got == had, (had, got))
 
 
 def rides(g):
@@ -756,6 +789,89 @@ def rides(g):
         check(f"{r['name']}: {n} of them ride or bounce", n and not bad_, bad_)
     step = s.js("biggestStep('hamster:pet', 10)", timeout=60)
     check("they move smoothly", step[1] > 100 and step[0] < .5, step)
+
+
+def tubes(g):
+    """The special tubes: fast ones, one that washes, ones that play music; floors and slabs in patterns."""
+    s = g.s
+    first = g.home()
+    s.dbg("clock off")
+    g.money(1000)
+    row = lambda c, d, kind, way="": s.dbg(f"tube {c[0]} {c[1]} {c[2]} {d} {kind} {way}".strip())
+    check("you need a big habitat for the finest tube", "needs" in s.dbg("buy tube wonder 0 0 0 1"))
+    got = [row((0, 0, 0), 1, "turbo"), g.room((1, 0, 0), "kitchen"), row((1, 0, 0), 1, "clear"), g.room((2, 0, 0), "burrow"), row((0, 0, 0), 2, "bubble"), g.room((0, 0, 1), "library"),
+           row((0, 0, 1), 1, "piano"), g.room((1, 0, 1), "candy"), row((0, 0, 0), 4, "gold"), g.room((0, 1, 0), "music"), row((0, 1, 0), 3, "wonder", "-1"), g.room((-1, 0, 0), "wheel")]
+    check("all of them can be built, up and as a spiral too", got == [""] * 12, got)
+    by = {t["key"]: t for t in rooms.TUBES}
+    want = lambda n: n if ":" in n else f"minecraft:{n}"
+    look = [g.block(11 + i, GROUND, 21) for i in range(5)], [g.block(11 + i, FLOOR + 1, 19) for i in range(5)]
+    p = by["piano"]
+    check("the Piano Tube has white and black keys", look == ([want(p["floor"][i % 2]) for i in range(5)], [want(x) for x in p["glass"]]), look)
+    w = by["wonder"]
+    ring = [(2, 5), (2, 6), (3, 6), (4, 6), (4, 5), (4, 4), (3, 4), (2, 4)]      # (as in build.js: out from the upper room's west wall, along it)
+    got = [g.block(-ring[i % 8][0], GROUND + 10 - i // 2, ring[i % 8][1]) for i in range(1, 20)]
+    check("the steps of a spiral have a pattern as well", got == [want(w["slab"][i % 3]) for i in range(1, 20)], got)
+    for what, at, kind in (("a fast tube", (13.5, FLOOR, 5.5), "turbo"), ("one to the south", (5.5, FLOOR, 13.5), "bubble"), ("one that goes up", (9.4, FLOOR + 7.5, 9), "gold"), ("the top of a spiral", (-2.5, FLOOR + 10, 5.5), "wonder"),
+                           ("its middle", (-2.5, FLOOR + 5, 6.5), "wonder"), ("its bottom", (-2.5, FLOOR, 4.5), "wonder"), ("a room is no tube", (5.5, FLOOR, 5.5), None), ("nor is the meadow", (13.5, FLOOR, 12.5), None), ("nor the air above one", (13.5, FLOOR + 6, 5.5), None)):
+        got = s.dbg(f"tubehere {at[0]} {at[1]} {at[2]}")
+        check(f"it knows where somebody is: {what}", got == kind, got)
+    # the player
+    fast = lambda: s.js("(P.Tester.getEffect('speed')?.amplifier ?? -1)")
+    g.at(29.5, FLOOR, 5.5)
+    s.wait(1.2)
+    slow = fast()
+    g.at(13.5, FLOOR, 5.5)
+    s.wait(.6)
+    quick = fast()
+    g.at(5.5, FLOOR, 5.5)
+    ok = s.until(lambda: fast() == -1, 5, .3)
+    check("a player is fast in the Turbo Tube, not in a clear one, and not for long after it", (slow, quick) == (-1, by["turbo"]["zoom"] * 2 - 1) and ok, (slow, quick, fast()))
+    g.at(9.5, FLOOR, 21.5)
+    s.wait(.5)
+    n0 = s.dbg("played")["notes"]
+    s.js(f"(P.Tester.moveToLocation({{x:17.5,y:{FLOOR},z:21.5}}),1)")
+    s.wait(3)
+    n1 = s.dbg("played")["notes"]
+    check("the Piano Tube plays a note at every step", 4 <= n1 - n0 <= 7, (n0, n1, s.js("v3(P.Tester.location)")))
+    a = g.walk(0, "down")
+    check("a player walks down the spiral Tube of Wonders", a[0], a)
+    # hamsters
+    ids = {tuple(r["c"]): r["id"] for r in g.st()["rooms"]}
+
+    def send(c, clean=100):
+        """Send the hamster to a room. -> the answer, [(seconds, x, y, z)] until it is there"""
+        said = next((True for k in range(3) if s.dbg(f"go {first} {ids[c]} s{k}") is True), "taken")      # (it may just have chosen one of them itself)
+        s.dbg(f"feel {first} 100 90 {clean}")
+        seen, end = [], time.time() + 25
+        while time.time() < end:
+            h, t = g.live()[0], s.js("Date.now()") / 1000
+            seen.append((t, *h["pos"]))
+            if h["doing"] != "walk":
+                break
+            time.sleep(.05)
+        return said, seen
+
+    def fastest(c):
+        """Send it to the room next door -> its longest step on the way there (blocks in one tick, measured in the game itself)"""
+        said = next((True for k in range(3) if s.dbg(f"go {first} {ids[c]} s{k}") is True), "taken")
+        return s.js("biggestStep('hamster:pet', 9)", timeout=60)[0] if said is True else said
+    send((0, 0, 0))
+    turbo = fastest((1, 0, 0))
+    send((1, 0, 0))
+    plain = fastest((2, 0, 0))
+    walk = R["WALK"] / 20
+    check("a hamster zooms through the Turbo Tube and walks through a clear one", abs(turbo - walk * by["turbo"]["zoom"]) < .05 and abs(plain - walk) < .05, (turbo, plain, walk))
+    send((0, 0, 0))
+    n0 = s.dbg("played")
+    said, seen = send((0, 0, 1), 60)
+    clean = g.ham(first)["clean"]
+    check("one that runs through the Bubble Tube comes out clean", said is True and clean >= 99, (said, clean))
+    said, seen = send((1, 0, 1))
+    n1 = s.dbg("played")
+    check("and its steps play the piano, and make bubbles", n1["notes"] - n0["notes"] >= 4 and n1["fx"] - n0["fx"] >= 4, (n0, n1))
+    send((0, 1, 0))
+    said, seen = send((-1, 0, 0), 60)
+    check("a hamster runs down the Tube of Wonders and gets washed", said is True and g.ham(first)["clean"] >= 99 and abs(seen[-1][2] - FLOOR) < 1.5, (said, g.ham(first)["clean"], seen[-1]))
 
 
 def huge(g):
@@ -806,7 +922,7 @@ def main():
         print(f"({time.time() - t:.0f} s to start)", flush=True)
         g = Game(s)
         s.area(-60, -60, 60, 60, "test")
-        {"build": build, "care": care, "robbers": robbers, "bonk": bonk, "spiral": spiral, "spiral2": spiral2, "safety": safety, "land": land, "big": big, "huge": huge, "hall": hall, "phones": phones, "rides": rides}[PART](g)
+        {"build": build, "care": care, "robbers": robbers, "bonk": bonk, "spiral": spiral, "spiral2": spiral2, "safety": safety, "land": land, "big": big, "huge": huge, "hall": hall, "phones": phones, "rides": rides, "tubes": tubes}[PART](g)
         errors = s.park_errors()
         check("no errors in the log", not errors, "\n".join(errors[:12]))
     print(f"{PART}: {'ALL GOOD' if not bad else f'{len(bad)} FAILED'} ({time.time() - t:.0f} s)")

@@ -3,6 +3,7 @@
 // A room has a hatch in the middle of each wall and one in its roof (hamster:port, the green plus). Tap a hatch: a tube is built outward from
 // it. The tube ends in a hatch too: tap that one, and a room is built there. If there is a room already, the tube joins the two at once.
 // A tube from a wall can also be a spiral: then it leads to the next cell one floor up or down.
+// A room right above another one has a hatch in its floor as well: it joins the two with the same ladder tube, from above.
 // The first room has its front door on side home.front; nothing can be built in front of the door (robbers and guests come that way).
 import { system, world, BlockPermutation, BlockVolume } from "@minecraft/server";
 import { OW, blockAt, sound, particle } from "./util.js";
@@ -156,13 +157,17 @@ export function refreshRoom(r) {
   if (down) {
     fill(color, x + 1, o.y, z, x + 1, o.y, z + 1);
     fill(LADDER, x, o.y, z, x, o.y, z + 1);
-  }
+  } else if (hasBelow(r)) fill("hamster:port", x, o.y, z);
 }
+/** Is there a room right under this one? (not the Grand Playroom: that one always has its ladder) */
+const hasBelow = (r) => r.c[1] > 0 && !!roomAt([r.c[0], r.c[1] - 1, r.c[2]]);
 
 // A spiral tube is a tower in the gap between two rooms, one of them a floor higher: 5 x 5, a lamp post in the middle, and a ramp of slabs
 // that winds down round it, half a block a step. All of it is counted from the TOP room's side: out 1..5, along 3..7, y 4..-10.
 const RING = [[2, 5], [2, 6], [3, 6], [4, 6], [4, 5], [4, 4], [3, 4], [2, 4]];
 const TURNS = UP * 2; // steps from the top (at the upper room's opening) to the bottom (at the lower room's)
+/** A tube's floor or its slabs: one kind for all of it, or a list to go through. */
+const nth = (one, i) => (Array.isArray(one) ? one[i % one.length] : one);
 /** -> the top cell, and the side of it the tower is on */
 const topOf = (t) => (t.s < 0 ? { c: t.a, d: t.d } : { c: headOf(t), d: back(t.d) });
 function putSpiral(t) {
@@ -171,15 +176,15 @@ function putSpiral(t) {
   const o = corner(top.c);
   const end = roomAt(headOf(t));
   for (let y = 4; y >= -UP; y--) {
-    fillWall(y === -UP ? kind.floor : kind.glass[(4 - y) % GAP], o, top.d, 1, 3, y, GAP, 7, y);
+    fillWall(y === -UP ? nth(kind.floor, 0) : kind.glass[(4 - y) % GAP], o, top.d, 1, 3, y, GAP, 7, y);
     if (y > -UP && y < 4) fillWall("air", o, top.d, 2, 4, y, 4, 6, y);
   }
   fillWall("sea_lantern", o, top.d, 3, MID, -UP + 1, 3, MID, 3);
   for (let i = 0; i <= TURNS; i++) {
     const [out, along] = RING[i % 8];
-    fillWall({ id: M(kind.slab), st: { "minecraft:vertical_half": i % 2 ? "bottom" : "top" } }, o, top.d, out, along, -Math.floor(i / 2), out, along, -Math.floor(i / 2));
+    fillWall({ id: M(nth(kind.slab, i)), st: { "minecraft:vertical_half": i % 2 ? "bottom" : "top" } }, o, top.d, out, along, -Math.floor(i / 2), out, along, -Math.floor(i / 2));
   }
-  fillWall(kind.floor, o, top.d, 1, 4, 0, 1, 6, 0);
+  fillWall(nth(kind.floor, 0), o, top.d, 1, 4, 0, 1, 6, 0);
   fillWall("air", o, top.d, 1, 4, 1, 1, 6, 3);
   fillWall("air", o, top.d, GAP, 4, 1 - UP, GAP, 6, 3 - UP);
   if (end) return;
@@ -235,7 +240,7 @@ function putTube(t) {
   }
   for (let i = 1; i <= GAP; i++) {
     const glass = kind.glass[i - 1];
-    fillWall(kind.floor, o, t.d, i, 4, 0, i, 6, 0);
+    fillWall(nth(kind.floor, i - 1), o, t.d, i, 4, 0, i, 6, 0);
     fillWall(glass, o, t.d, i, 3, 1, i, 7, 3);
     fillWall(glass, o, t.d, i, 4, 4, i, 6, 4);
     fillWall("air", o, t.d, i, 4, 1, i, 6, 3);
@@ -404,6 +409,21 @@ export function ours(p) {
   return p.x === s[0] && p.y === s[1] && p.z === s[2] ? "path" : undefined;
 }
 
+/** The tube somebody at this place is inside of (undefined: none). */
+export function tubeHere(p) {
+  const h = state().home;
+  if (!h) return undefined;
+  const c = [Math.floor((p.x - h.x) / STEP), Math.floor((p.y - h.y) / UP), Math.floor((p.z - h.z) / STEP)];
+  const o = corner(c);
+  const [x, y, z] = [p.x - o.x, p.y - o.y, p.z - o.z];
+  if (x >= 8 && x < SIZE && z >= 7 && z < SIZE) return y >= HIGH ? tubeAt(c, 4) : undefined;
+  const d = x >= SIZE && z >= 3 && z < 8 ? 1 : z >= SIZE && x >= 3 && x < 8 ? 2 : 0;
+  if (!d) return undefined;
+  // (the tube between this cell and the next, built from either end; a spiral stands in the same gap on both its floors)
+  const t = tubeAt(c, d) ?? tubeAt(step(c, d), back(d));
+  return t && (t.s || y < 5) ? t : undefined;
+}
+
 // ------------------------------------------------------------------------------- building
 export const onBuilt = []; // other files: fn(room)
 const newRoom = (kind, c) => ({ id: state().next++, kind, c, bowls: ROOM[kind].bowls.map(() => []), grown: ROOM[kind].grow.map(() => 0) });
@@ -439,6 +459,7 @@ export function buildHome(h, now = false) {
   const s = state();
   s.home = h;
   s.floors = 1;
+  s.hatches = 1;
   keepLoaded(true);
   const r = newRoom("home", [0, 0, 0]);
   s.rooms.push(r);
@@ -477,6 +498,8 @@ export function buildRoom(c, kind, now = false) {
       if (t) putTube(t);
     }
     refreshRoom(r);
+    const above = roomAt(step(c, 4));
+    if (above) refreshRoom(above); // (it can be joined from up there now)
     onBuilt.forEach((fn) => fn(r));
   });
   return "";
@@ -508,7 +531,8 @@ export function buildHall(anyway = false, now = false) {
   return "";
 }
 
-/** What a hatch at this place is for. -> { c, d, to, what: "tube" | "room" } or undefined */
+/** What a hatch at this place is for. -> { c, d, to, what: "tube" | "room" } or undefined. down: it is the one in the floor of room `to`; the tube
+ * itself always goes up, from the room below. */
 export function hatchAt(p) {
   for (const r of state().rooms) {
     if (ROOM[r.kind].box) continue;
@@ -518,6 +542,7 @@ export function hatchAt(p) {
       if (p.x === w[0] && p.y === w[1] && p.z === w[2]) return { c: r.c, d, to: step(r.c, d), what: "tube" };
     }
     if (p.x === o.x + 9 && p.y === o.y + 6 && p.z === o.z + 8) return { c: r.c, d: 4, to: step(r.c, 4), what: "tube" };
+    if (p.x === o.x + 9 && p.y === o.y && p.z === o.z + 8 && hasBelow(r)) return { c: [r.c[0], r.c[1] - 1, r.c[2]], d: 4, to: r.c, what: "tube", down: true };
   }
   for (const t of state().tubes) {
     const o = corner(t.a);
@@ -583,6 +608,26 @@ async function mendSand() {
 }
 system.runInterval(mendSand, 100);
 
+// Rooms built before 2026-12-30 have no hatch in the floor yet: put them in, once.
+async function addFloorHatches() {
+  const s = state();
+  if (mending || s.hatches || !homeRoom() || !awake() || isBusy()) return;
+  mending = true;
+  try {
+    for (const r of s.rooms.filter((x) => hasBelow(x) && !tubeAt(x.c, 5))) {
+      const o = corner(r.c);
+      if (!blockAt(OW(), { x: o.x + 9, y: o.y, z: o.z + 8 })) return; // (not loaded yet: later)
+      fill("hamster:port", o.x + 9, o.y, o.z + 8);
+      await system.waitTicks(1);
+    }
+    s.hatches = 1;
+    saveState();
+  } finally {
+    mending = false;
+  }
+}
+system.runInterval(addFloorHatches, 100);
+
 // ------------------------------------------------------------------------------- ways through the habitat
 /** The cells' directions from one room to another, or undefined if no tubes lead there. */
 export function route(from, to) {
@@ -623,7 +668,7 @@ export function* roomsAround(from, most = 1e9) {
     ring = next;
   }
 }
-/** Points to walk from the middle of a room to the middle of another: [{ x, y, z, room }]. off: how far beside the middle of the way */
+/** Points to walk from the middle of a room to the middle of another: [{ x, y, z, room, tube }]. off: how far beside the middle of the way */
 export function ways(from, to, off = 0) {
   const legs_ = route(from, to);
   if (!legs_) return undefined;
@@ -635,14 +680,20 @@ export function ways(from, to, off = 0) {
   let at = from;
   for (const [r, d] of legs_) {
     const t = tubeAt(at.c, d);
+    const special = TUBE[t.kind].zoom || TUBE[t.kind].wash || TUBE[t.kind].notes || TUBE[t.kind].fx ? t.kind : undefined; // (tube: on the way to this point it is inside of one that does something)
     if (t.s) {
       const steps = spiralSteps(t, r.c[1] < at.c[1]);
-      steps.forEach((p, i) => out.push({ ...p, room: i < steps.length / 2 ? at.id : r.id }));
+      steps.forEach((p, i) => out.push({ ...p, room: i < steps.length / 2 ? at.id : r.id, tube: i ? special : undefined }));
     }
     if (d >= 4) {
       const a = corner(at.c);
       const b = corner(r.c);
-      out.push({ x: a.x + 8.4, y: a.y + 1, z: a.z + 9, room: at.id }, { x: a.x + 9.4, y: a.y + 1.2, z: a.z + 9, room: at.id }, { x: b.x + 9.4, y: b.y + 1.2, z: b.z + 9, room: r.id }, { x: b.x + 8.2, y: b.y + 1, z: b.z + 9, room: r.id });
+      out.push({ x: a.x + 8.4, y: a.y + 1, z: a.z + 9, room: at.id }, { x: a.x + 9.4, y: a.y + 1.2, z: a.z + 9, room: at.id }, { x: b.x + 9.4, y: b.y + 1.2, z: b.z + 9, room: r.id, tube: special }, { x: b.x + 8.2, y: b.y + 1, z: b.z + 9, room: r.id });
+    }
+    if (special && d < 4 && !t.s) {
+      const [a, b] = [mid(at), mid(r)];
+      const [dx, , dz] = SIDES[d];
+      out.push({ x: a.x + dx * 5, y: a.y, z: a.z + dz * 5, room: at.id }, { x: b.x - dx * 5, y: b.y, z: b.z - dz * 5, room: r.id, tube: special });
     }
     out.push(mid(r));
     at = r;
@@ -758,12 +809,19 @@ addDebugCommand("fix", async () => {
   await mendAll();
   reply("mended");
 });
+// oldhatches: the floors as they were before there were hatches in them
+addDebugCommand("oldhatches", () => {
+  for (const r of state().rooms.filter((x) => hasBelow(x) && !tubeAt(x.c, 5))) fill("glass", corner(r.c).x + 9, corner(r.c).y, corner(r.c).z + 8);
+  state().hatches = 0;
+  saveState();
+  reply(1);
+});
 addDebugCommand("busy", () => reply(jobs.size));
 addDebugCommand("route", (player, w) => reply(route(roomById(Number(w[0])), roomById(Number(w[1])))?.map(([r, d]) => [r.id, d]) ?? null));
 // every block the tables name: does the game know it, and is it what we asked for?
 addDebugCommand("blocks", () => {
   const bad = [];
-  for (const spec of [...PALETTE, LADDER, ...TUBES.flatMap((t) => [...t.glass, t.floor, t.slab].map(M)), ...ROOMS.flatMap((r) => [`minecraft:${r.color}_concrete`, `minecraft:${r.color}_stained_glass`]), ...DOORS.map((d) => d.block)]) {
+  for (const spec of [...PALETTE, LADDER, ...TUBES.flatMap((t) => [...t.glass, t.floor, t.slab].flat().map(M)), ...ROOMS.flatMap((r) => [`minecraft:${r.color}_concrete`, `minecraft:${r.color}_stained_glass`]), ...DOORS.map((d) => d.block)]) {
     try {
       if (BlockPermutation.resolve(spec.id ?? spec, spec.st).type.id !== (spec.id ?? spec)) bad.push(spec);
     } catch (e) {

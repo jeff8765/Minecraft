@@ -413,12 +413,42 @@ room("universe", "Center of the Universe", 1000000000, 3500000, 165, "black", "d
 ROOMS.sort(key=lambda r: r["price"])      # (the shop's order)
 
 RAINBOW = ["red", "orange", "yellow", "lime", "light_blue"]
-TUBES = [       # five slices from room to room; glass: the color of each slice; floor, lamp: blocks
-    dict(key="clear", name="Clear Tube", price=25, pay=1, need=0, glass=["glass"] * 5, floor="white_concrete", slab="quartz_slab", what="See your hamsters zoom through!"),
-    dict(key="candy", name="Candy Cane Tube", price=100, pay=3, need=4, glass=["red_stained_glass", "white_stained_glass"] * 2 + ["red_stained_glass"], floor="white_concrete", slab="crimson_slab", what="Red and white stripes. Please don't lick it."),
-    dict(key="glow", name="Glow Tube", price=250, pay=6, need=8, glass=["light_blue_stained_glass"] * 5, floor="sea_lantern", slab="prismarine_slab", what="The floor glows in the dark."),
-    dict(key="rainbow", name="Rainbow Tube", price=600, pay=13, need=14, glass=[f"{c}_stained_glass" for c in RAINBOW], floor="pearlescent_froglight", slab="purpur_slab", what="Every color of the rainbow."),
-    dict(key="gold", name="Golden Tube", price=1500, pay=30, need=24, glass=["yellow_stained_glass", "gold_block"] * 2 + ["yellow_stained_glass"], floor="gold_block", slab="bamboo_slab", what="The fanciest tube money can buy."),
+
+
+def tube(key, name, price, pay, need, glass, floor, slab, what, **more):
+    """glass: the colors of the slices, over and over ("glass" = clear; a block's name = that block). floor, slab: one, or a list to go through.
+    zoom: this many times as fast in it.  wash: hamsters who run through come out clean.  notes: every step plays a note.  fx: a particle at every step."""
+    slices = [glass[i % len(glass)] for i in range(5)]
+    return dict(key=key, name=name, price=price, pay=pay, need=need, glass=[f"{g}_stained_glass" if g in DYES else g for g in slices], floor=floor, slab=slab, what=what, **more)
+
+
+DYES = ("white", "orange", "magenta", "light_blue", "yellow", "lime", "pink", "gray", "light_gray", "cyan", "purple", "blue", "brown", "green", "red", "black")
+TUBES = [       # five slices from room to room, the cheapest tube first
+    tube("clear", "Clear Tube", 25, 1, 0, ["glass"], "white_concrete", "quartz_slab", "See your hamsters zoom through!"),
+    tube("leaf", "Leafy Tube", 50, 2, 2, ["green", "glass", "lime", "glass", "green"], "moss_block", "mossy_cobblestone_slab", "Soft moss under little feet."),
+    tube("candy", "Candy Cane Tube", 100, 3, 4, ["red", "white"], "white_concrete", "crimson_slab", "Red and white stripes. Please don't lick it."),
+    tube("bee", "Bumblebee Tube", 150, 4, 6, ["yellow", "black"], "honeycomb_block", "bamboo_slab", "Bzzzz! Yellow and black stripes, and no stings."),
+    tube("glow", "Glow Tube", 250, 6, 8, ["light_blue"], "sea_lantern", "prismarine_slab", "The floor glows in the dark."),
+    tube("melon", "Watermelon Tube", 320, 7, 10, ["green", "red", "red", "red", "green"], "lime_concrete", "crimson_slab", "Green outside, red inside. No seeds!"),
+    tube("ocean", "Ocean Tube", 450, 10, 12, ["blue", "cyan", "light_blue", "cyan", "blue"], "prismarine", "dark_prismarine_slab", "Like running along the bottom of the sea."),
+    tube("rainbow", "Rainbow Tube", 600, 13, 14, RAINBOW, "pearlescent_froglight", "purpur_slab", "Every color of the rainbow."),
+    tube("cheese", "Cheese Tube", 850, 18, 17, ["yellow", "orange"], "hamster:cheese_block", "bamboo_slab", "A tube right through a giant cheese!"),
+    tube("bubble", "Bubble Tube", 1200, 24, 21, ["light_blue", "white", "pink", "white", "light_blue"], "light_blue_concrete", "quartz_slab", "Hamsters who run through it come out squeaky clean!", wash=True, fx="hamster:bubble"),
+    tube("gold", "Golden Tube", 1500, 30, 24, ["yellow", "gold_block"], "gold_block", "bamboo_slab", "Solid gold rings, all the way through."),
+    tube("piano", "Piano Tube", 2500, 48, 28, ["white", "glass"], ["white_concrete", "black_concrete"], ["quartz_slab", "polished_blackstone_slab"], "Every step plays a note. Run and make a song!", notes=True),
+    tube("cherry", "Cherry Blossom Tube", 4000, 70, 32, ["pink", "white", "magenta", "white", "pink"], "cherry_planks", "cherry_slab", "Pink as spring. Hearts float up wherever they run.", fx="minecraft:heart_particle"),
+    tube("frozen", "Frozen Tube", 7000, 115, 36, ["light_blue", "white", "blue_ice", "white", "light_blue"], "blue_ice", "diorite_slab", "Real ice on the floor. Wheee, it's slippery!"),
+    tube("lava", "Lava Tube", 12000, 185, 41, ["orange", "red", "yellow", "red", "orange"], "shroomlight", "red_nether_brick_slab", "Looks super hot. It isn't.", fx="minecraft:basic_flame_particle"),
+    tube("turbo", "Turbo Tube", 25000, 350, 47, ["lime", "black", "lime", "black", "lime"], ["yellow_concrete", "black_concrete"], ["bamboo_slab", "polished_blackstone_slab"], "ZOOOOM! Everybody runs three times as fast in it. You too!", zoom=3, fx="minecraft:basic_crit_particle"),
+    tube("spooky", "Spooky Tube", 45000, 580, 53, ["purple", "orange", "black", "orange", "purple"], "polished_blackstone", "polished_blackstone_slab", "Woooooo! Only for brave hamsters."),
+    tube("crystal", "Crystal Tube", 80000, 950, 60, ["purple", "amethyst_block", "magenta", "amethyst_block", "purple"], "amethyst_block", "purpur_slab", "It sparkles with every step.", fx="minecraft:endrod"),
+    tube("disco", "Disco Tube", 150000, 1600, 68, ["magenta", "cyan", "yellow", "purple", "lime"], ["pearlescent_froglight", "magenta_concrete", "verdant_froglight", "blue_concrete", "ochre_froglight"], ["purpur_slab", "prismarine_slab"], "A dance floor from room to room, with music!", notes=True),
+    tube("emerald", "Emerald Tube", 300000, 2800, 76, ["lime", "emerald_block", "green", "emerald_block", "lime"], "emerald_block", "dark_prismarine_slab", "Greener than the greenest lettuce.", fx="minecraft:villager_happy"),
+    tube("diamond", "Diamond Tube", 750000, 6000, 85, ["light_blue", "diamond_block", "white", "diamond_block", "light_blue"], "diamond_block", "warped_slab", "Diamonds, diamonds, diamonds!"),
+    tube("galaxy", "Galaxy Tube", 2000000, 13000, 96, ["black", "purple", "blue", "purple", "black"], "crying_obsidian", "end_stone_brick_slab", "A walk among the stars.", fx="minecraft:endrod"),
+    tube("royal", "Royal Tube", 8000000, 40000, 112, ["red", "gold_block", "purple", "gold_block", "red"], ["red_concrete", "gold_block"], "crimson_slab", "Make way for Her Fluffiness, the Hamster Queen!", notes=True),
+    tube("rocket", "Rocket Tube", 30000000, 120000, 130, ["white", "red", "glass", "red", "white"], ["iron_block", "red_concrete"], "quartz_slab", "Three, two, one... FIVE times as fast!", zoom=5, fx="minecraft:basic_flame_particle"),
+    tube("wonder", "Tube of Wonders", 100000000, 330000, 150, ["pink", "light_blue", "pearlescent_froglight", "yellow", "lime"], ["diamond_block", "gold_block", "emerald_block"], ["purpur_slab", "prismarine_slab", "bamboo_slab"], "It zooms, it sings, it sparkles AND it washes. The best tube in the world!", zoom=3, wash=True, notes=True, fx="minecraft:endrod"),
 ]
 
 
@@ -426,6 +456,8 @@ FALLS = ("sand", "red_sand", "gravel", "suspicious_sand", "suspicious_gravel", "
 
 
 def check():
+    for a, b in zip(TUBES, TUBES[1:]):
+        assert a["price"] < b["price"] and a["pay"] < b["pay"] and a["need"] < b["need"] and a["price"] / a["pay"] <= b["price"] / b["pay"] * 1.1, (a["key"], b["key"])
     for r in ROOMS:
         for name, x0, y0, z0, x1, y1, z1 in r["blocks"]:
             short = (name if isinstance(name, str) else name["id"]).split(":")[1]

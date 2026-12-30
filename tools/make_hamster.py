@@ -102,7 +102,7 @@ def sync(src, dest):
 def check(root):
     """Is every block, picture and item the scripts name really in the packs?"""
     have = {json.loads(p.read_bytes())["minecraft:block"]["description"]["identifier"] for p in (root / "behavior_pack/blocks").glob("*.json")}
-    used = {(b if isinstance(b, str) else b["id"]) for r in [*rooms.ROOMS, toys.hall(), *toys.TOYS] for b, *_ in r["blocks"]}
+    used = {(b if isinstance(b, str) else b["id"]) for r in [*rooms.ROOMS, toys.hall(), *toys.TOYS] for b, *_ in r["blocks"]} | {b for t in rooms.TUBES for x in (t["glass"], t["floor"], t["slab"]) for b in ([x] if isinstance(x, str) else x)}
     gone = {u for u in used if u.startswith("hamster:")} - have
     assert not gone, f"blocks that do not exist: {gone}"
     text = "".join(p.read_text(encoding="utf-8") for p in (root / "behavior_pack/scripts").glob("*.js"))

@@ -114,8 +114,22 @@ export function buyPhones(list) {
 // ------------------------------------------------------------------------------- pages
 /** Show a page of buttons. rows: [text, icon, fn]; fn may answer with a reason (then it is told and the page opens again). */
 let seen; // (tests: the page that was made last)
+// A button shows two lines, and each may be LINE wide (in the font's little squares: measured on a photo of the game). A line that is longer
+// wraps, and then the second one (the price!) is not shown at all. So: the name on top, the price below, and nothing longer than that.
+const LINE = 138;
+const THIN = { i: 2, "!": 2, ",": 2, ".": 2, ":": 2, ";": 2, "'": 2, "|": 2, l: 3, I: 4, t: 4, " ": 4, "[": 4, "]": 4, k: 5, f: 5, "(": 5, ")": 5, '"': 5, "*": 5 };
+const wide = (line) => [...line.replace(/§./g, "")].reduce((n, c) => n + (THIN[c] ?? 6), 0);
+/** Cut a line that is too long (a hamster can have any name). */
+function fit(line) {
+  if (wide(line) <= LINE) return line;
+  let s = line;
+  while (wide(s) > LINE - 4) s = s.slice(0, -1);
+  return `${s.replace(/§$/, "").trimEnd()}..`;
+}
 async function page(player, name, body, rows, again) {
-  seen = { name, body, rows: rows.map(([text, icon]) => [text, icon ?? null]) };
+  const cut = rows.filter(([text]) => text.includes("\n") && text.split("\n").some((x) => wide(x) > LINE)).map(([text]) => text);
+  rows = rows.map(([text, ...more]) => [text.includes("\n") ? text.split("\n").map(fit).join("\n") : text, ...more]);
+  seen = { name, body, cut, rows: rows.map(([text, icon]) => [text, icon ?? null]) };
   const form = new ActionFormData().title(name).body(body);
   for (const [text, icon] of rows) icon ? form.button(text, icon) : form.button(text);
   ding(player, "random.click", 1.2, 0.5);
@@ -129,7 +143,15 @@ async function page(player, name, body, rows, again) {
   } else ding(player, "random.orb", 1.2);
   if (again) again();
 }
-const price = (n, needs) => (parts() < needs ? `§8Needs ${needs} rooms and tubes` : money() < n ? `§4$${commas(n)}` : `§2$${commas(n)}`);
+/** The second line of a button: the price (green: you have enough, red: not yet), then what it earns. Gray: your habitat is too small. */
+const price = (n, needs, earns = "", have = parts()) => (have < needs ? `§8$${commas(n)}  needs ${needs}` : `${money() < n ? "§4" : "§2"}$${commas(n)}${earns && `  §1+${earns}`}`);
+const NEEDS = "\n§7(\"needs 20\" = you must have 20 rooms and tubes first)§r";
+const EARNS = `\n§2$ = price§r, §9+$ = what it earns every ${RULES.PAY_EVERY} seconds§r`;
+/** For sort(): by what cost(thing) says. */
+const cheapest = (cost) => (a, b) => cost(a) - cost(b);
+const dearest = (cost) => (a, b) => cost(b) - cost(a);
+/** A name with NEW! in front, if there is space for it; if not, it is only purple. */
+const newName = (name, fresh) => (!fresh ? name : wide(`NEW! ${name}`) > LINE ? `§5${name}` : `§5NEW! §r${name}`);
 
 export function openMain(player) {
   const s = state();
@@ -176,10 +198,20 @@ export function tip() {
 function openTubes(player, h, s) {
   const why = whyNoTube(h.c, h.d, s);
   if (why) return tell(player, `§c${why}`);
-  const joins = roomAt([h.to[0], h.to[1] + s, h.to[2]]);
-  return page(player, s ? `Build a spiral ${s > 0 ? "UP" : "DOWN"}` : "Build a tube", `A new tube ${HATCH[h.d]}${s ? `, winding ${s > 0 ? "UP" : "DOWN"} to another floor` : ""}. ${joins ? `It will join the ${ROOM[joins.kind].name}!` : "At its end you can build a room."}\n\n§fYou have §a$${commas(money())}§f.`,
-    TUBES.map((t) => [`${t.name}  §1+$${commas(t.pay * (s ? SPIRAL : 1))}\n${price(tubePrice(t.key, s), t.need)}`, `${ICON}tube_${t.key}`, () => buyTube(h, t.key, s)]));
+  const joins = roomAt(h.down ? h.c : [h.to[0], h.to[1] + s, h.to[2]]);
+  return page(player, s ? `Build a spiral ${s > 0 ? "UP" : "DOWN"}` : "Build a tube", `A new tube ${h.down ? "going DOWN" : HATCH[h.d]}${s ? `, winding ${s > 0 ? "UP" : "DOWN"} to another floor` : ""}. ${joins ? `It will join the ${ROOM[joins.kind].name}!` : "At its end you can build a room."}${tricks() ? `\n\n${tricks()}` : ""}\n\n§fYou have §a$${commas(money())}§f.${EARNS}${TUBES.some((t) => parts() < t.need) ? NEEDS : ""}`,
+    shopTubes().map((t) => [`${newName(t.name, isNewTube(t))}\n${price(tubePrice(t.key, s), t.need, `$${commas(t.pay * (s ? SPIRAL : 1))}`)}`, `${ICON}tube_${t.key}`, () => buyTube(h, t.key, s)]));
 }
+/** A tube that can be built by now, but never was. */
+const isNewTube = (t) => parts() >= t.need && !state().tubes.some((x) => x.kind === t.key);
+/** The tubes for sale: new ones first (the finest on top), then all the others, the cheapest first. */
+const shopTubes = () => [...TUBES.filter(isNewTube).sort(dearest((t) => t.price)), ...TUBES.filter((t) => !isNewTube(t)).sort(cheapest((t) => t.price))];
+const TRICKS = [["zoom", "makes everybody super fast"], ["wash", "washes hamsters"], ["notes", "plays music"]];
+/** What the special tubes do, for those that can be built by now. */
+const tricks = () => TUBES.filter((t) => parts() >= t.need).flatMap((t) => {
+  const does = TRICKS.filter(([k]) => t[k]).map(([, what]) => what);
+  return does.length ? [`§d${t.name}:§r ${does.join(", ")}`] : [];
+}).join("\n");
 const HATCH = ["to the north", "to the east", "to the south", "to the west", "going UP"];
 export function openHatch(player, h) {
   if (isBusy()) return tell(player, "§eThe builders are still busy. Just a moment!");
@@ -193,16 +225,15 @@ export function openHatch(player, h) {
   }
   const why = whyNoRoom(h.to);
   if (why) return tell(player, `§c${why}`);
-  return page(player, "Build a room", `What will be at the end of this tube?\n\n§fYou have §a$${commas(money())}§f. (+$ = what it earns every ${RULES.PAY_EVERY} seconds)`,
-    shopRooms().map((r) => [`${isNew(r) ? "§5NEW! §r" : ""}${r.name}  §1+$${commas(r.pay)}\n${price(roomPrice(r.key), r.need)}`, `${ICON}room_${r.key}`, () => confirmRoom(player, h, r)]));
+  return page(player, "Build a room", `What will be at the end of this tube?\n\n§fYou have §a$${commas(money())}§f.${EARNS}${ROOMS.some((r) => parts() < r.need) ? NEEDS : ""}`,
+    shopRooms().map((r) => [`${newName(r.name, isNew(r))}\n${price(roomPrice(r.key), r.need, `$${commas(r.pay)}`)}`, `${ICON}room_${r.key}`, () => confirmRoom(player, h, r)]));
 }
 /** A room that can be built by now, but never was. */
 const isNew = (r) => parts() >= r.need && !state().rooms.some((x) => x.kind === r.key);
-/** The rooms for sale: the new ones first (the finest on top), then the ones you know, then those your habitat is too small for. */
+/** The rooms for sale: new ones first (the finest on top), then all the others, the cheapest first (a second one of a kind costs more). */
 function shopRooms() {
   const all = ROOMS.filter((r) => r.key !== "home");
-  const known = all.filter((r) => parts() >= r.need && !isNew(r));
-  return [...all.filter(isNew).reverse(), ...known.reverse(), ...all.filter((r) => parts() < r.need)];
+  return [...all.filter(isNew).sort(dearest((r) => r.price)), ...all.filter((r) => !isNew(r)).sort(cheapest((r) => roomPrice(r.key)))];
 }
 async function confirmRoom(player, h, r) {
   const form = new MessageFormData().title(r.name).body(`${r.what}\n\nPrice: §a$${commas(roomPrice(r.key))}§r (you have §a$${commas(money())}§r)\nEarns: §a$${commas(r.pay)}§r every ${RULES.PAY_EVERY} seconds\nBeds for ${r.beds} more hamsters${parts() < r.need ? `\n\n§cNeeds ${r.need} rooms and tubes; you have ${parts()}.` : ""}`).button1("Back").button2("Build it!");
@@ -217,31 +248,35 @@ function openRooms(player) {
     const n = s.rooms.filter((x) => x.kind === r.key).length;
     return `${n ? `§a\u2714 ${r.name}${n > 1 ? ` x${n}` : ""}` : parts() >= r.need ? `§f${r.name} §7($${commas(roomPrice(r.key))})` : `§8${r.name} (at ${r.need} rooms and tubes)`}§r`;
   });
-  return page(player, "Rooms and tubes", `§eHow to build:§r tap a §agreen +§r in a wall for a tube. Then tap the §agreen +§r at the end of the tube for a room. The one in the roof goes UP! A tube from a wall can also be a spiral that winds up or down to another floor.\n\n${list.join("\n")}`, [["Back", undefined, () => openMain(player)]]);
+  const tubes = TUBES.map((t) => {
+    const n = s.tubes.filter((x) => x.kind === t.key).length;
+    return `${n ? `§a\u2714 ${t.name}${n > 1 ? ` x${n}` : ""}` : parts() >= t.need ? `§f${t.name} §7($${commas(t.price)})` : `§8${t.name} (at ${t.need} rooms and tubes)`}§r`;
+  });
+  return page(player, "Rooms and tubes", `§eHow to build:§r tap a §agreen +§r in a wall for a tube. Then tap the §agreen +§r at the end of the tube for a room. The one in the roof goes UP, and one in the floor goes DOWN to the room below! A tube from a wall can also be a spiral that winds up or down to another floor.\n\n${list.join("\n")}\n\n§e§lTubes§r\n${tubes.join("\n")}`, [["Back", undefined, () => openMain(player)]]);
 }
 function openShop(player) {
   const s = state();
   return page(player, "Buy a hamster", `Beds: ${s.hams.length + s.lost.length} of ${beds()} taken${beds() >= RULES.MOST_HAMSTERS ? " (the most there can be)" : ""}. A happy hamster makes your whole habitat earn more.\n\n§fYou have §a$${commas(s.money)}§f.`, [
-    ...HAMSTERS.map((h) => [`${h.name}  §1+${Math.round(h.bonus * 100)}%\n${price(h.price, 0)}`, `${ICON}look_${h.key}`, () => buyHamster(h.key)]), ["Back", undefined, () => openMain(player)]], () => openShop(player));
+    ...[...HAMSTERS].sort(cheapest((h) => h.price)).map((h) => [`${h.name}\n${price(h.price, 0, `${Math.round(h.bonus * 100)}%`)}`, `${ICON}look_${h.key}`, () => buyHamster(h.key)]), ["Back", undefined, () => openMain(player)]], () => openShop(player));
 }
 function openFood(player) {
-  return page(player, "Food", `Feed a hamster by hand (hold food and tap it) or put food in the bowls.\n§eA vegetable, a fruit, a nut and a cheese make a healthy meal: +$${commas(RULES.BALANCED_TIP)}!§r Bugs give the most joy.\nEvery hamster has one favorite food. Can you find it?\n\n§fYou have §a$${commas(money())}§f.`, [
-    [`Healthy Mix: 3 each of the 4 for a meal\n${price(MIX, 0)}`, `${ICON}shop_bowl_full`, () => buyMix(player)],
+  return page(player, "Food", `Feed a hamster by hand (hold food and tap it) or put food in the bowls.\n§eA vegetable, a fruit, a nut and a cheese make a healthy meal: +$${commas(RULES.BALANCED_TIP)}!§r Bugs give the most joy.\nEvery hamster has one favorite food. Can you find it?\nThe Bubble Sponge washes a dirty hamster.\n\n§fYou have §a$${commas(money())}§f.`, [
+    [`Healthy Mix (3 of each)\n${price(MIX, 0)}`, `${ICON}shop_bowl_full`, () => buyMix(player)],
     ...FOOD_GROUPS.map((g) => [`${g.name}\n§8${g.what}`, `${ICON}${{ veg: "broccoli", fruit: "strawberry", nut: "peanut", cheese: "swiss", bug: "mealworm", green: "dandelion" }[g.key]}`, () => openGroup(player, g)]),
-    [`Bubble Sponge (to wash hamsters)\n${price(SPONGE, 0)}`, `${ICON}sponge`, () => buySponge(player)], ["Back", undefined, () => openMain(player)]], () => openFood(player));
+    [`Bubble Sponge\n${price(SPONGE, 0)}`, `${ICON}sponge`, () => buySponge(player)], ["Back", undefined, () => openMain(player)]], () => openFood(player));
 }
 function openGroup(player, g) {
   return page(player, g.name, `Bags of ${RULES.PACK}.\n\n§fYou have §a$${commas(money())}§f.`, [
-    ...FOODS.filter((f) => f.group === g.key).map((f) => [`${f.name}\n${price(f.price, 0)}`, `${ICON}${f.key}`, () => buyFood(player, f.key)]), ["Back", undefined, () => openFood(player)]], () => openGroup(player, g));
+    ...FOODS.filter((f) => f.group === g.key).sort(cheapest((f) => f.price)).map((f) => [`${f.name}\n${price(f.price, 0)}`, `${ICON}${f.key}`, () => buyFood(player, f.key)]), ["Back", undefined, () => openFood(player)]], () => openGroup(player, g));
 }
 function openSafety(player) {
   const s = state();
   const lock = DOORS[s.door];
-  const rows = SAFETY.map((d) => [`${d.name}\n${price(d.price, d.need)}`, `${ICON}${d.kind === "item" ? d.key : `shop_${d.key}`}`, () => confirmSafety(player, d.name, d.what, d.price, () => buySafety(player, d.key))]);
-  if (lock) rows.push([`${lock.name} for the front door\n${price(lock.price, lock.need)}`, `${ICON}lock_${s.door}`, () => confirmSafety(player, lock.name, `Robbers need ${lock.seconds} seconds to open the front door. Time to bonk them!`, lock.price, buyDoor)]);
-  for (const g of GUARDS) if (!s.guards.includes(g.key)) rows.push([`${g.name}\n${price(g.price, g.need)}`, `${ICON}look_${g.key}`, () => confirmSafety(player, g.name, g.what, g.price, () => buyGuard(g.key))]);
-  return page(player, "Safety", `${s.raids.off ? "§7Robbers are switched off (Mend and settings).§r" : `Robbers come through the front door and steal hamsters! Bonk them.\nCaught: §a${s.raids.caught}§r   Got away with a hamster: §c${s.raids.stolen}§r`}\n\n§fYou have §a$${commas(s.money)}§f.`,
-    [...rows, ["Back", undefined, () => openMain(player)]], () => openSafety(player));
+  const rows = SAFETY.map((d) => [d.price, `${d.name}\n${price(d.price, d.need)}`, `${ICON}${d.kind === "item" ? d.key : `shop_${d.key}`}`, () => confirmSafety(player, d.name, d.what, d.price, () => buySafety(player, d.key))]);
+  if (lock) rows.push([lock.price, `${lock.name}\n${price(lock.price, lock.need)}`, `${ICON}lock_${s.door}`, () => confirmSafety(player, lock.name, `Robbers need ${lock.seconds} seconds to open the front door. Time to bonk them!`, lock.price, buyDoor)]);
+  for (const g of GUARDS) if (!s.guards.includes(g.key)) rows.push([g.price, `${g.name}\n${price(g.price, g.need)}`, `${ICON}look_${g.key}`, () => confirmSafety(player, g.name, g.what, g.price, () => buyGuard(g.key))]);
+  return page(player, "Safety", `${s.raids.off ? "§7Robbers are switched off (Mend and settings).§r" : `Robbers come through the front door and steal hamsters! Bonk them.\nCaught: §a${s.raids.caught}§r   Got away with a hamster: §c${s.raids.stolen}§r`}\n\n§fYou have §a$${commas(s.money)}§f.${[...SAFETY, ...GUARDS].some((d) => parts() < d.need) ? NEEDS : ""}`,
+    [...rows.sort(cheapest((r) => r[0])).map((r) => r.slice(1)), ["Back", undefined, () => openMain(player)]], () => openSafety(player));
 }
 /** Pays and digs; if somebody built something down there, it asks first. */
 async function digHall(player) {
@@ -258,9 +293,9 @@ function openHall(player) {
   const toys = toysOf();
   const free = HALL.stations.length - toys.length;
   return page(player, HALL.name, `Down the ladder in the Cozy Home. ${free ? `Space for ${many(free, "more toy")}.` : "§eEvery place is taken. Sell a toy to make space.§r"}\nToys earn §a$${commas(toys.reduce((n, t) => n + TOY[t.key].pay, 0))}§r every ${RULES.PAY_EVERY} seconds.\n\n§fYou have §a$${commas(money())}§f.`, [
-    ...TOYS.map((t) => {
+    ...[...TOYS].sort(cheapest((t) => toyPrice(t.key))).map((t) => {
       const n = toys.filter((x) => x.key === t.key).length;
-      return [`${t.name}${n ? ` (you have ${n})` : ""}  §1+$${commas(t.pay)}\n${price(toyPrice(t.key), 0)}`, `${ICON}toy_${t.key}`, () => confirmToy(player, t)];
+      return [`${t.name}${n ? ` (x${n})` : ""}\n${price(toyPrice(t.key), 0, `$${commas(t.pay)}`)}`, `${ICON}toy_${t.key}`, () => confirmToy(player, t)];
     }),
     ["Sell a toy", `${ICON}hammer`, () => openSell(player)], ["Back", undefined, () => openMain(player)]], () => openHall(player));
 }
@@ -280,7 +315,7 @@ function openPhones(player) {
   const news = log.length ? log.slice(0, 10).map((m) => `§e${m.from}§7 to §e${m.to}§7:§f ${m.text}`).join("\n") : "§7No texts yet.";
   const rows = [];
   if (without.length) rows.push([`A phone for ${without[0].name}\n${price(PHONE.PRICE, 0)}`, `${ICON}phone`, () => buyPhones([without[0]])]);
-  if (without.length > 1) rows.push([`Phones for all ${without.length} without one\n${price(PHONE.PRICE * without.length, 0)}`, `${ICON}phone`, () => buyPhones(without)]);
+  if (without.length > 1) rows.push([`Phones for ${without.length} hamsters\n${price(PHONE.PRICE * without.length, 0)}`, `${ICON}phone`, () => buyPhones(without)]);
   return page(player, "Hamster phones", `Hamsters who have a phone text each other, and you can read it!\n§d${owners().length} of ${s.hams.length} hamsters have a phone.§r${owners().length < 2 ? "\n§eIt takes two to text.§r" : ""}\n\n§lThe last texts§r\n${news}`, [
     ...rows, [`Texts: ${mode}\n§8Tap to change`, `${ICON}handbook`, () => (nextMode(), "")], ["Back", undefined, () => openMain(player)]], () => openPhones(player));
 }
@@ -341,7 +376,7 @@ function openSettings(player) {
 }
 function openHelp(player) {
   return page(player, "How to play", [
-    "§6§lBuild§r\nTap a green + hatch to build a tube, then tap the + at its end to build a room. The hatch in the roof goes up to the next floor. Spiral tubes wind up or down to another floor: run down them!",
+    "§6§lBuild§r\nTap a green + hatch to build a tube, then tap the + at its end to build a room. The hatch in the roof goes up to the next floor, a hatch in the floor goes down to the room below. Spiral tubes wind up or down to another floor: run down them! Some tubes do special things: they play music, wash hamsters, or make everybody zoom.",
     `§6§lMoney§r\nEvery ${RULES.PAY_EVERY} seconds each room and tube earns dollars. Happy hamsters make it more!`,
     "§6§lFood§r\nHold food and tap a hamster, or tap a bowl to fill it. They eat from bowls by themselves. Vegetables, fruit, nuts and cheese together make a healthy meal. Bugs are special treats, and they love greens and grains. Each hamster has one favorite food.",
     "§6§lBath§r\nHamsters get dirty. In the Bath Room they wash by themselves, or you wash them with a Bubble Sponge.",
@@ -372,12 +407,17 @@ addDebugCommand("page", (player, w) => {
   const free = s.rooms.flatMap((r) => [0, 1, 2, 3].map((d) => ({ c: r.c, d, what: "tube" }))).find((x) => !whyNoTube(x.c, x.d, 1));
   if (free) free.to = [free.c[0] + [0, 1, 0, -1][free.d], free.c[1], free.c[2] + [-1, 0, 1, 0][free.d]];
   const pages = { main: () => openMain(player), hamsters: () => openHamsters(player), hamster: () => openHamster(player, h), shop: () => openShop(player), food: () => openFood(player), rooms: () => openRooms(player), spiral: () => openTubes(player, free, 1), ways: () => openHatch(player, free), safety: () => openSafety(player), call: () => openCall(player), hall: () => openHall(player), sell: () => openSell(player), phones: () => openPhones(player),
-    lost: () => openLost(player), settings: () => openSettings(player), help: () => openHelp(player), tube: () => openHatch(player, { c: [0, 0, 0], d: 4, to: [0, 1, 0], what: "tube" }), room: () => openHatch(player, { c: [0, 0, 0], d: 3, to: [-1, 0, 0], what: "room" }) };
+    lost: () => openLost(player), settings: () => openSettings(player), help: () => openHelp(player), tube: () => openHatch(player, { c: [0, 0, 0], d: 4, to: [0, 1, 0], what: "tube" }), down: () => openHatch(player, { c: [0, 0, 0], d: 4, to: [0, 1, 0], what: "tube", down: true }), room: () => openHatch(player, { c: [0, 0, 0], d: 3, to: [-1, 0, 0], what: "room" }) };
   for (const g of FOOD_GROUPS) pages[g.key] = () => openGroup(player, g);
   seen = undefined;
   Promise.resolve(pages[w[0]]()).catch((e) => console.warn(`[hamster] page ${w[0]}: ${e}`));
   const rows = seen?.rows ?? [];
-  reply({ name: seen?.name ?? null, body: (seen?.body ?? "").length, bad: /undefined|NaN|\[object/.test(JSON.stringify(seen ?? "undefined")), rows: rows.length, icons: rows.map((r) => r[1]).filter(Boolean).map((i) => i.split("/").pop()) });
+  reply({ name: seen?.name ?? null, body: (seen?.body ?? "").length, cut: seen?.cut ?? [], first: rows.map((r) => r[0]), bad: /undefined|NaN|\[object/.test(JSON.stringify(seen ?? "undefined")), rows: rows.length, icons: rows.map((r) => r[1]).filter(Boolean).map((i) => i.split("/").pop()) });
+});
+// labels: the button of every room, tube and toy, as it looks when it is new and can be bought, and when the habitat is too small for it
+addDebugCommand("labels", () => {
+  const all = [...ROOMS, ...TUBES.flatMap((t) => [t, { ...t, price: t.price * SPIRAL, pay: t.pay * SPIRAL }]), ...TOYS].flatMap((r) => [newName(r.name, true), price(r.price, 0, `$${commas(r.pay)}`), ...(r.need ? [price(r.price, r.need, "", 0)] : [])]);
+  reply({ n: all.length, cut: all.filter((x) => wide(x) > LINE), last: all.slice(ROOMS.length * 3 - 4, ROOMS.length * 3 - 1), fit: fit("§eA hamster with a really very long name") });
 });
 addDebugCommand("price", (player, w) => reply([roomPrice(w[0]), price(roomPrice(w[0]), ROOM[w[0]].need)]));
 addDebugCommand("tip", () => reply(tip()));

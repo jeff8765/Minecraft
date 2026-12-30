@@ -11,7 +11,7 @@ from park.common import hexc, outline, shade
 
 PACK = 8
 GROUPS = [("veg", "Vegetables", "crunchy and healthy"), ("fruit", "Fruits", "sweet treats"), ("nut", "Nuts and seeds", "very filling"), ("cheese", "Cheeses", "big smiles"),
-          ("bug", "Bugs and protein", "special treats: extra joy!"), ("green", "Greens and grains", "leaves, flowers and crispy bits")]
+          ("bug", "Bugs and protein", "special treats: extra joy!"), ("green", "Greens and grains", "leaves and crispy bits")]
 MEAL = ["veg", "fruit", "nut", "cheese"]       # these make a healthy meal together; the other groups are extras
 FOODS = [
     dict(key="carrot", name="Carrot Stick", group="veg", price=4, food=24, joy=3), dict(key="broccoli", name="Broccoli", group="veg", price=4, food=25, joy=2),

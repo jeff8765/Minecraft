@@ -23,6 +23,15 @@ def rooms_():
     sheet([(render.room_picture(r, 130, True, BG), r["name"]) for r in rooms.ROOMS], 4, "rooms.png")
 
 
+def tubes():
+    pics = []
+    for t in rooms.TUBES:
+        im = Image.new("RGBA", (130, 130), BG)
+        im.alpha_composite(render.tube_picture(t, 120), (5, 5))
+        pics.append((im, t["name"]))
+    sheet(pics, 5, "tubes.png")
+
+
 def hamsters():
     m = mobs.hamster_model()
     pics = [(render.hamster_picture(i, "stand", .4, 170, model=m, bg=BG), lk["name"]) for i, lk in enumerate(mobs.LOOKS)]
@@ -87,7 +96,7 @@ class NoFiles(Pack):
         pass
 
 
-SHEETS = {"toys": toys_, "rooms": rooms_, "hamsters": hamsters, "poses": poses, "robbers": robbers, "food": food, "blocks": blocks}
+SHEETS = {"tubes": tubes, "toys": toys_, "rooms": rooms_, "hamsters": hamsters, "poses": poses, "robbers": robbers, "food": food, "blocks": blocks}
 
 
 def one(name):

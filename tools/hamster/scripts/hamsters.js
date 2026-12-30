@@ -6,8 +6,9 @@ import { system, world } from "@minecraft/server";
 import { OW, tellAll, sound, ding, particle, rand, pick, actionBar, title } from "./util.js";
 import { RULES, HAMSTERS, GUARDS, LOOK, POSES, NAMES, SAY, FOODS, FOOD_GROUPS } from "./table.js";
 import { state, saveState, addMoney } from "./state.js";
-import { ROOM, roomById, homeRoom, corner, ways, roomsAround, hallRoom, awake, showBowl, onBuilt, doorPoint, frontYaw, isBusy } from "./build.js";
+import { ROOM, TUBE, roomById, homeRoom, corner, ways, roomsAround, hallRoom, awake, showBowl, onBuilt, doorPoint, frontYaw, isBusy } from "./build.js";
 import { toySpots, propsOf } from "./play.js";
+import { passing } from "./tubes.js";
 import { addDebug, addDebugCommand, reply } from "./commands.js";
 
 export const KIND = Object.fromEntries(HAMSTERS.map((h) => [h.key, h]));
@@ -368,9 +369,16 @@ function tick(h) {
       h.nextExit = undefined;
       if (then) then();
       else think(h);
-    } else if (glide(h, p, RULES.WALK)) {
-      h.rec.room = p.room;
-      h.path.shift();
+    } else {
+      const there = glide(h, p, RULES.WALK * ((p.tube && TUBE[p.tube].zoom) || 1));
+      if (p.tube) {
+        passing(h, h.pos, p.tube);
+        if (TUBE[p.tube].wash && h.rec.clean < RULES.TUBE_WASH) wash(h);
+      }
+      if (there) {
+        h.rec.room = p.room;
+        h.path.shift();
+      }
     }
   } else if (h.held === "hide") setPose(h, "scared");
   else if (now >= h.until && !h.play) {

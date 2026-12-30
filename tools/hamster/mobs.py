@@ -33,6 +33,11 @@ def hamster_bones():
         B(b, f"leg_{side}", "body", (x + 1.2, 3, 5), cubes=[C((x - .4, 0, 2.6), (3, 3, 4), "paw")])
     B(b, "phone", "head", (0, 3, -12), cubes=[C((-2.4, -2.6, -12.6), (4.8, 7, 1), "phone")])
     B(b, "snack", "head", (0, 3, -12), cubes=[C((-1.6, .6, -13.4), (3.2, 3, 2), "snack")])
+    # what they ride: a go-kart, a board on little wheels; and a cape
+    B(b, "kart", "root", (0, 0, 0), cubes=[C((-7, 1.6, -11), (14, 2, 23), "kart"), C((-7, 3.6, 6), (14, 5, 6), "kart"), C((-6, 3.6, -13), (12, 2.6, 5), "kart"), C((-8, 1.4, -14), (16, 2, 1.6), "bumper"), C((-1, 6, -12), (2, 3, 1), "tyre"), C((-3, 8, -11.6), (6, 1.4, 1.4), "bumper"),
+                                              *[C((x, 0, z), (2.4, 5, 5), "tyre") for x in (-9, 6.6) for z in (-10, 6)]])
+    B(b, "board", "root", (0, 0, 0), cubes=[C((-4.5, 1.6, -13), (9, 1.4, 26), "board"), *[C((x, 0, z), (1.6, 1.8, 1.8), "tyre") for x in (-3.6, 2) for z in (-9, 7)]])
+    B(b, "cape", "body", (0, 11.5, -3), cubes=[C((-5.5, 11.9, -3), (11, .8, 15), "cape")])
     # bubbles in the bath, long fur, guards' things
     foam = [((-4, 12, -2), (5, 2.5, 5)), ((0, 12.4, 1), (4.5, 3, 4.5)), ((-6.8, 7, 0), (1.6, 4, 4)), ((5.2, 6, -3), (1.6, 4, 5)), ((-2, 11, -9), (4, 3, 4))]
     B(b, "foam", "body", (0, 12, 0), cubes=[C(o, s, "foam") for o, s in foam])
@@ -51,6 +56,7 @@ RAIN = ["ff5a5a", "ff9f3a", "ffe04a", "5fd06a", "4fa8f0", "b07ae8"]
 def coat(look, dirty=False):
     main, belly, mark = hexc(look["main"]), hexc(look["belly"]), hexc(look.get("mark", look["main"]))
     pat = look["pattern"]
+    ride = hexc(["e8463c", "3f9be8", "4faa3a", "f0a020", "b07ae8", "ff6fb5"][sum(map(ord, look["key"])) % 6])      # (the color of its go-kart and its board)
 
     def fur(part, face, x, y, z):
         k = main
@@ -82,6 +88,16 @@ def coat(look, dirty=False):
         elif part == "phone":
             edge = abs(x) > 1.8 or y < -1.8 or y > 3.6
             k = hexc("26262c") if edge else hexc("8fe0ff") if face == "back" else hexc("ff6fb5") if face == "front" and wg.speck(x, y, z, 2) > .1 else hexc("26262c")
+        elif part == "kart":
+            k = hexc("fbfbf4") if abs(x) < 1.6 else ride
+        elif part == "board":
+            k = hexc("ffd23f") if math.floor((z + 13) / 4) % 3 == 0 else ride
+        elif part == "cape":
+            k = hexc("ffd23f") if abs(x) < 2 and 2 < z < 6 else hexc("d8262c")
+        elif part == "tyre":
+            k = hexc("26262c") if abs(y - 2.5) > 1 or face not in ("left", "right") else hexc("b9c0ca")
+        elif part == "bumper":
+            k = hexc("b9c0ca")
         elif part == "foam":
             k = hexc("ffffff") if wg.speck(x, y, z, 3) > .3 else hexc("d4efff")
         elif part == "steel":
@@ -150,11 +166,16 @@ def hamster_anims():
     out["scared"] = {"length": .2, "step": .025, "bones": {"body": {"position": lambda t: (sin(t, .1, .5), -1, 0), "rotation": (6, 0, 0)}, "ear_r": {"rotation": (30, 0, -20)}, "ear_l": {"rotation": (30, 0, 20)}, "head": {"rotation": (8, 0, 0)}}}
     out["carried"] = {"length": .5, "step": .04, "bones": {**scurry(.25, 55), "body": {"rotation": lambda t: (0, sin(t, .5, 12), sin(t, .5, 10))}, "head": {"rotation": lambda t: (-14, sin(t, .5, 24), 0)}}}
     out["bonk"] = {"length": .5, "step": .04, "bones": {"body": {"rotation": lambda t: (-50 + 55 * abs(sin(t, 1.0)), 0, 0)}, "arm_r": {"rotation": lambda t: (-120 * abs(sin(t, .5)), 0, 0)}, "arm_l": {"rotation": lambda t: (-120 * abs(sin(t, .5, 1, 1.5)), 0, 0)}}}
+    out["drive"] = {"length": .4, "step": .04, "bones": {"root": {"position": lambda t: (0, .3 * abs(sin(t, .2)), 0)}, **up, "body": {"rotation": (-40, 0, 0), "position": (0, 4.2, 1.5)}, "head": {"rotation": lambda t: (34 + sin(t, .2, 1.5), 0, sin(t, .4, 3))}, "arm_r": {"rotation": lambda t: (-20 + sin(t, .4, 8), 0, 0)}, "arm_l": {"rotation": lambda t: (-20 - sin(t, .4, 8), 0, 0)},
+                                                         "ear_r": {"rotation": lambda t: (34, 0, sin(t, .2, 6))}, "ear_l": {"rotation": lambda t: (34, 0, sin(t, .2, 6))}}}
+    out["board"] = {"length": 1.2, "step": .05, "bones": {"root": {"rotation": lambda t: (0, 0, sin(t, 1.2, 5))}, "body": {"position": (0, 3, 0), "rotation": lambda t: (-8, 24, sin(t, 1.2, 8, 1))}, "head": {"rotation": lambda t: (8, -24 + sin(t, 1.2, 6), 0)}, "arm_r": {"rotation": lambda t: (-20, 0, 60 + sin(t, .6, 14))}, "arm_l": {"rotation": lambda t: (-20, 0, -60 + sin(t, .6, 14))}}}
+    out["fly"] = {"length": 1.0, "step": .05, "bones": {"body": {"position": lambda t: (0, sin(t, 1.0, .8), 0), "rotation": lambda t: (-6, 0, sin(t, 1.0, 6))}, "head": {"rotation": (4, 0, 0)}, "arm_r": {"rotation": (-86, 0, 0)}, "arm_l": {"rotation": (-86, 0, 0)}, "leg_r": {"rotation": lambda t: (70 + sin(t, .5, 8), 0, 0)}, "leg_l": {"rotation": lambda t: (70 - sin(t, .5, 8), 0, 0)}, "cape": {"rotation": lambda t: (14 + sin(t, .5, 9), 0, sin(t, 1.0, 5))},
+                                                       "ear_r": {"rotation": (30, 0, 0)}, "ear_l": {"rotation": (30, 0, 0)}}}
     assert set(out) == set(POSES)
     return out
 
 
-HAMSTER_SHOW = {"phone": lambda look, pose: pose == "text", "snack": lambda look, pose: pose == "eat", "foam": lambda look, pose: pose == "bath"}
+HAMSTER_SHOW = {"kart": lambda look, pose: pose == "drive", "board": lambda look, pose: pose == "board", "cape": lambda look, pose: pose == "fly", "phone": lambda look, pose: pose == "text", "snack": lambda look, pose: pose == "eat", "foam": lambda look, pose: pose == "bath"}
 
 
 def hamster_hidden(look, pose):
@@ -353,7 +374,7 @@ def build(pack):
     look, pose = "q.property('hamster:look')", "q.property('hamster:pose')"
     bones, skins = hamster_model()
     show = [{b: _bool([f"{look} == {i}" for i, lk in enumerate(LOOKS) if lk["key"] in keys])} for b, keys in EXTRA.items()]
-    show += [{"phone": f"{pose} == {POSES.index('text')}"}, {"snack": f"{pose} == {POSES.index('eat')}"}, {"foam": f"{pose} == {POSES.index('bath')}"}]
+    show += [{"phone": f"{pose} == {POSES.index('text')}"}, {"snack": f"{pose} == {POSES.index('eat')}"}, {"foam": f"{pose} == {POSES.index('bath')}"}, {"kart": f"{pose} == {POSES.index('drive')}"}, {"board": f"{pose} == {POSES.index('board')}"}, {"cape": f"{pose} == {POSES.index('fly')}"}]
     _write(pack, "pet", bones, skins, hamster_anims(), POSES, show, {"skin": f"{look} * 2 + q.property('hamster:dirty')", "scripts": {"animate": ["moves"]}}, (3, 2.5, .7))
     _behavior(pack, "pet", "Hamster", {"look": len(LOOKS) - 1, "pose": len(POSES) - 1, "dirty": 1}, .95, .95, tap="Stroke or feed")
     bones, skins = wheel_model()

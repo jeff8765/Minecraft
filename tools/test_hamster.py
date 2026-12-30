@@ -14,6 +14,7 @@
     big      thirty rooms with as many hamsters as there can be: do they get everywhere, how smooth, how much work for the game
     hall     the Grand Playroom under the habitat: digging it, every toy, who plays there, robbers, selling
     phones   phones for hamsters, and what they text each other
+    rides    every room with a ride or something to bounce on: somebody goes there, really moves, and gets off again
     huge     as many rooms as there can be, on every floor, with 100 hamsters: saving, the way to each, how much work for the game
 """
 import json
@@ -95,7 +96,7 @@ class Game:
             c = todo.pop(0)
             for d, (dx, dy, dz) in ((1, (1, 0, 0)), (2, (0, 0, 1)), (3, (-1, 0, 0)), (4, (0, 1, 0)), (0, (0, 0, -1))):
                 n = (c[0] + dx, c[1] + dy, c[2] + dz)
-                if not left or n in seen or max(abs(n[0]), n[2]) > 2 or n[1] > 3:
+                if not left or n in seen or max(abs(n[0]), abs(n[2])) > 2 or n[1] > 5:
                     continue
                 if self.tube(c, d, rooms.TUBES[k % 5]["key"]) == "" and self.room(n, left[0]) == "":
                     left.pop(0), seen.add(n), todo.append(n)
@@ -714,6 +715,49 @@ def phones(g):
     check("they still have their phones after a restart", s.dbg("texts")["owners"] == 3)
 
 
+def rides(g):
+    """Every ride and bounce of the rooms (those of the toys: part hall)."""
+    s = g.s
+    first = g.home()
+    s.dbg("clock off")
+    g.money(9000000)
+    fun = {r["key"]: r for r in rooms.ROOMS if any(x["do"] in ("loop", "bounce") for x in r["spots"])}
+    left = g.grow(list(fun))
+    check(f"all {len(fun)} rooms with rides can be built", len(fun) >= 14 and not left, left)
+    # (everybody at once, one hamster for each place)
+    todo = [(room, k, x) for room in g.st()["rooms"] if room["kind"] in fun for k, x in enumerate(fun[room["kind"]]["spots"]) if x["do"] in ("loop", "bounce")]
+    ids = [first] + [s.dbg(f"newham {rules.HAMSTERS[i % len(rules.HAMSTERS)]['key']}") for i in range(len(todo) - 1)]
+    s.until(lambda: len(g.live()) == len(ids), 20, .5)
+    g.at(5.5, FLOOR, 5.5)
+    who = dict(zip(ids, todo))
+    go = lambda i: s.dbg(f"go {i} {who[i][0]['id']} s{who[i][1]}")
+    for i in ids:
+        s.dbg(f"feel {i} 100 90 100"), go(i)
+    saw = {i: [] for i in ids}
+    end = time.time() + 150
+    while time.time() < end and any(len(v) < 12 for v in saw.values()):
+        for h in g.live():
+            room, k, x = who[h["id"]]
+            if h["doing"] == x["do"] and h["goal"] == f"{room['id']}/s{k}":      # (its own place, not another one in the same room)
+                o = (room["c"][0] * 16, GROUND + 10 * room["c"][1], room["c"][2] * 16)
+                saw[h["id"]].append((h["pose"], *(a - b for a, b in zip(h["pos"], o))))
+            elif len(saw[h["id"]]) < 12 and h["doing"] != "walk":              # (somebody else had its place, or it had enough: ask again)
+                go(h["id"])
+        time.sleep(.25)
+    for key, r in fun.items():
+        bad_, n = [], 0
+        for i, (_, k, x) in ((i, w) for i, w in who.items() if w[0]["kind"] == key):
+            v, n = saw[i], n + 1
+            pts = [(p["x"], p["y"], p["z"]) for p in x["loop"]] if "loop" in x else [(x["x"], x["y"] + e, x["z"]) for e in (0, 2)]
+            wide = max(max(p[a] for p in v) - min(p[a] for p in v) for a in (1, 2, 3)) if v else 0
+            inside = all(min(q[a] for q in pts) - .1 <= p[a + 1] <= max(q[a] for q in pts) + .1 for p in v for a in range(3))
+            if len(v) < 8 or wide < .8 or not inside or any(p[0] != x.get("pose", "happy") for p in v):
+                bad_.append((k, len(v), round(wide, 2), inside, v[:2]))
+        check(f"{r['name']}: {n} of them ride or bounce", n and not bad_, bad_)
+    step = s.js("biggestStep('hamster:pet', 10)", timeout=60)
+    check("they move smoothly", step[1] > 100 and step[0] < .5, step)
+
+
 def huge(g):
     s = g.s
     g.home()
@@ -734,9 +778,10 @@ def huge(g):
     have = {r["kind"] for r in st["rooms"]}
     g.money(400000000)
     st0 = g.st()["money"]
-    got = s.dbg(f"price {max(rooms.ROOMS, key=lambda r: r['price'])['key']}")
-    n = sum(r["kind"] == "legend" for r in st["rooms"])
-    check("the dearest room: millions, written with commas", got[0] == round(25000000 * R["SAME_ROOM"] ** n) and "," in got[1] and st0 > 100000000, (got, n, st0))
+    top = max(rooms.ROOMS, key=lambda r: r["price"])
+    got = s.dbg(f"price {top['key']}")
+    n = sum(r["kind"] == top["key"] for r in st["rooms"])
+    check("the dearest room: a billion, written with commas", top["price"] == 10 ** 9 and got[0] == round(top["price"] * R["SAME_ROOM"] ** n) and "," in got[1] and st0 > 100000000, (got, n, st0))
     check(f"all {len(rooms.ROOMS)} kinds of rooms are there", have == {r["key"] for r in rooms.ROOMS})
     for i in range(R["MOST_HAMSTERS"] - 1):
         s.dbg(f"newham {rules.HAMSTERS[i % len(rules.HAMSTERS)]['key']}")
@@ -761,7 +806,7 @@ def main():
         print(f"({time.time() - t:.0f} s to start)", flush=True)
         g = Game(s)
         s.area(-60, -60, 60, 60, "test")
-        {"build": build, "care": care, "robbers": robbers, "bonk": bonk, "spiral": spiral, "spiral2": spiral2, "safety": safety, "land": land, "big": big, "huge": huge, "hall": hall, "phones": phones}[PART](g)
+        {"build": build, "care": care, "robbers": robbers, "bonk": bonk, "spiral": spiral, "spiral2": spiral2, "safety": safety, "land": land, "big": big, "huge": huge, "hall": hall, "phones": phones, "rides": rides}[PART](g)
         errors = s.park_errors()
         check("no errors in the log", not errors, "\n".join(errors[:12]))
     print(f"{PART}: {'ALL GOOD' if not bad else f'{len(bad)} FAILED'} ({time.time() - t:.0f} s)")

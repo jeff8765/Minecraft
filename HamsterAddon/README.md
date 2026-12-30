@@ -27,47 +27,77 @@ It is its own add-on, next to the Water Park and the Trampoline Park, with its o
 | Snack Kitchen (3 big bowls) | $60 | +$3 |  |
 | Bath Room (dirty hamsters wash here by themselves) | $90 | +$4 |  |
 | Sleepy Burrow (beds for six) | $120 | +$5 | 2 |
+| Ice Cream Parlor | $140 | +$5 | 3 |
 | Pizza Place | $160 | +$6 | 3 |
 | Wheel Room (+$3 for every hamster that runs) | $180 | +$7 | 3 |
 | Story Corner | $220 | +$8 | 4 |
+| Camping Trip | $250 | +$9 | 5 |
 | Ball Pit | $280 | +$10 | 5 |
 | Candy Shop | $340 | +$11 | 6 |
+| Hamster School | $370 | +$12 | 7 |
 | Veggie Garden (grows free vegetables and fruit) | $400 | +$13 | 7 |
 | Art Studio | $480 | +$15 | 8 |
 | Nut Tree House (grows free nuts) | $550 | +$17 | 9 |
+| Bounce Room (bouncing hamsters, and you can jump, too) | $600 | +$18 | 10 |
 | Music Room | $650 | +$19 | 10 |
 | Playground | $750 | +$22 | 11 |
 | Snow Cabin | $850 | +$25 | 12 |
+| Sunny Beach (gets hamsters clean, too) | $900 | +$26 | 13 |
 | Cheese Cellar (makes free cheese) | $1,000 | +$28 | 13 |
+| Honey House | $1,100 | +$30 | 14 |
 | Jungle Room | $1,250 | +$33 | 15 |
+| Fruit Orchard (grows free fruit and nuts) | $1,350 | +$35 | 15 |
 | Disco Den | $1,500 | +$39 | 16 |
 | Science Lab | $1,500 | +$40 | 17 |
 | Arcade | $1,800 | +$46 | 18 |
 | Movie Theater | $2,200 | +$54 | 19 |
+| Go-Kart Track (they drive go-karts!) | $2,500 | +$59 | 20 |
 | Pirate Ship | $2,700 | +$63 | 21 |
+| Bubble Spa (gets hamsters clean, too) | $2,900 | +$68 | 22 |
 | Splash Pool (gets hamsters clean, too) | $3,200 | +$74 | 22 |
 | Dinosaur Museum | $3,600 | +$82 | 23 |
 | Under the Sea (gets hamsters clean, too) | $4,000 | +$88 | 24 |
+| Skate Park (they ride skateboards!) | $4,400 | +$96 | 25 |
 | Hamster Castle | $4,800 | +$105 | 25 |
+| Fire Station (up the steps, down the pole) | $5,000 | +$108 | 26 |
 | Bowling Alley (two real lanes: they roll the ball and the pins fly) | $5,500 | +$118 | 26 |
 | Volcano Cave | $6,000 | +$128 | 27 |
+| Spooky House | $7,000 | +$146 | 28 |
 | Space Station (they float!) | $7,500 | +$155 | 28 |
+| Hamster Circus (trampoline and a hoop to jump through) | $8,500 | +$172 | 29 |
 | Hamster Gym (+$3 for every hamster that runs) | $9,500 | +$190 | 29 |
 | Golden Palace (beds for four) | $12,000 | +$235 | 30 |
+| Santa's Workshop (beds for four) | $15,000 | +$285 | 32 |
 | Cloud Nine (they float! Beds for four) | $18,000 | +$340 | 34 |
 | Cheese Moon (they float! Beds for four, free cheese) | $25,000 | +$460 | 38 |
+| Surf Club (they surf! Gets hamsters clean, too) | $32,000 | +$570 | 40 |
 | Ice Palace | $40,000 | +$700 | 42 |
+| Treetop Zip Line (they zip from tree to tree) | $50,000 | +$840 | 44 |
 | Dragon's Lair | $65,000 | +$1,050 | 46 |
+| Water Slide (a slide into a pool. Gets hamsters clean, too) | $80,000 | +$1,250 | 48 |
 | Race Track (+$3 for every hamster that runs) | $100,000 | +$1,500 | 50 |
+| Ninja Dojo (ninja runners) | $130,000 | +$1,850 | 52 |
 | Wizard Tower | $160,000 | +$2,200 | 55 |
+| Yellow Submarine | $200,000 | +$2,700 | 57 |
 | Crystal Cave | $250,000 | +$3,200 | 60 |
+| Sky Diving Tunnel (they fly up and down over giant fans) | $320,000 | +$3,900 | 63 |
 | Robot Factory | $400,000 | +$4,700 | 66 |
+| Superhero HQ (they fly, with capes!) | $500,000 | +$5,700 | 69 |
 | Treasure Vault | $650,000 | +$7,000 | 72 |
+| Cheese Factory (three cheese makers, and a belt to ride on) | $800,000 | +$8,400 | 76 |
 | Rainbow Kingdom | $1,000,000 | +$10,000 | 80 |
+| Hamster Stadium (a running track) | $1,750,000 | +$15,500 | 85 |
 | Alien Planet | $2,500,000 | +$20,000 | 90 |
+| Lost City of Atlantis (they swim all the way round. Gets hamsters clean, too) | $3,500,000 | +$26,500 | 95 |
 | Time Machine | $5,000,000 | +$35,000 | 100 |
+| Galaxy Room (they float round the planets) | $7,500,000 | +$48,000 | 108 |
 | Diamond Palace | $10,000,000 | +$60,000 | 115 |
+| Castle in the Clouds (they fly! Beds for eight) | $15,000,000 | +$85,000 | 122 |
 | Hall of Legends | $25,000,000 | +$130,000 | 130 |
+| Cheese Universe (three cheese makers. Beds for eight) | $50,000,000 | +$240,000 | 138 |
+| Dream World (they float and bounce. Beds for ten) | $100,000,000 | +$440,000 | 146 |
+| Super Mega Coaster (a roller coaster round the whole room. Beds for ten) | $250,000,000 | +$1,000,000 | 154 |
+| Center of the Universe (flying hamsters. Beds for twelve) | $1,000,000,000 | +$3,500,000 | 165 |
 
 A second room of the same kind costs one and a half times as much. Tubes: Clear $25 (+$1), Candy Cane $100 (+$3), Glow $250 (+$6),
 Rainbow $600 (+$13), Golden $1500 (+$30).
@@ -79,7 +109,7 @@ Rainbow $600 (+$13), Golden $1500 (+$30).
 - Every hamster has **one favorite food**. Its page gives a hint. Find it: hearts, and a tip!
 - **Bath**: they get dirty. In the Bath Room and the pool they wash by themselves; or use the **Bubble Sponge**.
 - **Stroke** them with an empty hand. **Sneak and tap** for a hamster's page: how it feels, a bath, a new name.
-- 13 kinds, from the Golden Hamster ($40) to the Solid Gold Hamster ($8000). Every room has beds for two hamsters, the expensive ones for four to eight, the Sleepy Burrow for six; 100 hamsters at most.
+- 13 kinds, from the Golden Hamster ($40) to the Solid Gold Hamster ($8000). Every room has beds for two hamsters, the expensive ones for four to twelve, the Sleepy Burrow for six; 100 hamsters at most.
 - A **happy** hamster (fed, clean, not bored) makes the whole habitat earn more. A hungry one is only sad: hamsters never die.
 
 ## The Grand Playroom

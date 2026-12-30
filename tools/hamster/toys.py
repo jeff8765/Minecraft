@@ -9,7 +9,7 @@ spots: (x, y, z, yaw, what they do, more). what: any pose, or "bounce" (up and d
 """
 import math
 
-from .rooms import H, M, box, ours
+from .rooms import H, M, box, ours, riders
 
 HALF = 21                                     # from the middle to the walls
 LOW, TOP = 5 - HALF, 5 + HALF
@@ -63,13 +63,6 @@ TOYS = []
 def toy(key, name, price, pay, what, blocks, spots, props=(), joy=14, **more):
     TOYS.append(dict(key=key, name=name, price=price, pay=pay, what=what, blocks=list(blocks), joy=joy, props=[dict(id=H + p[0], x=p[1], y=p[2], z=p[3], yaw=p[4]) for p in props],
                      spots=[{**dict(x=s[0], y=s[1], z=s[2], yaw=s[3], do=s[4]), **(s[5] if len(s) > 5 else {})} for s in spots], **more))
-
-
-def riders(points, n, speed, pose="sit"):
-    """n hamsters one behind the other on the same loop. (each starts at the lowest point: they set off one after another)"""
-    low = min(range(len(points)), key=lambda i: points[i][1])
-    points = [tuple(round(v, 2) for v in p) for p in points[low:] + points[:low]]
-    return [(*points[0], 0, "loop", dict(loop=points, speed=round(speed * (1 + .07 * i), 2), pose=pose)) for i in range(n)]
 
 
 def circle(r, y, n=12):

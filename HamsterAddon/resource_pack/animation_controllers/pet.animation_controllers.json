@@ -54,6 +54,15 @@
             },
             {
               "text": "q.property('hamster:pose') == 15"
+            },
+            {
+              "drive": "q.property('hamster:pose') == 16"
+            },
+            {
+              "board": "q.property('hamster:pose') == 17"
+            },
+            {
+              "fly": "q.property('hamster:pose') == 18"
             }
           ]
         },
@@ -107,6 +116,15 @@
             },
             {
               "text": "q.property('hamster:pose') == 15"
+            },
+            {
+              "drive": "q.property('hamster:pose') == 16"
+            },
+            {
+              "board": "q.property('hamster:pose') == 17"
+            },
+            {
+              "fly": "q.property('hamster:pose') == 18"
             }
           ]
         },
@@ -160,6 +178,15 @@
             },
             {
               "text": "q.property('hamster:pose') == 15"
+            },
+            {
+              "drive": "q.property('hamster:pose') == 16"
+            },
+            {
+              "board": "q.property('hamster:pose') == 17"
+            },
+            {
+              "fly": "q.property('hamster:pose') == 18"
             }
           ]
         },
@@ -213,6 +240,15 @@
             },
             {
               "text": "q.property('hamster:pose') == 15"
+            },
+            {
+              "drive": "q.property('hamster:pose') == 16"
+            },
+            {
+              "board": "q.property('hamster:pose') == 17"
+            },
+            {
+              "fly": "q.property('hamster:pose') == 18"
             }
           ]
         },
@@ -266,6 +302,15 @@
             },
             {
               "text": "q.property('hamster:pose') == 15"
+            },
+            {
+              "drive": "q.property('hamster:pose') == 16"
+            },
+            {
+              "board": "q.property('hamster:pose') == 17"
+            },
+            {
+              "fly": "q.property('hamster:pose') == 18"
             }
           ]
         },
@@ -319,6 +364,15 @@
             },
             {
               "text": "q.property('hamster:pose') == 15"
+            },
+            {
+              "drive": "q.property('hamster:pose') == 16"
+            },
+            {
+              "board": "q.property('hamster:pose') == 17"
+            },
+            {
+              "fly": "q.property('hamster:pose') == 18"
             }
           ]
         },
@@ -372,6 +426,15 @@
             },
             {
               "text": "q.property('hamster:pose') == 15"
+            },
+            {
+              "drive": "q.property('hamster:pose') == 16"
+            },
+            {
+              "board": "q.property('hamster:pose') == 17"
+            },
+            {
+              "fly": "q.property('hamster:pose') == 18"
             }
           ]
         },
@@ -425,6 +488,15 @@
             },
             {
               "text": "q.property('hamster:pose') == 15"
+            },
+            {
+              "drive": "q.property('hamster:pose') == 16"
+            },
+            {
+              "board": "q.property('hamster:pose') == 17"
+            },
+            {
+              "fly": "q.property('hamster:pose') == 18"
             }
           ]
         },
@@ -478,6 +550,15 @@
             },
             {
               "text": "q.property('hamster:pose') == 15"
+            },
+            {
+              "drive": "q.property('hamster:pose') == 16"
+            },
+            {
+              "board": "q.property('hamster:pose') == 17"
+            },
+            {
+              "fly": "q.property('hamster:pose') == 18"
             }
           ]
         },
@@ -531,6 +612,15 @@
             },
             {
               "text": "q.property('hamster:pose') == 15"
+            },
+            {
+              "drive": "q.property('hamster:pose') == 16"
+            },
+            {
+              "board": "q.property('hamster:pose') == 17"
+            },
+            {
+              "fly": "q.property('hamster:pose') == 18"
             }
           ]
         },
@@ -584,6 +674,15 @@
             },
             {
               "text": "q.property('hamster:pose') == 15"
+            },
+            {
+              "drive": "q.property('hamster:pose') == 16"
+            },
+            {
+              "board": "q.property('hamster:pose') == 17"
+            },
+            {
+              "fly": "q.property('hamster:pose') == 18"
             }
           ]
         },
@@ -637,6 +736,15 @@
             },
             {
               "text": "q.property('hamster:pose') == 15"
+            },
+            {
+              "drive": "q.property('hamster:pose') == 16"
+            },
+            {
+              "board": "q.property('hamster:pose') == 17"
+            },
+            {
+              "fly": "q.property('hamster:pose') == 18"
             }
           ]
         },
@@ -690,6 +798,15 @@
             },
             {
               "text": "q.property('hamster:pose') == 15"
+            },
+            {
+              "drive": "q.property('hamster:pose') == 16"
+            },
+            {
+              "board": "q.property('hamster:pose') == 17"
+            },
+            {
+              "fly": "q.property('hamster:pose') == 18"
             }
           ]
         },
@@ -743,6 +860,15 @@
             },
             {
               "text": "q.property('hamster:pose') == 15"
+            },
+            {
+              "drive": "q.property('hamster:pose') == 16"
+            },
+            {
+              "board": "q.property('hamster:pose') == 17"
+            },
+            {
+              "fly": "q.property('hamster:pose') == 18"
             }
           ]
         },
@@ -796,6 +922,15 @@
             },
             {
               "text": "q.property('hamster:pose') == 15"
+            },
+            {
+              "drive": "q.property('hamster:pose') == 16"
+            },
+            {
+              "board": "q.property('hamster:pose') == 17"
+            },
+            {
+              "fly": "q.property('hamster:pose') == 18"
             }
           ]
         },
@@ -849,6 +984,201 @@
             },
             {
               "bonk": "q.property('hamster:pose') == 14"
+            },
+            {
+              "drive": "q.property('hamster:pose') == 16"
+            },
+            {
+              "board": "q.property('hamster:pose') == 17"
+            },
+            {
+              "fly": "q.property('hamster:pose') == 18"
+            }
+          ]
+        },
+        "drive": {
+          "animations": [
+            "drive"
+          ],
+          "blend_transition": 0.15,
+          "transitions": [
+            {
+              "stand": "q.property('hamster:pose') == 0"
+            },
+            {
+              "walk": "q.property('hamster:pose') == 1"
+            },
+            {
+              "run": "q.property('hamster:pose') == 2"
+            },
+            {
+              "eat": "q.property('hamster:pose') == 3"
+            },
+            {
+              "sleep": "q.property('hamster:pose') == 4"
+            },
+            {
+              "bath": "q.property('hamster:pose') == 5"
+            },
+            {
+              "dance": "q.property('hamster:pose') == 6"
+            },
+            {
+              "dig": "q.property('hamster:pose') == 7"
+            },
+            {
+              "swim": "q.property('hamster:pose') == 8"
+            },
+            {
+              "sit": "q.property('hamster:pose') == 9"
+            },
+            {
+              "float": "q.property('hamster:pose') == 10"
+            },
+            {
+              "happy": "q.property('hamster:pose') == 11"
+            },
+            {
+              "scared": "q.property('hamster:pose') == 12"
+            },
+            {
+              "carried": "q.property('hamster:pose') == 13"
+            },
+            {
+              "bonk": "q.property('hamster:pose') == 14"
+            },
+            {
+              "text": "q.property('hamster:pose') == 15"
+            },
+            {
+              "board": "q.property('hamster:pose') == 17"
+            },
+            {
+              "fly": "q.property('hamster:pose') == 18"
+            }
+          ]
+        },
+        "board": {
+          "animations": [
+            "board"
+          ],
+          "blend_transition": 0.15,
+          "transitions": [
+            {
+              "stand": "q.property('hamster:pose') == 0"
+            },
+            {
+              "walk": "q.property('hamster:pose') == 1"
+            },
+            {
+              "run": "q.property('hamster:pose') == 2"
+            },
+            {
+              "eat": "q.property('hamster:pose') == 3"
+            },
+            {
+              "sleep": "q.property('hamster:pose') == 4"
+            },
+            {
+              "bath": "q.property('hamster:pose') == 5"
+            },
+            {
+              "dance": "q.property('hamster:pose') == 6"
+            },
+            {
+              "dig": "q.property('hamster:pose') == 7"
+            },
+            {
+              "swim": "q.property('hamster:pose') == 8"
+            },
+            {
+              "sit": "q.property('hamster:pose') == 9"
+            },
+            {
+              "float": "q.property('hamster:pose') == 10"
+            },
+            {
+              "happy": "q.property('hamster:pose') == 11"
+            },
+            {
+              "scared": "q.property('hamster:pose') == 12"
+            },
+            {
+              "carried": "q.property('hamster:pose') == 13"
+            },
+            {
+              "bonk": "q.property('hamster:pose') == 14"
+            },
+            {
+              "text": "q.property('hamster:pose') == 15"
+            },
+            {
+              "drive": "q.property('hamster:pose') == 16"
+            },
+            {
+              "fly": "q.property('hamster:pose') == 18"
+            }
+          ]
+        },
+        "fly": {
+          "animations": [
+            "fly"
+          ],
+          "blend_transition": 0.15,
+          "transitions": [
+            {
+              "stand": "q.property('hamster:pose') == 0"
+            },
+            {
+              "walk": "q.property('hamster:pose') == 1"
+            },
+            {
+              "run": "q.property('hamster:pose') == 2"
+            },
+            {
+              "eat": "q.property('hamster:pose') == 3"
+            },
+            {
+              "sleep": "q.property('hamster:pose') == 4"
+            },
+            {
+              "bath": "q.property('hamster:pose') == 5"
+            },
+            {
+              "dance": "q.property('hamster:pose') == 6"
+            },
+            {
+              "dig": "q.property('hamster:pose') == 7"
+            },
+            {
+              "swim": "q.property('hamster:pose') == 8"
+            },
+            {
+              "sit": "q.property('hamster:pose') == 9"
+            },
+            {
+              "float": "q.property('hamster:pose') == 10"
+            },
+            {
+              "happy": "q.property('hamster:pose') == 11"
+            },
+            {
+              "scared": "q.property('hamster:pose') == 12"
+            },
+            {
+              "carried": "q.property('hamster:pose') == 13"
+            },
+            {
+              "bonk": "q.property('hamster:pose') == 14"
+            },
+            {
+              "text": "q.property('hamster:pose') == 15"
+            },
+            {
+              "drive": "q.property('hamster:pose') == 16"
+            },
+            {
+              "board": "q.property('hamster:pose') == 17"
             }
           ]
         }

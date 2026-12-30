@@ -69,7 +69,7 @@ room("kitchen", "Snack Kitchen", 60, 3, 0, "red", "white_concrete", "Three big f
 room("bath", "Bath Room", 90, 4, 0, "light_blue", "white_concrete", "A bubble tub, a shower and a sand bath. Dirty hamsters come here by themselves and leave squeaky clean!",
      [box(H + "bubbles", 1, 1, 1, 2, 1, 2), box("quartz_slab", 3, 1, 1, 3, 1, 3), box("quartz_slab", 1, 1, 3, 2, 1, 3), box("light_blue_wool", 1, 2, 3), box("light_blue_wool", 7, 1, 1), box("pink_wool", 7, 2, 1),
       box("light_blue_concrete", 9, 1, 1, 9, 4, 1), box(H + "shower", 8, 4, 2), box(H + "puddle", 8, 1, 2), box(H + "puddle", 9, 1, 2), box(H + "puddle", 8, 1, 3),
-      box("sand", 1, 0, 7, 3, 0, 9), box("smooth_sandstone_slab", 1, 1, 9, 3, 1, 9), box("smooth_sandstone_slab", 1, 1, 7, 1, 1, 8)],
+      box("smooth_sandstone", 1, 0, 7, 3, 0, 9), box("smooth_sandstone_slab", 1, 1, 9, 3, 1, 9), box("smooth_sandstone_slab", 1, 1, 7, 1, 1, 8)],
      [(2, 1.15, 2, -45, "bath"), (2.9, 1.15, 1.6, 90, "bath"), (8.6, 1, 2.9, 180, "bath"), (2.6, 1, 8.2, 90, "dig"), (3.3, 1, 8.7, 0, "dig")], floor2="light_blue_concrete", joy=8, wash=True)
 room("burrow", "Sleepy Burrow", 120, 5, 2, "brown", "brown_wool", "Six soft nests, books and little lanterns. Four extra hamsters can live here!",
      [nest(1, 1), nest(3, 1), nest(7, 1), nest(9, 1), nest(1, 9), nest(3, 9), box("bookshelf", 2, 1, 1), box("lantern", 2, 2, 1), box("bookshelf", 8, 1, 1), box("lantern", 8, 2, 1), box("bookshelf", 2, 1, 9),
@@ -110,7 +110,7 @@ room("disco", "Disco Den", 1500, 39, 16, "purple", "magenta_concrete", "Lights, 
 room("movie", "Movie Theater", 2200, 54, 19, "gray", "red_wool", "Tonight: 'The Great Seed Chase'. Five stars, says every hamster.",
      [box("black_concrete", 1, 1, 1, 3, 1, 1), ours("big_screen", 2, 2, 1), box("black_concrete", 7, 1, 1, 9, 1, 1), ours("big_screen", 8, 2, 1), box("red_wool", 1, 1, 7, 3, 1, 7), box("red_wool", 1, 1, 9, 3, 2, 9), box("gold_block", 1, 1, 8), box("cake", 1, 2, 8)],
      [(1.8, 1, 3.4, 180, "sit"), (3.1, 1, 3.4, 180, "sit"), (7.8, 1, 3.4, 180, "sit"), (9.1, 1, 3.4, 180, "sit"), (2, 2, 7.5, 180, "sit"), (3.3, 2, 7.5, 180, "sit")], lamp="ochre_froglight", glass="black", joy=12)
-room("pool", "Splash Pool", 3200, 74, 22, "cyan", "sand", "Three warm pools under the palm trees. Hamsters come out clean, too!",
+room("pool", "Splash Pool", 3200, 74, 22, "cyan", "smooth_sandstone", "Three warm pools under the palm trees. Hamsters come out clean, too!",
      [*[b for x, z in (A, B, C) for b in (box(H + "puddle", x, 1, z, x + 2, 1, z + 2),)], box("cyan_concrete", 1, 0, 1, 3, 0, 3), box("cyan_concrete", 7, 0, 1, 9, 0, 3), box("cyan_concrete", 1, 0, 7, 3, 0, 9),
       box("jungle_log", 1, 1, 1, 1, 3, 1), st("jungle_leaves", 1, 4, 1, persistent_bit=True), st("jungle_leaves", 2, 4, 1, persistent_bit=True), st("jungle_leaves", 1, 4, 2, persistent_bit=True),
       box("yellow_concrete", 9, 1, 1, 9, 3, 1), box("yellow_concrete", 8, 1, 1, 8, 2, 1), box("orange_wool", 1, 1, 9)],
@@ -129,6 +129,7 @@ room("palace", "Golden Palace", 12000, 235, 30, "yellow", "gold_block", "Gold, g
       nest(2, 8), nest(3, 9), box("emerald_block", 1, 1, 8), box("diamond_block", 2, 1, 9), box("red_carpet", 4, 1, 4, 6, 1, 6)],
      [(3.4, 1, 3.6, 135, "happy"), (7.6, 1, 3.6, -135, "happy"), (2.5, 1.25, 8.5, 180, "sleep"), (3.5, 1.25, 9.4, 180, "sleep"), (4.4, 1.1, 5.2, 0, "dance"), (6.6, 1.1, 5.8, 180, "dance")], floor2="quartz_block", glass="white", joy=16, beds=4)
 
+# (a pumpkin on two blocks of real snow comes to life and walks away: the snowman is made of wool)
 # more rooms (2026-12-29): in between the others, and two beyond the palace
 room("library", "Story Corner", 220, 8, 4, "green", "oak_planks", "Shelves full of hamster stories. Shh! Somebody is reading.",
      [box("bookshelf", 1, 1, 1, 3, 3, 1), box("bookshelf", 1, 1, 2, 1, 2, 3), box("red_carpet", 2, 1, 2, 3, 1, 3), box("bookshelf", 7, 1, 1, 9, 3, 1), box("bookshelf", 9, 1, 2, 9, 2, 3), box("blue_carpet", 7, 1, 2, 8, 1, 3),
@@ -149,7 +150,7 @@ room("music", "Music Room", 650, 19, 10, "blue", "birch_planks", "Drums, a piano
       box("jukebox", 1, 1, 9), box("noteblock", 1, 2, 9), box("noteblock", 2, 1, 9), box("purple_carpet", 7, 1, 2, 9, 1, 3)],
      [(2.5, 1, 3.4, 180, "sit"), (8.5, 1.1, 2.6, 0, "dance"), (3, 1, 8.2, -135, "dance"), (3.7, 1, 3.7, -45, "dance")], floor2="light_blue_concrete", joy=11, music=True)
 room("snow", "Snow Cabin", 850, 25, 12, "light_blue", "snow", "Let's build a snowman! And then warm up in a cozy nest.",
-     [box("snow", 1, 1, 1, 1, 2, 1), box("carved_pumpkin", 1, 3, 1), box("snow", 3, 1, 1), box("packed_ice", 2, 0, 2, 3, 0, 3), box("spruce_log", 8, 1, 1), *[st("spruce_leaves", x, y, z, persistent_bit=True) for x, y, z in ((7, 2, 1), (8, 2, 1), (9, 2, 1), (8, 2, 2), (8, 3, 1))],
+     [box("white_wool", 1, 1, 1, 1, 2, 1), box("carved_pumpkin", 1, 3, 1), box("snow", 3, 1, 1), box("packed_ice", 2, 0, 2, 3, 0, 3), box("spruce_log", 8, 1, 1), *[st("spruce_leaves", x, y, z, persistent_bit=True) for x, y, z in ((7, 2, 1), (8, 2, 1), (9, 2, 1), (8, 2, 2), (8, 3, 1))],
       box("sea_lantern", 8, 4, 1), box("spruce_planks", 1, 1, 7, 1, 2, 9), box("spruce_planks", 1, 1, 9, 3, 1, 9), nest(2, 8), box("lantern", 3, 2, 9)],
      [(2.8, 1, 2.8, 135, "happy"), (8.5, 1, 3.2, 180, "happy"), (2.5, 1.25, 8.5, -90, "sleep"), (3.6, 1, 3.8, -45, "dig")], floor2="packed_ice", joy=11)
 room("jungle", "Jungle Room", 1250, 33, 15, "green", "moss_block", "Vines, melons and secret paths. Did something just roar? No, that was Peanut.",
@@ -162,7 +163,7 @@ room("arcade", "Arcade", 1800, 46, 18, "purple", "black_concrete", "Three games:
      [(1.9, 1, 2.8, 180, "happy"), (3.2, 1, 2.8, 180, "dance"), (7.8, 1, 2.8, 180, "dance"), (9.1, 1, 2.8, 180, "happy"), (2.6, 1, 8.4, 90, "dance")], floor2="blue_concrete", lamp="pearlescent_froglight", glass="magenta", joy=13)
 room("pirate", "Pirate Ship", 2700, 63, 21, "brown", "spruce_planks", "Arrr! Set sail for the treasure of Captain Fluff!",
      [box("oak_planks", 1, 1, 1, 3, 1, 3), box("oak_log", 1, 2, 1, 1, 5, 1), box("white_wool", 2, 3, 1, 3, 4, 1), box("black_wool", 1, 4, 2, 1, 5, 3), box("oak_planks", 7, 1, 1, 9, 2, 1), box("barrel", 9, 1, 3), box("black_concrete", 7, 3, 1), box("black_concrete", 9, 3, 1),
-      box("sand", 1, 0, 7, 3, 0, 9), box("gold_block", 1, 1, 9), box("gold_block", 2, 1, 9), box("barrel", 1, 1, 8), box("emerald_block", 3, 1, 9), box("lantern", 1, 2, 9)],
+      box("smooth_sandstone", 1, 0, 7, 3, 0, 9), box("gold_block", 1, 1, 9), box("gold_block", 2, 1, 9), box("barrel", 1, 1, 8), box("emerald_block", 3, 1, 9), box("lantern", 1, 2, 9)],
      [(2.6, 2, 2.6, -45, "happy"), (8.5, 3, 1.5, 0, "happy"), (2.8, 1, 8.3, 90, "dig"), (7.8, 1, 2.8, -90, "sit"), (3.6, 1, 7.4, 0, "dance")], lamp="ochre_froglight", glass="light_blue", joy=13)
 room("sea", "Under the Sea", 4000, 88, 24, "blue", "prismarine", "Swim between glowing towers. Dirty hamsters come out clean!",
      [box(H + "puddle", 1, 1, 1, 3, 1, 3), box("dark_prismarine", 1, 1, 1, 1, 4, 1), box("sea_lantern", 1, 5, 1), box("pink_wool", 3, 1, 1, 3, 2, 1), box(H + "puddle", 7, 1, 1, 9, 1, 3), box("dark_prismarine", 9, 1, 1, 9, 3, 1), box("sea_lantern", 9, 4, 1), box("orange_wool", 7, 1, 1),
@@ -197,9 +198,14 @@ TUBES = [       # five slices from room to room; glass: the color of each slice;
 ]
 
 
+FALLS = ("sand", "red_sand", "gravel", "suspicious_sand", "suspicious_gravel", "dragon_egg", "scaffolding", "pointed_dripstone")
+
+
 def check():
     for r in ROOMS:
         for name, x0, y0, z0, x1, y1, z1 in r["blocks"]:
+            short = (name if isinstance(name, str) else name["id"]).split(":")[1]
+            assert short not in FALLS and "powder" not in short and "anvil" not in short, f"{r['key']}: {short} falls down when the room is upstairs"
             for x in range(x0, x1 + 1):
                 for y in range(y0, y1 + 1):
                     for z in range(z0, z1 + 1):

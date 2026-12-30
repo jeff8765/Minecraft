@@ -6,7 +6,7 @@ import { system, world } from "@minecraft/server";
 import { OW, tellAll, sound, ding, particle, rand, pick, actionBar, title } from "./util.js";
 import { RULES, HAMSTERS, GUARDS, LOOK, POSES, NAMES, SAY, FOODS, FOOD_GROUPS } from "./table.js";
 import { state, saveState, addMoney } from "./state.js";
-import { ROOM, roomById, homeRoom, corner, ways, awake, showBowl, onBuilt, doorPoint, frontYaw, isBusy } from "./build.js";
+import { ROOM, roomById, homeRoom, corner, ways, roomsAround, awake, showBowl, onBuilt, doorPoint, frontYaw, isBusy } from "./build.js";
 import { addDebug, addDebugCommand, reply } from "./commands.js";
 
 export const KIND = Object.fromEntries(HAMSTERS.map((h) => [h.key, h]));
@@ -206,23 +206,16 @@ export function wash(h, player) {
   }
   return was;
 }
-/** The nearest of these rooms (fewest tubes away). */
-function near(h, rooms) {
-  const from = roomById(h.rec.room) ?? homeRoom();
-  let best;
-  let least = 1e9;
-  for (const r of rooms) {
-    const n = ways(from, r)?.length ?? 1e9;
-    if (n < least) [best, least] = [r, n];
-  }
-  return best;
+/** The nearest room (fewest tubes away) that will do. */
+function near(h, test) {
+  for (const r of roomsAround(roomById(h.rec.room) ?? homeRoom())) if (test(r)) return r;
+  return undefined;
 }
 function think(h) {
   const rec = h.rec;
-  const rooms = state().rooms;
   h.goal = undefined;
   if (isHungry(rec)) {
-    const room = near(h, rooms.filter((r) => r.bowls.some((b, i) => b.length && !taken(r.id, `b${i}`))));
+    const room = near(h, (r) => r.bowls.some((b, i) => b.length && !taken(r.id, `b${i}`)));
     const i = room?.bowls.findIndex((b, k) => b.length && !taken(room.id, `b${k}`));
     if (room) {
       const b = ROOM[room.kind].bowls[i];
@@ -231,15 +224,18 @@ function think(h) {
   }
   if (isDirty(rec)) {
     const washing = (s) => ["bath", "swim", "dig"].includes(s.do);
-    const room = near(h, rooms.filter((r) => ROOM[r.kind].wash && spotsOf(r, washing).length));
+    const room = near(h, (r) => ROOM[r.kind].wash && spotsOf(r, washing).length);
     if (room) {
       const [key, spot] = pick(spotsOf(room, washing));
       if (goTo(h, room, key, spot, doSpot(h, room, spot, rand(6, 9)))) return;
     } else if (Math.random() < 0.3) say(h, pick(SAY.dirty));
   }
   const night = world.getTimeOfDay() > 13000 && world.getTimeOfDay() < 23000;
+  // (somewhere near mostly: in a huge habitat they would spend all their time in the tubes)
+  const here = roomById(rec.room) ?? homeRoom();
+  const around = Math.random() < 0.1 ? state().rooms : [...roomsAround(here, 4)];
   for (let i = 0; i < 6; i++) {
-    const room = Math.random() < 0.35 ? roomById(rec.room) ?? homeRoom() : pick(rooms);
+    const room = Math.random() < 0.35 ? here : pick(around);
     let free = spotsOf(room);
     if (night && Math.random() < 0.6) free = free.filter(([, s]) => s.do === "sleep");
     if (!free.length) continue;
@@ -332,7 +328,7 @@ export function feed(h, key, player) {
 /** "Take a bath, please": send a hamster to the bath (its page's button). -> why not ("" = off it goes) */
 export function sendToBath(h) {
   const washing = (s) => ["bath", "swim", "dig"].includes(s.do);
-  const room = near(h, state().rooms.filter((r) => ROOM[r.kind].wash && spotsOf(r, washing).length));
+  const room = near(h, (r) => ROOM[r.kind].wash && spotsOf(r, washing).length);
   if (h.held) return "Not now!";
   if (!room) return state().rooms.some((r) => ROOM[r.kind].wash) ? "The bath is full just now." : "Build a Bath Room first, or buy a Bubble Sponge.";
   const [key, spot] = pick(spotsOf(room, washing));

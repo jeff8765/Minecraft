@@ -9,7 +9,7 @@ from . import mobs, rooms
 DYE = {"white": "e9ecec", "orange": "f07613", "magenta": "bd44b3", "light_blue": "3aafd9", "yellow": "f8c527", "lime": "70b919", "pink": "ed8dac", "gray": "3e4447", "light_gray": "8e8e86",
        "cyan": "158991", "purple": "792aac", "blue": "35399d", "brown": "724728", "green": "546d1b", "red": "a12722", "black": "15151a"}
 COLOURS = {"birch_planks": "c8b77a", "oak_planks": "a88754", "spruce_planks": "7a5a36", "barrel": "8a6538", "hay_block": "c9a227", "lantern": "ffc45a", "smooth_quartz": "ece6df", "quartz_slab": "ece6df", "quartz_block": "ece6df",
-           "cake": "fdf0ee", "furnace": "7a7a7a", "iron_block": "dcdcdc", "flower_pot": "985e44", "melon_block": "6fa02a", "pumpkin": "e08a1f", "sand": "dbcf9f", "smooth_sandstone_slab": "dccf9a", "bookshelf": "8a5f3a",
+           "cake": "fdf0ee", "furnace": "7a7a7a", "iron_block": "dcdcdc", "flower_pot": "985e44", "melon_block": "6fa02a", "pumpkin": "e08a1f", "smooth_sandstone": "dbcf9f", "smooth_sandstone_slab": "dccf9a", "bookshelf": "8a5f3a",
            "grass_block": "6fae45", "moss_carpet": "596d2d", "azalea": "6f9a3a", "flowering_azalea": "c878c0", "dandelion": "ffd23f", "poppy": "e8463c", "cornflower": "4f7fe0", "oak_log": "8a6a3f", "oak_leaves": "4a8a2a",
            "jungle_log": "7a5a2a", "jungle_leaves": "3f9a2a", "jukebox": "7a4a30", "noteblock": "8a5638", "gold_block": "f7d33a", "diamond_block": "62ece6", "emerald_block": "2fcf5f", "stone_bricks": "7d7d7d", "stone_brick_slab": "8a8a8a",
            "polished_andesite": "88908e", "end_stone": "dfe0a8", "end_rod": "fff6e6", "sea_lantern": "dff0ee", "ochre_froglight": "fff0b0", "verdant_froglight": "dff7dc", "pearlescent_froglight": "f3e2f0", "glass": "d8eef4",

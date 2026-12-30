@@ -27,8 +27,19 @@ const isNatural = (b) => isSoft(b) || (GROUND.test(b.typeId) && !/polished|smoot
 // ------------------------------------------------------------------------------- the map
 export const same = (a, b) => a[0] === b[0] && a[1] === b[1] && a[2] === b[2];
 export const step = (c, d) => [c[0] + SIDES[d][0], c[1] + SIDES[d][1], c[2] + SIDES[d][2]];
-export const roomAt = (c) => state().rooms.find((r) => same(r.c, c));
-export const roomById = (id) => state().rooms.find((r) => r.id === id);
+// (rooms and tubes by cell and by number, so that a habitat of hundreds of rooms is quick to look through; made again when one is added)
+const book = { rooms: new Map(), ids: new Map(), tubes: new Map(), n: -1, m: -1 };
+function index() {
+  const s = state();
+  if (book.n === s.rooms.length && book.m === s.tubes.length) return book;
+  Object.assign(book, { n: s.rooms.length, m: s.tubes.length });
+  for (const map of [book.rooms, book.ids, book.tubes]) map.clear();
+  for (const r of s.rooms) book.rooms.set(`${r.c}`, r), book.ids.set(r.id, r);
+  for (const t of s.tubes) book.tubes.set(`${t.a}/${t.d}`, t), book.tubes.set(`${headOf(t)}/${t.d === 4 ? 5 : back(t.d)}`, t);
+  return book;
+}
+export const roomAt = (c) => index().rooms.get(`${c}`);
+export const roomById = (id) => index().ids.get(id);
 export const homeRoom = () => state().rooms[0];
 /** The world square of a cell's corner (its floor). */
 export function corner(c) {
@@ -41,14 +52,7 @@ const headOf = (t) => {
   return t.s ? [n[0], n[1] + t.s, n[2]] : n;
 };
 /** The tube that leaves cell c on side d (built from either end). d 5 = down */
-export function tubeAt(c, d) {
-  if (d === 5) {
-    const under = [c[0], c[1] - 1, c[2]];
-    return state().tubes.find((t) => t.d === 4 && same(t.a, under));
-  }
-  const n = step(c, d);
-  return state().tubes.find((t) => (t.d === d && same(t.a, c)) || (d < 4 && t.d === back(d) && t.a[0] === n[0] && t.a[2] === n[2] && t.a[1] + (t.s ?? 0) === c[1]));
-}
+export const tubeAt = (c, d) => index().tubes.get(`${c}/${d}`);
 /** The cell a tube leads to, seen from cell c. */
 export const farEnd = (t, c) => (same(t.a, c) ? headOf(t) : t.a);
 /** Is this cell in front of the front door? (nothing is built there) */
@@ -56,7 +60,7 @@ function frontYard(c) {
   const [dx, , dz] = SIDES[state().home.front];
   return c[1] === 0 && (dx ? c[2] === 0 && c[0] * dx > 0 : c[0] === 0 && c[2] * dz > 0);
 }
-const inReach = (c) => Math.abs(c[0]) <= REACH && Math.abs(c[2]) <= REACH && c[1] >= 0 && c[1] < LEVELS;
+const inReach = (c) => corner(c).y + UP < OW().heightRange.max && Math.abs(c[0]) <= REACH && Math.abs(c[2]) <= REACH && c[1] >= 0 && c[1] < LEVELS;
 
 /** The room a place is in (undefined: not in a room). */
 export function roomHere(p) {
@@ -408,6 +412,7 @@ export function buildHome(h, now = false) {
   if (why) return why;
   const s = state();
   s.home = h;
+  s.floors = 1;
   keepLoaded(true);
   const r = newRoom("home", [0, 0, 0]);
   s.rooms.push(r);
@@ -433,7 +438,7 @@ export function buildTube(c, d, kind, s = 0) {
   return "";
 }
 export function buildRoom(c, kind, now = false) {
-  const why = state().rooms.length >= RULES.MOST_ROOMS ? "Your habitat is as big as it can get!" : whyNoRoom(c);
+  const why = state().rooms.length >= RULES.MOST_ROOMS ? `Wow, ${RULES.MOST_ROOMS} rooms! Your habitat is as big as it can get!` : whyNoRoom(c);
   if (why) return why;
   if (![0, 1, 2, 3, 5].some((d) => tubeAt(c, d))) return "A room needs a tube that leads to it.";
   const r = newRoom(kind, c);
@@ -490,6 +495,41 @@ export async function mendAll() {
   for (const r of state().rooms) refreshRoom(r);
 }
 
+// Rooms built before 2026-12-29 (evening) had floors of sand, which fell out of rooms upstairs. Put the new floors in, once, and take away the
+// sand that lies on the roof of a room below. (And the snowman of the Snow Cabin was a real one: he came to life and walked away.)
+const SANDY = ["pool", "bath", "pirate", "snow"];
+let mending = false;
+async function mendSand() {
+  const s = state();
+  if (mending || s.floors || !homeRoom() || !awake() || isBusy()) return;
+  mending = true;
+  try {
+    for (const r of s.rooms.filter((x) => SANDY.includes(x.kind))) {
+      const o = corner(r.c);
+      if (!blockAt(OW(), o) || !blockAt(OW(), { x: o.x + SIZE - 1, y: o.y, z: o.z + SIZE - 1 })) return; // (not loaded yet: later)
+      if (r.kind === "snow") {
+        for (const e of OW().getEntities({ type: "minecraft:snow_golem", location: o, volume: { x: SIZE, y: HIGH, z: SIZE } })) e.remove();
+        for (let x = 1; x < SIZE - 1; x++) for (let z = 1; z < SIZE - 1; z++) if (blockAt(OW(), { x: o.x + x, y: o.y + 1, z: o.z + z })?.typeId === "minecraft:snow_layer") fill("air", o.x + x, o.y + 1, o.z + z);
+      }
+      await putRoom(r, true, true);
+      if (roomAt([r.c[0], r.c[1] - 1, r.c[2]])) {
+        for (let x = 0; x < SIZE; x++)
+          for (let z = 0; z < SIZE; z++)
+            for (let y = HIGH - UP; y < 0; y++) {
+              const b = blockAt(OW(), { x: o.x + x, y: o.y + y, z: o.z + z });
+              if (b?.typeId === "minecraft:sand") b.setType("minecraft:air");
+            }
+      }
+      await system.waitTicks(2);
+    }
+    s.floors = 1;
+    saveState();
+  } finally {
+    mending = false;
+  }
+}
+system.runInterval(mendSand, 100);
+
 // ------------------------------------------------------------------------------- ways through the habitat
 /** The cells' directions from one room to another, or undefined if no tubes lead there. */
 export function route(from, to) {
@@ -512,6 +552,23 @@ export function route(from, to) {
     }
   }
   return undefined;
+}
+/** The rooms round this one, the nearest first (fewest tubes), at most `most` tubes away. */
+export function* roomsAround(from, most = 1e9) {
+  const seen = new Set([from.id]);
+  let ring = [from];
+  for (let n = 0; ring.length && n <= most; n++) {
+    const next = [];
+    for (const r of ring) {
+      yield r;
+      for (let d = 0; d < 6; d++) {
+        const u = tubeAt(r.c, d);
+        const to = u && roomAt(farEnd(u, r.c));
+        if (to && !seen.has(to.id)) seen.add(to.id), next.push(to);
+      }
+    }
+    ring = next;
+  }
 }
 /** Points to walk from the middle of a room to the middle of another: [{ x, y, z, room }]. off: how far beside the middle of the way */
 export function ways(from, to, off = 0) {
@@ -585,6 +642,60 @@ addDebugCommand("home", (player, w) => reply(buildHome({ x: Number(w[0]), y: Num
 addDebugCommand("tube", (player, w) => reply(buildTube([w[0], w[1], w[2]].map(Number), Number(w[3]), w[4] ?? "clear", Number(w[5] ?? 0))));
 addDebugCommand("steps", (player, w) => reply(spiralSteps(state().tubes.filter((t) => t.s)[Number(w[0])], w[1] !== "up").map((p) => [p.x, p.y, p.z])));
 addDebugCommand("room", (player, w) => reply(buildRoom([w[0], w[1], w[2]].map(Number), w[3], w[4] === "now")));
+// mass <n>: rooms of every kind wherever there is space, until there are n (a few a tick)
+addDebugCommand("mass", async (player, w) => {
+  const s = state();
+  const kinds = ROOMS.filter((r) => r.key !== "home").map((r) => r.key);
+  const todo = [...s.rooms];
+  let k = 0;
+  while (todo.length && s.rooms.length < Number(w[0])) {
+    const r = todo.shift();
+    for (const d of [4, 1, 2, 3, 0]) {
+      const to = step(r.c, d);
+      if (s.rooms.length >= Number(w[0]) || whyNoTube(r.c, d) || whyNoRoom(to)) continue;
+      buildTube(r.c, d, TUBES[k % TUBES.length].key);
+      if (!buildRoom(to, kinds[k++ % kinds.length], true)) todo.push(roomAt(to));
+      await system.waitTicks(2);
+    }
+  }
+  reply(s.rooms.length);
+});
+// wrong: every block inside the rooms that is not what the tables say (something fell, melted, withered...)
+addDebugCommand("wrong", () => {
+  const out = [];
+  for (const r of state().rooms) {
+    const def = ROOM[r.kind];
+    const o = corner(r.c);
+    const want = new Map();
+    for (const [p, x0, y0, z0, x1, y1, z1] of def.blocks) for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) for (let z = z0; z <= z1; z++) want.set(`${x},${y},${z}`, PALETTE[p].id ?? PALETTE[p]);
+    for (const b of [...def.bowls, ...def.grow]) want.delete(`${b.at}`);
+    for (const [key, id] of want) {
+      const [x, y, z] = key.split(",").map(Number);
+      if (x < 1 || z < 1 || x > 9 || z > 9 || y > 5 || (x === 9 && z >= 8)) continue;
+      const got = blockAt(OW(), { x: o.x + x, y: o.y + y, z: o.z + z })?.typeId;
+      if (got !== id && !(id === "minecraft:grass_block" && got === "minecraft:dirt")) out.push([r.kind, key, id, got ?? null]);
+    }
+  }
+  reply({ n: out.length, some: out.slice(0, 6) });
+});
+// oldsand <room>: the floor as it was when it fell out
+addDebugCommand("oldsand", (player, w) => {
+  const o = corner(roomById(Number(w[0])).c);
+  fill("air", o.x + 1, o.y, o.z + 1, o.x + 3, o.y, o.z + 3);
+  fill("sand", o.x + 1, o.y - 3, o.z + 1, o.x + 3, o.y - 3, o.z + 3);
+  const cold = state().rooms.find((r) => r.kind === "snow");
+  if (cold) {
+    const q = corner(cold.c);
+    fill("air", q.x + 1, q.y + 1, q.z + 1, q.x + 1, q.y + 3, q.z + 1);
+    fill("snow_layer", q.x + 5, q.y + 1, q.z + 5);
+    OW().spawnEntity("minecraft:snow_golem", { x: q.x + 4.5, y: q.y + 1, z: q.z + 4.5 });
+  }
+  state().floors = 0;
+  saveState();
+  reply(1);
+});
+// reach: how many rooms can be walked to from the first one
+addDebugCommand("reach", () => reply([...roomsAround(homeRoom())].length));
 addDebugCommand("hatch", (player, w) => reply(hatchAt({ x: Number(w[0]), y: Number(w[1]), z: Number(w[2]) }) ?? null));
 addDebugCommand("ours", (player, w) => reply(ours({ x: Number(w[0]), y: Number(w[1]), z: Number(w[2]) }) ?? null));
 addDebugCommand("fix", async () => {

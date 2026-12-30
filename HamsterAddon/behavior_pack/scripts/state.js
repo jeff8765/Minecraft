@@ -7,6 +7,7 @@
 //   lost    [{ ham, price, at: seconds until the rescue has found it }]      hamsters that robbers got away with
 //   door    how good the lock is (0 = none);  guards: [keys];  blocks: [{ key, x, y, z }] the safety blocks players placed
 //   raids   { n, caught, stolen, off, met: [kinds] };   land, area, kits: see land.js and gear.js
+import { world } from "@minecraft/server";
 import { load, save } from "./util.js";
 import { RULES } from "./table.js";
 import { addDebug } from "./commands.js";
@@ -17,10 +18,39 @@ const HAMS = ["hams", "lost"];
 export const $ = (n) => `§a$${n}§r`;
 
 const fresh = () => ({ money: 0, earned: 0, home: null, rooms: [], tubes: [], hams: [], lost: [], door: 0, guards: [], blocks: [], raids: { n: 0, caught: 0, stolen: 0, met: [] }, next: 1, kits: false });
+// (floors: 1 = the floors of sand of the first version have been replaced, see build.js)
+
+// The map of a big habitat is longer than one saved text may be: it goes on in KEYS.map + 1, + 2...
+const PIECE = 30000;
+function loadLong(key) {
+  let text = world.getDynamicProperty(key);
+  if (text === undefined) return {};
+  for (let i = 1; ; i++) {
+    const more = world.getDynamicProperty(key + i);
+    if (more === undefined) break;
+    text += more;
+  }
+  try {
+    return JSON.parse(text);
+  } catch (e) {
+    console.warn(`[hamster] could not read ${key}: ${e}`);
+    return {};
+  }
+}
+function saveLong(key, value) {
+  const text = JSON.stringify(value);
+  const n = Math.ceil(text.length / PIECE);
+  try {
+    for (let i = 0; i < n; i++) world.setDynamicProperty(i ? key + i : key, text.slice(i * PIECE, (i + 1) * PIECE));
+    for (let i = n; world.getDynamicProperty(key + i) !== undefined; i++) world.setDynamicProperty(key + i, undefined);
+  } catch (e) {
+    console.warn(`[hamster] could not save ${key}: ${e}`);
+  }
+}
 
 let cache;
 export function state() {
-  cache ??= { ...fresh(), ...load(KEYS.main, {}), ...load(KEYS.map, {}), ...load(KEYS.hams, {}) };
+  cache ??= { ...fresh(), ...load(KEYS.main, {}), ...loadLong(KEYS.map), ...load(KEYS.hams, {}) };
   return cache;
 }
 const only = (s, keys) => Object.fromEntries(keys.map((k) => [k, s[k]]));
@@ -32,7 +62,7 @@ export function saveState() {
   save(KEYS.hams, only(s, HAMS));
 }
 export function saveMap() {
-  save(KEYS.map, only(state(), MAP));
+  saveLong(KEYS.map, only(state(), MAP));
   saveState();
 }
 /** (land.js asks whether anything has been built) */

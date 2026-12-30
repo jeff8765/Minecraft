@@ -8,8 +8,8 @@ RULES = {
     "START_MONEY": 100,
     "SAME_ROOM": 1.5,           # every further room of a kind you already have costs this many times more
     "REACH": 4,                 # rooms each way from the first one
-    "LEVELS": 4,                # floors
-    "MOST_ROOMS": 70,
+    "LEVELS": 8,                # floors
+    "MOST_ROOMS": 300,
     "BEDS": 2,                  # hamsters a room has space for (a room can say its own number)
     "MOST_HAMSTERS": 100,               # (however many beds there are; all of them are saved as one text of at most 32000 letters)
     "LAND": 80, "LAND_NEW": 6000,   # (land.js: the flat field in a brand-new world)

@@ -15,7 +15,7 @@ It is its own add-on, next to the Water Park and the Trampoline Park, with its o
 
 ## Building
 - **Tap a green + hatch** in a wall to build a **tube**. Then **tap the + at the end of the tube** to build a **room**.
-- The hatch in the roof goes **UP**: a ladder tube to the next floor. Four floors, up to 70 rooms.
+- The hatch in the roof goes **UP**: a ladder tube to the next floor. Eight floors, up to 300 rooms.
 - A tube from a wall can go **straight**, or be a **spiral** that winds **UP** or **DOWN** to the room one floor higher or lower next door.
   Run down it, or up! It costs and earns twice what a straight tube does.
 - If there is a room on the other side already, the tube joins the two.

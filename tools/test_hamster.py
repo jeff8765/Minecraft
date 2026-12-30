@@ -12,6 +12,7 @@
     land     a brand-new hilly world: a flat field is made first, then the kit is given out and works there
     safety   toy hamsters, honey, alarm, camera, locks, guards, cannons; the game closed in the middle of a raid
     big      thirty rooms with as many hamsters as there can be: do they get everywhere, how smooth, how much work for the game
+    huge     as many rooms as there can be, on every floor, with 100 hamsters: saving, the way to each, how much work for the game
 """
 import json
 import sys
@@ -164,10 +165,14 @@ def build(g):
           and s.js(f"notAir(10,{FLOOR + 10},4,16,{FLOOR + 12},6)") == 0)
     ids = {tuple(r["c"]): r["id"] for r in g.st()["rooms"]}
     check("the shortest way is found, upstairs too", len(s.dbg(f"route {ids[(0, 0, 1)]} {ids[(1, 1, 0)]}")) == 3)
+    check("a pool upstairs, right over the bath", g.tube((0, 0, 1), 4) == "" and g.room((0, 1, 1), "pool") == "")
     # every kind of room
     have = {r["kind"] for r in g.st()["rooms"]}
     left = g.grow([r["key"] for r in rooms.ROOMS if r["key"] not in have])
     check(f"all {len(rooms.ROOMS)} kinds of rooms and 5 kinds of tubes can be built", not left and {r["kind"] for r in g.st()["rooms"]} == {r["key"] for r in rooms.ROOMS} and len({x["kind"] for x in g.st()["tubes"]}) == 5, left)
+    s.wait(2)
+    w = s.dbg("wrong")
+    check("nothing has fallen, melted or withered in any room, upstairs or down", w["n"] == 0, w)
     # protection and mending
     s.js(f"(ow.getBlock({{x:0,y:{FLOOR + 1},z:2}}).setType('minecraft:air'),1)")
     s.js(f"(ow.getBlock({{x:8,y:{FLOOR},z:9}}).setType('minecraft:oak_planks'),1)")
@@ -178,6 +183,20 @@ def build(g):
     s.js(f"P.Tester.breakBlock({{x:2,y:{FLOOR + 1},z:0}})")
     s.wait(1.5)
     check("nobody breaks the habitat by accident", g.block(2, FLOOR + 1, 0) == "minecraft:glass")
+    # an older habitat, whose floor of sand has fallen onto the room below
+    cells = {tuple(r["c"]) for r in g.st()["rooms"]}
+    under = lambda r: (r["c"][0], r["c"][1] - 1, r["c"][2]) in cells
+    up = max((r for r in g.st()["rooms"] if r["kind"] in ("pool", "bath", "pirate")), key=under)
+    print(f"     (the {up['kind']}, {'with' if under(up) else 'WITHOUT'} a room below)")
+    s.dbg(f"oldsand {up['id']}")
+    x, y, z = up["c"][0] * 16, GROUND + up["c"][1] * 10, up["c"][2] * 16
+    hole = g.block(x + 2, y, z + 2)
+    ok = s.until(lambda: g.st().get("floors") == 1, 30, .5)
+    check("a hole where a floor of sand fell out is mended by itself", hole == "minecraft:air" and ok and s.dbg("wrong")["n"] == 0, (hole, s.dbg("wrong")))
+    cold = next(r["c"] for r in g.st()["rooms"] if r["kind"] == "snow")
+    q = (cold[0] * 16, GROUND + cold[1] * 10, cold[2] * 16)
+    check("the snowman stands still, and the one who walked about is gone", s.js("ents('minecraft:snow_golem')") == [] and g.block(q[0] + 5, q[1] + 1, q[2] + 5) == "minecraft:air", s.js("ents('minecraft:snow_golem')"))
+    check("and the sand on the roof below is gone", under(up) and g.block(x + 2, y - 3, z + 2) == "minecraft:air", g.block(x + 2, y - 3, z + 2))
     before = g.st()
     s.restart()
     s.js("spawn('Tester', 5.5, -60, -6.5)")
@@ -574,13 +593,47 @@ def big(g):
     check(f"it earns a lot (${p['all']} every five seconds)", p["all"] > 1000, p)
 
 
+def huge(g):
+    s = g.s
+    g.home()
+    g.money(9000000)
+    most = R["MOST_ROOMS"]
+    n = s.dbg(f"mass {most + 5}", timeout=150)
+    st = g.st()
+    check(f"{most} rooms", n == most and len(st["rooms"]) == most, n)
+    check(f"on all {R['LEVELS']} floors", max(r["c"][1] for r in st["rooms"]) == R["LEVELS"] - 1)
+    c = next(r["c"] for r in st["rooms"] if r["c"][1] == 7)
+    x, y, z = c[0] * 16, GROUND + 70, c[2] * 16
+    check("a room on the top floor is really there", g.block(x, y + 3, z) not in ("minecraft:air", "?"), (c, g.block(x, y + 3, z)))
+    check("every room can be walked to", s.dbg("reach") == most, s.dbg("reach"))
+    w = s.dbg("wrong", timeout=60)
+    check("nothing has fallen, melted or withered in any of them", w["n"] == 0, w)
+    size = len(json.dumps({"rooms": st["rooms"], "tubes": st["tubes"]}, separators=(",", ":")))
+    check(f"its map is longer than one saved text may be ({size} letters), so this tests that as well", size > 32767, size)
+    for i in range(R["MOST_HAMSTERS"] - 1):
+        s.dbg(f"newham {rules.HAMSTERS[i % len(rules.HAMSTERS)]['key']}")
+    s.until(lambda: len(g.live()) == R["MOST_HAMSTERS"], 20, .5)
+    s.dbg("buy fill")
+    a, t0 = s.worked(), s.tick_now()
+    s.wait(30)
+    b, t1 = s.worked(), s.tick_now()
+    ms = s.work(a, b, t1 - t0)
+    check(f"the game keeps up with {R['MOST_HAMSTERS']} hamsters in it ({ms:.1f} ms of 50 a tick, {(t1 - t0) / 30:.1f} ticks a second)", ms < 30, ms)
+    st = g.st()
+    s.restart()
+    s.js("spawn('Tester', 5.5, -60, -6.5)")
+    s.until(lambda: len(g.live()) == R["MOST_HAMSTERS"], 40)
+    now = g.st()
+    check("all of it is still there after a restart", [(r["id"], r["kind"], r["c"]) for r in now["rooms"]] == [(r["id"], r["kind"], r["c"]) for r in st["rooms"]] and now["tubes"] == st["tubes"], len(now["rooms"]))
+
+
 def main():
     t = time.time()
     with HamsterServer(SERVER, port=PORT, flat=PART != "land") as s:
         print(f"({time.time() - t:.0f} s to start)", flush=True)
         g = Game(s)
         s.area(-60, -60, 60, 60, "test")
-        {"build": build, "care": care, "robbers": robbers, "bonk": bonk, "spiral": spiral, "spiral2": spiral2, "safety": safety, "land": land, "big": big}[PART](g)
+        {"build": build, "care": care, "robbers": robbers, "bonk": bonk, "spiral": spiral, "spiral2": spiral2, "safety": safety, "land": land, "big": big, "huge": huge}[PART](g)
         errors = s.park_errors()
         check("no errors in the log", not errors, "\n".join(errors[:12]))
     print(f"{PART}: {'ALL GOOD' if not bad else f'{len(bad)} FAILED'} ({time.time() - t:.0f} s)")

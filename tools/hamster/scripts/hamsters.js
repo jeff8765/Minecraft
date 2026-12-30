@@ -6,10 +6,12 @@ import { system, world } from "@minecraft/server";
 import { OW, tellAll, sound, ding, particle, rand, pick, actionBar, title } from "./util.js";
 import { RULES, HAMSTERS, GUARDS, LOOK, POSES, NAMES, SAY, FOODS, FOOD_GROUPS } from "./table.js";
 import { state, saveState, addMoney } from "./state.js";
-import { ROOM, roomById, homeRoom, corner, ways, roomsAround, awake, showBowl, onBuilt, doorPoint, frontYaw, isBusy } from "./build.js";
+import { ROOM, roomById, homeRoom, corner, ways, roomsAround, hallRoom, awake, showBowl, onBuilt, doorPoint, frontYaw, isBusy } from "./build.js";
+import { toySpots, propsOf } from "./play.js";
 import { addDebug, addDebugCommand, reply } from "./commands.js";
 
 export const KIND = Object.fromEntries(HAMSTERS.map((h) => [h.key, h]));
+export const MEAL = FOOD_GROUPS.filter((g) => g.meal); // (a healthy meal: something from each of these)
 export const FOOD = Object.fromEntries(FOODS.map((f) => [f.key, f]));
 const live = new Map(); // hamster id -> h
 export const hamById = (id) => live.get(id);
@@ -167,7 +169,7 @@ function gatherGuards(mobs) {
 const taken = (roomId, k) => [...live.values()].some((h) => h.goal === `${roomId}/${k}`);
 /** Free places of a room: [[key, spot]]. test(spot) */
 function spotsOf(room, test = () => true) {
-  return ROOM[room.kind].spots.map((s, i) => [`s${i}`, s]).filter(([k, s]) => test(s) && !taken(room.id, k));
+  return [...ROOM[room.kind].spots.map((s, i) => [`s${i}`, s]), ...toySpots(room)].filter(([k, s]) => test(s) && !taken(room.id, k));
 }
 function goTo(h, room, key, spot, then) {
   const from = roomById(h.rec.room) ?? homeRoom();
@@ -175,7 +177,12 @@ function goTo(h, room, key, spot, then) {
   if (!path) return false;
   const o = corner(room.c);
   // (getting down from wherever it sat: to the middle of the room first)
-  h.path = [...path, { x: o.x + spot.x, y: o.y + (spot.y ?? 1), z: o.z + spot.z, room: room.id }];
+  // (in the Grand Playroom along the aisles: h.exit is the way back from a toy to the middle)
+  const via = (spot.via ?? []).map((p) => ({ x: o.x + p.x, y: o.y + p.y, z: o.z + p.z, room: room.id }));
+  h.path = [...(h.exit ?? []), ...path, ...via, { x: o.x + spot.x, y: o.y + (spot.y ?? 1), z: o.z + spot.z, room: room.id }];
+  h.exit = undefined;
+  h.play = undefined;
+  h.nextExit = via.length ? [...via].reverse() : undefined;
   h.goal = `${room.id}/${key}`;
   h.then = then;
   h.doing = "walk";
@@ -186,11 +193,15 @@ const doSpot = (h, room, spot, seconds) => () => {
   h.yaw = spot.yaw;
   h.moved = true;
   h.doing = spot.do;
-  setPose(h, spot.do);
-  h.until = system.currentTick + seconds * 20;
+  setPose(h, spot.pose ?? (spot.do === "bounce" ? "happy" : spot.do));
+  h.until = system.currentTick + (spot.time ?? seconds) * 20;
   const def = ROOM[room.kind];
-  h.rec.joy = clamp(h.rec.joy + def.joy);
-  if (def.wash && ["bath", "swim", "dig"].includes(spot.do)) wash(h);
+  if (spot.do === "bounce" || spot.loop) {
+    const o = corner(room.c);
+    h.play = { do: spot.do, base: { ...h.pos }, t: 0, i: 0, speed: spot.speed, loop: spot.loop?.map((p) => ({ x: o.x + p.x, y: o.y + p.y, z: o.z + p.z })) };
+  }
+  h.rec.joy = clamp(h.rec.joy + (spot.joy ?? def.joy));
+  if ((def.wash || spot.wash) && ["bath", "swim", "dig"].includes(spot.do)) wash(h);
   if (Math.random() < 0.3 && spot.do !== "sleep") say(h, pick(isDirty(h.rec) ? SAY.dirty : SAY.happy));
 };
 export function wash(h, player) {
@@ -233,7 +244,8 @@ function think(h) {
   const night = world.getTimeOfDay() > 13000 && world.getTimeOfDay() < 23000;
   // (somewhere near mostly: in a huge habitat they would spend all their time in the tubes)
   const here = roomById(rec.room) ?? homeRoom();
-  const around = Math.random() < 0.1 ? state().rooms : [...roomsAround(here, 4)];
+  const hall = hallRoom();
+  const around = hall?.toys.length && Math.random() < 0.25 ? [hall] : Math.random() < 0.1 ? state().rooms : [...roomsAround(here, 4)];
   for (let i = 0; i < 6; i++) {
     const room = Math.random() < 0.35 ? here : pick(around);
     let free = spotsOf(room);
@@ -257,7 +269,7 @@ export function eat(h, key, player) {
   rec.joy = clamp(rec.joy + f.joy + (fav ? RULES.FAV_JOY : 0));
   const out = { fav, balanced: false };
   sound(OW(), "random.eat", h.pos, { volume: 0.6, pitch: 1.6 });
-  if (!rec.ate.includes(f.group)) rec.ate.push(f.group);
+  if (MEAL.some((g) => g.key === f.group) && !rec.ate.includes(f.group)) rec.ate.push(f.group);
   if (fav) {
     if (!rec.knows) {
       rec.knows = true;
@@ -267,7 +279,7 @@ export function eat(h, key, player) {
     for (let i = 0; i < 4; i++) particle(OW(), "minecraft:heart_particle", { x: h.pos.x + rand(-0.6, 0.6), y: h.pos.y + 1.1 + rand(0, 0.5), z: h.pos.z + rand(-0.6, 0.6) });
     if (player) addMoney(RULES.FAV_TIP);
   } else say(h, pick(SAY.yum), 1.5);
-  if (rec.ate.length >= FOOD_GROUPS.length) {
+  if (rec.ate.length >= MEAL.length) {
     rec.ate = [];
     rec.joy = clamp(rec.joy + RULES.BALANCED_JOY);
     out.balanced = true;
@@ -340,12 +352,20 @@ export function sendToBath(h) {
 // ------------------------------------------------------------------------------- the clock
 function tick(h) {
   const now = system.currentTick;
-  if (h.held === "carried") return; // (robbers.js moves it)
+  if (h.held === "carried") return void (h.play = undefined); // (robbers.js moves it)
+  if (h.play && (h.held || h.doing !== h.play.do)) {
+    // (called away from a ride: back to where it got on)
+    h.pos = { ...h.play.base };
+    h.play = undefined;
+    h.moved = true;
+  }
   if (h.doing === "walk") {
     const p = h.path[0];
     if (!p) {
       const then = h.then;
       h.then = undefined;
+      h.exit = h.nextExit;
+      h.nextExit = undefined;
       if (then) then();
       else think(h);
     } else if (glide(h, p, RULES.WALK)) {
@@ -353,11 +373,27 @@ function tick(h) {
       h.path.shift();
     }
   } else if (h.held === "hide") setPose(h, "scared");
-  else if (now >= h.until) {
+  else if (now >= h.until && !h.play) {
     const again = h.again;
     h.again = undefined;
     if (again) again();
     else think(h);
+  } else if (h.play?.loop) {
+    // (time to stop? it still rides to where it got on: nobody gets off in the air)
+    if (glide(h, h.play.loop[h.play.i], h.play.speed)) {
+      if (h.play.i === 0 && now >= h.until) h.play = undefined;
+      else h.play.i = (h.play.i + 1) % h.play.loop.length;
+    }
+  } else if (h.play) {
+    // boing: up and down, a little higher every time
+    h.play.t++;
+    const n = Math.floor(h.play.t / 18);
+    const k = (h.play.t % 18) / 18;
+    h.pos = { ...h.play.base, y: h.play.base.y + 4 * Math.min(2, 1 + n * 0.25) * k * (1 - k) };
+    h.yaw += n % 3 === 2 ? 20 : 2;
+    h.moved = true;
+    if (k === 0 && now >= h.until) h.play = undefined;
+    else if (k === 0 && Math.random() < 0.4) sound(OW(), "mob.slime.small", h.pos, { volume: 0.25, pitch: 1.5 });
   } else if (h.doing === "float") {
     h.yaw += 1;
     h.moved = true;
@@ -403,33 +439,44 @@ export function needs() {
 }
 
 // ------------------------------------------------------------------------------- the wheels, and a room's own music
-const wheels = new Map(); // "room id/prop" -> mob
+const bowling = new Map(); // a bowling lane's id -> how many half seconds somebody has been playing on it
+/** What is heard and said at a bowling lane. (its pictures: lane_anims in mobs.py, two throws of 4 seconds) */
+function bowl(p, h) {
+  if (!h) return void bowling.delete(p.id);
+  const n = (bowling.get(p.id) ?? -1) + 1;
+  bowling.set(p.id, n);
+  const at = { x: p.x, y: p.y, z: p.z - 2 };
+  if (n % 8 === 1) sound(OW(), "dig.wood", { x: p.x, y: p.y, z: p.z + 1 }, { volume: 0.4, pitch: 0.5 });
+  if (n % 8 === 3) for (const pitch of [1.3, 1.6, 1.9]) sound(OW(), "hit.wood", at, { volume: 0.7, pitch });
+  if (n % 16 === 4) {
+    say(h, "§6§lSTRIKE!", 2.5);
+    sound(OW(), "random.levelup", at, { volume: 0.4, pitch: 1.7 });
+  } else if (n % 16 === 12) say(h, pick(["§eEight pins!", "§eSo close!", "§eAlmost all of them!"]), 2);
+}
 function wheelTick() {
   if (!awake() || isBusy()) return;
-  const have = new Map();
-  for (const e of OW().getEntities({ type: "hamster:wheel" })) {
-    const id = e.getDynamicProperty("id");
-    if (have.has(id) || !roomById(Number(`${id}`.split("/")[0]))) e.remove();
-    else have.set(id, e);
+  const want = new Map(state().rooms.flatMap(propsOf).map((p) => [p.id, p]));
+  for (const e of ["hamster:wheel", "hamster:lane"].flatMap((type) => OW().getEntities({ type }))) {
+    const p = want.get(e.getDynamicProperty("id"));
+    if (!p) {
+      e.remove(); // (a second one, or its toy was sold)
+      continue;
+    }
+    want.delete(p.id);
+    const lane = p.type === "hamster:lane";
+    const who = [...live.values()].find((h) => h.goal === p.goal && !h.held && h.doing === (lane ? "happy" : "run"));
+    const busy = who ? 1 : 0;
+    if (lane) bowl(p, who);
+    if (e.getProperty("hamster:spin") !== busy) e.setProperty("hamster:spin", busy);
   }
-  for (const r of state().rooms) {
-    ROOM[r.kind].props.forEach((p, i) => {
-      const id = `${r.id}/${i}`;
-      let e = have.get(id);
-      if (!e) {
-        const o = corner(r.c);
-        try {
-          e = OW().spawnEntity(p.id, { x: o.x + p.x, y: o.y + p.y, z: o.z + p.z });
-          e.setDynamicProperty("id", id);
-          e.teleport({ x: o.x + p.x, y: o.y + p.y, z: o.z + p.z }, { rotation: { x: 0, y: p.yaw } });
-        } catch {
-          return;
-        }
-      }
-      wheels.set(id, e);
-      const busy = [...live.values()].some((h) => h.doing === "run" && h.goal === `${r.id}/s${i}`) ? 1 : 0;
-      if (e.getProperty("hamster:spin") !== busy) e.setProperty("hamster:spin", busy);
-    });
+  for (const p of want.values()) {
+    try {
+      const e = OW().spawnEntity(p.type, { x: p.x, y: p.y, z: p.z });
+      e.setDynamicProperty("id", p.id);
+      e.teleport({ x: p.x, y: p.y, z: p.z }, { rotation: { x: 0, y: p.yaw } });
+    } catch {
+      return; // (not loaded yet)
+    }
   }
 }
 system.runInterval(wheelTick, 10);
@@ -475,6 +522,14 @@ addDebugCommand("feel", (player, w) => {
   if (h && !h.held) Object.assign(h, { until: 0, again: undefined });
   reply(r);
 });
+// go <hamster> <room> <spot>: to this place and do what is done there;  says <hamster>: the words over its head
+addDebugCommand("go", (player, w) => {
+  const [h, room] = [hamById(Number(w[0])), roomById(Number(w[1]))];
+  const spot = spotsOf(room, () => true).find(([key]) => key === w[2]);
+  h.again = undefined;
+  reply(spot ? goTo(h, room, spot[0], spot[1], doSpot(h, room, spot[1], 8)) : "taken");
+});
+addDebugCommand("says", (player, w) => reply(hamById(Number(w[0]))?.e.nameTag));
 addDebugCommand("fav", (player, w) => {
   state().hams.find((x) => x.id === Number(w[0])).fav = w[1];
   reply(1);

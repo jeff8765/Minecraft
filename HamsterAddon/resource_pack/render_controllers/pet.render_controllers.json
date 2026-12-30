@@ -67,6 +67,9 @@
           "crown": "q.property('hamster:look') == 12"
         },
         {
+          "phone": "q.property('hamster:pose') == 15"
+        },
+        {
           "snack": "q.property('hamster:pose') == 3"
         },
         {

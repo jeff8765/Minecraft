@@ -133,7 +133,7 @@ world.beforeEvents.playerInteractWithBlock.subscribe((ev) => {
   const { player, block } = ev;
   const fn = action(player, block, ev.itemStack?.typeId);
   // (cakes, furnaces, note blocks... in the rooms are the hamsters')
-  if (!fn && !(ev.itemStack === undefined && ours(block.location) === "room" && /cake|flower_pot|noteblock|jukebox/.test(block.typeId))) return;
+  if (!fn && !(ev.itemStack === undefined && ours(block.location) === "room" && /cake|flower_pot|noteblock|jukebox|furnace/.test(block.typeId))) return;
   ev.cancel = true;
   if (!fn || !ev.isFirstEvent) return;
   system.run(() => {

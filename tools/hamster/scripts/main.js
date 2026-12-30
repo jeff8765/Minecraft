@@ -6,5 +6,7 @@ import "./land.js";
 import "./hamsters.js";
 import "./money.js";
 import "./robbers.js";
+import "./play.js";
+import "./phones.js";
 import "./gear.js";
 import "./menu.js";

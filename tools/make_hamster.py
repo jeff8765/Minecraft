@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from hamster import foods, mobs, parts, render, rooms, rules  # noqa: E402
+from hamster import foods, mobs, parts, render, rooms, rules, toys  # noqa: E402
 from park.common import Pack  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -61,13 +61,13 @@ def engine_scripts(out):
 
 
 def table_js():
-    palette, room_rows = rooms.table()
+    palette, room_rows, (hall,), toy_rows = rooms.table([toys.hall()], toys.TOYS)
     seen = {f"hamster:{k}" for k in ("home_kit", "handbook", "sponge", "hammer", "blaster")}
-    parts_ = {"RULES": {**rules.RULES, "PACK": foods.PACK, "SIZE": rooms.SIZE, "HIGH": rooms.HIGH, "STEP": rooms.STEP, "UP": rooms.UP}, "PALETTE": palette, "ROOMS": room_rows, "TUBES": rooms.TUBES, "GROW": rooms.GROW,
+    parts_ = {"RULES": {**rules.RULES, "PACK": foods.PACK, "SIZE": rooms.SIZE, "HIGH": rooms.HIGH, "STEP": rooms.STEP, "UP": rooms.UP}, "PALETTE": palette, "ROOMS": room_rows, "HALL": hall, "TOYS": toy_rows, "PHONE": rules.PHONE, "TEXTS": rules.TEXTS, "TUBES": rooms.TUBES, "GROW": rooms.GROW,
               "HAMSTERS": [{k: v for k, v in h.items() if k in ("key", "name", "price", "bonus", "what")} for h in rules.HAMSTERS], "GUARDS": [{k: v for k, v in g.items() if k not in ("main", "belly", "pattern")} for g in rules.GUARDS],
               "LOOK": {lk["key"]: i for i, lk in enumerate(mobs.LOOKS)}, "POSES": {p: i for i, p in enumerate(rules.POSES)}, "MAN_POSES": {p: i for i, p in enumerate(rules.MAN_POSES)}, "NAMES": rules.NAMES,
               "ROBBERS": [{**{k: v for k, v in r.items() if k != "looks"}, "looks": [next(i for i, m in enumerate(mobs.MEN) if m["key"] == n) for n in r["looks"]]} for r in rules.ROBBERS], "UNSEEN": mobs.UNSEEN, "CALL": rules.CALL, "SPIRAL": rules.SPIRAL,
-              "SAY": rules.SAY, "SAFETY": rules.SAFETY, "DOORS": rules.DOORS, "FOODS": foods.FOODS, "FOOD_GROUPS": [dict(key=k, name=n, what=w) for k, n, w in foods.GROUPS], "VANILLA": {f"minecraft:{k}": v for k, v in foods.VANILLA.items()},
+              "SAY": rules.SAY, "SAFETY": rules.SAFETY, "DOORS": rules.DOORS, "FOODS": foods.FOODS, "FOOD_GROUPS": [dict(key=k, name=n, what=w, meal=k in foods.MEAL) for k, n, w in foods.GROUPS], "VANILLA": {f"minecraft:{k}": v for k, v in foods.VANILLA.items()},
               "ITEMS": sorted(seen)}
     return "// MADE BY tools/make_hamster.py from tools/hamster/*.py: change it there.\n" + "".join(f"export const {k} = {json.dumps(v, separators=(',', ':'))};\n" for k, v in parts_.items())
 
@@ -102,7 +102,7 @@ def sync(src, dest):
 def check(root):
     """Is every block, picture and item the scripts name really in the packs?"""
     have = {json.loads(p.read_bytes())["minecraft:block"]["description"]["identifier"] for p in (root / "behavior_pack/blocks").glob("*.json")}
-    used = {(b if isinstance(b, str) else b["id"]) for r in rooms.ROOMS for b, *_ in r["blocks"]}
+    used = {(b if isinstance(b, str) else b["id"]) for r in [*rooms.ROOMS, toys.hall(), *toys.TOYS] for b, *_ in r["blocks"]}
     gone = {u for u in used if u.startswith("hamster:")} - have
     assert not gone, f"blocks that do not exist: {gone}"
     text = "".join(p.read_text(encoding="utf-8") for p in (root / "behavior_pack/scripts").glob("*.js"))
@@ -111,7 +111,7 @@ def check(root):
 
 
 def main():
-    rooms.check(), foods.check()
+    rooms.check(), foods.check(), toys.check()
     shutil.rmtree(STAGE, ignore_errors=True)
     pack = Pack(STAGE / "behavior_pack", STAGE / "resource_pack")
     manifests(pack)
@@ -132,7 +132,7 @@ def main():
     for name in ("behavior_pack", "resource_pack"):
         (ADDON / name).mkdir(parents=True, exist_ok=True)
         print(f"{name}: {sync(STAGE / name, ADDON / name)} files changed")
-    print(f"{len(rooms.ROOMS)} rooms, {len(rooms.TUBES)} tubes, {len(rules.HAMSTERS)} hamsters, {len(foods.FOODS)} foods, {len(rules.SAFETY)} safety things")
+    print(f"{len(rooms.ROOMS)} rooms, {len(toys.TOYS)} toys, {len(rooms.TUBES)} tubes, {len(rules.HAMSTERS)} hamsters, {len(foods.FOODS)} foods, {len(rules.SAFETY)} safety things")
 
 
 if __name__ == "__main__":

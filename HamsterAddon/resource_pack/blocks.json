@@ -66,6 +66,9 @@
   "hamster:big_screen": {
     "sound": "metal"
   },
+  "hamster:arcade": {
+    "sound": "metal"
+  },
   "hamster:statue": {
     "sound": "metal"
   },

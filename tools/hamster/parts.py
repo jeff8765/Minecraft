@@ -6,7 +6,7 @@ from PIL import Image, ImageDraw
 from park import blocks
 from park.common import hexc, outline, shade
 
-from . import mobs, render, rooms, rules
+from . import mobs, render, rooms, rules, toys
 
 c = hexc
 FREE = {"minecraft:loot": "loot_tables/park/%s.json"}
@@ -82,6 +82,29 @@ def computer_boxes():
             b(-5, 11, -4, 8, 1, 3, lambda f, x, y, w, h: c("ffffff") if (x + y) % 2 else c("c9cfd4")), b(5, 11, -3, 2, 3, 2, "e8463c")]
 
 
+def arcade_boxes():
+    """An arcade game: the front is -z."""
+    side = lambda f, x, y, w, h: c("ffd23f") if f in ("left", "right") and (x + y) % 9 < 2 else c("8a3fd0")
+
+    def game(face, x, y, w, h):
+        if face != "front":
+            return c("26262c")
+        if x in (0, w - 1) or y in (0, h - 1):
+            return c("26262c")
+        if y == h - 2:
+            return c("8fe06a") if abs(x - w // 2) < 2 else c("17142c")
+        return c(["ff5a5a", "ffe04a", "5fd06a"][y // 2 % 3]) if y % 2 and x % 3 == 1 and y < 6 else c("17142c")
+    return [b(-7, 0, -5, 14, 10, 13, side), b(-7, 10, -6, 14, 2, 14, "26262c"), b(-7, 12, 0, 14, 12, 8, side), b(-6, 12.5, -.6, 12, 9, .6, game), b(-7, 22, -4, 14, 5, 12, lambda f, x, y, w, h: c("ff6fb5") if f == "front" and (x + y) % 3 else c("ffd23f")),
+            b(-4, 12, -5, 1, 3, 1, "c9cfd4"), b(-4.5, 14.5, -5.5, 2, 2, 2, "e8463c"), b(1, 12, -5, 2, 1, 2, "ffe04a"), b(4, 12, -5, 2, 1, 2, "5fd06a")]
+
+
+def phone_icon():
+    im, d = pic()
+    d.rounded_rectangle([3, 0, 12, 15], 1, fill=c("26262c")), d.rectangle([4, 2, 11, 12], fill=c("8fe0ff")), d.rectangle([5, 3, 9, 5], fill=c("ffffff")), d.rectangle([7, 7, 10, 9], fill=c("5fd06a")), d.point([(7, 14), (8, 14)], fill=c("c9cfd4"))
+    d.point([(6, 4), (8, 4)], fill=c("8d96a3"))
+    return outline(im)
+
+
 def patch_boxes(kind, ripe):
     out = [b(-8, 0, -8, 16, 4, 16, lambda f, x, y, w, h: shade(c("6b4a2c"), -14 if f == "top" and y % 5 == 0 else ((x * 3 + y * 7) % 5 - 2) * 4))]
     green = lit("4fae45", 30)
@@ -152,6 +175,7 @@ def build_blocks(pack):
     add("disco_ball", "Disco Ball", [b(-1, 13, -1, 2, 3, 2, "9aa4ab"), b(-5, 2, -5, 10, 10, 10, lambda f, x, y, w, h: c(["ffffff", "c9d8ff", "ffd0f0", "9aa8d8", "fff0b0"][(x // 2 * 3 + y // 2 * 7) % 5])), b(-3, 1, -3, 6, 12, 6, "e8e8ff"), b(-6, 4, -3, 12, 6, 6, "dfe4ff"), b(-3, 4, -6, 6, 6, 12, "dfe4ff")],
         light=10, collision=False, sound="glass", category="items")
     add("big_screen", "Movie Screen", [b(-14, 0, 4, 28, 18, 2, screen_paint)], turn=True, light=9, sound="metal")
+    add("arcade", "Arcade Game", arcade_boxes(), turn=True, light=8, sound="metal")
     add("statue", "Golden Hamster Statue", little_hamster("ffc82a", "ffe98a", pink="e8a81f"), turn=True, light=5, sound="metal", category="items")
     # ---- the safety blocks: you place these yourself, and they drop themselves
     own = lambda key: {"minecraft:loot": f"loot_tables/park/{key}.json"}
@@ -240,7 +264,7 @@ def build(pack):
     real = blocks.add
 
     def keep(p, identifier, name, boxes, **more):
-        if identifier.split(":")[1] in {s["key"] for s in rules.SAFETY} | {"bowl_full", "port"}:
+        if identifier.split(":")[1] in {s["key"] for s in rules.SAFETY} | {"bowl_full", "port", "arcade"}:
             SHOP_BLOCKS[identifier.split(":")[1]] = boxes
         return real(p, identifier, name, boxes, **more)
     blocks.add = keep
@@ -261,6 +285,9 @@ def build(pack):
         pack.icon(f"look_{lk['key']}", render.hamster_picture(i, model=model))
     for r in rooms.ROOMS:
         pack.icon(f"room_{r['key']}", render.room_picture(r))
+    for t in toys.TOYS:
+        pack.icon(f"toy_{t['key']}", render.toy_picture(t))
+    pack.icon("phone", phone_icon().resize((64, 64), Image.NEAREST))
     men = mobs.man_model()
     for r in rules.ROBBERS:
         pack.icon(f"robber_{r['key']}", render.robber_picture(next(i for i, m in enumerate(mobs.MEN) if m["key"] == r["looks"][0]), men))

@@ -132,6 +132,16 @@ A second room of the same kind costs one and a half times as much.
 
 Tubes always cost the same, however many you build. A spiral costs and earns twice as much.
 
+## You are a hamster, too!
+Everybody in the world is a hamster. In every room, **pink paws** float over the places to play: tap one and you do what the others do there. Drive a go-kart, run in the
+wheel (that pays, too!), bounce, swim, slide, fly, go bowling, dance, dig, take a bath or a nap. **Sneak to hop off.** It works with the toys of the Grand Playroom, too.
+- While you play, you see yourself from behind. *Handbook -> Me, the hamster -> See yourself* changes that to always or never.
+- There you can also choose which of the 13 hamsters you are, or be a human again (humans can't play, and see no paws).
+- Does a hamster have the place already? It lets you have it. Hamsters in the room get happier while you play there.
+- Tap a full bowl with an **empty hand** to nibble from it. That fills your own tummy.
+- You walk through rooms and tubes just as before: you look like a hamster, but you are still as tall as a player.
+- **Don't use this add-on together with Ant Colony in the same world**: both change what players are, and Minecraft can use only one of them.
+
 ## Taking care of hamsters
 - **Feed them**: hold food and tap a hamster, or tap a **bowl** to put food in it. They eat from the bowls by themselves.
 - **36 foods in six groups**: vegetables, fruits, nuts and seeds, cheeses, bugs and protein, greens and grains. A vegetable, a fruit, a nut and a cheese
@@ -208,6 +218,7 @@ Everything is made by `python tools/make_hamster.py`; don't edit the packs by ha
 - `tools/hamster/rules.py`: prices, pay, hunger, robbers, hamsters, safety, names and what everybody says.
 - `tools/hamster/rooms.py`: the rooms (11 x 11 blocks) and tubes. `foods.py`: the food. `mobs.py`: hamsters, robbers, wheels. `parts.py`: blocks, items and icons.
 - `tools/hamster/scripts/`: the game itself. `util.js`, `ui.js`, `commands.js` and `land.js` come from the Water Park.
+- The player as a hamster: `tools/hamster/me.py` (looks) and `tools/hamster/scripts/me.js` (playing). What the paws say: `PLAY` in `tools/hamster/rules.py`.
 - The Grand Playroom and its toys: `tools/hamster/toys.py`. What hamsters text each other: `TEXTS` in `tools/hamster/rules.py` (add your own!).
 - Pictures: `python tools/preview_hamster.py` -> `HamsterAddon/design/`. How fast does the money come in? `python tools/money_hamster.py`.
 - Tests: `python tools/test_hamster_all.py` (all, two servers at a time), or some: `python tools/test_hamster_all.py care robbers`.

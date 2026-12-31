@@ -5,7 +5,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from PIL import Image  # noqa: E402
-from hamster import foods, mobs, parts, render, rooms, rules, toys  # noqa: E402
+from hamster import foods, me, mobs, parts, render, rooms, rules, toys  # noqa: E402
 from ocean import restaurant_models as rm  # noqa: E402
 from park.common import Pack  # noqa: E402
 
@@ -46,6 +46,28 @@ def toys_():
 def poses():
     m = mobs.hamster_model()
     sheet([(render.hamster_picture(4, p, .15, 170, yaw=-60, model=m, bg=BG), p) for p in rules.POSES], 8, "poses.png")
+
+
+def me_():
+    """The player as a hamster (its own model), its paw in first person, the paw sign."""
+    bones, skins = me.bones(), mobs.hamster_model()[1]
+    an = me.renamed(mobs.hamster_anims())
+    pics = []
+    for i, h in enumerate(rules.HAMSTERS):
+        hide = {me.own(b) for b, keys in mobs.EXTRA.items() if h["key"] not in keys}
+        sc = rm.Scene(yaw=-40, pitch=12, zoom=7, size=(170, 170), centre=(.5, .84))
+        sc.model(bones, skins[i * 2], rm._pose_at([an[me.MOVES[i % len(me.MOVES)]]], .15), hide)
+        pics.append((sc.draw(), f"{h['name']} {me.MOVES[i % len(me.MOVES)]}"))
+    b, s = me.sign_model()
+    sc = rm.Scene(yaw=-25, pitch=10, zoom=9, size=(170, 170), centre=(.5, .92))
+    sc.model(b, s[0], {}, ())
+    pics.append((sc.draw(), "paw sign"))
+    arm = [{"parent": None, "rotation": (0, 0, 0), "cubes": [], **x} for x in me.arm_geometry()["minecraft:geometry"][0]["bones"]]
+    for i in (0, 4):
+        sc = rm.Scene(yaw=-25, pitch=10, zoom=9, size=(170, 170), centre=(.8, 1.4))
+        sc.model(arm, me.arm_skin(rules.HAMSTERS[i]), {}, ())
+        pics.append((sc.draw(), f"paw {rules.HAMSTERS[i]['key']}"))
+    sheet(pics, 8, "me.png")
 
 
 def robbers():
@@ -96,7 +118,7 @@ class NoFiles(Pack):
         pass
 
 
-SHEETS = {"tubes": tubes, "toys": toys_, "rooms": rooms_, "hamsters": hamsters, "poses": poses, "robbers": robbers, "food": food, "blocks": blocks}
+SHEETS = {"me": me_, "tubes": tubes, "toys": toys_, "rooms": rooms_, "hamsters": hamsters, "poses": poses, "robbers": robbers, "food": food, "blocks": blocks}
 
 
 def one(name):

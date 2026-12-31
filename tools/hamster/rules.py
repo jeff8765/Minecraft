@@ -80,6 +80,10 @@ TEXTS = {
     "toy": [("I'm going on the {toy} again!", ["Again?! Wait for me!", "That's 12 times today."]), ("Meet me at the {toy}!", ["YES!", "Last one there is a rotten nut!"]), ("The {toy} is the best thing ever.", ["I got dizzy.", "I want to go again!"])],
     "happy": [("Best. Day. Ever.", ["Every day is the best day here!", "Squeak yeah!"]), ("I just had {food}. Yummm!", ["No fair!", "Save some for me!"])],
 }
+# What the paw signs say: what is done there (ride_ + the pose: a ride). JOY: what hamsters in the room get every pay-day while you play with them
+PLAY = dict(JOY=3, run="Run in the Wheel", bath="Take a Bath", swim="Swim", dig="Dig", dance="Dance", sit="Sit Down", sleep="Take a Nap", float="Float", eat="Nibble a Snack", happy="Hop and Cheer", scared="Get Spooked", bonk="Practice Hi-YA!",
+            bounce="Bounce", play="Play a Game", bowl="Go Bowling", ride_sit="Take a Ride", ride_fly="Fly", ride_float="Float Around", ride_happy="Wheee! Slide", ride_drive="Drive a Go-Kart", ride_run="Run a Lap", ride_eat="Ride and Snack",
+            ride_board="Ride a Board", ride_carried="Zip Line", ride_walk="Climb", ride_swim="Swim a Lap")
 SPIRAL = 2              # a spiral tube costs and earns this many times what a straight one does
 CALL = dict(MOST=6, GANG=3)              # calling robbers from the menu: how many can be about at once, how many come in a gang
 ROBBERS = [     # hp: bonks he can take; walk / run: blocks a second (you walk 4.3 and sprint 5.6); w: how often
@@ -94,6 +98,7 @@ SAY = {
     "hungry": ["My tummy is rumbling!", "Is it snack time?", "So... hungry...", "Feed me, please!"],
     "dirty": ["I smell funny.", "I need a bath!", "Ew, sticky paws!"],
     "happy": ["Squeak!", "Best home ever!", "Wheee!", "I love it here!", "Squeak squeak!"],
+    "friend": ["Yay, play with me!", "Come on, race you!", "You are fun!", "My best friend is here!", "Squeak! Two of us!"],
     "pet": ["Hee hee!", "That tickles!", "More, please!", "Aww!"],
     "yum": ["Yum!", "Crunch crunch!", "Into my cheeks!", "Delicious!"],
     "bath": ["Rub-a-dub-dub!", "Bubbles!", "So clean!"],

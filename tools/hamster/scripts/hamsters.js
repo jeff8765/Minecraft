@@ -17,6 +17,9 @@ export const FOOD = Object.fromEntries(FOODS.map((f) => [f.key, f]));
 const live = new Map(); // hamster id -> h
 export const hamById = (id) => live.get(id);
 export const allHams = () => live.values();
+export const others = new Map(); // player id -> the double of a player who plays like a hamster (me.js); it has the same fields as an h here
+export const everybody = () => [...live.values(), ...others.values()];
+export const needsHooks = []; // other files: fn(), at every pay-day
 const clamp = (n) => Math.round(Math.max(0, Math.min(100, n)) * 100) / 100; // (short numbers: they are saved)
 
 // ------------------------------------------------------------------------------- how they feel
@@ -167,7 +170,7 @@ function gatherGuards(mobs) {
 }
 
 // ------------------------------------------------------------------------------- what to do next
-const taken = (roomId, k) => [...live.values()].some((h) => h.goal === `${roomId}/${k}`);
+const taken = (roomId, k) => everybody().some((h) => h.goal === `${roomId}/${k}`);
 /** Free places of a room: [[key, spot]]. test(spot) */
 function spotsOf(room, test = () => true) {
   return [...ROOM[room.kind].spots.map((s, i) => [`s${i}`, s]), ...toySpots(room)].filter(([k, s]) => test(s) && !taken(room.id, k));
@@ -190,17 +193,20 @@ function goTo(h, room, key, spot, then) {
   setPose(h, "walk");
   return true;
 }
-const doSpot = (h, room, spot, seconds) => () => {
+/** Begin to do what is done at a place: a hamster, or a player's double. */
+export function startPlay(h, room, spot) {
   h.yaw = spot.yaw;
   h.moved = true;
   h.doing = spot.do;
   setPose(h, spot.pose ?? (spot.do === "bounce" ? "happy" : spot.do));
+  if (spot.do !== "bounce" && !spot.loop) return;
+  const o = corner(room.c);
+  h.play = { do: spot.do, base: { ...h.pos }, t: 0, i: 0, speed: spot.speed, loop: spot.loop?.map((p) => ({ x: o.x + p.x, y: o.y + p.y, z: o.z + p.z })) };
+}
+const doSpot = (h, room, spot, seconds) => () => {
+  startPlay(h, room, spot);
   h.until = system.currentTick + (spot.time ?? seconds) * 20;
   const def = ROOM[room.kind];
-  if (spot.do === "bounce" || spot.loop) {
-    const o = corner(room.c);
-    h.play = { do: spot.do, base: { ...h.pos }, t: 0, i: 0, speed: spot.speed, loop: spot.loop?.map((p) => ({ x: o.x + p.x, y: o.y + p.y, z: o.z + p.z })) };
-  }
   h.rec.joy = clamp(h.rec.joy + (spot.joy ?? def.joy));
   if ((def.wash || spot.wash) && ["bath", "swim", "dig"].includes(spot.do)) wash(h);
   if (Math.random() < 0.3 && spot.do !== "sleep") say(h, pick(isDirty(h.rec) ? SAY.dirty : SAY.happy));
@@ -351,6 +357,33 @@ export function sendToBath(h) {
 }
 
 // ------------------------------------------------------------------------------- the clock
+/** One tick of what somebody does: rides go on, bouncers bounce, floaters turn. (when h.until is over, a ride ends where it began) */
+export function perform(h, now) {
+  if (h.play?.loop) {
+    // (time to stop? it still rides to where it got on: nobody gets off in the air)
+    if (glide(h, h.play.loop[h.play.i], h.play.speed)) {
+      if (h.play.i === 0 && now >= h.until) h.play = undefined;
+      else h.play.i = (h.play.i + 1) % h.play.loop.length;
+    }
+  } else if (h.play) {
+    // boing: up and down, a little higher every time
+    h.play.t++;
+    const n = Math.floor(h.play.t / 18);
+    const k = (h.play.t % 18) / 18;
+    h.pos = { ...h.play.base, y: h.play.base.y + 4 * Math.min(2, 1 + n * 0.25) * k * (1 - k) };
+    h.yaw += n % 3 === 2 ? 20 : 2;
+    h.moved = true;
+    if (k === 0 && now >= h.until) h.play = undefined;
+    else if (k === 0 && Math.random() < 0.4) sound(OW(), "mob.slime.small", h.pos, { volume: 0.25, pitch: 1.5 });
+  } else if (h.doing === "float") {
+    h.yaw += 1;
+    h.moved = true;
+  }
+  if (now % 14 === 0) {
+    if (h.pose === "sleep" && now % 42 === 0) particle(OW(), "hamster:zzz", { x: h.pos.x, y: h.pos.y + 0.9, z: h.pos.z });
+    if (h.pose === "bath" || (h.bubbles ?? 0) > now) particle(OW(), "hamster:bubble", { x: h.pos.x, y: h.pos.y + 0.8, z: h.pos.z });
+  }
+}
 function tick(h) {
   const now = system.currentTick;
   if (h.held === "carried") return void (h.play = undefined); // (robbers.js moves it)
@@ -386,30 +419,7 @@ function tick(h) {
     h.again = undefined;
     if (again) again();
     else think(h);
-  } else if (h.play?.loop) {
-    // (time to stop? it still rides to where it got on: nobody gets off in the air)
-    if (glide(h, h.play.loop[h.play.i], h.play.speed)) {
-      if (h.play.i === 0 && now >= h.until) h.play = undefined;
-      else h.play.i = (h.play.i + 1) % h.play.loop.length;
-    }
-  } else if (h.play) {
-    // boing: up and down, a little higher every time
-    h.play.t++;
-    const n = Math.floor(h.play.t / 18);
-    const k = (h.play.t % 18) / 18;
-    h.pos = { ...h.play.base, y: h.play.base.y + 4 * Math.min(2, 1 + n * 0.25) * k * (1 - k) };
-    h.yaw += n % 3 === 2 ? 20 : 2;
-    h.moved = true;
-    if (k === 0 && now >= h.until) h.play = undefined;
-    else if (k === 0 && Math.random() < 0.4) sound(OW(), "mob.slime.small", h.pos, { volume: 0.25, pitch: 1.5 });
-  } else if (h.doing === "float") {
-    h.yaw += 1;
-    h.moved = true;
-  }
-  if (now % 14 === 0) {
-    if (h.pose === "sleep" && now % 42 === 0) particle(OW(), "hamster:zzz", { x: h.pos.x, y: h.pos.y + 0.9, z: h.pos.z });
-    if (h.pose === "bath" || (h.bubbles ?? 0) > now) particle(OW(), "hamster:bubble", { x: h.pos.x, y: h.pos.y + 0.8, z: h.pos.z });
-  }
+  } else perform(h, now);
   if (h.sayUntil && h.sayUntil <= now) {
     h.sayUntil = 0;
     tag(h);
@@ -443,6 +453,7 @@ export function needs() {
     if (h && isDirty(r) !== was[1]) dress(h);
     if (h && (isHungry(r) !== was[0] || isDirty(r) !== was[1])) tag(h);
   }
+  needsHooks.forEach((fn) => fn());
   saveState();
 }
 
@@ -472,7 +483,7 @@ function wheelTick() {
     }
     want.delete(p.id);
     const lane = p.type === "hamster:lane";
-    const who = [...live.values()].find((h) => h.goal === p.goal && !h.held && h.doing === (lane ? "happy" : "run"));
+    const who = everybody().find((h) => h.goal === p.goal && !h.held && h.doing === (lane ? "happy" : "run"));
     const busy = who ? 1 : 0;
     if (lane) bowl(p, who);
     if (e.getProperty("hamster:spin") !== busy) e.setProperty("hamster:spin", busy);
@@ -488,7 +499,7 @@ function wheelTick() {
   }
 }
 system.runInterval(wheelTick, 10);
-export const runners = () => [...live.values()].filter((h) => h.doing === "run").length;
+export const runners = () => everybody().filter((h) => h.doing === "run").length;
 
 const TUNE = [0, 0, 7, 7, 9, 9, 7, -1, 5, 5, 4, 4, 2, 2, 0, -1];
 let beat = 0;

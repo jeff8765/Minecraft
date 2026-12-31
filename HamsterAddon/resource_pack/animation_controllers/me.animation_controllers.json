@@ -1,0 +1,148 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.hamster.me": {
+      "initial_state": "stand",
+      "states": {
+        "sleep": {
+          "animations": [
+            "hm_sleep"
+          ],
+          "blend_transition": 0.12,
+          "transitions": [
+            {
+              "sit": "(q.is_riding || (q.is_sneaking && q.modified_move_speed < 0.1)) && !(q.is_sleeping)"
+            },
+            {
+              "swim": "(q.is_in_water && !q.is_on_ground) && !(q.is_sleeping) && !(q.is_riding || (q.is_sneaking && q.modified_move_speed < 0.1))"
+            },
+            {
+              "run": "(q.is_sprinting && q.modified_move_speed > 0.1) && !(q.is_sleeping) && !(q.is_riding || (q.is_sneaking && q.modified_move_speed < 0.1)) && !(q.is_in_water && !q.is_on_ground)"
+            },
+            {
+              "walk": "(q.modified_move_speed > 0.05) && !(q.is_sleeping) && !(q.is_riding || (q.is_sneaking && q.modified_move_speed < 0.1)) && !(q.is_in_water && !q.is_on_ground) && !(q.is_sprinting && q.modified_move_speed > 0.1)"
+            },
+            {
+              "stand": "(1.0) && !(q.is_sleeping) && !(q.is_riding || (q.is_sneaking && q.modified_move_speed < 0.1)) && !(q.is_in_water && !q.is_on_ground) && !(q.is_sprinting && q.modified_move_speed > 0.1) && !(q.modified_move_speed > 0.05)"
+            }
+          ]
+        },
+        "sit": {
+          "animations": [
+            "hm_sit"
+          ],
+          "blend_transition": 0.12,
+          "transitions": [
+            {
+              "sleep": "(q.is_sleeping)"
+            },
+            {
+              "swim": "(q.is_in_water && !q.is_on_ground) && !(q.is_sleeping) && !(q.is_riding || (q.is_sneaking && q.modified_move_speed < 0.1))"
+            },
+            {
+              "run": "(q.is_sprinting && q.modified_move_speed > 0.1) && !(q.is_sleeping) && !(q.is_riding || (q.is_sneaking && q.modified_move_speed < 0.1)) && !(q.is_in_water && !q.is_on_ground)"
+            },
+            {
+              "walk": "(q.modified_move_speed > 0.05) && !(q.is_sleeping) && !(q.is_riding || (q.is_sneaking && q.modified_move_speed < 0.1)) && !(q.is_in_water && !q.is_on_ground) && !(q.is_sprinting && q.modified_move_speed > 0.1)"
+            },
+            {
+              "stand": "(1.0) && !(q.is_sleeping) && !(q.is_riding || (q.is_sneaking && q.modified_move_speed < 0.1)) && !(q.is_in_water && !q.is_on_ground) && !(q.is_sprinting && q.modified_move_speed > 0.1) && !(q.modified_move_speed > 0.05)"
+            }
+          ]
+        },
+        "swim": {
+          "animations": [
+            "hm_swim"
+          ],
+          "blend_transition": 0.12,
+          "transitions": [
+            {
+              "sleep": "(q.is_sleeping)"
+            },
+            {
+              "sit": "(q.is_riding || (q.is_sneaking && q.modified_move_speed < 0.1)) && !(q.is_sleeping)"
+            },
+            {
+              "run": "(q.is_sprinting && q.modified_move_speed > 0.1) && !(q.is_sleeping) && !(q.is_riding || (q.is_sneaking && q.modified_move_speed < 0.1)) && !(q.is_in_water && !q.is_on_ground)"
+            },
+            {
+              "walk": "(q.modified_move_speed > 0.05) && !(q.is_sleeping) && !(q.is_riding || (q.is_sneaking && q.modified_move_speed < 0.1)) && !(q.is_in_water && !q.is_on_ground) && !(q.is_sprinting && q.modified_move_speed > 0.1)"
+            },
+            {
+              "stand": "(1.0) && !(q.is_sleeping) && !(q.is_riding || (q.is_sneaking && q.modified_move_speed < 0.1)) && !(q.is_in_water && !q.is_on_ground) && !(q.is_sprinting && q.modified_move_speed > 0.1) && !(q.modified_move_speed > 0.05)"
+            }
+          ]
+        },
+        "run": {
+          "animations": [
+            "hm_run"
+          ],
+          "blend_transition": 0.12,
+          "transitions": [
+            {
+              "sleep": "(q.is_sleeping)"
+            },
+            {
+              "sit": "(q.is_riding || (q.is_sneaking && q.modified_move_speed < 0.1)) && !(q.is_sleeping)"
+            },
+            {
+              "swim": "(q.is_in_water && !q.is_on_ground) && !(q.is_sleeping) && !(q.is_riding || (q.is_sneaking && q.modified_move_speed < 0.1))"
+            },
+            {
+              "walk": "(q.modified_move_speed > 0.05) && !(q.is_sleeping) && !(q.is_riding || (q.is_sneaking && q.modified_move_speed < 0.1)) && !(q.is_in_water && !q.is_on_ground) && !(q.is_sprinting && q.modified_move_speed > 0.1)"
+            },
+            {
+              "stand": "(1.0) && !(q.is_sleeping) && !(q.is_riding || (q.is_sneaking && q.modified_move_speed < 0.1)) && !(q.is_in_water && !q.is_on_ground) && !(q.is_sprinting && q.modified_move_speed > 0.1) && !(q.modified_move_speed > 0.05)"
+            }
+          ]
+        },
+        "walk": {
+          "animations": [
+            "hm_walk"
+          ],
+          "blend_transition": 0.12,
+          "transitions": [
+            {
+              "sleep": "(q.is_sleeping)"
+            },
+            {
+              "sit": "(q.is_riding || (q.is_sneaking && q.modified_move_speed < 0.1)) && !(q.is_sleeping)"
+            },
+            {
+              "swim": "(q.is_in_water && !q.is_on_ground) && !(q.is_sleeping) && !(q.is_riding || (q.is_sneaking && q.modified_move_speed < 0.1))"
+            },
+            {
+              "run": "(q.is_sprinting && q.modified_move_speed > 0.1) && !(q.is_sleeping) && !(q.is_riding || (q.is_sneaking && q.modified_move_speed < 0.1)) && !(q.is_in_water && !q.is_on_ground)"
+            },
+            {
+              "stand": "(1.0) && !(q.is_sleeping) && !(q.is_riding || (q.is_sneaking && q.modified_move_speed < 0.1)) && !(q.is_in_water && !q.is_on_ground) && !(q.is_sprinting && q.modified_move_speed > 0.1) && !(q.modified_move_speed > 0.05)"
+            }
+          ]
+        },
+        "stand": {
+          "animations": [
+            "hm_stand"
+          ],
+          "blend_transition": 0.12,
+          "transitions": [
+            {
+              "sleep": "(q.is_sleeping)"
+            },
+            {
+              "sit": "(q.is_riding || (q.is_sneaking && q.modified_move_speed < 0.1)) && !(q.is_sleeping)"
+            },
+            {
+              "swim": "(q.is_in_water && !q.is_on_ground) && !(q.is_sleeping) && !(q.is_riding || (q.is_sneaking && q.modified_move_speed < 0.1))"
+            },
+            {
+              "run": "(q.is_sprinting && q.modified_move_speed > 0.1) && !(q.is_sleeping) && !(q.is_riding || (q.is_sneaking && q.modified_move_speed < 0.1)) && !(q.is_in_water && !q.is_on_ground)"
+            },
+            {
+              "walk": "(q.modified_move_speed > 0.05) && !(q.is_sleeping) && !(q.is_riding || (q.is_sneaking && q.modified_move_speed < 0.1)) && !(q.is_in_water && !q.is_on_ground) && !(q.is_sprinting && q.modified_move_speed > 0.1)"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

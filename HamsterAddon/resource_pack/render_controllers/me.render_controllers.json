@@ -1,0 +1,84 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.hamster.me": {
+      "arrays": {
+        "textures": {
+          "Array.skins": [
+            "Texture.hm_0",
+            "Texture.hm_1",
+            "Texture.hm_2",
+            "Texture.hm_3",
+            "Texture.hm_4",
+            "Texture.hm_5",
+            "Texture.hm_6",
+            "Texture.hm_7",
+            "Texture.hm_8",
+            "Texture.hm_9",
+            "Texture.hm_10",
+            "Texture.hm_11",
+            "Texture.hm_12"
+          ]
+        }
+      },
+      "geometry": "Geometry.hm",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.skins[math.clamp(q.property('hamster:me') - 1, 0, 12)]"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "hm_fur": "q.property('hamster:me') == 8"
+        },
+        {
+          "hm_crown": "q.property('hamster:me') == 13"
+        }
+      ]
+    },
+    "controller.render.hamster.me_arm": {
+      "arrays": {
+        "textures": {
+          "Array.skins": [
+            "Texture.hm_arm_0",
+            "Texture.hm_arm_1",
+            "Texture.hm_arm_2",
+            "Texture.hm_arm_3",
+            "Texture.hm_arm_4",
+            "Texture.hm_arm_5",
+            "Texture.hm_arm_6",
+            "Texture.hm_arm_7",
+            "Texture.hm_arm_8",
+            "Texture.hm_arm_9",
+            "Texture.hm_arm_10",
+            "Texture.hm_arm_11",
+            "Texture.hm_arm_12"
+          ]
+        }
+      },
+      "geometry": "Geometry.hm_arm",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.skins[math.clamp(q.property('hamster:me') - 1, 0, 12)]"
+      ],
+      "part_visibility": [
+        {
+          "*": false
+        },
+        {
+          "rightArm": "query.get_equipped_item_name(0, 1) == ''"
+        }
+      ]
+    }
+  }
+}

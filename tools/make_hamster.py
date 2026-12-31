@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from hamster import foods, mobs, parts, render, rooms, rules, toys  # noqa: E402
+from hamster import foods, me, mobs, parts, render, rooms, rules, toys  # noqa: E402
 from park.common import Pack  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -63,7 +63,7 @@ def engine_scripts(out):
 def table_js():
     palette, room_rows, (hall,), toy_rows = rooms.table([toys.hall()], toys.TOYS)
     seen = {f"hamster:{k}" for k in ("home_kit", "handbook", "sponge", "hammer", "blaster")}
-    parts_ = {"RULES": {**rules.RULES, "PACK": foods.PACK, "SIZE": rooms.SIZE, "HIGH": rooms.HIGH, "STEP": rooms.STEP, "UP": rooms.UP}, "PALETTE": palette, "ROOMS": room_rows, "HALL": hall, "TOYS": toy_rows, "PHONE": rules.PHONE, "TEXTS": rules.TEXTS, "TUBES": rooms.TUBES, "GROW": rooms.GROW,
+    parts_ = {"RULES": {**rules.RULES, "PACK": foods.PACK, "SIZE": rooms.SIZE, "HIGH": rooms.HIGH, "STEP": rooms.STEP, "UP": rooms.UP}, "PALETTE": palette, "ROOMS": room_rows, "HALL": hall, "TOYS": toy_rows, "PHONE": rules.PHONE, "PLAY": rules.PLAY, "TEXTS": rules.TEXTS, "TUBES": rooms.TUBES, "GROW": rooms.GROW,
               "HAMSTERS": [{k: v for k, v in h.items() if k in ("key", "name", "price", "bonus", "what")} for h in rules.HAMSTERS], "GUARDS": [{k: v for k, v in g.items() if k not in ("main", "belly", "pattern")} for g in rules.GUARDS],
               "LOOK": {lk["key"]: i for i, lk in enumerate(mobs.LOOKS)}, "POSES": {p: i for i, p in enumerate(rules.POSES)}, "MAN_POSES": {p: i for i, p in enumerate(rules.MAN_POSES)}, "NAMES": rules.NAMES,
               "ROBBERS": [{**{k: v for k, v in r.items() if k != "looks"}, "looks": [next(i for i, m in enumerate(mobs.MEN) if m["key"] == n) for n in r["looks"]]} for r in rules.ROBBERS], "UNSEEN": mobs.UNSEEN, "CALL": rules.CALL, "SPIRAL": rules.SPIRAL,
@@ -122,7 +122,7 @@ def main():
         assert not (out / f.name).exists(), f.name
         shutil.copy2(f, out / f.name)
     pack.text(out / "table.js", table_js())
-    foods.build(pack), mobs.build(pack), parts.build(pack)
+    foods.build(pack), mobs.build(pack), me.build(pack), parts.build(pack)
     icon = render.hamster_picture(0, size=128, model=mobs.hamster_model(), bg=(143, 211, 255, 255))
     for root in (pack.bp, pack.rp):
         icon.save(root / "pack_icon.png")

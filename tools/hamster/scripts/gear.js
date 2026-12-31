@@ -9,6 +9,7 @@ import { hamById, pet, feed, wash, FOOD, guardLive, say } from "./hamsters.js";
 import { shoot } from "./robbers.js";
 import { newWorldLand, landBusy } from "./land.js";
 import { openMain, openHatch, openHamster } from "./menu.js";
+import { meOf, nibble } from "./me.js";
 import { addCommand, addDebugCommand, reply } from "./commands.js";
 
 const SAFE = Object.fromEntries(SAFETY.map((s) => [s.key, s]));
@@ -88,6 +89,7 @@ export function fillBowl(player, r, i, id) {
 }
 function tapBowl(player, r, i, id) {
   const bowl = r.bowls[i];
+  if (!id && meOf(player) && bowl.length) return void nibble(player, r, i);
   if (!foodOf(id)) return actionBar(player, bowl.length ? `§fIn the bowl: ${bowl.map((k) => FOOD[k].name).slice(0, 4).join(", ")}${bowl.length > 4 ? "..." : ""} (${bowl.length}/${RULES.BOWL})` : "§eThe bowl is empty. Hold some food and tap it!");
   const n = fillBowl(player, r, i, id);
   actionBar(player, n ? `§aYum! ${bowl.length}/${RULES.BOWL} in the bowl.` : "§eThis bowl is full.");

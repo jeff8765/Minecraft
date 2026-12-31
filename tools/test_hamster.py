@@ -16,6 +16,8 @@
     phones   phones for hamsters, and what they text each other
     rides    every room with a ride or something to bounce on: somebody goes there, really moves, and gets off again
     tubes    the special tubes: fast ones, one that washes, ones that play music; floors and slabs in patterns
+    me       the player is a hamster: every kind of place to play
+    me2      the paw signs, the wheel, sharing places with hamsters, being a human again, a restart in the middle of a ride
     huge     as many rooms as there can be, on every floor, with 100 hamsters: saving, the way to each, how much work for the game
 """
 import json
@@ -697,6 +699,22 @@ def hall(g):
     check("hamsters ride, bounce, run and play there", {"loop", "bounce", "run"} <= seen, seen)
     check("some of them get up high", high > 3, high)
     check("four wheels", len(s.js("ents('hamster:wheel')")) == 4)
+    signs = s.dbg(f"signs {hid}")
+    check("every toy has its paws", {t["name"] for t in toys.TOYS if t["spots"]} <= {q["name"] for q in signs} and len({k for q in signs for k in q["keys"]}) == sum(len(q["keys"]) for q in signs), {q["name"] for q in signs})
+    lost = []
+    for name in {q["name"] for q in signs}:      # (one ride on every toy)
+        q = next(q for q in signs if q["name"] == name)
+        g.at(5.5, G - 9, 5.5)
+        why = s.dbg(f"playat {hid} {q['keys'][0]}")
+        s.wait(1)
+        a = s.dump()["me"]["playing"]
+        s.dbg("hopoff")
+        s.wait(.4)
+        out = s.js("v3(P.Tester.location)")
+        if why or not a or not a["sits"] or not G - 11 < out[1] < G - 5 or g.block(*(int(v // 1) for v in out)) not in ("minecraft:air", "minecraft:light_block_0"):
+            lost.append((name, why, a, out, g.block(*(int(v // 1) for v in out))))
+    check("the player can play with every toy and gets off on the floor", not lost, lost)
+    g.at(5.5, G - 9, 5.5)
     step = s.js("biggestStep('hamster:pet', 20)", timeout=60)
     check("they move smoothly", step[1] > 100 and step[0] < .5, step)
     n = len(g.st()["hams"])
@@ -916,13 +934,140 @@ def huge(g):
     check("all of it is still there after a restart", [(r["id"], r["kind"], r["c"]) for r in now["rooms"]] == [(r["id"], r["kind"], r["c"]) for r in st["rooms"]] and now["tubes"] == st["tubes"], len(now["rooms"]))
 
 
+def me(g):
+    """The player is a hamster and plays like the others."""
+    s = g.s
+    first = g.home()
+    s.dbg("clock off")
+    g.money(900000000)
+    mine = lambda: s.dump()["me"]
+    s.until(lambda: mine()["look"], 10, .5)
+    check("a new player is a hamster", mine()["look"] == 1 and not mine()["hide"], mine())
+    # one place of every kind there is
+    want, need = {}, []
+    for r in rooms.ROOMS:
+        for k, x in enumerate(r["spots"]):
+            kind = (x["do"], x.get("pose") if x["do"] == "loop" else None)
+            if kind not in want:
+                want[kind] = (r["key"], k, x)
+                need.append(r["key"]) if r["key"] not in need and r["key"] != "home" else None
+    left = g.grow(need)
+    check(f"{len(need)} rooms for {len(want)} kinds of places", not left and len(want) > 20, left)
+    st = g.st()
+    by = {r["kind"]: r for r in st["rooms"]}
+    bad_, names = [], set()
+    for r in st["rooms"]:
+        signs = s.dbg(f"signs {r['id']}")
+        keys = sorted(k for q in signs for k in q["keys"])
+        names |= {q["name"] for q in signs}
+        if keys != sorted(f"s{i}" for i in range(len(next(x for x in rooms.ROOMS if x["key"] == r["kind"])["spots"]))) or any(not q["name"] for q in signs):
+            bad_.append((r["kind"], signs))
+    check(f"every place has a sign that says what it is ({len(names)} names)", not bad_ and len(names) > 18, bad_)
+    trouble = []
+    for (do, pose), (kind, k, x) in want.items():
+        r = by[kind]
+        o = (r["c"][0] * 16, GROUND + 10 * r["c"][1], r["c"][2] * 16)
+        g.at(o[0] + 5.5, o[1] + 1, o[2] + 5.5)
+        s.wait(.4)
+        why = s.dbg(f"playat {r['id']} s{k} only")
+        s.wait(.8)
+        a = mine()
+        p0 = a["playing"] and a["playing"]["pos"]
+        s.wait(1)
+        a = mine()
+        q = a["playing"]
+        if why or not q or not q["sits"] or not a["hide"] or q["doing"] != do or q["pose"] != (x.get("pose") or ("happy" if do == "bounce" else do)):
+            trouble.append((kind, do, pose, why, a["hide"], q))
+            s.dbg("hopoff")
+            continue
+        at = s.js("v3(P.Tester.location)")
+        near = max(abs(at[0] - q["pos"][0]), abs(at[2] - q["pos"][2])) < 1.5 and abs(at[1] - q["pos"][1]) < 2.5
+        moved = max(abs(m - n) for m, n in zip(p0, q["pos"]))
+        s.dbg("hopoff")
+        s.wait(.5)
+        a, out = mine(), s.js("v3(P.Tester.location)")
+        free = g.block(*(int(v // 1) for v in out))
+        inside = all(0 < out[i] - o[i] < 11 for i in (0, 2)) and -.5 < out[1] - o[1] < 8
+        if not near or (do in ("loop", "bounce")) != (moved > .1) or a["playing"] or a["hide"] or not inside:
+            trouble.append((kind, do, pose, at, q["pos"], round(moved, 2), a, out, free))
+    check("the player can play at every kind of place, moves along, and gets off inside the room", not trouble, trouble)
+
+
+def me2(g):
+    """Paw signs, the wheel, sharing places with hamsters, being a human again, a restart in the middle of a ride."""
+    s = g.s
+    first = g.home()
+    s.dbg("clock off")
+    g.money(900000)
+    mine = lambda: s.dump()["me"]
+    check("a Wheel Room", g.grow(["wheel"]) == [])
+    r = next(x for x in g.st()["rooms"] if x["kind"] == "wheel")
+    o = (r["c"][0] * 16, GROUND + 10 * r["c"][1], r["c"][2] * 16)
+    g.at(o[0] + 5.5, o[1] + 1, o[2] + 5.5)
+    s.until(lambda: any(i.startswith(f"{r['id']}/") for i, _ in mine()["signs"]), 10, .3)
+    signs = mine()["signs"]
+    check("paw signs float in the room the player is in, and only there", signs and all(i.startswith(f"{r['id']}/") for i, _ in signs), signs)
+    pay0 = s.dump()["pay"]["wheel"]
+    s.js("(()=>{const e=ow.getEntities({type:'hamster:spot'})[0],l=e.location;P.Tester.teleport({x:l.x,y:l.y,z:l.z+1.6});return 1})()")
+    s.wait(.6)
+    s.js("(()=>{const e=ow.getEntities({type:'hamster:spot',location:P.Tester.location,closest:1})[0];P.Tester.lookAtEntity(e);P.Tester.attackEntity(e);return 1})()")
+    s.wait(1.5)
+    a = mine()
+    # (a pretend player can hit a sign, but not tap it)
+    check("a tap on a sign: off you go", a["playing"] and a["playing"]["sits"], a)
+    check("the signs are gone while the player plays", not a["signs"], a["signs"])
+    s.dbg("hopoff")
+    s.dbg(f"playat {r['id']} s0 only")
+    s.wait(1.5)
+    check("the wheel turns for a player, and it pays", any(e for e in s.js("ow.getEntities({type:'hamster:wheel'}).map((e)=>e.getProperty('hamster:spin'))")) and s.dump()["pay"]["wheel"] > pay0, s.dump()["pay"])
+    check("nobody else can have that place", s.dbg(f"go {first} {r['id']} s0") == "taken")
+    s.js("(P.Tester.getComponent('minecraft:riding').entityRidingOn.getComponent('minecraft:rideable').ejectRider(P.Tester),1)")
+    s.wait(.8)
+    a = mine()
+    check("getting off the seat ends it", not a["playing"] and not a["hide"] and not s.js("ents('hamster:me')"), a)
+    # a hamster has the place: it goes on to something else
+    s.dbg(f"feel {first} 100 90 100")
+    s.dbg(f"go {first} {r['id']} s0")
+    s.until(lambda: g.live()[0]["doing"] == "run", 40, .5)
+    s.dbg(f"playat {r['id']} s0 only")
+    s.wait(2)
+    home = g.st()["rooms"][0]["id"]
+    s.dbg("buy fill")
+    n = len(g.st()["rooms"][0]["bowls"][0])
+    s.dbg("feel %d 100 100 100" % first)
+    check("the player can nibble from a bowl", s.dbg(f"nibble {home} 0") and len(g.st()["rooms"][0]["bowls"][0]) < n, n)
+    check("a hamster lets you have its place", mine()["playing"] and g.live()[0]["goal"] != f"{r['id']}/s0", g.live())
+    s.dbg("be 0")
+    s.wait(.5)
+    a = mine()
+    check("you can be a human again (and that ends a ride)", a["look"] == 0 and not a["playing"] and not a["hide"], a)
+    check("a human can't play there", "Only hamsters" in s.dbg(f"playat {r['id']} s0 only"))
+    s.wait(1)
+    check("and sees no signs", not mine()["signs"], mine()["signs"])
+    s.dbg("be 5")
+    check("the page Me can be made", (lambda p: not p["bad"] and p["rows"] >= 15)(s.dbg("page me")), s.dbg("page me"))
+    check("one can look on from behind always, never, or while playing", [s.dbg("view") for _ in range(3)] == ["always", "never", "rides"])
+    s.js("(P.Tester.setProperty('hamster:me',0),P.Tester.setProperty('hamster:hide',true),1)")
+    s.dbg("wakeme")
+    a = mine()
+    check("what you chose is remembered when you come back, and you can be seen", a["look"] == 5 and not a["hide"], a)
+    s.dbg(f"playat {r['id']} s0 only")
+    s.wait(1)
+    s.restart()
+    s.js(f"spawn('Tester', 5.5, {GROUND + 1}, -6.5)")
+    s.until(lambda: g.live() and mine()["look"], 30)
+    s.wait(4)
+    a = mine()
+    check("the game closed in the middle of a ride: no seat is left behind", a["look"] and not a["hide"] and not s.js("ents('hamster:me')"), a)
+
+
 def main():
     t = time.time()
     with HamsterServer(SERVER, port=PORT, flat=PART != "land", deep=PART == "hall") as s:
         print(f"({time.time() - t:.0f} s to start)", flush=True)
         g = Game(s)
         s.area(-60, -60, 60, 60, "test")
-        {"build": build, "care": care, "robbers": robbers, "bonk": bonk, "spiral": spiral, "spiral2": spiral2, "safety": safety, "land": land, "big": big, "huge": huge, "hall": hall, "phones": phones, "rides": rides, "tubes": tubes}[PART](g)
+        {"build": build, "care": care, "robbers": robbers, "bonk": bonk, "spiral": spiral, "spiral2": spiral2, "safety": safety, "land": land, "big": big, "huge": huge, "hall": hall, "phones": phones, "rides": rides, "tubes": tubes, "me": me, "me2": me2}[PART](g)
         errors = s.park_errors()
         check("no errors in the log", not errors, "\n".join(errors[:12]))
     print(f"{PART}: {'ALL GOOD' if not bad else f'{len(bad)} FAILED'} ({time.time() - t:.0f} s)")

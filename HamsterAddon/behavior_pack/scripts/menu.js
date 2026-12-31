@@ -12,6 +12,7 @@ import { pay } from "./money.js";
 import { setRobbers, callRobbers, callReward } from "./robbers.js";
 import { toysOf, toyPrice, toyBack, addToy, removeToy } from "./play.js";
 import { log, owners, givePhone, nextMode } from "./phones.js";
+import { meOf, become, viewOf, nextView } from "./me.js";
 import { addCommand, addDebugCommand, reply } from "./commands.js";
 
 const ICON = "textures/hamster/items/";
@@ -167,6 +168,7 @@ export function openMain(player) {
   const back = () => openMain(player);
   const rows = [
     ["My hamsters", `${ICON}look_golden`, () => openHamsters(player)],
+    [meOf(player) ? "Me, the hamster\n§8Choose what you look like" : "Be a hamster!\n§8Play like the others", `${ICON}look_${(HAMSTERS[meOf(player) - 1] ?? HAMSTERS[0]).key}`, () => openMe(player)],
     ["Buy a hamster", `${ICON}look_panda`, () => openShop(player)],
     ["Food", `${ICON}cheddar`, () => openFood(player)],
     [`Fill every bowl\n${roomInBowls() ? price(roomInBowls() * RULES.FILL_PRICE, 0) : "§2All full"}`, `${ICON}shop_bowl_full`, fillAll],
@@ -358,6 +360,14 @@ async function rename(player, h) {
   if (!got || got.canceled) return undefined;
   return setName(h, got.formValues[0]);
 }
+function openMe(player) {
+  const n = meOf(player);
+  const views = { rides: "while you play", always: "always", never: "never" };
+  return page(player, n ? "Me, the hamster" : "Be a hamster!", `${n ? `You are a §e${HAMSTERS[n - 1].name}§r!` : "You are a human just now."}\n\n§dHow to play:§r go into a room and tap a pink paw. You ride, bounce, swim or dance there like all the others. Sneak to hop off. An empty hand on a full bowl: you nibble from it!\n\nHamsters are happier when you play with them.`, [
+    [`See yourself\n§8${views[viewOf(player)]}`, `${ICON}shop_camera`, () => (nextView(player), "")],
+    ...HAMSTERS.map((h, i) => [`${h.name}${n === i + 1 ? "\n§2This is you" : ""}`, `${ICON}look_${h.key}`, () => become(player, i + 1)]),
+    ...(n ? [["Be a human again", undefined, () => become(player, 0)]] : []), ["Back", undefined, () => openMain(player)]], () => openMe(player));
+}
 function openLost(player) {
   return page(player, "Hamster Rescue", "These hamsters were stolen. The Hamster Rescue finds every one of them and looks after them until you come.", [
     ...state().lost.map((l, i) => [`${l.ham.name}\n${l.at > 0 ? "§8Still looking..." : price(l.price, 0)}`, `${ICON}look_${l.ham.kind}`, () => rescue(i)]), ["Back", undefined, () => openMain(player)]], () => (state().lost.length ? openLost(player) : openMain(player)));
@@ -381,6 +391,7 @@ function openHelp(player) {
     "§6§lFood§r\nHold food and tap a hamster, or tap a bowl to fill it. They eat from bowls by themselves. Vegetables, fruit, nuts and cheese together make a healthy meal. Bugs are special treats, and they love greens and grains. Each hamster has one favorite food.",
     "§6§lBath§r\nHamsters get dirty. In the Bath Room they wash by themselves, or you wash them with a Bubble Sponge.",
     "§6§lLove§r\nTap a hamster with an empty hand to stroke it. Sneak and tap it to see its page and change its name.",
+    "§6§lYou are a hamster§r\nTap a pink paw in a room to play there: ride, bounce, swim, dance. Sneak to hop off. Nibble from a bowl with an empty hand.",
     "§6§lPlay§r\nDig the Grand Playroom under your home and fill it with toys: trampolines, arcade games, rides. Buy phones, and your hamsters text each other!",
     "§6§lRobbers§r\nNow and then a robber comes in through the front door and grabs a hamster. Bonk him until he gives up! The Safety page has alarms, locks, honey mats, cannons and brave guard hamsters. If one gets away, the Hamster Rescue finds your hamster. Can't wait? Call a robber from the menu!",
   ].join("\n\n"), [["Back", undefined, () => openMain(player)]]);
@@ -407,7 +418,7 @@ addDebugCommand("page", (player, w) => {
   const free = s.rooms.flatMap((r) => [0, 1, 2, 3].map((d) => ({ c: r.c, d, what: "tube" }))).find((x) => !whyNoTube(x.c, x.d, 1));
   if (free) free.to = [free.c[0] + [0, 1, 0, -1][free.d], free.c[1], free.c[2] + [-1, 0, 1, 0][free.d]];
   const pages = { main: () => openMain(player), hamsters: () => openHamsters(player), hamster: () => openHamster(player, h), shop: () => openShop(player), food: () => openFood(player), rooms: () => openRooms(player), spiral: () => openTubes(player, free, 1), ways: () => openHatch(player, free), safety: () => openSafety(player), call: () => openCall(player), hall: () => openHall(player), sell: () => openSell(player), phones: () => openPhones(player),
-    lost: () => openLost(player), settings: () => openSettings(player), help: () => openHelp(player), tube: () => openHatch(player, { c: [0, 0, 0], d: 4, to: [0, 1, 0], what: "tube" }), down: () => openHatch(player, { c: [0, 0, 0], d: 4, to: [0, 1, 0], what: "tube", down: true }), room: () => openHatch(player, { c: [0, 0, 0], d: 3, to: [-1, 0, 0], what: "room" }) };
+    lost: () => openLost(player), settings: () => openSettings(player), help: () => openHelp(player), me: () => openMe(player), tube: () => openHatch(player, { c: [0, 0, 0], d: 4, to: [0, 1, 0], what: "tube" }), down: () => openHatch(player, { c: [0, 0, 0], d: 4, to: [0, 1, 0], what: "tube", down: true }), room: () => openHatch(player, { c: [0, 0, 0], d: 3, to: [-1, 0, 0], what: "room" }) };
   for (const g of FOOD_GROUPS) pages[g.key] = () => openGroup(player, g);
   seen = undefined;
   Promise.resolve(pages[w[0]]()).catch((e) => console.warn(`[hamster] page ${w[0]}: ${e}`));

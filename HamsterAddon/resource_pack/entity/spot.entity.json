@@ -1,0 +1,28 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "hamster:spot",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "skin0": "textures/hamster/entity/spot_0"
+      },
+      "geometry": {
+        "default": "geometry.hamster.spot"
+      },
+      "render_controllers": [
+        "controller.render.hamster.spot"
+      ],
+      "animations": {
+        "turn": "animation.hamster.spot.turn"
+      },
+      "scripts": {
+        "animate": [
+          "turn"
+        ]
+      }
+    }
+  }
+}

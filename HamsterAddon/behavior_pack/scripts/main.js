@@ -10,5 +10,6 @@ import "./play.js";
 import "./tubes.js";
 import "./me.js";
 import "./phones.js";
+import "./odd.js";
 import "./gear.js";
 import "./menu.js";

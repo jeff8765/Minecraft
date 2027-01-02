@@ -138,7 +138,7 @@ def tube_picture(t, size=64):
     d = ImageDraw.Draw(im)
     w = size / 6
     for i, g in enumerate(t["glass"]):
-        c = hexc(COLOURS[g])
+        c = hexc(COLOURS[g.split(":")[-1]])
         x = 3 + i * w
         d.rounded_rectangle([x, size * .22, x + w * 1.15, size * .8], 5, fill=c, outline=shade(c, -50), width=2)
         d.rectangle([x + 3, size * .28, x + 5, size * .5], fill=(255, 255, 255, 190))
@@ -169,12 +169,12 @@ def spiral_picture(up, size=64):
     return im.resize((size, size), Image.LANCZOS)
 
 
-def hamster_picture(look_i, pose="stand", t=.4, size=64, yaw=-28, dirty=False, model=None, bg=(0, 0, 0, 0)):
+def hamster_picture(look_i, pose="stand", t=.4, size=64, yaw=-28, dirty=False, model=None, bg=(0, 0, 0, 0), item=None):
     bones, skins = model
     lk = mobs.LOOKS[look_i]
     k = 3
-    sc = rm.Scene(yaw=yaw, pitch=14, zoom=size * k / 21, size=(size * k, size * k), centre=(.5, .84), bg=(1, 2, 3, 255))
-    sc.model(bones, skins[look_i * 2 + dirty], rm._pose_at([mobs.hamster_anims()[pose]], t), mobs.hamster_hidden(lk, pose))
+    sc = rm.Scene(yaw=yaw, pitch=14, zoom=size * k / (27 if item else 21), size=(size * k, size * k), centre=(.5, .92 if item else .84), bg=(1, 2, 3, 255))
+    sc.model(bones, skins[look_i * 2 + dirty], rm._pose_at([mobs.hamster_anims()[pose]], t), mobs.hamster_hidden(lk, pose, item))
     im = sc.draw().convert("RGBA")
     px = im.load()
     for y in range(im.height):

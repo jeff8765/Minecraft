@@ -2,23 +2,24 @@
 // Also the numbers on the action bar, food that grows in the rooms, and lost hamsters that are found again.
 import { system, world } from "@minecraft/server";
 import { recentToast, ding, tellAll } from "./util.js";
-import { RULES } from "./table.js";
+import { RULES, ODD } from "./table.js";
 import { state, commas, addMoney, saveMap } from "./state.js";
 import { ROOM, roomPay, tubePay, awake, homeRoom, showGrow, spotOf } from "./build.js";
-import { KIND, isHappy, isHungry, needs, runners } from "./hamsters.js";
+import { KIND, isHappy, isHungry, needs, runners, odds } from "./hamsters.js";
 import { addDebug, addCommand, addDebugCommand, reply } from "./commands.js";
 import { robberWords } from "./robbers.js";
 import { phoneWords } from "./phones.js";
 import { OW, particle } from "./util.js";
 
-/** What one pay-day brings: { rooms, tubes, times, wheel, all } */
+/** What one pay-day brings: { rooms, tubes, times, wheel, odd: how many anomalies take a part of it, all } */
 export function pay() {
   const s = state();
   const rooms = s.rooms.reduce((n, r) => n + roomPay(r), 0);
   const tubes = s.tubes.reduce((n, t) => n + tubePay(t), 0);
   const times = 1 + s.hams.filter(isHappy).reduce((n, h) => n + KIND[h.kind].bonus, 0);
   const wheel = runners() * (ROOM.wheel.extra ?? 0);
-  return { rooms, tubes, times, wheel, all: Math.max(1, Math.round((rooms + tubes) * times)) + wheel };
+  const odd = odds.size;
+  return { rooms, tubes, times, wheel, odd, all: Math.max(1, Math.round((rooms + tubes) * times * (1 - ODD.COST * odd))) + wheel };
 }
 
 let flash = 0; // the action bar shows "+$7" until this tick
@@ -61,7 +62,7 @@ system.runInterval(() => {
   const hungry = s.hams.filter(isHungry).length;
   const plus = system.currentTick < flash ? `§2§l+$${commas(last)}§r` : `§7+$${commas(pay().all)} every ${RULES.PAY_EVERY} s§r`;
   const phone = phoneWords();
-  const text = (phone ? `${phone}\n` : "") + (alarm || `§a$${commas(s.money)}§r  ${plus}  §d\u2665 ${happy}/${s.hams.length} happy§r${hungry ? `  §c${hungry} hungry§r` : ""}`);
+  const text = (phone ? `${phone}\n` : "") + (alarm || `§a$${commas(s.money)}§r  ${plus}  §d\u2665 ${happy}/${s.hams.length} happy§r${hungry ? `  §c${hungry} hungry§r` : ""}${odds.size ? `  §5${odds.size} odd§r` : ""}`);
   for (const p of world.getAllPlayers()) {
     if (p.dimension.id !== "minecraft:overworld" || (!alarm && !phone && recentToast(p, 30))) continue;
     if ((p.location.x - s.home.x) ** 2 + (p.location.z - s.home.z) ** 2 > RULES.FAR ** 2) continue;

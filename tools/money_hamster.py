@@ -11,7 +11,7 @@ money, t, pay, parts, bonus, beds = R["START_MONEY"], 0, 3, 1, .05, 1
 hams, safe = sorted(rules.HAMSTERS[1:], key=lambda h: h["price"]), sorted(rules.SAFETY, key=lambda s: s["price"])
 todo = rooms.ROOMS[1:]
 extra = 0
-while todo and t < 4 * 3600:
+while todo and t < 24 * 3600:
     t += R["PAY_EVERY"]
     money += round(pay * (1 + bonus * .8))             # (one in five is hungry or dirty just now)
     if t % 60 == 0:

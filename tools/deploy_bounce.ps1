@@ -7,9 +7,13 @@ $root = Split-Path $PSScriptRoot -Parent
 $src = Join-Path $root "BounceAddon"
 $mojang = Join-Path $env:APPDATA "Minecraft Bedrock\Users\Shared\games\com.mojang"
 
+# (a new version number when something changed: consoles that join only download packs with a number they do not have yet)
+python (Join-Path $PSScriptRoot "pack_version.py") BounceAddon TrampolinePark
 robocopy (Join-Path $src "behavior_pack") (Join-Path $mojang "development_behavior_packs\TrampolinePark_BP") /MIR /NJH /NJS /NDL /NFL | Out-Null
 robocopy (Join-Path $src "resource_pack") (Join-Path $mojang "development_resource_packs\TrampolinePark_RP") /MIR /NJH /NJS /NDL /NFL | Out-Null
 Write-Host "Installed Trampoline Park into Minecraft. Re-open your world to see changes."
+# (the worlds' pack lists name a version; only possible while Minecraft is closed)
+python (Join-Path $PSScriptRoot "pack_worlds.py") TrampolinePark
 
 if ($Package) {
     $tmp = Join-Path $env:TEMP "trampolinepark_pack"

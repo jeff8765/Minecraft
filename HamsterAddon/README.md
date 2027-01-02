@@ -99,6 +99,56 @@ It is its own add-on, next to the Water Park and the Trampoline Park, with its o
 | Dream World (they float and bounce. Beds for ten) | $100,000,000 | +$440,000 | 146 |
 | Super Mega Coaster (a roller coaster round the whole room. Beds for ten) | $250,000,000 | +$1,000,000 | 154 |
 | Center of the Universe (flying hamsters. Beds for twelve) | $1,000,000,000 | +$3,500,000 | 165 |
+| Moon Base One (hamsters float) | $2 billion | +$8,000,000 | 168 |
+| Dinosaur Valley (run with the dinosaurs) | $3.5 billion | +$14,000,000 | 171 |
+| Pop Star Stage (a concert, with music) | $6 billion | +$24,000,000 | 174 |
+| Safari Park (they drive round in cars) | $10 billion | +$40,000,000 | 177 |
+| Underwater Hotel (washes hamsters) | $18 billion | +$72,000,000 | 180 |
+| Chocolate River (they ride along a chocolate river) | $30 billion | +$120,000,000 | 183 |
+| Knights' Castle (a tournament) | $50 billion | +$200,000,000 | 186 |
+| Laser Arena (four runners in the dark) | $90 billion | +$360,000,000 | 189 |
+| Unicorn Meadow (they fly over the hills) | $150 billion | +$600,000,000 | 192 |
+| Rocket Racing League (flying go-karts) | $270 billion | +$1.1 billion | 195 |
+| Garden of the Giants (ten patches with free berries and vegetables) | $500 billion | +$2 billion | 198 |
+| Trillionaire Club (with music) | $1 trillion | +$4 billion | 201 |
+| Ghost Pirate Ship (they float with the ghosts) | $1.8 trillion | +$7.2 billion | 204 |
+| Dragon Rider School (they fly up and down) | $3.2 trillion | +$12.8 billion | 207 |
+| Endless Buffet (a food bowl, and a ride past the snacks) | $6 trillion | +$24 billion | 210 |
+| Rainbow Road (go-karts over the rainbow) | $10 trillion | +$40 billion | 213 |
+| Lava Surfing (surfing on lava) | $18 trillion | +$72 billion | 216 |
+| Jellyfish Ballet (washes hamsters, with music) | $32 trillion | +$128 billion | 219 |
+| Bouncy Moon Castle (you can bounce on it, too) | $60 trillion | +$240 billion | 222 |
+| Black Hole (they fly round it. Beds for 18) | $100 trillion | +$400 billion | 225 |
+| Hamster Heaven (beds for 20) | $180 trillion | +$720 billion | 228 |
+| Planet Hamster (beds for 20) | $320 trillion | +$1.3 trillion | 231 |
+| Coaster to the Stars (the biggest roller coaster. Beds for 20) | $600 trillion | +$2.4 trillion | 234 |
+| Quadrillion Palace (music and beds for 24) | $1 quadrillion | +$4 trillion | 237 |
+| The Infinity Room (beds for 30) | $5 quadrillion | +$20 trillion | 240 |
+| Penguin Party (they slide over the ice. Beds for 24) | $10 quadrillion | +$40 trillion | 243 |
+| Giant Sandcastle (gets hamsters clean, too) | $20 quadrillion | +$80 trillion | 246 |
+| Fireworks Factory (they fly like rockets) | $40 quadrillion | +$160 trillion | 249 |
+| Gummy Bear Forest (you can bounce on it, too) | $75 quadrillion | +$300 trillion | 252 |
+| Mummy's Pyramid (they run from the mummy) | $150 quadrillion | +$600 trillion | 255 |
+| Toy Train Town (a train of five hamsters goes round) | $300 quadrillion | +$1.2 quadrillion | 258 |
+| Popcorn Volcano (a food bowl, and flying popcorn) | $600 quadrillion | +$2.4 quadrillion | 261 |
+| Quintillion Yacht (gets hamsters clean, with music. Beds for 26) | $1 quintillion | +$4 quadrillion | 264 |
+| Mushroom Village (they float) | $2 quintillion | +$8 quadrillion | 267 |
+| Pancake Mountain (grows free berries) | $4 quintillion | +$16 quadrillion | 270 |
+| Butterfly Garden (they fly) | $7.5 quintillion | +$30 quadrillion | 273 |
+| Secret Spy Base (they come down on ropes) | $15 quintillion | +$60 quadrillion | 276 |
+| Monster Truck Rally (they drive over the hills) | $30 quintillion | +$120 quadrillion | 279 |
+| Inside a Whale (gets hamsters clean, too) | $60 quintillion | +$240 quadrillion | 282 |
+| Candy Planet (candy to swim in. Beds for 28) | $100 quintillion | +$400 quadrillion | 285 |
+| Phoenix Nest (they fly) | $200 quintillion | +$800 quadrillion | 288 |
+| Hoverboard City (five hoverboards) | $400 quintillion | +$1.6 quintillion | 291 |
+| Comet Riders (they fly very fast) | $750 quintillion | +$3 quintillion | 294 |
+| Sextillion Castle (music and beds for 30) | $1 sextillion | +$4 quintillion | 297 |
+| Upside-Down House (the furniture is on the ceiling) | $2.5 sextillion | +$10 quintillion | 300 |
+| Mirror Maze (they run through the maze) | $5 sextillion | +$20 quintillion | 303 |
+| Star Factory (they fly up and down) | $10 sextillion | +$40 quintillion | 306 |
+| Supernova (five of them fly round it) | $20 sextillion | +$80 quintillion | 309 |
+| The Multiverse (they fly and swim through the worlds) | $50 sextillion | +$200 quintillion | 312 |
+| The Everything Room (food, free cheese, a bath, music, rides and beds for 30) | $100 sextillion | +$400 quintillion | 315 |
 
 A second room of the same kind costs one and a half times as much.
 
@@ -129,6 +179,33 @@ A second room of the same kind costs one and a half times as much.
 | Royal Tube (every step plays a note) | $8,000,000 | +$40,000 | 112 |
 | Rocket Tube (everybody runs 5 times as fast, you too) | $30,000,000 | +$120,000 | 130 |
 | Tube of Wonders (everybody runs 3 times as fast, you too; washes hamsters; every step plays a note) | $100,000,000 | +$330,000 | 150 |
+| Jungle Tube | $300,000,000 | +$1,000,000 | 156 |
+| Cotton Candy Tube (feeds hamsters) | $1 billion | +$3,300,000 | 163 |
+| Thunder Tube (everybody runs 4 times as fast, you too) | $4 billion | +$13,000,000 | 171 |
+| Mermaid Tube (washes hamsters) | $20 billion | +$65,000,000 | 178 |
+| Snack Tube (feeds hamsters) | $80 billion | +$260,000,000 | 185 |
+| Party Tube (makes hamsters happier; every step plays a note) | $300 billion | +$1 billion | 192 |
+| Light Speed Tube (everybody runs 6 times as fast, you too) | $1 trillion | +$3.3 billion | 199 |
+| Dragon Tube (makes hamsters happier) | $4 trillion | +$13 billion | 206 |
+| Northern Lights Tube (every step plays a note) | $10 trillion | +$33 billion | 212 |
+| Black Hole Tube (everybody runs 5 times as fast, you too) | $40 trillion | +$130 billion | 218 |
+| Shooting Star Tube (everybody runs 4 times as fast, you too; makes hamsters happier) | $100 trillion | +$330 billion | 224 |
+| Crown Jewels Tube (makes hamsters happier; every step plays a note) | $250 trillion | +$830 billion | 229 |
+| Time Warp Tube (everybody runs 6 times as fast, you too; feeds hamsters) | $500 trillion | +$1.6 trillion | 233 |
+| Quadrillion Tube (washes hamsters; feeds hamsters; makes hamsters happier; every step plays a note) | $1 quadrillion | +$3.3 trillion | 237 |
+| Infinity Tube (everybody runs 6 times as fast, you too; washes hamsters; feeds hamsters; makes hamsters happier; every step plays a note) | $3 quadrillion | +$10 trillion | 241 |
+| Panda Tube (makes hamsters happier) | $10 quadrillion | +$33 trillion | 247 |
+| Lollipop Tube (feeds hamsters; makes hamsters happier) | $40 quadrillion | +$130 trillion | 253 |
+| Electric Tube (everybody runs 5 times as fast, you too) | $150 quadrillion | +$500 trillion | 259 |
+| Firework Tube (makes hamsters happier; every step plays a note) | $500 quadrillion | +$1.6 quadrillion | 264 |
+| Quintillion Tube (washes hamsters; makes hamsters happier; every step plays a note) | $1 quintillion | +$3.3 quadrillion | 269 |
+| Butterfly Tube (everybody runs 4 times as fast, you too; makes hamsters happier) | $5 quintillion | +$16 quadrillion | 275 |
+| Waterfall Tube (everybody runs 4 times as fast, you too; washes hamsters) | $20 quintillion | +$65 quadrillion | 281 |
+| Hyperspace Tube (everybody runs 6 times as fast, you too; feeds hamsters) | $75 quintillion | +$250 quadrillion | 287 |
+| Music Box Tube (feeds hamsters; makes hamsters happier; every step plays a note) | $250 quintillion | +$830 quadrillion | 293 |
+| Sextillion Tube (washes hamsters; feeds hamsters; makes hamsters happier; every step plays a note) | $1 sextillion | +$3.3 quintillion | 299 |
+| Supernova Tube (everybody runs 6 times as fast, you too; makes hamsters happier) | $5 sextillion | +$16 quintillion | 306 |
+| Everything Tube (everybody runs 6 times as fast, you too; washes hamsters; feeds hamsters; makes hamsters happier; every step plays a note) | $20 sextillion | +$65 quintillion | 313 |
 
 Tubes always cost the same, however many you build. A spiral costs and earns twice as much.
 
@@ -191,6 +268,7 @@ A bigger habitat gets Fast Legs, the (invisible!) Sneaky Robber, the Muscle Robb
 | Safety | Price | What it does |
 | --- | --- | --- |
 | Squeaky Alarm | $80 | Tells you early that a robber is coming |
+| Magnifying Glass | $50 | Finds anomalies (see below) |
 | Squeaky Hammer | $100 | Hits twice as hard as your hand |
 | Honey Mat | $60 | Robbers stick to it for 4 seconds |
 | Toy Hamster | $90 | Put it in a room: a robber steals it instead of a real one |
@@ -205,11 +283,27 @@ time, even with robbers switched off. One who is too strong for your habitat's s
 
 Too scary? *Mend and settings* in the Handbook switches robbers off.
 
+## Anomalies
+Once you have three hamsters and six rooms and tubes, something sneaks in now and then that only **looks** like a hamster. It walks about, naps and
+plays like the others, and it is not in your list of hamsters. **One thing gives it away:**
+- **a strange color**: green, a purple panda, a gray rainbow, white eyes, inside-out colors, TV static, or a missing texture;
+- **a glitched name**: letters that never stand still, N1bb135, selbbiN, ERROR_404, hamster_0427, NibNibNibNib;
+- **a thing no hamster should have**: a diamond sword, TNT, a whole fish, a traffic cone, a money bag, or 3D glasses.
+
+**Find it with the Magnifying Glass** (you get one when the first anomaly comes; another costs $50 on the Safety page). Hold it, and it says in which room
+something is odd. Then tap the one that isn't a hamster! The button *It's an anomaly!* on a hamster's page does the same.
+- **Right**: it vanishes, and you get what your habitat earns in a minute ($50 at least), and twice that for a kind you never caught before.
+- **Wrong**: that was a real hamster, and now it is a little sad.
+- While an anomaly hides in your habitat, you earn 10% less. They never hurt anybody, and after eight minutes they slip away by themselves.
+- There are 19 kinds. The **Anomaly Book** (Handbook -> Anomalies) shows which ones you have caught. The next one comes after one and a half to three minutes; habitats with 20 rooms and tubes can have two at a time, and big ones up to four.
+- *Mend and settings* switches anomalies off.
+
 ## Commands (cheats on)
 | Command | What it does |
 | --- | --- |
 | `/scriptevent hamster:money 5000` | More dollars |
 | `/scriptevent hamster:robber king fast` | Robbers now (robber, fast, sneaky, muscle, king) |
+| `/scriptevent hamster:anomaly tnt` | An anomaly now (any kind without a word; the kinds are in `tools/hamster/rules.py`) |
 | `/scriptevent hamster:kit` / `hamster:handbook` | A new kit / Handbook |
 | `/scriptevent hamster:menu` | Opens the menu |
 
@@ -220,5 +314,6 @@ Everything is made by `python tools/make_hamster.py`; don't edit the packs by ha
 - `tools/hamster/scripts/`: the game itself. `util.js`, `ui.js`, `commands.js` and `land.js` come from the Water Park.
 - The player as a hamster: `tools/hamster/me.py` (looks) and `tools/hamster/scripts/me.js` (playing). What the paws say: `PLAY` in `tools/hamster/rules.py`.
 - The Grand Playroom and its toys: `tools/hamster/toys.py`. What hamsters text each other: `TEXTS` in `tools/hamster/rules.py` (add your own!).
+- Anomalies: `ANOMALIES` and `ODD` in `tools/hamster/rules.py`, `tools/hamster/scripts/odd.js`. The things they carry are bones in `mobs.py`.
 - Pictures: `python tools/preview_hamster.py` -> `HamsterAddon/design/`. How fast does the money come in? `python tools/money_hamster.py`.
 - Tests: `python tools/test_hamster_all.py` (all, two servers at a time), or some: `python tools/test_hamster_all.py care robbers`.

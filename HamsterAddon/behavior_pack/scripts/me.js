@@ -91,6 +91,7 @@ export function signsOf(room) {
   return out;
 }
 const FAR = 9; // (in the Grand Playroom only the signs near a player are out)
+const heldByPlayer = (goal) => [...others.values()].some((a) => a.goal === goal);
 const signs = new Map(); // id -> { e, sign }
 function putSigns() {
   const want = new Map();
@@ -98,7 +99,7 @@ function putSigns() {
     for (const p of world.getAllPlayers()) {
       if (p.dimension.id !== "minecraft:overworld" || !meOf(p) || playing(p)) continue;
       const room = roomHere(p.location);
-      if (room) for (const q of signsOf(room)) if (Math.hypot(q.x - p.location.x, q.z - p.location.z) < (ROOM[room.kind].box ? FAR : 99)) want.set(q.id, q);
+      if (room) for (const q of signsOf(room)) if (!q.keys.every((k) => heldByPlayer(`${room.id}/${k}`)) && Math.hypot(q.x - p.location.x, q.z - p.location.z) < (ROOM[room.kind].box ? FAR : 99)) want.set(q.id, q);
     }
   }
   for (const [id, s] of signs) {
@@ -143,8 +144,9 @@ export function play(player, sign) {
   if (playing(player)) return "You are playing already. Sneak to hop off.";
   const places = spotsIn(room).filter(([key]) => sign.keys.includes(key));
   const who = (key) => [...everybody()].filter((h) => h.goal === `${room.id}/${key}`);
-  const [key, spot] = places.find(([k]) => !who(k).length) ?? places.find(([k]) => who(k).every((h) => !h.player)) ?? places[0] ?? [];
-  if (!spot) return "That is gone.";
+  const [key, spot] = places.find(([k]) => !who(k).length) ?? places.find(([k]) => who(k).every((h) => !h.player)) ?? [];
+  if (!places.length) return "That is gone.";
+  if (!spot) return `${who(places[0][0]).find((h) => h.player).player.name} is playing here. Pick another paw!`;
   // (a hamster has this place? It lets you: when its ride is over, it goes and finds something else)
   for (const h of who(key)) if (!h.player) h.until = 0, (h.again = undefined);
   const o = corner(room.c);

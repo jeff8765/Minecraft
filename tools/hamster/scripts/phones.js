@@ -5,7 +5,7 @@ import { OW, pick, rand, sound } from "./util.js";
 import { PHONE, TEXTS, ROBBERS } from "./table.js";
 import { state, saveState } from "./state.js";
 import { ROOM, roomById, awake } from "./build.js";
-import { FOOD, hamById, isHungry, isDirty, isHappy, setPose } from "./hamsters.js";
+import { FOOD, hamById, isHungry, isDirty, isHappy, setPose, odds } from "./hamsters.js";
 import { aToy } from "./play.js";
 import { robberHere } from "./robbers.js";
 import { addDebugCommand, reply } from "./commands.js";
@@ -34,6 +34,7 @@ function topic(me) {
   if (isDirty(me)) now.push("dirty", "dirty", "dirty");
   if (isHappy(me)) now.push("happy");
   if (aToy()) now.push("toy", "toy");
+  if (odds.size) now.push("odd", "odd", "odd");
   const time = world.getTimeOfDay();
   if (time > 13500 && time < 22500) now.push("night");
   return pick(now);

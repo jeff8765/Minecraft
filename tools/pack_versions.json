@@ -1,0 +1,50 @@
+{
+ "AntColony": {
+  "hash": "93fed7843f847561d2e970eec19ebf59f92a50b00a49d3a8fd84203853898812",
+  "version": [
+   1,
+   0,
+   1
+  ]
+ },
+ "EndAdventures": {
+  "hash": "1459e0dfb52185637575b57e54f838d3b0c86029bfc2858e43f598dc02bb3706",
+  "version": [
+   1,
+   0,
+   1
+  ]
+ },
+ "FishingShack": {
+  "hash": "ef6e60831e297333f36bf20cd1ace4c133b5ce54b334c2cebeff4469d81e0ed2",
+  "version": [
+   1,
+   0,
+   1
+  ]
+ },
+ "HamsterHabitat": {
+  "hash": "5be6819b7d86f748fa72a16344464f2e140e52e82774b0e196accd0404029c4f",
+  "version": [
+   1,
+   0,
+   10
+  ]
+ },
+ "TrampolinePark": {
+  "hash": "71e01c2f50776ed80e4ecdc2ca1a52d45a2f67543a515a78f1c44bd59a387746",
+  "version": [
+   1,
+   0,
+   1
+  ]
+ },
+ "WaterPark": {
+  "hash": "84a2c340dac3e03cc81b093f1f81c5066297e8128bee9d98e996a28af58a2717",
+  "version": [
+   1,
+   0,
+   1
+  ]
+ }
+}

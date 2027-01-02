@@ -55,6 +55,36 @@ GUARDS = [      # hamsters that fight robbers; they live next to the door
     dict(key="ninja", name="Ninja Nutmeg", price=1800, need=16, hit=2, rest=1.2, speed=8, reach=20, main="3a3a48", belly="d8d8e0", pattern="belly",
          what="A ninja hamster: twice as fast, twice as strong. Hi-YA!"),
 ]
+# ---- anomalies: something that looks like one of your hamsters and isn't. Each has ONE thing that gives it away: its color, its name, or a thing it carries
+ODD = dict(HAMS=3, PARTS=6,             # so many hamsters, and rooms and tubes, before the first one comes
+           FIRST=60, REST=[90, 180],    # seconds until the first one, and between two
+           STAY=480,                    # seconds until one that nobody finds slips away again
+           EACH=20, MOST=4,             # one more at a time for every 20 rooms and tubes; four at most
+           COST=.1,                     # so much less the habitat earns for each one that is hiding in it
+           DAYS=12, LEAST=50, NEW=2,    # the reward: what the habitat earns in 12 pay-days, 50 dollars at least; twice as much for a kind that is new in the book
+           WRONG=10, WAIT=3)            # a real hamster you call an anomaly loses so much joy; seconds before you can guess again
+ANOMALIES = [   # tell color: painted like a hamster of HAMSTERS (like), but wrong. filter: gray, negative, missing, static.  tell name: odd.js glitches it.  tell item: a bone in mobs.py
+    dict(key="odd_green", tell="color", like="golden", name="Green Hamster", main="86d62c", belly="eaffc4", pattern="belly", what="A Golden Hamster, but GREEN. It smells like slime."),
+    dict(key="odd_panda", tell="color", like="panda", name="Purple Panda", main="fbfbf6", belly="ffffff", pattern="panda", mark="8f3fd6", what="Pandas are black and white. Everybody knows that. Except this one."),
+    dict(key="odd_rainbow", tell="color", like="rainbow", name="Gray Rainbow", main="ff5a5a", belly="ffffff", pattern="rainbow", filter="gray", what="A rainbow with all of its colors switched off, like an old movie."),
+    dict(key="odd_eyes", tell="color", like="cinnamon", name="White Eyes", main="b8592a", belly="ffe2c4", pattern="belly", eyes="ffffff", what="A Cinnamon Hamster, but its eyes are all white. It never blinks."),
+    dict(key="odd_negative", tell="color", like="golden", name="Inside-Out Colors", main="d9964a", belly="fff1dc", pattern="belly", filter="negative", what="Every color is the opposite of what it should be."),
+    dict(key="odd_static", tell="color", like="snowball", name="TV Static", main="f6faff", belly="ffffff", pattern="plain", filter="static", what="Kssshhhhh. This hamster has no signal."),
+    dict(key="odd_missing", tell="color", like="cream", name="Missing Texture", main="f0d9ae", belly="fffaf0", pattern="belly", filter="missing", what="Pink and black squares. Somebody forgot to paint it!"),
+    dict(key="scramble", tell="name", name="Scrambled Name", what="The letters of its name never stand still."),
+    dict(key="numbers", tell="name", name="Number Name", what="It tried to write a hamster name, but put numbers in it. N1bb135!"),
+    dict(key="backward", tell="name", name="Backward Name", what="Its name is the wrong way round: selbbiN."),
+    dict(key="error", tell="name", name="Error 404", what="Hamster not found."),
+    dict(key="serial", tell="name", name="Hamster Number", what="Real hamsters have names, not numbers."),
+    dict(key="shout", tell="name", name="Stuck Name", what="Its name got stuck: NibNibNibNib."),
+    dict(key="sword", tell="item", name="Diamond Sword", what="Why does a hamster need a diamond sword?!"),
+    dict(key="tnt", tell="item", name="Block of TNT", what="It carries TNT on its back. Good thing you caught it!"),
+    dict(key="fish", tell="item", name="Whole Fish", what="Hamsters don't eat fish. Cats eat fish..."),
+    dict(key="cone", tell="item", name="Traffic Cone", what="There is a road somewhere that misses its cone."),
+    dict(key="bag", tell="item", name="Money Bag", what="A bag full of dollars. YOUR dollars!"),
+    dict(key="glasses", tell="item", name="3D Glasses", what="It said it only came for the movie."),
+]
+ODD_ITEMS = [a["key"] for a in ANOMALIES if a["tell"] == "item"]      # property hamster:item = 1, 2...
 NAMES = ["Nibbles", "Peanut", "Biscuit", "Pumpkin", "Whiskers", "Cheeks", "Waffles", "Pickles", "Muffin", "Button", "Popcorn", "Noodle", "Squeaky", "Hazel",
          "Marble", "Pebbles", "Cookie", "Sprout", "Ziggy", "Fuzzball", "Maple", "Doodle", "Tater Tot", "Pudding", "Bubbles", "Mochi", "Acorn", "Cupcake",
          "Turbo", "Snickers", "Churro", "Pretzel", "Gizmo", "Olive", "Clover", "Taco", "Bean", "Jellybean", "Scooter", "Captain Fluff",
@@ -77,6 +107,7 @@ TEXTS = {
     "dirty": [("I think I stepped in something.", ["Ew! Bath time!", "I can smell it from the {room}."]), ("Do I smell funny?", ["Yes.", "Umm... a little?", "Go take a bath, {me}!"])],
     "robber": [("ROBBER! ROBBER! Hide!!", ["Eeeek! Where?", "Where is our human?!", "I'm under the bed."]), ("There's a {robber} here! HELP!", ["Stay calm! And RUN!", "Bonk him!", "Don't let him see you!"])],
     "night": [("Are you still awake?", ["Hamsters are ALWAYS awake at night.", "Now I am.", "Zzzzzz..."]), ("Good night, {you}!", ["Sweet dreams!", "Night night, {me}!"])],
+    "odd": [("Is it me, or is somebody new here?", ["I thought that was YOU.", "Something is odd. Look closely!"]), ("One of us is not a hamster...", ["Well, it's not me!", "Is that why it looks so strange?"]), ("Somebody just stared at me. So strange!", ["Tell our human!", "In the {room}? I saw it, too!"])],
     "toy": [("I'm going on the {toy} again!", ["Again?! Wait for me!", "That's 12 times today."]), ("Meet me at the {toy}!", ["YES!", "Last one there is a rotten nut!"]), ("The {toy} is the best thing ever.", ["I got dizzy.", "I want to go again!"])],
     "happy": [("Best. Day. Ever.", ["Every day is the best day here!", "Squeak yeah!"]), ("I just had {food}. Yummm!", ["No fair!", "Save some for me!"])],
 }
@@ -106,11 +137,14 @@ SAY = {
     "robber": ["Heh heh heh...", "Here, hamster hamster!", "So fluffy!", "You're coming with me!"],
     "ouch": ["Ouch!", "Hey!", "My toe!", "Stop that!"],
     "caught": ["You got me!", "I just wanted a pet...", "Rats! I mean, hamsters!"],
+    "odd": ["You f§kou§r§fnd me!", "Sq§kuea§r§fk?", "Hamster.exe has stopped.", "I am a n0rmal hamster!"],
+    "real": ["Hey! I'm real!", "I'm ME!", "How rude!"],
     "stuck": ["Eww, sticky!", "My shoes!", "What IS this?"],
 }
 # ---- safety: blocks you place yourself (block), things you hold (item), and things bought once (once)
 SAFETY = [
     dict(key="alarm", kind="block", name="Squeaky Alarm", price=80, need=0, reach=60, most=1, what="Squeaks as soon as a robber comes near your home. Without it you only find out when he is at the door!"),
+    dict(key="glass", kind="item", name="Magnifying Glass", price=50, need=0, what="Finds anomalies: hold it, and it says where something is odd. Then tap the hamster that isn't a real one! Look for a strange color, a glitched name, or a thing no hamster should have."),
     dict(key="hammer", kind="item", name="Squeaky Hammer", price=100, need=0, hit=2, what="Hit robbers with it: it bonks twice as hard as your hand."),
     dict(key="honey_mat", kind="block", name="Honey Mat", price=60, need=2, stick=4, rest=20, most=12, what="Put it where robbers walk, for example in front of the door. They get stuck for 4 seconds!"),
     dict(key="decoy", kind="block", name="Toy Hamster", price=90, need=4, most=6, what="A robber can't tell it from a real hamster. He steals the toy, and your hamsters are safe! It works one time."),

@@ -34,7 +34,21 @@
             "Texture.skin26",
             "Texture.skin27",
             "Texture.skin28",
-            "Texture.skin29"
+            "Texture.skin29",
+            "Texture.skin30",
+            "Texture.skin31",
+            "Texture.skin32",
+            "Texture.skin33",
+            "Texture.skin34",
+            "Texture.skin35",
+            "Texture.skin36",
+            "Texture.skin37",
+            "Texture.skin38",
+            "Texture.skin39",
+            "Texture.skin40",
+            "Texture.skin41",
+            "Texture.skin42",
+            "Texture.skin43"
           ]
         }
       },
@@ -45,7 +59,7 @@
         }
       ],
       "textures": [
-        "Array.skins[math.clamp(q.property('hamster:look') * 2 + q.property('hamster:dirty'), 0, 29)]"
+        "Array.skins[math.clamp(q.property('hamster:look') * 2 + q.property('hamster:dirty'), 0, 43)]"
       ],
       "part_visibility": [
         {
@@ -83,6 +97,24 @@
         },
         {
           "cape": "q.property('hamster:pose') == 18"
+        },
+        {
+          "sword": "q.property('hamster:item') == 1"
+        },
+        {
+          "tnt": "q.property('hamster:item') == 2"
+        },
+        {
+          "fish": "q.property('hamster:item') == 3"
+        },
+        {
+          "cone": "q.property('hamster:item') == 4"
+        },
+        {
+          "bag": "q.property('hamster:item') == 5"
+        },
+        {
+          "glasses": "q.property('hamster:item') == 6"
         }
       ]
     }

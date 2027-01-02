@@ -10,6 +10,8 @@ $mojang = Join-Path $env:APPDATA "Minecraft Bedrock\Users\Shared\games\com.mojan
 robocopy (Join-Path $src "behavior_pack") (Join-Path $mojang "development_behavior_packs\HamsterHabitat_BP") /MIR /NJH /NJS /NDL /NFL | Out-Null
 robocopy (Join-Path $src "resource_pack") (Join-Path $mojang "development_resource_packs\HamsterHabitat_RP") /MIR /NJH /NJS /NDL /NFL | Out-Null
 Write-Host "Installed Hamster Habitat into Minecraft. Re-open your world to see changes."
+# (the worlds' pack lists name a version; only possible while Minecraft is closed)
+python (Join-Path $PSScriptRoot "pack_worlds.py") HamsterHabitat
 
 if ($Package) {
     $tmp = Join-Path $env:TEMP "hamsterhabitat_pack"

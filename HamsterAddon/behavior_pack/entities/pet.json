@@ -10,7 +10,7 @@
           "type": "int",
           "range": [
             0,
-            14
+            21
           ],
           "default": 0,
           "client_sync": true
@@ -29,6 +29,15 @@
           "range": [
             0,
             1
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "hamster:item": {
+          "type": "int",
+          "range": [
+            0,
+            6
           ],
           "default": 0,
           "client_sync": true

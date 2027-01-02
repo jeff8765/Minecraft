@@ -39,6 +39,18 @@ def hamsters():
     sheet(pics, 8, "hamsters.png")
 
 
+def odd():
+    m = mobs.hamster_model()
+    looks = [lk["key"] for lk in mobs.LOOKS]
+    pics = [(render.hamster_picture(looks.index(a["key"]) if a["tell"] == "color" else 0, "stand", .4, 170, model=m, bg=BG, item=a["key"] if a["tell"] == "item" else None), a["name"]) for a in rules.ANOMALIES if a["tell"] != "name"]
+    pics += [(render.hamster_picture(0, p, .15, 170, yaw=-60, model=m, bg=BG, item=i), f"{i} {p}") for i, p in (("tnt", "sleep"), ("sword", "walk"), ("bag", "sit"), ("glasses", "eat"))]
+    for im, name in ((parts.glass_icon(), "glass"), (parts.name_icon(), "name"), (parts.unknown_icon(m), "unknown")):
+        big = Image.new("RGBA", (170, 170), BG)
+        big.alpha_composite(im.convert("RGBA").resize((128, 128), Image.NEAREST), (21, 30))
+        pics.append((big, name))
+    sheet(pics, 5, "anomalies.png")
+
+
 def toys_():
     sheet([(render.toy_picture(t, 220, BG), t["name"]) for t in toys.TOYS], 5, "toys.png")
 
@@ -118,7 +130,7 @@ class NoFiles(Pack):
         pass
 
 
-SHEETS = {"me": me_, "tubes": tubes, "toys": toys_, "rooms": rooms_, "hamsters": hamsters, "poses": poses, "robbers": robbers, "food": food, "blocks": blocks}
+SHEETS = {"odd": odd, "me": me_, "tubes": tubes, "toys": toys_, "rooms": rooms_, "hamsters": hamsters, "poses": poses, "robbers": robbers, "food": food, "blocks": blocks}
 
 
 def one(name):

@@ -7,9 +7,13 @@ $root = Split-Path $PSScriptRoot -Parent
 $src = Join-Path $root "ParkAddon"
 $mojang = Join-Path $env:APPDATA "Minecraft Bedrock\Users\Shared\games\com.mojang"
 
+# (a new version number when something changed: consoles that join only download packs with a number they do not have yet)
+python (Join-Path $PSScriptRoot "pack_version.py") ParkAddon WaterPark
 robocopy (Join-Path $src "behavior_pack") (Join-Path $mojang "development_behavior_packs\WaterPark_BP") /MIR /NJH /NJS /NDL /NFL | Out-Null
 robocopy (Join-Path $src "resource_pack") (Join-Path $mojang "development_resource_packs\WaterPark_RP") /MIR /NJH /NJS /NDL /NFL | Out-Null
 Write-Host "Installed Water Park into Minecraft. Re-open your world to see changes."
+# (the worlds' pack lists name a version; only possible while Minecraft is closed)
+python (Join-Path $PSScriptRoot "pack_worlds.py") WaterPark
 
 if ($Package) {
     $tmp = Join-Path $env:TEMP "waterpark_pack"

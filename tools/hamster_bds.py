@@ -7,3 +7,8 @@ class HamsterServer(ParkServer):
 
     def __init__(self, server="server_water", world="HamsterTest", port=19450, **more):
         super().__init__(server, world=world, port=port, **more)
+
+    def __enter__(self):
+        out = super().__enter__()
+        assert self.dbg("odd off", player="") == "off"      # (no anomalies, except where a test lets them in)
+        return out

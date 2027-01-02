@@ -125,6 +125,27 @@
     "hamster_blaster": {
       "textures": "textures/hamster/items/blaster"
     },
+    "hamster_glass": {
+      "textures": "textures/hamster/items/glass"
+    },
+    "hamster_odd_sword": {
+      "textures": "textures/hamster/items/odd_sword"
+    },
+    "hamster_odd_tnt": {
+      "textures": "textures/hamster/items/odd_tnt"
+    },
+    "hamster_odd_fish": {
+      "textures": "textures/hamster/items/odd_fish"
+    },
+    "hamster_odd_cone": {
+      "textures": "textures/hamster/items/odd_cone"
+    },
+    "hamster_odd_bag": {
+      "textures": "textures/hamster/items/odd_bag"
+    },
+    "hamster_odd_glasses": {
+      "textures": "textures/hamster/items/odd_glasses"
+    },
     "hamster_look_golden": {
       "textures": "textures/hamster/items/look_golden"
     },
@@ -169,6 +190,33 @@
     },
     "hamster_look_ninja": {
       "textures": "textures/hamster/items/look_ninja"
+    },
+    "hamster_look_odd_green": {
+      "textures": "textures/hamster/items/look_odd_green"
+    },
+    "hamster_look_odd_panda": {
+      "textures": "textures/hamster/items/look_odd_panda"
+    },
+    "hamster_look_odd_rainbow": {
+      "textures": "textures/hamster/items/look_odd_rainbow"
+    },
+    "hamster_look_odd_eyes": {
+      "textures": "textures/hamster/items/look_odd_eyes"
+    },
+    "hamster_look_odd_negative": {
+      "textures": "textures/hamster/items/look_odd_negative"
+    },
+    "hamster_look_odd_static": {
+      "textures": "textures/hamster/items/look_odd_static"
+    },
+    "hamster_look_odd_missing": {
+      "textures": "textures/hamster/items/look_odd_missing"
+    },
+    "hamster_odd_name": {
+      "textures": "textures/hamster/items/odd_name"
+    },
+    "hamster_odd_unknown": {
+      "textures": "textures/hamster/items/odd_unknown"
     },
     "hamster_room_home": {
       "textures": "textures/hamster/items/room_home"
@@ -395,6 +443,156 @@
     "hamster_room_universe": {
       "textures": "textures/hamster/items/room_universe"
     },
+    "hamster_room_moonbase": {
+      "textures": "textures/hamster/items/room_moonbase"
+    },
+    "hamster_room_dino": {
+      "textures": "textures/hamster/items/room_dino"
+    },
+    "hamster_room_popstar": {
+      "textures": "textures/hamster/items/room_popstar"
+    },
+    "hamster_room_safari": {
+      "textures": "textures/hamster/items/room_safari"
+    },
+    "hamster_room_hotel": {
+      "textures": "textures/hamster/items/room_hotel"
+    },
+    "hamster_room_chocolate": {
+      "textures": "textures/hamster/items/room_chocolate"
+    },
+    "hamster_room_knights": {
+      "textures": "textures/hamster/items/room_knights"
+    },
+    "hamster_room_laser": {
+      "textures": "textures/hamster/items/room_laser"
+    },
+    "hamster_room_unicorn": {
+      "textures": "textures/hamster/items/room_unicorn"
+    },
+    "hamster_room_league": {
+      "textures": "textures/hamster/items/room_league"
+    },
+    "hamster_room_skygarden": {
+      "textures": "textures/hamster/items/room_skygarden"
+    },
+    "hamster_room_trillion": {
+      "textures": "textures/hamster/items/room_trillion"
+    },
+    "hamster_room_ghostship": {
+      "textures": "textures/hamster/items/room_ghostship"
+    },
+    "hamster_room_dragonriders": {
+      "textures": "textures/hamster/items/room_dragonriders"
+    },
+    "hamster_room_buffet": {
+      "textures": "textures/hamster/items/room_buffet"
+    },
+    "hamster_room_rainbowroad": {
+      "textures": "textures/hamster/items/room_rainbowroad"
+    },
+    "hamster_room_volcanoboard": {
+      "textures": "textures/hamster/items/room_volcanoboard"
+    },
+    "hamster_room_jellies": {
+      "textures": "textures/hamster/items/room_jellies"
+    },
+    "hamster_room_bouncecastle": {
+      "textures": "textures/hamster/items/room_bouncecastle"
+    },
+    "hamster_room_blackhole": {
+      "textures": "textures/hamster/items/room_blackhole"
+    },
+    "hamster_room_heaven": {
+      "textures": "textures/hamster/items/room_heaven"
+    },
+    "hamster_room_planet": {
+      "textures": "textures/hamster/items/room_planet"
+    },
+    "hamster_room_megacoaster": {
+      "textures": "textures/hamster/items/room_megacoaster"
+    },
+    "hamster_room_quadrillion": {
+      "textures": "textures/hamster/items/room_quadrillion"
+    },
+    "hamster_room_infinity": {
+      "textures": "textures/hamster/items/room_infinity"
+    },
+    "hamster_room_penguin": {
+      "textures": "textures/hamster/items/room_penguin"
+    },
+    "hamster_room_sandcastle": {
+      "textures": "textures/hamster/items/room_sandcastle"
+    },
+    "hamster_room_fireworks": {
+      "textures": "textures/hamster/items/room_fireworks"
+    },
+    "hamster_room_gummy": {
+      "textures": "textures/hamster/items/room_gummy"
+    },
+    "hamster_room_pyramid": {
+      "textures": "textures/hamster/items/room_pyramid"
+    },
+    "hamster_room_traintown": {
+      "textures": "textures/hamster/items/room_traintown"
+    },
+    "hamster_room_popcorn": {
+      "textures": "textures/hamster/items/room_popcorn"
+    },
+    "hamster_room_yacht": {
+      "textures": "textures/hamster/items/room_yacht"
+    },
+    "hamster_room_mushroom": {
+      "textures": "textures/hamster/items/room_mushroom"
+    },
+    "hamster_room_pancakes": {
+      "textures": "textures/hamster/items/room_pancakes"
+    },
+    "hamster_room_butterfly": {
+      "textures": "textures/hamster/items/room_butterfly"
+    },
+    "hamster_room_spybase": {
+      "textures": "textures/hamster/items/room_spybase"
+    },
+    "hamster_room_monstertruck": {
+      "textures": "textures/hamster/items/room_monstertruck"
+    },
+    "hamster_room_whale": {
+      "textures": "textures/hamster/items/room_whale"
+    },
+    "hamster_room_candyplanet": {
+      "textures": "textures/hamster/items/room_candyplanet"
+    },
+    "hamster_room_phoenix": {
+      "textures": "textures/hamster/items/room_phoenix"
+    },
+    "hamster_room_hovercity": {
+      "textures": "textures/hamster/items/room_hovercity"
+    },
+    "hamster_room_comets": {
+      "textures": "textures/hamster/items/room_comets"
+    },
+    "hamster_room_sextillion": {
+      "textures": "textures/hamster/items/room_sextillion"
+    },
+    "hamster_room_upsidedown": {
+      "textures": "textures/hamster/items/room_upsidedown"
+    },
+    "hamster_room_mirrors": {
+      "textures": "textures/hamster/items/room_mirrors"
+    },
+    "hamster_room_starfactory": {
+      "textures": "textures/hamster/items/room_starfactory"
+    },
+    "hamster_room_supernova": {
+      "textures": "textures/hamster/items/room_supernova"
+    },
+    "hamster_room_multiverse": {
+      "textures": "textures/hamster/items/room_multiverse"
+    },
+    "hamster_room_everything": {
+      "textures": "textures/hamster/items/room_everything"
+    },
     "hamster_toy_trampoline": {
       "textures": "textures/hamster/items/toy_trampoline"
     },
@@ -532,6 +730,87 @@
     },
     "hamster_tube_wonder": {
       "textures": "textures/hamster/items/tube_wonder"
+    },
+    "hamster_tube_jungle": {
+      "textures": "textures/hamster/items/tube_jungle"
+    },
+    "hamster_tube_cottoncandy": {
+      "textures": "textures/hamster/items/tube_cottoncandy"
+    },
+    "hamster_tube_storm": {
+      "textures": "textures/hamster/items/tube_storm"
+    },
+    "hamster_tube_mermaid": {
+      "textures": "textures/hamster/items/tube_mermaid"
+    },
+    "hamster_tube_snack": {
+      "textures": "textures/hamster/items/tube_snack"
+    },
+    "hamster_tube_party": {
+      "textures": "textures/hamster/items/tube_party"
+    },
+    "hamster_tube_lightspeed": {
+      "textures": "textures/hamster/items/tube_lightspeed"
+    },
+    "hamster_tube_dragon": {
+      "textures": "textures/hamster/items/tube_dragon"
+    },
+    "hamster_tube_aurora": {
+      "textures": "textures/hamster/items/tube_aurora"
+    },
+    "hamster_tube_blackhole": {
+      "textures": "textures/hamster/items/tube_blackhole"
+    },
+    "hamster_tube_shootingstar": {
+      "textures": "textures/hamster/items/tube_shootingstar"
+    },
+    "hamster_tube_crown": {
+      "textures": "textures/hamster/items/tube_crown"
+    },
+    "hamster_tube_timewarp": {
+      "textures": "textures/hamster/items/tube_timewarp"
+    },
+    "hamster_tube_quadrillion": {
+      "textures": "textures/hamster/items/tube_quadrillion"
+    },
+    "hamster_tube_infinity": {
+      "textures": "textures/hamster/items/tube_infinity"
+    },
+    "hamster_tube_bamboo": {
+      "textures": "textures/hamster/items/tube_bamboo"
+    },
+    "hamster_tube_lollipop": {
+      "textures": "textures/hamster/items/tube_lollipop"
+    },
+    "hamster_tube_electric": {
+      "textures": "textures/hamster/items/tube_electric"
+    },
+    "hamster_tube_firework": {
+      "textures": "textures/hamster/items/tube_firework"
+    },
+    "hamster_tube_quintillion": {
+      "textures": "textures/hamster/items/tube_quintillion"
+    },
+    "hamster_tube_butterfly": {
+      "textures": "textures/hamster/items/tube_butterfly"
+    },
+    "hamster_tube_waterfall": {
+      "textures": "textures/hamster/items/tube_waterfall"
+    },
+    "hamster_tube_hyperspace": {
+      "textures": "textures/hamster/items/tube_hyperspace"
+    },
+    "hamster_tube_musicbox": {
+      "textures": "textures/hamster/items/tube_musicbox"
+    },
+    "hamster_tube_sextillion": {
+      "textures": "textures/hamster/items/tube_sextillion"
+    },
+    "hamster_tube_supernova": {
+      "textures": "textures/hamster/items/tube_supernova"
+    },
+    "hamster_tube_everything": {
+      "textures": "textures/hamster/items/tube_everything"
     },
     "hamster_tube_spiral_up": {
       "textures": "textures/hamster/items/tube_spiral_up"

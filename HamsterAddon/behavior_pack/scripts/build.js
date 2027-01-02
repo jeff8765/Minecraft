@@ -680,7 +680,7 @@ export function ways(from, to, off = 0) {
   let at = from;
   for (const [r, d] of legs_) {
     const t = tubeAt(at.c, d);
-    const special = TUBE[t.kind].zoom || TUBE[t.kind].wash || TUBE[t.kind].notes || TUBE[t.kind].fx ? t.kind : undefined; // (tube: on the way to this point it is inside of one that does something)
+    const special = ["zoom", "wash", "notes", "fx", "snack", "joy"].some((k) => TUBE[t.kind][k]) ? t.kind : undefined; // (tube: on the way to this point it is inside of one that does something)
     if (t.s) {
       const steps = spiralSteps(t, r.c[1] < at.c[1]);
       steps.forEach((p, i) => out.push({ ...p, room: i < steps.length / 2 ? at.id : r.id, tube: i ? special : undefined }));

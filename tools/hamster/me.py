@@ -14,13 +14,13 @@ from ocean import workers_gen as wg
 from park.common import hexc, shade
 
 from . import mobs
-from .rules import HAMSTERS, POSES
+from .rules import HAMSTERS, ODD_ITEMS, POSES
 
 REF = Path(__file__).resolve().parent.parent / "vanilla_ref"
 ME, HIDE = "q.property('hamster:me')", "q.property('hamster:hide')"
 IS = f"{ME} > 0"
 BIG = 1.2                                     # (a bit bigger than the others)
-NOT_ON_ME = {"kart", "board", "cape", "phone", "snack", "foam", "helmet", "armor", "mask"}      # (what only the double shows)
+NOT_ON_ME = {"kart", "board", "cape", "phone", "snack", "foam", "helmet", "armor", "mask", *ODD_ITEMS}      # (what only the double shows)
 SEAT_Y = -.7                                  # the player's eyes are then where the double's are
 
 
@@ -165,7 +165,7 @@ def build(pack):
     pet = json.loads((pack.rp / "entity/pet.entity.json").read_text(encoding="utf-8"))
     pet["minecraft:client_entity"]["description"]["identifier"] = "hamster:me"
     pack.json(pack.rp / "entity/me.entity.json", pet)
-    mobs._behavior(pack, "me", "Hamster", {"look": len(mobs.LOOKS) - 1, "pose": len(POSES) - 1, "dirty": 1}, .3, .3, stay=False, named=False)
+    mobs._behavior(pack, "me", "Hamster", {"look": len(mobs.LOOKS) - 1, "pose": len(POSES) - 1, "dirty": 1, "item": len(ODD_ITEMS)}, .3, .3, stay=False, named=False)
     path = pack.bp / "entities/me.json"
     double = json.loads(path.read_text(encoding="utf-8"))
     double["minecraft:entity"]["components"]["minecraft:rideable"] = {"seat_count": 1, "family_types": ["player"], "pull_in_entities": False, "crouching_skip_interact": True,

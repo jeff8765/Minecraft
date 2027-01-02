@@ -5,11 +5,12 @@ import { OW, tell, actionBar, heldItem, giveItem, takeItem, countItem, ding, sou
 import { RULES, SAFETY, FOODS, VANILLA } from "./table.js";
 import { state, saveState, saveMap } from "./state.js";
 import { ROOM, homeFor, whyNoHome, buildHome, hatchAt, ours, roomHere, roomAt, spotOf, showBowl, showGrow } from "./build.js";
-import { hamById, pet, feed, wash, FOOD, guardLive, say } from "./hamsters.js";
+import { pet, feed, wash, FOOD, guardLive, say } from "./hamsters.js";
 import { shoot } from "./robbers.js";
 import { newWorldLand, landBusy } from "./land.js";
 import { openMain, openHatch, openHamster } from "./menu.js";
 import { meOf, nibble } from "./me.js";
+import { accuse, anyById } from "./odd.js";
 import { addCommand, addDebugCommand, reply } from "./commands.js";
 
 const SAFE = Object.fromEntries(SAFETY.map((s) => [s.key, s]));
@@ -156,9 +157,17 @@ export function tapHamster(player, e) {
     system.runTimeout(() => guard.e.isValid && (guard.e.nameTag = `§b${id === "ninja" ? "Ninja Nutmeg" : "Sir Nibbles"}`), 45);
     return "guard";
   }
-  const h = hamById(id);
-  if (!h || h.held) return undefined;
+  const h = anyById(id);
+  if (!h || h.held || h.caught) return undefined;
   const item = heldItem(player)?.typeId;
+  if (item === "hamster:glass") {
+    const why = accuse(player, h);
+    if (why) {
+      actionBar(player, `§e${why}`);
+      ding(player, "note.bass", 0.8);
+    }
+    return "glass";
+  }
   if (player.isSneaking || item === "hamster:handbook") return openHamster(player, h.rec), "page";
   const key = foodOf(item);
   if (key) {
@@ -237,7 +246,7 @@ world.beforeEvents.playerBreakBlock.subscribe((ev) => {
 // ------------------------------------------------------------------------------- commands for grown-ups and tests
 addCommand("kit", (player) => player && giveItem(player, new ItemStack("hamster:home_kit", 1)));
 addCommand("handbook", (player) => player && giveItem(player, new ItemStack("hamster:handbook", 1)));
-addDebugCommand("tap", (player, w) => reply(tapHamster(player, hamById(Number(w[0])).e) ?? null));
+addDebugCommand("tap", (player, w) => reply(tapHamster(player, (anyById(w[0]) ?? anyById(Number(w[0]))).e) ?? null));
 addDebugCommand("fillbowl", (player, w) => {
   const r = state().rooms.find((x) => x.id === Number(w[0]));
   const id = heldItem(player)?.typeId;

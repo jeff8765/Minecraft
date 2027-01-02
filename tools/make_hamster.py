@@ -17,6 +17,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import pack_version  # noqa: E402
 from hamster import foods, me, mobs, parts, render, rooms, rules, toys  # noqa: E402
 from park.common import Pack  # noqa: E402
 
@@ -25,14 +26,13 @@ ADDON = ROOT / "HamsterAddon"
 ENGINE = ROOT / "ParkAddon" / "behavior_pack" / "scripts"
 OURS = ROOT / "tools" / "hamster" / "scripts"
 STAGE = ROOT / "_work" / "hamster_stage"
-VERSION = [1, 0, 0]
 UUIDS = {"bp": "a3c1d7e2-5b84-4f0e-9a6d-2e7f1c0b8d31", "bp_data": "5e9f2b16-7c3a-4d58-8b1e-94a0d6c2f732", "bp_script": "c80b4a6f-1d2e-4793-b5fa-6d3e9c7a0833",
          "rp": "17d6e3b9-a0c4-4b2f-8e75-f3b8a1d5c634", "rp_res": "e24a9c05-6f1b-4c8d-a3d7-0b5e8f2c1935"}
 NAMES = [(r'startsWith\("park:"\)', 'startsWith("hamster:")'), (r"ev\.id\.slice\(5\)", "ev.id.slice(8)"), (r"\bpark:(?=[a-z])", "hamster:"), (r"\bpark_(?!table\b)(?=[a-z])", "hamster_"), (r"\bparkland\b", "hamsterland"),
          (r"\b(geometry|animation|controller\.render|controller\.animation|action)\.park\.", r"\1.hamster."), (r"\b(textures|loot_tables)/park/", r"\1/hamster/"), (r"\[park\]", "[hamster]"), (r"\bwater_park\b", "hamster_habitat")]
 
 
-def manifests(pack):
+def manifests(pack, VERSION):
     head = lambda name, what, uuid: {"name": name, "description": what, "uuid": uuid, "version": VERSION, "min_engine_version": [1, 21, 100]}
     pack.json(pack.bp / "manifest.json", {"format_version": 2, "header": head("Hamster Habitat (Behavior)", "Build a giant hamster home out of rooms and tubes, look after your hamsters, and keep the robbers out!", UUIDS["bp"]),
         "modules": [{"type": "data", "uuid": UUIDS["bp_data"], "version": VERSION}, {"type": "script", "language": "javascript", "uuid": UUIDS["bp_script"], "version": VERSION, "entry": "scripts/main.js"}],
@@ -62,10 +62,11 @@ def engine_scripts(out):
 
 def table_js():
     palette, room_rows, (hall,), toy_rows = rooms.table([toys.hall()], toys.TOYS)
-    seen = {f"hamster:{k}" for k in ("home_kit", "handbook", "sponge", "hammer", "blaster")}
+    seen = {f"hamster:{k}" for k in ("home_kit", "handbook", "sponge", "hammer", "blaster", "glass")}
     parts_ = {"RULES": {**rules.RULES, "PACK": foods.PACK, "SIZE": rooms.SIZE, "HIGH": rooms.HIGH, "STEP": rooms.STEP, "UP": rooms.UP}, "PALETTE": palette, "ROOMS": room_rows, "HALL": hall, "TOYS": toy_rows, "PHONE": rules.PHONE, "PLAY": rules.PLAY, "TEXTS": rules.TEXTS, "TUBES": rooms.TUBES, "GROW": rooms.GROW,
               "HAMSTERS": [{k: v for k, v in h.items() if k in ("key", "name", "price", "bonus", "what")} for h in rules.HAMSTERS], "GUARDS": [{k: v for k, v in g.items() if k not in ("main", "belly", "pattern")} for g in rules.GUARDS],
               "LOOK": {lk["key"]: i for i, lk in enumerate(mobs.LOOKS)}, "POSES": {p: i for i, p in enumerate(rules.POSES)}, "MAN_POSES": {p: i for i, p in enumerate(rules.MAN_POSES)}, "NAMES": rules.NAMES,
+              "ODD": rules.ODD, "ANOMALIES": [{**{k: a[k] for k in ("key", "tell", "name", "like", "what") if k in a}, "icon": {"color": f"look_{a['key']}", "name": "odd_name", "item": f"odd_{a['key']}"}[a["tell"]], "item": rules.ODD_ITEMS.index(a["key"]) + 1 if a["tell"] == "item" else 0} for a in rules.ANOMALIES],
               "ROBBERS": [{**{k: v for k, v in r.items() if k != "looks"}, "looks": [next(i for i, m in enumerate(mobs.MEN) if m["key"] == n) for n in r["looks"]]} for r in rules.ROBBERS], "UNSEEN": mobs.UNSEEN, "CALL": rules.CALL, "SPIRAL": rules.SPIRAL,
               "SAY": rules.SAY, "SAFETY": rules.SAFETY, "DOORS": rules.DOORS, "FOODS": foods.FOODS, "FOOD_GROUPS": [dict(key=k, name=n, what=w, meal=k in foods.MEAL) for k, n, w in foods.GROUPS], "VANILLA": {f"minecraft:{k}": v for k, v in foods.VANILLA.items()},
               "ITEMS": sorted(seen)}
@@ -114,7 +115,6 @@ def main():
     rooms.check(), foods.check(), toys.check()
     shutil.rmtree(STAGE, ignore_errors=True)
     pack = Pack(STAGE / "behavior_pack", STAGE / "resource_pack")
-    manifests(pack)
     out = pack.bp / "scripts"
     out.mkdir(parents=True)
     engine_scripts(out)
@@ -129,10 +129,13 @@ def main():
     pack.finish()
     own_names(STAGE)
     check(STAGE)
+    number = pack_version.version("HamsterHabitat", STAGE)
+    manifests(pack, number)
+    print("version", ".".join(map(str, number)))
     for name in ("behavior_pack", "resource_pack"):
         (ADDON / name).mkdir(parents=True, exist_ok=True)
         print(f"{name}: {sync(STAGE / name, ADDON / name)} files changed")
-    print(f"{len(rooms.ROOMS)} rooms, {len(toys.TOYS)} toys, {len(rooms.TUBES)} tubes, {len(rules.HAMSTERS)} hamsters, {len(foods.FOODS)} foods, {len(rules.SAFETY)} safety things")
+    print(f"{len(rooms.ROOMS)} rooms, {len(toys.TOYS)} toys, {len(rooms.TUBES)} tubes, {len(rules.HAMSTERS)} hamsters, {len(rules.ANOMALIES)} anomalies, {len(foods.FOODS)} foods, {len(rules.SAFETY)} safety things")
 
 
 if __name__ == "__main__":

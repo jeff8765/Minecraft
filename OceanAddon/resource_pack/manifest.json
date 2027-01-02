@@ -4,11 +4,7 @@
     "name": "Fishing Shack (Resources)",
     "description": "Fish, sea creatures, the shack and the old boat",
     "uuid": "00b31c9d-d265-4fd9-ab5c-8c5810bd9a7e",
-    "version": [
-      1,
-      0,
-      0
-    ],
+    "version": [1, 0, 1],
     "min_engine_version": [
       1,
       21,
@@ -19,11 +15,7 @@
     {
       "type": "resources",
       "uuid": "6ce630b1-f553-4c47-bbd6-1ca7f8e1d29f",
-      "version": [
-        1,
-        0,
-        0
-      ]
+      "version": [1, 0, 1]
     }
   ]
 }

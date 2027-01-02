@@ -1,6 +1,9 @@
 """Our own blocks and items, their pictures and the little particles. A block's front is -z (see tools/park/blocks.py)."""
 import math
 
+from concurrent.futures import ProcessPoolExecutor
+from functools import partial
+
 from PIL import Image, ImageDraw
 
 from park import blocks
@@ -233,6 +236,35 @@ def blaster_icon():
     return outline(im)
 
 
+def glass_icon():
+    im, d = pic()
+    d.line([(9, 9), (13, 13)], fill=c("8a5a2a"), width=3)
+    d.ellipse([1, 1, 10, 10], fill=c("bfeaff"), outline=c("ffc82a")), d.ellipse([2, 2, 9, 9], outline=c("ffc82a")), d.line([(4, 5), (5, 4)], fill=c("ffffff"))
+    d.point([(5, 7), (7, 7), (7, 5)], fill=c("b07ae8"))
+    return outline(im)
+
+
+def name_icon():
+    """A name tag on which the letters have gone wrong."""
+    im, d = pic()
+    d.rectangle([0, 4, 15, 11], fill=c("26262c"))
+    for x, y, h, col in ((1, 6, 4, "ffe04a"), (3, 5, 2, "ff5fe0"), (5, 7, 3, "ffe04a"), (7, 5, 5, "4fe0ff"), (9, 6, 2, "ffe04a"), (10, 8, 2, "ff5fe0"), (12, 5, 4, "ffe04a"), (14, 7, 3, "4fe0ff")):
+        d.line([(x, y), (x, y + h - 1)], fill=c(col))
+    d.point([(2, 7), (4, 9), (8, 6), (11, 5), (13, 8)], fill=c("ffe04a"))
+    return im
+
+
+def unknown_icon(model):
+    """Somebody in the dark: an anomaly nobody has found yet."""
+    im = render.hamster_picture(0, model=model)
+    im.putdata([(58, 40, 84, p[3]) for p in im.getdata()])
+    d = ImageDraw.Draw(im)
+    q = [(26, 24, 40, 29), (35, 29, 40, 38), (30, 36, 35, 43), (30, 47, 35, 52)]
+    for box in q:
+        d.rectangle(box, fill=c("ffe04a"))
+    return im
+
+
 def lock_icon(col):
     im, d = pic()
     d.arc([4, 1, 11, 10], 180, 360, fill=c("8d96a3"), width=2), d.rectangle([4, 5, 5, 7], fill=c("8d96a3")), d.rectangle([10, 5, 11, 7], fill=c("8d96a3"))
@@ -259,6 +291,11 @@ def block_icon(boxes):
 SHOP_BLOCKS = {}
 
 
+def hamster_icon(model, job):
+    _, look, item = job
+    return render.hamster_picture(look, model=model, item=item)
+
+
 def build(pack):
     # (the models of the safety blocks are wanted again for their pictures)
     real = blocks.add
@@ -279,10 +316,14 @@ def build(pack):
     pack.item("hamster:sponge", "Bubble Sponge", icon=sponge_icon(), stack=1)
     pack.item("hamster:hammer", "Squeaky Hammer", icon=hammer_icon(), stack=1, components=hand)
     pack.item("hamster:blaster", "Seed Blaster", icon=blaster_icon(), stack=1, components={**hand, "minecraft:cooldown": {"category": "hamster_blaster", "duration": .6}})
+    pack.item("hamster:glass", "Magnifying Glass", icon=glass_icon(), stack=1, components=hand)
     # the shop's pictures
     model = mobs.hamster_model()
-    for i, lk in enumerate(mobs.LOOKS):
-        pack.icon(f"look_{lk['key']}", render.hamster_picture(i, model=model))
+    jobs = [(f"odd_{key}", 0, key) for key in rules.ODD_ITEMS] + [(f"look_{lk['key']}", i, None) for i, lk in enumerate(mobs.LOOKS)]
+    with ProcessPoolExecutor(6) as ex:             # (each takes seconds: several at a time)
+        for (name, *_), im in zip(jobs, ex.map(partial(hamster_icon, model), jobs)):
+            pack.icon(name, im)
+    pack.icon("odd_name", name_icon().resize((64, 64), Image.NEAREST)), pack.icon("odd_unknown", unknown_icon(model))
     for r in rooms.ROOMS:
         pack.icon(f"room_{r['key']}", render.room_picture(r))
     for t in toys.TOYS:

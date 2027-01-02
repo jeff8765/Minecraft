@@ -18,7 +18,9 @@ const live = new Map(); // hamster id -> h
 export const hamById = (id) => live.get(id);
 export const allHams = () => live.values();
 export const others = new Map(); // player id -> the double of a player who plays like a hamster (me.js); it has the same fields as an h here
-export const everybody = () => [...live.values(), ...others.values()];
+export const odds = new Map(); // id -> an anomaly, something that only looks like a hamster (odd.js); it is moved like an h here
+export const going = new Set(); // mobs of anomalies that were caught just now: they still say something before they are gone
+export const everybody = () => [...live.values(), ...odds.values(), ...others.values()];
 export const needsHooks = []; // other files: fn(), at every pay-day
 const clamp = (n) => Math.round(Math.max(0, Math.min(100, n)) * 100) / 100; // (short numbers: they are saved)
 
@@ -73,7 +75,7 @@ function tag(h) {
 }
 function dress(h) {
   try {
-    h.e.setProperty("hamster:look", LOOK[h.rec.kind]);
+    h.e.setProperty("hamster:look", LOOK[h.look ?? h.rec.kind]);
     h.e.setProperty("hamster:dirty", isDirty(h.rec) ? 1 : 0);
   } catch {}
 }
@@ -105,9 +107,10 @@ export function gather() {
   if (!awake() || !homeRoom() || isBusy()) return;
   const mobs = new Map();
   for (const e of OW().getEntities({ type: "hamster:pet" })) {
+    if (going.has(e.id)) continue;
     const id = e.getDynamicProperty("id");
-    const owner = live.get(id) ?? guardLive.get(id);
-    const wanted = typeof id === "number" ? state().hams.some((r) => r.id === id) : state().guards.includes(id);
+    const owner = live.get(id) ?? guardLive.get(id) ?? odds.get(id);
+    const wanted = typeof id === "number" ? state().hams.some((r) => r.id === id) : state().guards.includes(id) || odds.has(id);
     if (!wanted || mobs.has(id) || (owner?.e?.isValid && owner.e.id !== e.id)) e.remove();
     else mobs.set(id, e);
   }
@@ -211,6 +214,14 @@ const doSpot = (h, room, spot, seconds) => () => {
   if ((def.wash || spot.wash) && ["bath", "swim", "dig"].includes(spot.do)) wash(h);
   if (Math.random() < 0.3 && spot.do !== "sleep") say(h, pick(isDirty(h.rec) ? SAY.dirty : SAY.happy));
 };
+/** Somebody has run through a tube that feeds hamsters or makes them happy. */
+function treat(h, kind) {
+  if (!kind.snack && !kind.joy) return;
+  const was = isHungry(h.rec);
+  h.rec.food = clamp(h.rec.food + (kind.snack ?? 0));
+  h.rec.joy = clamp(h.rec.joy + (kind.joy ?? 0));
+  if (was !== isHungry(h.rec)) tag(h);
+}
 export function wash(h, player) {
   const was = isDirty(h.rec);
   h.rec.clean = 100;
@@ -409,6 +420,7 @@ function tick(h) {
         if (TUBE[p.tube].wash && h.rec.clean < RULES.TUBE_WASH) wash(h);
       }
       if (there) {
+        if (p.tube && !h.path[1]?.tube) treat(h, TUBE[p.tube]); // (out at the other end)
         h.rec.room = p.room;
         h.path.shift();
       }
@@ -428,7 +440,7 @@ function tick(h) {
 }
 system.runInterval(() => {
   if (!awake()) return;
-  for (const h of live.values()) {
+  for (const h of [...live.values(), ...odds.values()]) {
     if (!h.e.isValid) continue;
     try {
       tick(h);

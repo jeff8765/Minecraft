@@ -36,7 +36,21 @@
         "skin26": "textures/hamster/entity/pet_26",
         "skin27": "textures/hamster/entity/pet_27",
         "skin28": "textures/hamster/entity/pet_28",
-        "skin29": "textures/hamster/entity/pet_29"
+        "skin29": "textures/hamster/entity/pet_29",
+        "skin30": "textures/hamster/entity/pet_30",
+        "skin31": "textures/hamster/entity/pet_31",
+        "skin32": "textures/hamster/entity/pet_32",
+        "skin33": "textures/hamster/entity/pet_33",
+        "skin34": "textures/hamster/entity/pet_34",
+        "skin35": "textures/hamster/entity/pet_35",
+        "skin36": "textures/hamster/entity/pet_36",
+        "skin37": "textures/hamster/entity/pet_37",
+        "skin38": "textures/hamster/entity/pet_38",
+        "skin39": "textures/hamster/entity/pet_39",
+        "skin40": "textures/hamster/entity/pet_40",
+        "skin41": "textures/hamster/entity/pet_41",
+        "skin42": "textures/hamster/entity/pet_42",
+        "skin43": "textures/hamster/entity/pet_43"
       },
       "geometry": {
         "default": "geometry.hamster.pet"

@@ -7,6 +7,7 @@
 //   lost    [{ ham, price, at: seconds until the rescue has found it }]      hamsters that robbers got away with
 //   door    how good the lock is (0 = none);  guards: [keys];  blocks: [{ key, x, y, z }] the safety blocks players placed
 //   raids   { n, caught, stolen, off, met: [kinds] };   land, area, kits: see land.js and gear.js
+//   odd     { n, caught, off, found: { kind: how often } }: anomalies, see odd.js
 import { world } from "@minecraft/server";
 import { load, save } from "./util.js";
 import { RULES } from "./table.js";
@@ -16,10 +17,21 @@ const KEYS = { main: "hamster:main", map: "hamster:map", hams: "hamster:hams" };
 const MAP = ["rooms", "tubes"];
 const HAMS = ["hams", "lost"];
 /** 25000000 -> 25,000,000 */
-export const commas = (n) => `${n}`.replace(/\B(?=(\d{3})+$)/g, ",");
+// Numbers from a billion on are said in words: 2,500,000,000,000 = "2.5 trillion"; on a button there is only space for "2.5T"
+const BIG = [[1e24, "septillion", "Sp"], [1e21, "sextillion", "Sx"], [1e18, "quintillion", "Qi"], [1e15, "quadrillion", "Q"], [1e12, "trillion", "T"], [1e9, "billion", "B"]];
+/** digits: how many behind the point (cut off, never rounded up: nobody has more than it says). */
+function inWords(n, digits, word) {
+  const row = BIG.find(([size]) => n >= size);
+  if (!row) return `${n}`.replace(/\B(?=(\d{3})+$)/g, ",");
+  const k = 10 ** digits;
+  // (a hair more: 1e23 is a tiny bit less than it looks, and must not be "99.999 sextillion")
+  return `${Math.floor((n / (row[0] / k)) * (1 + 1e-15)) / k}${word ? ` ${row[1]}` : row[2]}`;
+}
+export const commas = (n, digits = 3) => inWords(n, digits, true);
+export const short = (n) => inWords(n, 1, false);
 export const $ = (n) => `§a$${commas(n)}§r`;
 
-const fresh = () => ({ money: 0, earned: 0, home: null, rooms: [], tubes: [], hams: [], lost: [], door: 0, guards: [], blocks: [], raids: { n: 0, caught: 0, stolen: 0, met: [] }, next: 1, kits: false });
+const fresh = () => ({ money: 0, earned: 0, home: null, rooms: [], tubes: [], hams: [], lost: [], door: 0, guards: [], blocks: [], raids: { n: 0, caught: 0, stolen: 0, met: [] }, odd: { n: 0, caught: 0, found: {} }, next: 1, kits: false });
 // (floors: 1 = the floors of sand of the first version have been replaced; hatches: 1 = the hatches in the floors are there; see build.js)
 
 // The map of a big habitat is longer than one saved text may be: it goes on in KEYS.map + 1, + 2...

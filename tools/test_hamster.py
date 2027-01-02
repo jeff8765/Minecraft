@@ -14,10 +14,11 @@
     big      thirty rooms with as many hamsters as there can be: do they get everywhere, how smooth, how much work for the game
     hall     the Grand Playroom under the habitat: digging it, every toy, who plays there, robbers, selling
     phones   phones for hamsters, and what they text each other
-    rides    every room with a ride or something to bounce on: somebody goes there, really moves, and gets off again
+    rides, rides2, rides3    (a third of them each) every room with a ride or something to bounce on: somebody goes there, really moves, and gets off again
     tubes    the special tubes: fast ones, one that washes, ones that play music; floors and slabs in patterns
     me       the player is a hamster: every kind of place to play
     me2      the paw signs, the wheel, sharing places with hamsters, being a human again, a restart in the middle of a ride
+    odd      anomalies: every kind and what gives it away, the Magnifying Glass, the reward, a wrong guess, the book, slipping away, a restart
     huge     as many rooms as there can be, on every floor, with 100 hamsters: saving, the way to each, how much work for the game
 """
 import json
@@ -42,6 +43,12 @@ def check(what, ok, got=None):
     if not ok:
         bad.append(what)
     return bool(ok)
+
+
+def dollars(text):
+    """ "2.5 trillion  +$8B" -> 2500000000000 """
+    n, *more = text.split(" ")
+    return round(float(n.replace(",", "")) * {"billion": 1e9, "trillion": 1e12, "quadrillion": 1e15, "quintillion": 1e18, "sextillion": 1e21}.get(more[0] if more else "", 1))
 
 
 class Game:
@@ -290,7 +297,7 @@ def care(g):
     # every page of the menu
     g.s.dbg("tube 0 0 0 3 candy")
     broken, icons = [], set()
-    for name in ("main", "hamsters", "hamster", "shop", "food", "veg", "fruit", "nut", "cheese", "bug", "green", "rooms", "safety", "call", "hall", "sell", "phones", "lost", "settings", "help", "tube", "down", "room", "ways", "spiral"):
+    for name in ("main", "hamsters", "hamster", "shop", "food", "veg", "fruit", "nut", "cheese", "bug", "green", "rooms", "safety", "call", "hall", "sell", "phones", "odd", "lost", "settings", "help", "tube", "down", "room", "ways", "spiral"):
         q = s.dbg(f"page {name}") or {}
         icons |= set(q.get("icons", []))
         if not q.get("rows") or q.get("bad") or not q.get("body") or q.get("cut"):
@@ -298,17 +305,19 @@ def care(g):
     check("every page of the menu can be made, and no button has a line that is too long", not broken, broken)
     q = s.dbg("labels")
     check(f"all {q['n']} lines of the shop's buttons fit, so the price is always there", not q["cut"] and "$" in q["last"][-1] and q["fit"].endswith(".."), q)
+    q = [s.dbg(f"words {n}") for n in (999999999, 10 ** 9, 2.5e12, 1999999999999, 5e15, 7.5e15, 3e19, 1e23, 2.5e21)]
+    check("numbers from a billion on are said in words", q == [["999,999,999"] * 2, ["1 billion", "1B"], ["2.5 trillion", "2.5T"], ["1.999 trillion", "1.9T"], ["5 quadrillion", "5Q"], ["7.5 quadrillion", "7.5Q"], ["30 quintillion", "30Qi"], ["100 sextillion", "100Sx"], ["2.5 sextillion", "2.5Sx"]], q)
     unsorted, sizes = [], {}
     for name in ("shop", "veg", "fruit", "nut", "cheese", "bug", "green", "safety", "tube", "spiral", "room"):
         rows = s.dbg(f"page {name}")["first"]
-        cost = [(x, int(x.split("\n")[1].split("$")[1].split(" ")[0].replace(",", ""))) for x in rows if "\n" in x]
+        cost = [(x, dollars(x.split("\n")[1].split("$")[1])) for x in rows if "\n" in x]
         old, new = [c for x, c in cost if "NEW!" not in x], [c for x, c in cost if "NEW!" in x]
         sizes[name] = (len(new), len(old))
         if old != sorted(old) or new != sorted(new, reverse=True) or any("NEW!" in x for x, _ in cost[len(new):]):
             unsorted.append((name, new, old))
     check("every price list goes from low to high, below what is new", not unsorted and sizes["room"][1] > 50 and sizes["tube"][0] > 0, (sizes, unsorted))
     q = s.dbg("page tube")["first"]
-    check("a button has the name on top and the price below, before what it earns", any(x.endswith("Clear Tube\n§2$25  §1+$1") for x in q) and any(x == "Tube of Wonders\n§8$100,000,000  needs 150" for x in q), q)
+    check("a button has the name on top and the price below, before what it earns", any(x.endswith("Clear Tube\n§2$25  §1+$1") for x in q) and any(x == "Tube of Wonders\n§8$100,000,000 needs 150" for x in q), q)
     lost = [i for i in icons if not (s.addon / f"resource_pack/textures/hamster/items/{i}.png").exists()]
     check(f"all {len(icons)} pictures on them exist", len(icons) > 60 and not lost, lost)
     # wheels
@@ -773,6 +782,8 @@ def rides(g):
     s.dbg("clock off")
     g.money(9000000)
     fun = {r["key"]: r for r in rooms.ROOMS if any(x["do"] in ("loop", "bounce") for x in r["spots"])}
+    keys = sorted(fun, key=lambda k: -len(fun[k]["spots"]))
+    fun = {k: fun[k] for k in keys[("rides", "rides2", "rides3").index(PART)::3]}      # (a third of them in each part: too many hamsters at once to watch them all)
     left = g.grow(list(fun))
     check(f"all {len(fun)} rooms with rides can be built", len(fun) >= 14 and not left, left)
     # (everybody at once, one hamster for each place)
@@ -806,7 +817,7 @@ def rides(g):
                 bad_.append((k, len(v), round(wide, 2), inside, v[:2]))
         check(f"{r['name']}: {n} of them ride or bounce", n and not bad_, bad_)
     step = s.js("biggestStep('hamster:pet', 10)", timeout=60)
-    check("they move smoothly", step[1] > 100 and step[0] < .5, step)
+    check("they move smoothly", step[1] > 100 and step[0] <= max(x.get("zoom", 1) for x in rooms.TUBES) * R["WALK"] / 20 + .02, step)      # (nothing is faster than the fastest tube)
 
 
 def tubes(g):
@@ -890,6 +901,22 @@ def tubes(g):
     send((0, 1, 0))
     said, seen = send((-1, 0, 0), 60)
     check("a hamster runs down the Tube of Wonders and gets washed", said is True and g.ham(first)["clean"] >= 99 and abs(seen[-1][2] - FLOOR) < 1.5, (said, g.ham(first)["clean"], seen[-1]))
+    treats(g, first)
+
+
+def treats(g, first):
+    """Tubes that feed hamsters and make them happy."""
+    s = g.s
+    s.dbg("tube 0 0 1 2 snack"), g.room((0, 0, 2), "spa"), s.dbg("tube 0 0 2 1 party"), g.room((1, 0, 2), "school")
+    ids = {tuple(r["c"]): r["id"] for r in g.st()["rooms"]}
+    got = {}
+    for name, c in (("start", (0, 0, 1)), ("snack", (0, 0, 2)), ("party", (1, 0, 2))):
+        said = next((True for k in range(4) if s.dbg(f"go {first} {ids[c]} s{k}") is True), "taken")
+        s.dbg(f"feel {first} 60 60 100")
+        s.until(lambda: g.live()[0]["doing"] != "walk", 30, .1)
+        h = g.ham(first)
+        got[name] = (said, round(h["food"] - 60, 1), round(h["joy"] - 60, 1))
+    check("the Snack Tube feeds a hamster and the Party Tube makes it happy", got["snack"][0] is True and got["snack"][1] >= 10 and got["party"][0] is True and got["party"][1] < 5 and got["party"][2] >= got["snack"][2] + 3, got)
 
 
 def huge(g):
@@ -910,12 +937,12 @@ def huge(g):
     size = len(json.dumps({"rooms": st["rooms"], "tubes": st["tubes"]}, separators=(",", ":")))
     check(f"its map is longer than one saved text may be ({size} letters), so this tests that as well", size > 32767, size)
     have = {r["kind"] for r in st["rooms"]}
-    g.money(400000000)
+    g.money(4 * 10 ** 23)
     st0 = g.st()["money"]
     top = max(rooms.ROOMS, key=lambda r: r["price"])
     got = s.dbg(f"price {top['key']}")
     n = sum(r["kind"] == top["key"] for r in st["rooms"])
-    check("the dearest room: a billion, written with commas", top["price"] == 10 ** 9 and got[0] == round(top["price"] * R["SAME_ROOM"] ** n) and "," in got[1] and st0 > 100000000, (got, n, st0))
+    check("the dearest room costs a hundred sextillions, says it in words, and there can be enough money for it", top["price"] == 10 ** 23 and abs(got[0] / (top["price"] * R["SAME_ROOM"] ** n) - 1) < 1e-9 and "sextillion" in got[1] and st0 >= 3.9e23, (got, n, st0))
     check(f"all {len(rooms.ROOMS)} kinds of rooms are there", have == {r["key"] for r in rooms.ROOMS})
     for i in range(R["MOST_HAMSTERS"] - 1):
         s.dbg(f"newham {rules.HAMSTERS[i % len(rules.HAMSTERS)]['key']}")
@@ -931,6 +958,7 @@ def huge(g):
     s.js("spawn('Tester', 5.5, -60, -6.5)")
     s.until(lambda: len(g.live()) == R["MOST_HAMSTERS"], 40)
     now = g.st()
+    check("four hundred sextillion dollars, too", now["money"] >= 3.9e23, now["money"])
     check("all of it is still there after a restart", [(r["id"], r["kind"], r["c"]) for r in now["rooms"]] == [(r["id"], r["kind"], r["c"]) for r in st["rooms"]] and now["tubes"] == st["tubes"], len(now["rooms"]))
 
 
@@ -1047,6 +1075,25 @@ def me2(g):
     s.dbg("be 5")
     check("the page Me can be made", (lambda p: not p["bad"] and p["rows"] >= 15)(s.dbg("page me")), s.dbg("page me"))
     check("one can look on from behind always, never, or while playing", [s.dbg("view") for _ in range(3)] == ["always", "never", "rides"])
+    # somebody else joins later, and both play
+    s.js(f"spawn('Second', {o[0] + 5.5}, {o[1] + 1}, {o[2] + 5.5})")
+    s.until(lambda: (s.dump("Second")["me"] or {}).get("look"), 10, .5)
+    s.dbg(f"playat {r['id']} s0 only")
+    s.wait(1)
+    signs = mine()["signs"]
+    check("a place where somebody plays has no paw for the others", signs and not any(i == f"{r['id']}/s0" for i, _ in signs), signs)
+    check("and it can't be taken from them", "is playing here" in s.dbg(f"playat {r['id']} s0 only", player="Second"))
+    s.js("(()=>{const e=ow.getEntities({type:'hamster:spot',location:P.Second.location,closest:1})[0],l=e.location;P.Second.teleport({x:l.x,y:l.y,z:l.z+1.6});return 1})()")
+    s.wait(.6)
+    s.js("(()=>{const e=ow.getEntities({type:'hamster:spot',location:P.Second.location,closest:1})[0];P.Second.lookAtEntity(e);P.Second.attackEntity(e);return 1})()")
+    s.wait(1.5)
+    a, b = mine(), s.dump("Second")["me"]
+    check("a second player who joins later is a hamster, too, and both play at the same time", b["look"] == 1 and b["hide"] and b["playing"] and b["playing"]["sits"] and a["playing"] and a["playing"]["goal"] != b["playing"]["goal"], (a, b))
+    s.dbg("hopoff", player="Second")
+    s.wait(.5)
+    b = s.dump("Second")["me"]
+    check("the second one can hop off while the first goes on", not b["playing"] and not b["hide"] and mine()["playing"], b)
+    s.dbg("hopoff")
     s.js("(P.Tester.setProperty('hamster:me',0),P.Tester.setProperty('hamster:hide',true),1)")
     s.dbg("wakeme")
     a = mine()
@@ -1061,13 +1108,119 @@ def me2(g):
     check("the game closed in the middle of a ride: no seat is left behind", a["look"] and not a["hide"] and not s.js("ents('hamster:me')"), a)
 
 
+def odd(g):
+    s = g.s
+    first = g.home()
+    s.dbg("clock off")
+    g.money(50000)
+    g.tube((0, 0, 0), 1), g.room((1, 0, 0), "burrow"), g.tube((0, 0, 0), 2), g.room((0, 0, 1), "kitchen")
+    s.dbg("newham panda")
+    odds = lambda: s.dump()["odds"]
+    pets = lambda: len(s.js("ents('hamster:pet')"))
+    s.dbg("odd on")
+    s.wait(1.5)
+    check("none comes to a habitat with two hamsters", s.dbg("odd when") is None and not odds())
+    s.dbg("newham cream"), g.tube((0, 0, 0), 4), g.room((0, 1, 0), "bath")
+    s.until(lambda: len(g.live()) == 3, 10, .5)
+    s.wait(1.5)
+    w, O = s.dbg("odd when"), rules.ODD
+    check("with three the first one comes after a minute", w and O["FIRST"] - 8 <= w <= O["FIRST"], w)
+    before = s.dump()["pay"]
+    s.dbg("odd soon")
+    a = s.until(odds, 10, .3)
+    check("when it is time, one is there, and it is not in the list of hamsters", a and len(a) == 1 and len(g.st()["hams"]) == 3 and pets() == 4, a)
+    check("everybody gets a Magnifying Glass the first time", s.js("count(P.Tester, 'hamster:glass')") == 1)
+    w = s.dbg("odd when")
+    check("the next one comes one and a half to three minutes later", w and O["REST"][0] - 10 <= w <= O["REST"][1], w)
+    p = s.dump()["pay"]
+    check("while it hides here the habitat earns less", p["odd"] == 1 and p["all"] - p["wheel"] == round((p["rooms"] + p["tubes"]) * p["times"] * (1 - O["COST"])), (before, p))
+    s.dbg("odd off")
+    check("switching anomalies off sends it away", s.until(lambda: not odds() and pets() == 3, 6, .5), odds())
+    # three at a time: each of them gets about
+    for k in ("odd_eyes", "backward", "tnt"):
+        s.dbg(f"odd {k}")
+    s.wait(.5)
+    went = {}
+
+    def look():
+        for o in odds():
+            went.setdefault(o["key"], set()).add(o["goal"])
+        return len(went) == 3 and all(len(v - {""}) >= 2 for v in went.values())
+    check("they walk about and do one thing after the other, like all hamsters", s.until(look, 90, .5) and all(o["valid"] for o in odds()), (went, odds()))
+    s.dbg("odd clear")
+    # every kind: one thing is wrong with it, and only one
+    ids = {r["key"]: s.dbg(f"odd {r['key']}") for r in rules.ANOMALIES}
+    s.wait(1)
+    here = {o["key"]: o for o in odds()}
+    check(f"all {len(rules.ANOMALIES)} kinds can come", all(ids.values()) and set(here) == set(ids), ids)
+    normal = [h["key"] for h in rules.HAMSTERS]
+    wrong = []
+    for r in rules.ANOMALIES:
+        o = here[r["key"]]
+        tells = {"color": o["look"] != normal.index(o["kind"]), "name": o["name"] not in rules.NAMES, "item": o["item"] != 0}
+        if {k for k, v in tells.items() if v} != {r["tell"]}:
+            wrong.append((r["key"], o))
+    check("exactly one thing gives each away: its color, its name or its item", not wrong, wrong)
+    print("     names:", ", ".join(here[r["key"]]["name"] for r in rules.ANOMALIES if r["tell"] == "name"))
+    # the glass
+    home = s.js("v3(P.Tester.location)")
+    far = s.dbg("hint")
+    o = next(x for x in odds() if x["key"] == "odd_green")
+    o = s.until(lambda: next((x for x in odds() if x["key"] == "odd_green" and x["doing"] != "walk"), None), 40, .3)
+    g.at(o["pos"][0], o["pos"][1], o["pos"][2])
+    s.wait(.3)
+    near = s.dbg("hint")
+    check("the glass says where something is odd, and when you are in its room", "blocks" in far and "Odd!" in far and "THIS room" in near, (home, far, near))
+    s.js("(P.Tester.setGameMode('Creative'),1)")
+    s.js("give(P.Tester, 'hamster:glass', 1)")
+    m, worth = g.st()["money"], max(O["LEAST"], s.dump()["pay"]["all"] * O["DAYS"])
+    got = s.dbg(f"tap {ids['odd_green']}")
+    st = g.st()
+    check("tapping it with the glass catches it", got == "glass" and st["odd"]["found"] == {"odd_green": 1} and st["odd"]["caught"] == 1 and ids["odd_green"] not in [x["id"] for x in odds()], (got, st["odd"]))
+    check("a new one pays double", st["money"] - m >= O["LEAST"] * O["NEW"] and abs(st["money"] - m - worth * O["NEW"]) <= max(60, worth * .3), (st["money"] - m, worth))
+    s.dbg(f"feel {first} 100 80 100")
+    m = g.st()["money"]
+    why = s.dbg(f"accuse {first}")
+    check("a real hamster is sad when you take it for one, and nothing is paid", "real hamster" in why and g.ham(first)["joy"] <= 80 - O["WRONG"] + 6 and g.st()["money"] == m and len(g.st()["hams"]) == 3, (why, g.ham(first)))
+    s.js("give(P.Tester, 'minecraft:stick', 1)")
+    check("without the glass it can be stroked like any other", s.dbg(f"tap {ids['odd_panda']}") == "pet" and s.dbg(f"says {first}"))
+    check("switched off, a hamster's page has no button for it", not any("anomaly" in x for x in s.dbg("page hamster")["first"]))
+    s.dbg("odd on")                                        # (the next one comes in a minute and a half at the earliest)
+    check("the page of a hamster has the button, too", any("anomaly" in x for x in s.dbg("page hamster")["first"]))
+    rest = [s.dbg(f"accuse {ids[r['key']]}") for r in rules.ANOMALIES if r["key"] != "odd_green"]
+    st = g.st()
+    check("the whole book can be filled", rest == [""] * len(rest) and len(st["odd"]["found"]) == len(rules.ANOMALIES) and not odds(), (rest, st["odd"]))
+    check("they are gone, and the real hamsters are all still here", s.until(lambda: pets() == 3, 8, .5) and len(g.live()) == 3, pets())
+    bad_ = [(n, q) for n in ("odd", "odd1", "main", "settings", "help", "hamster") for q in [s.dbg(f"page {n}") or {}] if not q.get("rows") or q.get("bad") or q.get("cut")]
+    icons = set(s.dbg("page odd")["icons"])
+    lost = [i for i in icons if not (s.addon / f"resource_pack/textures/hamster/items/{i}.png").exists()]
+    check(f"the Anomaly Book with {len(icons)} pictures", not bad_ and len(icons) >= 14 and not lost, (bad_, lost))
+    s.dbg("odd off")                                       # (none may come by itself from here on; those called by name still do)
+    # one that nobody finds
+    s.dbg("odd sword"), s.wait(1), s.dbg("odd leave")
+    check("one that nobody finds slips away by itself", s.until(lambda: not odds() and pets() == 3, 8, .5), odds())
+    # far away, and the game closed while one is here
+    s.dbg("odd tnt")
+    g.at(400.5, FLOOR, 5.5)
+    check("when everybody goes far away it goes, too", s.until(lambda: not odds(), 10, .5), odds())
+    g.at(5.5, FLOOR, -6.5)
+    s.until(lambda: len(g.live()) == 3 and all(h["valid"] for h in g.live()), 20, .5)
+    s.until(lambda: s.dbg("odd cone"), 20, 1), s.dbg("odd scramble")
+    s.wait(1)
+    check("(two are here)", len(odds()) == 2 and pets() == 5, odds())
+    s.restart()
+    s.js("spawn('Tester', 5.5, -60, -6.5)")
+    s.until(lambda: len(g.live()) == 3, 40)
+    check("the game closed while two were here: none is left behind, and the book is kept", s.until(lambda: pets() == 3, 12, .5) and len(g.st()["odd"]["found"]) == len(rules.ANOMALIES) and len(g.st()["hams"]) == 3, s.js("ents('hamster:pet')"))
+
+
 def main():
     t = time.time()
     with HamsterServer(SERVER, port=PORT, flat=PART != "land", deep=PART == "hall") as s:
         print(f"({time.time() - t:.0f} s to start)", flush=True)
         g = Game(s)
         s.area(-60, -60, 60, 60, "test")
-        {"build": build, "care": care, "robbers": robbers, "bonk": bonk, "spiral": spiral, "spiral2": spiral2, "safety": safety, "land": land, "big": big, "huge": huge, "hall": hall, "phones": phones, "rides": rides, "tubes": tubes, "me": me, "me2": me2}[PART](g)
+        {"build": build, "care": care, "robbers": robbers, "bonk": bonk, "spiral": spiral, "spiral2": spiral2, "safety": safety, "land": land, "big": big, "huge": huge, "hall": hall, "phones": phones, "rides": rides, "rides2": rides, "rides3": rides, "tubes": tubes, "me": me, "me2": me2, "odd": odd}[PART](g)
         errors = s.park_errors()
         check("no errors in the log", not errors, "\n".join(errors[:12]))
     print(f"{PART}: {'ALL GOOD' if not bad else f'{len(bad)} FAILED'} ({time.time() - t:.0f} s)")

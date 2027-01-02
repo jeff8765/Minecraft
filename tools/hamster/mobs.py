@@ -4,6 +4,7 @@ move them. The model's front is -z."""
 import json
 import math
 
+from functools import cache
 from PIL import Image
 
 from ocean import restaurant_models as rm
@@ -11,9 +12,9 @@ from ocean import workers_gen as wg
 from park import people
 from park.common import hexc, shade
 
-from .rules import GUARDS, HAMSTERS, MAN_POSES, POSES, ROBBERS
+from .rules import ANOMALIES, GUARDS, HAMSTERS, MAN_POSES, ODD_ITEMS, POSES, ROBBERS
 
-LOOKS = [*HAMSTERS, *GUARDS]                  # look number -> how it is painted (new ones: at the end of HAMSTERS moves the guards: scripts set looks again)
+LOOKS = [*HAMSTERS, *GUARDS, *[a for a in ANOMALIES if a["tell"] == "color"]]                  # look number -> how it is painted (new ones: at the end of HAMSTERS moves the guards: scripts set looks again)
 C, B = wg._cube, wg._bone
 SPIN = 1.0                                    # seconds for a wheel to turn once
 
@@ -46,11 +47,36 @@ def hamster_bones():
     B(b, "armor", "body", (0, 5, 0), cubes=[C((-6.4, 3, -4), (12.8, 9, 6), "steel")])
     B(b, "mask", "head", (0, 9, -6), cubes=[C((-5.3, 8.6, -10.3), (10.6, 2.2, 7.4), "mask"), C((-1.4, 8, -3.2), (1.2, 2, 4.4), "mask"), C((.6, 7.4, -3.2), (1.2, 2, 3.4), "mask")])
     B(b, "crown", "head", (0, 11, -6), cubes=[C((-3, 11.2, -9), (6, 1.6, 6), "crown"), *[C((x, 12.8, z), (1.2, 1.6, 1.2), "crown") for x in (-3, -.6, 1.8) for z in (-9, -4.2)]])
+    # what only an anomaly has (ODD_ITEMS)
+    B(b, "sword", "head", (0, 4, -12), (0, 0, 8), [C((1.5, 3.3, -12.7), (11, 2.2, 1), "blade"), C((.4, 1.8, -13), (1.2, 5.2, 1.6), "guard"), C((-4, 3.8, -12.7), (4.4, 1.2, 1), "hilt")])
+    B(b, "tnt", "body", (0, 12.5, 1), cubes=[C((-4, 12.5, -2), (8, 8, 8), "tnt"), C((-.5, 20.5, 1.5), (1, 2, 1), "fuse")])
+    B(b, "fish", "head", (0, 4, -12), (0, 0, -6), [C((-5, 2.6, -13), (8, 3.4, 1.6), "fish"), C((3, 2, -12.7), (2, 4.6, 1), "fin"), C((-2.6, 6, -12.7), (3, 1, 1), "fin")])
+    B(b, "cone", "head", (0, 11.5, -6), cubes=[C((-4, 11.5, -9.6), (8, 1, 7), "cone"), C((-2.5, 12.5, -8.6), (5, 2.5, 5), "cone"), C((-1.75, 15, -7.85), (3.5, 2.5, 3.5), "cone"), C((-1, 17.5, -7.1), (2, 2, 2), "cone")])
+    B(b, "bag", "body", (0, 12.5, 1), cubes=[C((-4, 12.5, -2.5), (8, 6.5, 7), "bag"), C((-1.5, 19, -.5), (3, 1, 3), "string"), C((-2.5, 20, -1.5), (5, 1.5, 5), "bag")])
+    B(b, "glasses", "head", (0, 8, -10), cubes=[C((-5.3, 6.4, -10.9), (4.7, 3.6, .9), "lens"), C((.6, 6.4, -10.9), (4.7, 3.6, .9), "lens"), C((-.6, 8, -10.9), (1.2, 1, .9), "frame"), C((-5.5, 8.4, -10), (.6, 1, 5), "frame"), C((4.9, 8.4, -10), (.6, 1, 5), "frame")])
     return b
 
 
 EXTRA = {"fur": ["fluffy"], "helmet": ["knight"], "armor": ["knight"], "mask": ["ninja"], "crown": ["royal"]}
 RAIN = ["ff5a5a", "ff9f3a", "ffe04a", "5fd06a", "4fa8f0", "b07ae8"]
+
+
+FURRY = {"body", "head", "snout", "nose", "tooth", "cheek", "ear", "paw", "pink"}
+
+
+def odd_filter(kind, k, x, y, z):
+    """The colors of an anomaly: what was painted there, and what went wrong with it."""
+    if kind == "gray":
+        g = int(.3 * k[0] + .59 * k[1] + .11 * k[2])
+        return (g, g, g, k[3])
+    if kind == "negative":
+        return (255 - k[0], 255 - k[1], 255 - k[2], k[3])
+    if kind == "missing":
+        return hexc("f800f8" if (math.floor(x / 3) + math.floor(y / 3) + math.floor(z / 3)) % 2 else "101010")
+    if kind == "static":
+        g = int(40 + 215 * wg.speck(x, y, z, 31))
+        return (g, g, g, k[3])
+    return k
 
 
 def coat(look, dirty=False):
@@ -79,6 +105,10 @@ def coat(look, dirty=False):
         return k
 
     def colour(part, face, x, y, z):
+        k = plain(part, face, x, y, z)
+        return odd_filter(look["filter"], k, x, y, z) if look.get("filter") and part in FURRY else k
+
+    def plain(part, face, x, y, z):
         if part in ("pink", "nose"):
             k = hexc("f08aa0" if part == "nose" else "f3b3b0")
         elif part == "tooth":
@@ -108,6 +138,37 @@ def coat(look, dirty=False):
             k = hexc("c62828")
         elif part == "crown":
             k = hexc("e8463c") if 13 < y < 13.6 else hexc("ffdf5a")
+        elif part == "blade":
+            k = hexc("3fe0d8") if y > 4.3 else hexc("1f9f9c")
+        elif part == "guard":
+            k = hexc("167a78")
+        elif part == "hilt":
+            k = hexc("6b4a2c")
+        elif part == "tnt":
+            k = hexc("db3b22") if not 15 <= y < 18 else hexc("26262c") if face not in ("top", "bottom") and y > 15.6 and y < 17.4 and int(math.floor((x + z) * 1.0)) % 3 else hexc("f4f4ee")
+            if face == "top":
+                k = hexc("c9a27a") if (math.floor(x) + math.floor(z)) % 2 else hexc("db3b22")
+        elif part == "fuse":
+            k = hexc("d8d8d0") if y < 21.6 else hexc("ffb23f")
+        elif part == "fish":
+            k = hexc("17141c") if x < -3.4 and 4.4 <= y < 5.4 else hexc("ffb27a") if y < 3.6 else hexc("ff7a2f") if math.floor(x) % 3 else hexc("fbfbf4")
+        elif part == "fin":
+            k = hexc("d85a18")
+        elif part == "cone":
+            k = hexc("fbfbf4") if 13.6 <= y < 15 or 16.4 <= y < 17.5 else hexc("ff7414")
+        elif part == "bag":
+            k = hexc("c9a566")
+            if face in ("left", "right", "front", "back"):
+                a = z - 1 if face in ("left", "right") else x
+                if abs(a) < .8 and 13 <= y < 18.4 or abs(a) < 2 and int(math.floor(y)) in (14, 16, 17):
+                    k = hexc("2f8f3a")
+        elif part == "string":
+            k = hexc("7a4a22")
+        elif part == "lens":
+            edge = abs(abs(x) - 2.95) > 1.6 or y < 7 or y > 9.4
+            k = hexc("fbfbf4") if edge else hexc("e8302c") if x < 0 else hexc("28b8e8")
+        elif part == "frame":
+            k = hexc("fbfbf4")
         elif part == "paw":
             k = hexc("f3b3b0") if y < 1.2 else (mark if pat == "panda" else main)
         elif part == "ear":
@@ -124,6 +185,8 @@ def coat(look, dirty=False):
             ax = abs(x)
             if pat == "panda" and math.hypot(ax - 3, y - 8) < 1.9:
                 k = mark
+            if 2 <= ax < 4 and 7 <= y < 9.4 and look.get("eyes"):
+                return hexc(look["eyes"])
             if 2 <= ax < 4 and 7 <= y < 9.4:                               # big shiny eyes
                 k = hexc("17141c") if not (ax > 3 and y > 8.4) else hexc("ffffff")
                 return k
@@ -178,8 +241,8 @@ def hamster_anims():
 HAMSTER_SHOW = {"kart": lambda look, pose: pose == "drive", "board": lambda look, pose: pose == "board", "cape": lambda look, pose: pose == "fly", "phone": lambda look, pose: pose == "text", "snack": lambda look, pose: pose == "eat", "foam": lambda look, pose: pose == "bath"}
 
 
-def hamster_hidden(look, pose):
-    return {b for b, keys in EXTRA.items() if look["key"] not in keys} | {b for b, test in HAMSTER_SHOW.items() if not test(look, pose)}
+def hamster_hidden(look, pose, item=None):
+    return {i for i in ODD_ITEMS if i != item} | {b for b, keys in EXTRA.items() if look["key"] not in keys} | {b for b, test in HAMSTER_SHOW.items() if not test(look, pose)}
 
 
 # ================================================================ the wheel (its open side: -x)
@@ -347,6 +410,7 @@ def _behavior(pack, short, name, props, width, height, tap=None, stay=True, name
     pack.lang(f"entity.hamster:{short}.name", name)
 
 
+@cache                 # (takes seconds; nobody changes what it gives back)
 def hamster_model():
     bones = hamster_bones()
     h = wg.layout(bones)
@@ -363,6 +427,7 @@ def lane_model():
     return bones, [wg.paint(bones, wg.layout(bones), lane_colour)]
 
 
+@cache                 # (takes seconds; nobody changes what it gives back)
 def man_model():
     bones = man_bones()
     h = wg.layout(bones)
@@ -375,8 +440,9 @@ def build(pack):
     bones, skins = hamster_model()
     show = [{b: _bool([f"{look} == {i}" for i, lk in enumerate(LOOKS) if lk["key"] in keys])} for b, keys in EXTRA.items()]
     show += [{"phone": f"{pose} == {POSES.index('text')}"}, {"snack": f"{pose} == {POSES.index('eat')}"}, {"foam": f"{pose} == {POSES.index('bath')}"}, {"kart": f"{pose} == {POSES.index('drive')}"}, {"board": f"{pose} == {POSES.index('board')}"}, {"cape": f"{pose} == {POSES.index('fly')}"}]
+    show += [{b: f"q.property('hamster:item') == {i + 1}"} for i, b in enumerate(ODD_ITEMS)]
     _write(pack, "pet", bones, skins, hamster_anims(), POSES, show, {"skin": f"{look} * 2 + q.property('hamster:dirty')", "scripts": {"animate": ["moves"]}}, (3, 2.5, .7))
-    _behavior(pack, "pet", "Hamster", {"look": len(LOOKS) - 1, "pose": len(POSES) - 1, "dirty": 1}, .95, .95, tap="Stroke or feed")
+    _behavior(pack, "pet", "Hamster", {"look": len(LOOKS) - 1, "pose": len(POSES) - 1, "dirty": 1, "item": len(ODD_ITEMS)}, .95, .95, tap="Stroke or feed")
     bones, skins = wheel_model()
     _write(pack, "wheel", bones, skins, {"spin": {"length": SPIN, "step": SPIN / 8, "bones": {"ring": {"rotation": lambda t: (360 * t / SPIN, 0, 0)}}}}, None, [],
            {"scripts": {"animate": [{"spin": "q.property('hamster:spin') == 1"}]}}, (4, 4, 1.2))
